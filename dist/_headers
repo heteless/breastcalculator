@@ -204,7 +204,12 @@
   #   TrustedTypePolicy 'ContributorServingResponseClientJs#html'  AdSense's
   #     contributor-annotation policy, separate from goog#html.
   #   https://analytics.ahrefs.com/api/event  same story: script allowed, beacon not.
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://cdn.jsdelivr.net https://fundingchoicesmessages.google.com https://static.cloudflareinsights.com https://analytics.ahrefs.com https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.googletagmanager.com https://analytics.ahrefs.com; frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests; trusted-types bc bc-domains goog#html ContributorServingResponseClientJs#html 'allow-duplicates'
+  #
+  #   frame-src now also allows *.adtrafficquality.google and https://www.google.com:
+  #     once sodar2.js was allowed to load it tried to attach a hidden frame, which
+  #     frame-src then refused ("Framing ... violates CSP"), so the Ad Experience
+  #     scanner still never ran.
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://cdn.jsdelivr.net https://fundingchoicesmessages.google.com https://static.cloudflareinsights.com https://analytics.ahrefs.com https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.googletagmanager.com https://analytics.ahrefs.com; frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests; trusted-types bc bc-domains goog#html ContributorServingResponseClientJs#html 'allow-duplicates'
   Content-Signal: search=yes,ai-train=no
   Vary: Accept-Encoding
   Accept-CH: Sec-CH-Prefers-Color-Scheme, Sec-CH-UA-Mobile, Sec-CH-UA-Platform
