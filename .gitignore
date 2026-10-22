@@ -177,3 +177,8 @@ _dbg/
 # Pages build die with MODULE_NOT_FOUND and silently kept serving the previous
 # deployment. Keep it tracked.
 !/scripts/verify-build-artifacts.js
+
+# Local agent skill helpers (DNS/deploy notes). Not site content: they are
+# copied into dist/ by build-dist.js locally but must not be committed, because
+# CI rebuilds dist/ from the repo and would then publish a DNS zone dump.
+.well-known/agent-skills/
