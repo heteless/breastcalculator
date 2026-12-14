@@ -132,7 +132,11 @@ function minifyCSS(css) {
     // declaration then became invalid-at-computed-value-time and silently
     // fell back to `auto` (broke #footerBackToTop bottom offset).
     // `-` was never in this class, so `calc(a - b)` was always safe.
-    .replace(/\s*([{};:,>~()])\s*/g, '$1')
+    // A space after ")" or before ":" can be a descendant combinator,
+    // e.g. main:has(form) .note or main :is(button, a).
+    .replace(/\s*([{};,>~])\s*/g, '$1')
+    .replace(/([:(])\s+/g, '$1')
+    .replace(/\s+\)/g, ')')
     // Drop trailing semicolons before closing brace
     .replace(/;}/g, '}')
     // Remove leading zero in numbers: 0.5em -> .5em

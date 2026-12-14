@@ -152,7 +152,10 @@
   <meta name="google-adsense-account" content="ca-pub-7388117485013143">
   <script src="/assets/placements.js?v=1214" data-client="ca-pub-7388117485013143" defer></script>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="I30DECyK+HVGocpBnVdQkw" async></script><template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template>
-</head>
+  <link rel="stylesheet" href="/assets/fit-shapes.css">
+  <script src="/assets/fit-shapes.js" defer></script>
+<script type="application/ld+json" id="fit-images">{"@context":"https://schema.org","@graph":[{"@type":"ImageObject","@id":"https://breastcalculator.com/assets/images/editorial/fit-wide-profile.svg","contentUrl":"https://breastcalculator.com/assets/images/editorial/fit-wide-profile.svg","encodingFormat":"image/svg+xml","name":"Wider spacing and Cup spacing and center-panel check","description":"A top-view drawing with a larger center gap and forward-pointing axes beside a bra with space between cups.","isPartOf":{"@id":"https://breastcalculator.com/tools/breast-expansion-calculator/"}},{"@type":"ImageObject","@id":"https://breastcalculator.com/assets/images/editorial/fit-outward-profile.svg","contentUrl":"https://breastcalculator.com/assets/images/editorial/fit-outward-profile.svg","encodingFormat":"image/svg+xml","name":"Outward direction and Cup with a side-support sling","description":"A top-view drawing with diverging axes beside a bra with highlighted outer side-support panels.","isPartOf":{"@id":"https://breastcalculator.com/tools/breast-expansion-calculator/"}}]}</script>
+  </head>
   <body>
 <a class="skip-to-content" href="#main-content">Skip to main content</a>
     <nav class="navbar classic-navbar" role="navigation" aria-label="Main navigation">
@@ -539,6 +542,15 @@
             <div class="big-val" id="ratioVal"></div>
             <p id="ratioDesc" style="margin-bottom:8px"></p>
             <p id="ratioAdvice" style="font-size:0.85rem;color:var(--text-light);margin-bottom:0"></p>
+<svg class="fit-measure-diagram" viewBox="0 0 360 131" role="img" aria-labelledby="spacing-diagram-title spacing-diagram-desc">
+  <title id="spacing-diagram-title">Shoulder width and nipple spacing on a shared scale</title><desc id="spacing-diagram-desc"></desc>
+  <path d="M180 17v102" stroke="#bdab98" fill="none" stroke-dasharray="4 4"/>
+  <path data-span="shoulder" d="" stroke="#85604c" stroke-width="2" fill="none"/>
+  <path data-span="spacing" d="" stroke="#4f7262" stroke-width="3" fill="none"/>
+  <g font-family="system-ui,sans-serif" font-size="16" text-anchor="middle" fill="#4d392c">
+    <text data-spacing-label="shoulder" x="180" y="33"></text><text data-spacing-label="spacing" x="180" y="86"></text>
+  </g>
+</svg>
           </div>
         </div>
         </div>
@@ -691,6 +703,8 @@
       <div class="interpretation-v2"><h4>How to read this result</h4><p>Compare nipple spacing with shoulder width. This simple ratio describes spacing and cannot measure breast angle or diagnose a condition.</p></div>
         <div class="how-to-measure">
           <h2>How to measure</h2>
+<figure class="fit-shape-reference"><picture><source media="(max-width: 560px)" srcset="/assets/images/editorial/fit-wide-profile-mobile.svg" width="360" height="622"><img src="/assets/images/editorial/fit-wide-profile.svg" width="720" height="326" alt="A top-view drawing with a larger center gap and forward-pointing axes beside a bra with space between cups." loading="lazy" decoding="async"></picture><figcaption><strong>Cup spacing and center-panel check</strong>Compare center-panel widths and wire placement. Look for wires that follow your roots and a center panel that does not pinch. Relative spacing does not tell you which direction tissue points. <a href="/guide/bra-fit-by-shape/#fit-wide">See the illustrated fit guide</a>.</figcaption></figure>
+<figure class="fit-shape-reference"><picture><source media="(max-width: 560px)" srcset="/assets/images/editorial/fit-outward-profile-mobile.svg" width="360" height="622"><img src="/assets/images/editorial/fit-outward-profile.svg" width="720" height="326" alt="A top-view drawing with diverging axes beside a bra with highlighted outer side-support panels." loading="lazy" decoding="async"></picture><figcaption><strong>Cup with a side-support sling</strong>If you prefer tissue guided forward, try a bra with a side sling or firm outer panel. Check that the wire and outer edge stay clear of breast tissue when you reach. <a href="/guide/bra-fit-by-shape/#fit-outward">See the illustrated fit guide</a>.</figcaption></figure>
           <p>Use the distance between nipple centers and the straight width between the bony points at the outer shoulders. Choose one unit for both inputs. Changing units clears the measurements.</p>
         </div>
         <section class="tool-faq-v2" aria-labelledby="faqTitle">
@@ -757,6 +771,7 @@
       document.getElementById('ratioVal').textContent = ratio.toFixed(3) + ' (' + (ratio*100).toFixed(1) + '%)';
       document.getElementById('ratioDesc').textContent = 'Nipple spacing divided by shoulder width, using the same unit for both.';
       document.getElementById('ratioAdvice').textContent = 'This describes proportions only. Try different center-panel widths to compare comfort.';
+      if (window.FitShapes) window.FitShapes.updateSpacing(result, nd.valueAsNumber, sw.valueAsNumber, u.value);
       result.classList.add('show');
     };
     const fields = [nd,sw];

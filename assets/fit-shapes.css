@@ -1,0 +1,35 @@
+/* Anatomical diagrams and their corresponding garment examples. */
+.fit-shape-reference {scroll-margin-top:6rem;margin:1.35rem 0;color:#47342a;text-align:left}
+.fit-shape-reference img,.fit-shape-sample img,.fit-measure-diagram {
+  display:block;width:100%;height:auto;max-width:720px;margin:0 auto;border:1px solid #d8c5b5;border-radius:9px;background:#fcf7ee;
+}
+.fit-shape-reference figcaption,.fit-shape-sample figcaption {
+  padding:.48rem .2rem 0;font:400 .9rem/1.55 system-ui,sans-serif;color:#533f34;text-align:left;
+}
+.fit-shape-reference figcaption strong,.fit-shape-sample figcaption strong {display:block;color:#3d3427;margin-bottom:3px}
+.fit-shape-sample figcaption a,.fit-shape-reference figcaption a {display:inline-block;margin-top:.29rem;color:#325447;text-decoration:underline}
+.fit-shape-picker {
+  display:block;min-width:0;max-width:40rem;padding:.8rem;margin:.6rem auto;background:#fffaf4;border:1px solid #d8c5b5;
+  border-radius:10px;color:#49362c;text-align:left;
+}
+.fit-shape-picker label {display:block;font:650 .86rem/1.45 system-ui,sans-serif}
+.fit-shape-picker select {
+  display:block;width:100%;min-height:44px;margin:.32rem 0 .45rem;padding:7px;
+  border:1px solid #b99c87;border-radius:6px;background:#fffcf7;color:#3f3026;
+  font:400 1rem/1.35 system-ui,sans-serif;
+}
+.fit-shape-picker p,.fit-shape-limit {margin:.4rem 0;font:400 .8rem/1.45 system-ui,sans-serif;text-align:left;color:#5e493d}
+.fit-shape-sample {min-width:0;margin:.6rem 0 0;text-align:left}
+.fit-shape-sample[hidden],[data-neutral-sketch][hidden] {display:none!important}
+.fit-measure-diagram {width:min(100%,29rem);margin:.85rem auto}
+.fit-shape-list {display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.8rem 0 1.4rem}
+.fit-shape-list a {color:#325447;font-size:.89rem;text-decoration:underline;text-underline-offset:3px}
+.fit-shape-reference + .fit-shape-reference {padding-top:.5rem;border-top:1px solid #e2d3c6}
+.fit-shape-reference h2 {margin-bottom:.65rem}
+.fit-guide .ft-copy {width:min(100%,45rem)}
+.fit-shape-sample [data-shape-tip] {display:block}
+.fit-shape-reference picture,.fit-shape-sample picture {display:block}
+@media(max-width:480px) {
+  .fit-shape-picker {padding:.58rem}
+  .fit-shape-reference figcaption,.fit-shape-sample figcaption {font-size:.84rem}
+}

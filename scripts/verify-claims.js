@@ -12,6 +12,9 @@ const patterns = [
   /the band provides approximately 70% of the support/i
 ];
 let pages = 0, schemas = 0, credits = 0, slots = 0;
+// New shopping comparisons do not inherit review credits from the size guides.
+const newComparisons = new Set(['32dd-vs-34d','32dd-vs-32ddd','32dd-vs-34dd','30ddd-vs-32dd']
+  .map(slug => '/bra-size-guide/compare/' + slug + '/'));
 for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const route = new URL(url).pathname;
   const html = read(route + 'index.html');
@@ -30,7 +33,20 @@ for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
     for (const m of html.matchAll(/<form\b[\s\S]*?<\/form>/gi)) assert(!m[0].includes('bc-placement'),route);
   }
   const credited = html.includes('id="editorial-review"');
-  if (/^\/(?:article|wellness|specials|bra-size-guide)\/.+\/$/.test(route) && !['/specials/why-d-cup-support/','/bra-size-guide/compare/'].includes(route)) assert(credited,route);
+  if (newComparisons.has(route)) {
+    assert(!credited && !html.includes('"reviewedBy"'),route+' needs a separate review');
+    for (const hub of ['bra-size-guide/compare/', 'bra-size-guide/32dd/']) {
+      assert(read(hub + 'index.html').includes('href="'+route+'"'),hub+' missing '+route);
+    }
+    const labels = route.split('/')[3].split('-vs-');
+    const svg = read('assets/images/editorial/'+route.split('/')[3]+'-inch-guide.svg');
+    for (const label of labels) {
+      const size = label.toUpperCase();
+      const bust = Number(label.slice(0,2)) + api.CUP_SIZES.indexOf(size.slice(2));
+      assert(svg.includes(size+' has a '+label.slice(0,2)+' band and '+bust+'-inch reference bust.'),route);
+      assert(read('bra-size-guide/'+label+'/index.html').includes('href="'+route+'"'),route);
+    }
+  } else if (/^\/(?:article|wellness|specials|bra-size-guide)\/.+\/$/.test(route) && !['/specials/why-d-cup-support/','/bra-size-guide/compare/'].includes(route)) assert(credited,route);
   if (credited) {
     assert(html.includes('class="bc-review"') && html.includes('href="/about/#dr-cryptomeria"'),route);
     assert(!/not been medically reviewed/i.test(html),route);
@@ -47,6 +63,14 @@ for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
   pages++;
 }
 assert.match(read('about/index.html'), /id="accuracy"/);
+assert.match(read('assets/try-on.css'), /main:has\(#compare-bras\)\s+:is\(button/, 'print selector lost its descendant combinator');
+for (const route of [...newComparisons,'/guide/half-cup-bra-sizes/','/tools/bra-comparison/']) {
+  const page = read(route+'index.html');
+  assert(read('sitemap.xml').includes('<loc>https://breastcalculator.com'+route+'</loc>'),route);
+  assert(page.includes('rel="canonical" href="https://breastcalculator.com'+route+'"'),route);
+  assert(page.match(/<h1\b/g)?.length === 1 && page.includes('id="fit-images"'),route);
+  assert(page.indexOf('data-ad-slot=') > page.indexOf('</figure>'),route);
+}
 assert.match(read('about/index.html'), /id="dr-cryptomeria"/);
 assert.doesNotMatch(read('common.js'), /initRailAd|rail-ad-inner/);
 console.log('[editorial] '+credits+' named reviews and '+slots+' manual placements verified.');
@@ -68,4 +92,22 @@ for (const [band,eu] of [[32,70],[34,75],[36,80]]) {
   }
 }
 assert(!/si\.rarity|userVol|\.fitScore/.test(read('assets/bra-calculator-main.js')));
+// The three try-on tools use the same cup order as the main calculator.
+for (const [us,uk,eu] of [['DD','DD','E'],['DDD','E','F'],['G','F','G'],['H','FF','H'],['I','G','I'],['L','HH','L']]) {
+  const size = api.getSisterSizeConversion(34,us);
+  assert.equal(size.uk,'34'+uk);
+  assert.equal(size.eu,'75'+eu);
+}
+assert.deepEqual(api.getSisterSizes(32,'DD').filter(s => Math.abs(s.band-32)<=2).map(s=>s.label),
+  ['30DDD','32DD','34D']);
+for (const slug of ['sister-size-calculator','bra-size-converter','bra-fit-checker']) {
+  const route = '/tools/'+slug+'/';
+  const page = read(route+'index.html');
+  assert(read('tools/index.html').includes('href="'+route+'"'));
+  assert(read('index.html').includes('href="'+route+'"'));
+  assert(page.includes('href="https://breastcalculator.com'+route+'"'));
+  assert(page.includes('/assets/fit-tools.js') && page.includes('data-fit-tool='));
+  assert(!page.includes('id="editorial-review"'),route+' needs its own review before attribution');
+  assert(page.indexOf('data-ad-slot=') > page.indexOf('</fieldset>'));
+}
 console.log(`[claims] ${pages} pages, ${schemas} structured data blocks, and sizing regressions checked.`);

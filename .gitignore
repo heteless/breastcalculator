@@ -152,6 +152,7 @@ skills-lock.json
 !/scripts/size-fit-figures.js
 !/scripts/build-illustrations.js
 !/scripts/fit-drawings.js
+!/scripts/fit-shapes.js
 !/scripts/verify-illustrations.js
 !/scripts/verify-claims.js
 !/scripts/indexnow.js

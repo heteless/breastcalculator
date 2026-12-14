@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head><link rel="stylesheet" href="/main.css"/>
+    <link rel="stylesheet" href="/assets/home.css">
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5SB8FNFYDV"></script>
@@ -27,12 +28,12 @@
     <link rel="manifest" href="/site.webmanifest"/>
 
     <link rel="alternate" hreflang="x-default" href="https://breastcalculator.com/"/>
-    <title>Breast Calculator: Bra Size, Cup Size &amp; Fit Guide</title>
-    <meta name="description" content="Measure your band and bust to find a starting bra size. See tape placement, compare cup sizes and explore breast volume and weight calculators."/>
+    <title>Breast Calculator | Bra Size Calculator &amp; Fit Tools</title>
+    <meta name="description" content="Use the bra size calculator for a starting size from two measurements. Compare sister sizes and explore breast volume and weight calculators."/>
     <meta name="keywords" content="breast calculator, bra size calculator, bra fitting, cup size, breast measurement, bra size guide"/>
     <meta name="robots" content="index, follow"/>
-    <meta property="og:title" content="Breast Calculator: Bra Size, Cup Size &amp; Fit Guide"/>
-    <meta property="og:description" content="Measure your band and bust to find a starting bra size. See tape placement, compare cup sizes and explore breast volume and weight calculators."/>
+    <meta property="og:title" content="Breast Calculator | Bra Size Calculator &amp; Fit Tools"/>
+    <meta property="og:description" content="Use the bra size calculator for a starting size from two measurements. Compare sister sizes and explore breast volume and weight calculators."/>
     <meta property="og:url" content="https://breastcalculator.com/"/>
     <meta property="og:site_name" content="Breast Calculator"/>
     <meta property="og:locale" content="en_US"/>
@@ -41,8 +42,8 @@
     <meta property="og:image:height" content="630"/>
     <meta property="og:type" content="website"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="Breast Calculator: Bra Size, Cup Size &amp; Fit Guide"/>
-    <meta name="twitter:description" content="Measure your band and bust to find a starting bra size. See tape placement, compare cup sizes and explore breast volume and weight calculators."/>
+    <meta name="twitter:title" content="Breast Calculator | Bra Size Calculator &amp; Fit Tools"/>
+    <meta name="twitter:description" content="Use the bra size calculator for a starting size from two measurements. Compare sister sizes and explore breast volume and weight calculators."/>
     <meta name="twitter:image" content="https://breastcalculator.com/images/og-default.jpg"/>
     <script type="application/ld+json">
       {
@@ -213,10 +214,12 @@
 
   <meta name="google-adsense-account" content="ca-pub-7388117485013143">
   <script src="/assets/placements.js?v=1214" data-client="ca-pub-7388117485013143" defer></script>
-  <script src="https://analytics.ahrefs.com/analytics.js" data-key="I30DECyK+HVGocpBnVdQkw" async></script><script type="application/ld+json" id="fit-images">{"@context":"https://schema.org","@graph":[{"@type":"ImageObject","@id":"https://breastcalculator.com/assets/images/editorial/six-bra-measurements.svg","contentUrl":"https://breastcalculator.com/assets/images/editorial/six-bra-measurements.svg","encodingFormat":"image/svg+xml","name":"How to measure bra size in six steps","description":"Measure below the bust with loose, snug and tight tape tension. Measure the fullest bust while standing, leaning forward and lying on your back.","isPartOf":{"@id":"https://breastcalculator.com/"}}]}</script>
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="I30DECyK+HVGocpBnVdQkw" async></script><script type="application/ld+json" id="fit-images">{"@context":"https://schema.org","@graph":[{"@type":"ImageObject","@id":"https://breastcalculator.com/assets/images/editorial/32dd-vs-34d-inch-guide.svg","contentUrl":"https://breastcalculator.com/assets/images/editorial/32dd-vs-34d-inch-guide.svg","encodingFormat":"image/svg+xml","name":"32DD vs 34D US bra size chart","description":"32DD has a 32 band and 37-inch reference bust. 34D has a 34 band and 38-inch reference bust.","isPartOf":{"@id":"https://breastcalculator.com/"}},{"@type":"ImageObject","@id":"https://breastcalculator.com/assets/images/editorial/six-bra-measurements.svg","contentUrl":"https://breastcalculator.com/assets/images/editorial/six-bra-measurements.svg","encodingFormat":"image/svg+xml","name":"How to measure bra size in six steps","description":"Measure below the bust with loose, snug and tight tape tension. Measure the fullest bust while standing, leaning forward and lying on your back.","isPartOf":{"@id":"https://breastcalculator.com/"}}]}</script>
   <template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template>
+  <link rel="stylesheet" href="/assets/fit-shapes.css">
+  <script src="/assets/fit-shapes.js" defer></script>
 </head>
-  <body>
+  <body class="home-page">
 <a class="skip-to-content" href="#main-content">Skip to main content</a>
     <nav class="navbar classic-navbar" role="navigation" aria-label="Main navigation">
       <div class="nav-inner">
@@ -545,63 +548,55 @@
       </div>
     </div>
     <main id="main-content">
-      <section class="hero">
-        <h1 class="classic-h1">
-          <span class="classic-eyebrow">Science · Fit · Your Privacy Held</span>
-          <span class="classic-brand-row">
-            <img src="/favicon.ico" alt="" class="classic-brand-icon" width="36" height="36"/>
-            <span class="classic-brand-name">Breast Calculator</span>
-          </span>
-          <span class="classic-h1-sub">Bra Size Calculator</span>
-        </h1>
-        <p>Enter your underbust and bust to find your starting bra size. <a class="fit-jump" href="#measure-tape">See tape positions</a></p>
-        <div class="bra-calculator embedded">
-          <form class="calc-form" id="size-form" onsubmit="return false;" novalidate>
+      <section class="home-hero" aria-labelledby="home-title">
+        <div class="home-lead">
+          <a class="home-kicker" href="/about/#accuracy">Breast Calculator <span aria-hidden="true">/</span> Sizing &amp; Fit</a>
+          <h1 id="home-title">Find your <em>bra size.</em></h1>
+          <p>Use two measurements in inches or centimeters to get a US bra size to try. Then check the fit or compare sister sizes.</p>
+          <a class="home-guide-link" href="#measure-tape">See where to place the tape <span aria-hidden="true">↘</span></a>
+          <img class="home-atelier" src="/assets/images/home-fit-atelier.svg" width="600" height="318" alt="Place one tape around the fullest bust and another snugly around the rib cage.">
+        </div>
+        <div class="home-calc" id="home-calculator">
+          <div class="home-calc-heading">
+            <span>US band &amp; cup</span>
+            <h2>Bra Size Calculator</h2>
+          </div>
+        <div class="bra-calculator">
+          <form class="calc-form" id="size-form" data-compact onsubmit="return false;" novalidate>
             <div class="calc-fields">
               <div class="calc-field">
-                <label for="underbust">
-                  Underbust (Band Size)
-                </label>
+                <label for="underbust">Underbust</label>
                 <div class="input-with-tip">
-                  <input id="underbust" type="number" step="0.1" min="20" max="60" placeholder="e.g. 32" required="" value=""/>
+                  <input id="underbust" type="number" inputmode="decimal" step="0.1" min="20" max="60" placeholder="e.g. 32" required="" value=""/>
                   <button type="button" class="measure-tip" title="How to measure underbust">
                     ?
                   </button>
                 </div>
                 <p class="field-hint">
-                  Measure snugly around your ribcage, directly under your breasts. Range: 20–90″ (50–230 cm). RST/corsetry bands 60–72″ fully supported. For O-T cups, brands like Comexim and Ulla Dessous.
+                  Tape snug around the ribs.
                 </p>
               </div>
               <div class="calc-field">
-                <label for="bust">
-                  Bust (Fullest Part)
-                </label>
+                <label for="bust">Full bust</label>
                 <div class="input-with-tip">
-                  <input id="bust" type="number" step="0.1" min="20" max="100" placeholder="e.g. 36" required="" value=""/>
+                  <input id="bust" type="number" inputmode="decimal" step="0.1" min="20" max="100" placeholder="e.g. 36" required="" value=""/>
                   <button type="button" class="measure-tip" title="How to measure bust">
                     ?
                   </button>
                 </div>
                 <p class="field-hint">
-                  Measure around the fullest part of your bust, keeping the tape parallel to the floor. Range: 20–110″ (50–280 cm). All cup sizes up to T supported.
+                  Tape level at the fullest part.
                 </p>
               </div>
-              <div class="calc-field bc-brand-field">
-                <span class="calc-field-eyebrow">
-                  <span class="calc-field-eyebrow-dot" aria-hidden="true"></span>
-                  Breast Brand <span class="calc-field-eyebrow-sub">tailored fit</span>
-                </span>
-                <label for="brand">
-                  Brand <span class="calc-field-optional">(optional)</span>
-                </label>
+              <details class="calc-field bc-brand-field home-brand">
+                <summary>Choose a brand <span>(optional)</span></summary>
+                <label class="sr-only" for="brand">Brand</label>
                 <select id="brand" name="brand">
-                  <option value="">
-                    — Select a brand for tailored fit —
-                  </option>
+                  <option value="">Select a brand</option>
                 </select>
-                <div class="field-hint" id="brand-hint">Optional brand adjustments are estimates. Check the brand’s size chart.</div>
-              </div>
-              <div class="calc-field">
+                <p class="field-hint" id="brand-hint">Brand adjustments are estimates. Check the brand’s size chart.</p>
+              </details>
+              <div class="calc-field home-unit">
                 <label for="unit">
                   Unit
                 </label>
@@ -617,7 +612,7 @@
             </div>
             <div class="calc-actions">
               <button type="submit" class="btn-primary" id="calc-submit-btn">
-                Calculate My Bra Size
+                Calculate bra size
               </button>
               <div class="bc-live-preview" id="bc-live-preview" aria-live="polite" aria-atomic="true" hidden>
                 <span class="bc-live-preview-label">Live preview</span>
@@ -627,22 +622,61 @@
           </form>
           <div id="bc-debug" class="bc-debug" aria-live="polite" hidden></div>
         </div>
-        <div class="calc-privacy-note" role="note" aria-label="Privacy notice">
-          <span class="calc-privacy-icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/><circle cx="8" cy="10.2" r="0.9" fill="currentColor" stroke="none"/></svg></span>
-          <span class="calc-privacy-text"><strong>Private by design.</strong> Your measurements are processed entirely in your browser and never uploaded, stored, or shared with anyone. <a href="/privacy/" class="calc-privacy-link">Read our privacy promise</a>.</span>
+          <p class="home-privacy"><strong>Your measurements stay in your browser.</strong> Save a result only if you choose to. <a href="/privacy/">Privacy</a></p>
+          <noscript><p class="home-privacy">Enable JavaScript to calculate, or use the <a href="/how-to-measure-bra-size/">measurement guide</a>.</p></noscript>
         </div>
-
-        <div style="margin-top:20px">
-          <a class="btn-link-secondary" style="display:inline-block" href="/bra-size-calculator/">
-            Open Full Calculator →
-          </a>
-        </div>
-
-
         <div id="size-result" class="size-result" hidden aria-live="polite">
           <div class="size-primary">
             <span class="size-primary-label">Your US size</span>
             <span class="size-primary-value" id="size-us">—</span>
+          </div>
+          <div class="home-result-figure" data-fit-diagram data-shape-picker hidden>
+            <div class="home-diagram-sketch" data-neutral-sketch>
+              <img src="/assets/images/home-result-bra.svg" width="680" height="298" alt="" loading="lazy" decoding="async">
+              <span class="home-diagram-label" data-diagram-size></span>
+            </div>
+            <figure class="fit-shape-sample" data-shape-sample hidden>
+  <picture><source media="(max-width: 560px)" width="360" height="622" data-shape-mobile><img width="720" height="326" alt="" data-shape-picture decoding="async"></picture>
+  <figcaption><strong data-shape-bra></strong><span data-shape-tip></span> <a data-shape-guide href="/guide/bra-fit-by-shape/">See the illustrated fit guide</a></figcaption>
+</figure>
+            <dl class="home-diagram-readings">
+              <div class="home-diagram-reading" data-diagram-row="underbust">
+                <dt>Measured underbust</dt><dd data-diagram-value></dd>
+                <dd class="home-diagram-track" aria-hidden="true"><span></span></dd>
+              </div>
+              <div class="home-diagram-reading" data-diagram-row="band">
+                <dt>Fitted band</dt><dd data-diagram-value></dd>
+                <dd class="home-diagram-track" aria-hidden="true"><span></span></dd>
+              </div>
+              <div class="home-diagram-reading" data-diagram-row="bust">
+                <dt>Measured bust</dt><dd data-diagram-value></dd>
+                <dd class="home-diagram-track" aria-hidden="true"><span></span></dd>
+              </div>
+            </dl>
+            <div class="home-diagram-ruler" aria-label="Shared scale for the three measurements">
+              <span>0</span><span data-diagram-midpoint></span><span data-diagram-end></span>
+            </div>
+            <dl class="home-diagram-cup">
+              <dt>Bust minus fitted band</dt><dd data-diagram-difference></dd>
+            </dl>
+            <p class="fit-shape-limit">The bars share one circumference scale. Fit examples show construction and shape features.</p>
+<div class="fit-shape-picker">
+  <label>Choose a fit feature to see its shape and bra example
+    <select data-shape-selector>
+      <option value="">Choose what you notice</option>
+      <option value="balanced">Balanced contour</option>
+      <option value="shallow">Shallower projection</option>
+      <option value="projected">More forward projection</option>
+      <option value="lower">Fuller below</option>
+      <option value="pendulous">Lower-hanging tissue</option>
+      <option value="wide">Wider spacing</option>
+      <option value="outward">Outward direction</option>
+      <option value="close">Closer spacing</option>
+      <option value="uneven">One side fuller</option>
+    </select>
+  </label>
+  <p class="fit-shape-limit">Choose by what you notice during a try-on. Band and bust measurements alone cannot tell your shape.</p>
+</div>
           </div>
           <p class="size-primary-note" id="size-recommendation">—</p>
           <div id="size-loading" class="size-loading" hidden>
@@ -751,6 +785,46 @@
           </div>
         </div>
       </section>
+      <section class="home-journeys" aria-labelledby="home-journeys-title">
+        <div class="home-journeys-head">
+          <h2 id="home-journeys-title">What are you trying to fix?</h2>
+          <a href="/tools/">Browse all tools <span aria-hidden="true">↗</span></a>
+        </div>
+<p class="fit-shape-limit">Compare side support, cup depth and other bra features in the <a href="/guide/bra-fit-by-shape/">illustrated fit guide</a>.</p>
+        <div class="home-route-grid">
+          <a class="home-route" href="/tools/bra-fit-checker/">
+            <span>Cups gap or spill</span>
+            <strong>Check the fit <span aria-hidden="true">↗</span></strong>
+            <p>Work out whether to try a different cup size or neckline.</p>
+          </a>
+          <a class="home-route" href="/tools/sister-size-calculator/">
+            <span>Band feels off</span>
+            <strong>Find a sister size <span aria-hidden="true">↗</span></strong>
+            <p>Go firmer or looser while keeping a similar cup capacity.</p>
+          </a>
+          <a class="home-route" href="/tools/bra-size-converter/">
+            <span>Shopping across brands</span>
+            <strong>Convert a size label <span aria-hidden="true">↗</span></strong>
+            <p>See what US, UK and EU labels correspond to before ordering.</p>
+          </a>
+        </div>
+      </section>
+      <section class="home-feature" aria-labelledby="home-feature-title">
+        <div class="home-feature-figure">
+          <img src="/assets/images/editorial/32dd-vs-34d-inch-guide.svg" width="720" height="273" alt="32DD and 34D example labels on an inch scale. The 34D has the longer band." loading="lazy" decoding="async">
+        </div>
+        <div class="home-feature-copy">
+          <p class="home-kicker">The fitting room</p>
+          <h2 id="home-feature-title">Would a 34D work if you wear 32DD?</h2>
+          <p>See what changes when you go up a band and down a cup, and what to check before you exchange it.</p>
+          <a class="home-guide-link" href="/bra-size-guide/compare/32dd-vs-34d/">Compare 32DD and 34D <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="home-estimates" aria-labelledby="home-estimates-title">
+        <h2 id="home-estimates-title">Breast Volume and Weight</h2>
+        <a href="/tools/breast-volume-calculator/"><strong>Breast Volume Calculator</strong><span>See an estimate in cc and mL <span aria-hidden="true">↗</span></span></a>
+        <a href="/tools/breast-weight-calculator/"><strong>Breast Weight Calculator</strong><span>Estimate pounds, grams and kilograms <span aria-hidden="true">↗</span></span></a>
+      </section>
       <aside class="bc-placement" aria-label="Advertisement" data-ad-slot="4196453734" data-layout="display" hidden><span aria-hidden="true">Advertisement</span></aside>
       <section class="section" id="how-to-measure">
 
@@ -833,50 +907,6 @@
 
 
                 <aside class="bc-placement" aria-label="Advertisement" data-ad-slot="3789259624" data-layout="article" hidden><span aria-hidden="true">Advertisement</span></aside>
-      <section class="section" id="faq" style="background:var(--color-surface);border-radius:var(--radius);padding:48px 24px">
-          <div class="section-inner">
-            <h2 class="section-title">
-              Frequently Asked Questions
-            </h2>
-            <p class="section-subtitle">
-              Quick answers to the most common questions about calculating bra size at home.
-            </p>
-            <details style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px 22px;margin-bottom:12px">
-              <summary style="font-weight:600;cursor:pointer;font-size:1.05rem">
-                How accurate is this bra size calculator?
-              </summary>
-              <p style="margin-top:12px;color:var(--text-light)">
-                Treat this as a starting size. No fixed error range against professional fittings has been established for this calculator. Check the band, cup edges and straps in the style you plan to wear.</p>
-            </details>
-            <details style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px 22px;margin-bottom:12px">
-              <summary style="font-weight:600;cursor:pointer;font-size:1.05rem">
-                How do I figure out my bra size at home?
-              </summary>
-              <p style="margin-top:12px;color:var(--text-light)">
-                Take two measurements with a soft tape: (1) your underbust (snug, directly under the breasts) and (2) your bust (loose, at the fullest part). Subtract the underbust from the bust: each inch of difference equals one cup letter. Then use this calculator to convert the result into US, UK, EU, FR, and AU sizing.
-              </p>
-            </details>
-            <details style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px 22px;margin-bottom:12px">
-              <summary style="font-weight:600;cursor:pointer;font-size:1.05rem">
-                What is a sister size in a bra calculator?
-              </summary>
-              <p style="margin-top:12px;color:var(--text-light)">
-                Sister sizes are bra sizes that hold similar cup capacity but on a different band. For every band size you go up, you go down one cup letter (and vice versa). For example, 34C, 32D, and 36B are all sister sizes with the same cup volume. Use sister sizes when a bra is unavailable in your exact size or when you need a snugger or looser band.
-              </p>
-            </details>
-            <details style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px 22px;margin-bottom:12px">
-              <summary style="font-weight:600;cursor:pointer;font-size:1.05rem">
-                How do US, UK, and EU bra sizes differ?
-              </summary>
-              <p style="margin-top:12px;color:var(--text-light)">
-                US and UK sizes use the same band and cup letters, but cup progression diverges above D. US DDD = UK E, and US G = UK F. EU sizes use a different band measurement system (cm) and a different cup progression. The calculator above outputs all three systems side by side so you can shop any brand with confidence.
-              </p>
-            </details>
-            <p style="text-align:center;margin-top:24px">
-              <a href="/articles/" class="btn-secondary">View All Bra Fitting Guides &rarr;</a>
-            </p>
-          </div>
-        </section>
         <section class="section" id="popular-guides">
           <div class="section-inner">
             <h2 class="section-title">
@@ -1018,6 +1048,18 @@
             <p>
               Compare nipple height with the breast fold.
             </p>
+          </a>
+          <a class="card" href="/tools/sister-size-calculator/">
+            <h3>Sister Size Calculator</h3>
+            <p>Find the next band up or down while keeping a similar cup capacity.</p>
+          </a>
+          <a class="card" href="/tools/bra-size-converter/">
+            <h3>Bra Size Converter</h3>
+            <p>Translate a US, UK or EU tag before ordering online.</p>
+          </a>
+          <a class="card" href="/tools/bra-fit-checker/">
+            <h3>Bra Fit Checker</h3>
+            <p>Check what to try for gaping, spillage or a band that rides up.</p>
           </a>
         </div>
       </section>
@@ -1194,6 +1236,50 @@
                 Editor-picked wireless bras for everyday wear across all cup sizes.
               </p>
             </a>
+          </div>
+        </section>
+      <section class="section" id="faq" style="background:var(--color-surface);border-radius:var(--radius);padding:48px 24px">
+          <div class="section-inner">
+            <h2 class="section-title">
+              Frequently Asked Questions
+            </h2>
+            <p class="section-subtitle">
+              Quick answers to the most common questions about calculating bra size at home.
+            </p>
+            <details style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px 22px;margin-bottom:12px">
+              <summary style="font-weight:600;cursor:pointer;font-size:1.05rem">
+                How accurate is this bra size calculator?
+              </summary>
+              <p style="margin-top:12px;color:var(--text-light)">
+                Treat this as a starting size. No fixed error range against professional fittings has been established for this calculator. Check the band, cup edges and straps in the style you plan to wear.</p>
+            </details>
+            <details style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px 22px;margin-bottom:12px">
+              <summary style="font-weight:600;cursor:pointer;font-size:1.05rem">
+                How do I figure out my bra size at home?
+              </summary>
+              <p style="margin-top:12px;color:var(--text-light)">
+                Take two measurements with a soft tape: (1) your underbust (snug, directly under the breasts) and (2) your bust (loose, at the fullest part). Subtract the underbust from the bust: each inch of difference equals one cup letter. Then use this calculator to convert the result into US, UK, EU, FR, and AU sizing.
+              </p>
+            </details>
+            <details style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px 22px;margin-bottom:12px">
+              <summary style="font-weight:600;cursor:pointer;font-size:1.05rem">
+                What is a sister size in a bra calculator?
+              </summary>
+              <p style="margin-top:12px;color:var(--text-light)">
+                Sister sizes are bra sizes that hold similar cup capacity but on a different band. For every band size you go up, you go down one cup letter (and vice versa). For example, 34C, 32D, and 36B are all sister sizes with the same cup volume. Use sister sizes when a bra is unavailable in your exact size or when you need a snugger or looser band.
+              </p>
+            </details>
+            <details style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px 22px;margin-bottom:12px">
+              <summary style="font-weight:600;cursor:pointer;font-size:1.05rem">
+                How do US, UK, and EU bra sizes differ?
+              </summary>
+              <p style="margin-top:12px;color:var(--text-light)">
+                US and UK sizes use the same band and cup letters, but cup progression diverges above D. US DDD = UK E, and US G = UK F. EU sizes use a different band measurement system (cm) and a different cup progression. The calculator above outputs all three systems side by side so you can shop any brand with confidence.
+              </p>
+            </details>
+            <p style="text-align:center;margin-top:24px">
+              <a href="/articles/" class="btn-secondary">View All Bra Fitting Guides &rarr;</a>
+            </p>
           </div>
         </section>
         <section class="section" style="text-align:center">

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" role="img" aria-labelledby="title desc">
+<title id="title">How to measure a bra for comparison</title><desc id="desc">Measure an unfastened band flat, the straight span between wire ends and the inside curve across a single cup.</desc>
+<rect width="720" height="306" fill="#fffdf9"/>
+<g font-family="Arial, sans-serif" fill="none" stroke="#42332c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3">
+<path d="M53 74H198Q201 102 263 100L286 48Q360 21 434 48L457 100Q519 102 522 74H667V119H53Z" fill="#f4ede4"/>
+ <path d="M64 82H194M528 82H655M62 109H652M80 76v41M633 76v41" stroke-width="1.6" stroke-dasharray="5 4"/>
+ <path d="M53 66V34H222M667 66V34H498"/>
+ <text x="360" y="35" text-anchor="middle" font-size="26" font-weight="700" stroke="none" fill="#42332c">1   Flat band</text>
+ <path d="M72 161Q189 364 304 161Z" fill="#eee8df"/>
+ <path d="M72 161H304M72 147v26m232 -26v26" stroke-width="3"/>
+ <path d="M416 161Q533 364 648 161Z" fill="#f0e9df"/>
+ <path d="M425 161Q533 342 639 161" stroke="#52745b" stroke-width="5" stroke-dasharray="7 7"/>
+ <text x="187" y="296" text-anchor="middle" font-size="25" font-weight="700" stroke="none" fill="#42332c">2   Wire span</text><text x="533" y="296" text-anchor="middle" font-size="25" font-weight="700" stroke="none" fill="#42332c">3   Cup depth</text>
+</g></svg>

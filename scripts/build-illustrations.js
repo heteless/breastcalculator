@@ -67,7 +67,7 @@ function render(kind,slug) {
       const band = parseInt(slug), cup = slug.slice(2).toUpperCase();
       if (cups.indexOf(cup)<0 || cup==='H') throw Error('Unknown size '+slug);
       return figure(slug+'-bra-size-chart',drawings.sizeGuide(band,cup),
-        `US sizing example. Check the tape positions with the <a href="/bra-size-calculator/">bra size calculator</a> or <a href="${guide}">compare cup sizes</a>.`,true);
+        `US sizing example. Check tape positions with the <a href="/bra-size-calculator/">bra size calculator</a>, <a href="${guide}">compare cup sizes</a>, or <a href="/guide/bra-fit-by-shape/">compare bra features by shape</a>.`,true);
     }
     case 'measure': return figure('six-bra-measurements',drawings.measuring(),
       `For our two-input calculator, use <strong>2 (snug underbust)</strong> and <strong>4 (standing bust)</strong>. The other four checks are optional. Keep the tape level around your torso without compressing the bust.`);
@@ -119,5 +119,8 @@ function walk(dir='/') {
     walk(dir+entry.name+'/');
   }
 }
-if (require.main===module) walk();
+if (require.main===module) {
+  require('./fit-shapes').build();
+  walk();
+}
 module.exports = {pairs, data};

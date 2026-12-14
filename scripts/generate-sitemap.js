@@ -52,6 +52,7 @@ const EXCLUDE_DIRS = new Set([
   'node_modules',
   'dist',
   'dist-dryrun',
+  'reports',
   'scripts',
   'images',
   '.git',

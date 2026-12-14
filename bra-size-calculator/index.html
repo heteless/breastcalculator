@@ -209,6 +209,8 @@
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="I30DECyK+HVGocpBnVdQkw" async></script><script type="application/ld+json" id="fit-images">{"@context":"https://schema.org","@graph":[{"@type":"ImageObject","@id":"https://breastcalculator.com/assets/images/editorial/six-bra-measurements.svg","contentUrl":"https://breastcalculator.com/assets/images/editorial/six-bra-measurements.svg","encodingFormat":"image/svg+xml","name":"How to measure bra size in six steps","description":"Measure below the bust with loose, snug and tight tape tension. Measure the fullest bust while standing, leaning forward and lying on your back.","isPartOf":{"@id":"https://breastcalculator.com/bra-size-calculator/"}}]}</script>
   <script type="application/ld+json" id="editorial-review">{"@context":"https://schema.org","@type":"WebPage","@id":"https://breastcalculator.com/bra-size-calculator/","url":"https://breastcalculator.com/bra-size-calculator/","reviewedBy":{"@type":"Person","@id":"https://breastcalculator.com/about/#dr-cryptomeria","name":"Dr Cryptomeria","description":"PhD in Apparel Design","url":"https://breastcalculator.com/about/#dr-cryptomeria"}}</script>
   <template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template>
+  <link rel="stylesheet" href="/assets/fit-shapes.css">
+  <script src="/assets/fit-shapes.js" defer></script>
 </head>
   <body>
 <a class="skip-to-content" href="#main-content">Skip to main content</a>
@@ -585,6 +587,26 @@
       <div id="size-result" class="size-result" hidden aria-live="polite" style="max-width:720px;margin:24px auto">
         <div class="size-primary"><span class="size-primary-label">Your US size</span><span class="size-primary-value" id="size-us">—</span></div>
         <p class="size-primary-note" id="size-recommendation">—</p>
+<div data-shape-picker><div class="fit-shape-picker">
+  <label>Choose a fit feature to see its shape and bra example
+    <select data-shape-selector>
+      <option value="">Choose what you notice</option>
+      <option value="balanced">Balanced contour</option>
+      <option value="shallow">Shallower projection</option>
+      <option value="projected">More forward projection</option>
+      <option value="lower">Fuller below</option>
+      <option value="pendulous">Lower-hanging tissue</option>
+      <option value="wide">Wider spacing</option>
+      <option value="outward">Outward direction</option>
+      <option value="close">Closer spacing</option>
+      <option value="uneven">One side fuller</option>
+    </select>
+  </label>
+  <p class="fit-shape-limit">Choose by what you notice during a try-on. Band and bust measurements alone cannot tell your shape.</p>
+</div><figure class="fit-shape-sample" data-shape-sample hidden>
+  <picture><source media="(max-width: 560px)" width="360" height="622" data-shape-mobile><img width="720" height="326" alt="" data-shape-picture decoding="async"></picture>
+  <figcaption><strong data-shape-bra></strong><span data-shape-tip></span> <a data-shape-guide href="/guide/bra-fit-by-shape/">See the illustrated fit guide</a></figcaption>
+</figure></div>
         <div class="size-grid">
           <div class="size-cell"><span>UK</span><strong id="size-uk">—</strong></div>
           <div class="size-cell"><span>EU</span><strong id="size-eu">—</strong></div>
@@ -931,6 +953,7 @@
                 <h2>
           What Are Sister Sizes?
         </h2>
+          <p>Already know your US size? <a href="/tools/sister-size-calculator/">Find a sister size</a> without measuring again.</p>
         <p>
           <strong>
             Sister sizes

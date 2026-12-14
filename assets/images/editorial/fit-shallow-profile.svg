@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 326" width="720" height="326" role="img" aria-labelledby="title desc">
+<title id="title">Shallower projection and Shallow cup with a more open edge</title>
+<desc id="desc">A shallow side section beside a low, open cup with a broad wire.</desc>
+<defs><pattern id="sage" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#cadccf"/><path d="M-1 1l6 6m0-6 2 2" stroke="#698677" stroke-width=".55" fill="none"/></pattern></defs>
+<rect width="720" height="326" fill="#fcf7ee"/>
+<path d="M14 13h692v300H14Z M355 57v233" fill="none" stroke="#cfbba9" stroke-width="1"/>
+<text x="173" y="44" font-size="24" font-family="Arial,sans-serif" text-anchor="middle" stroke="none" fill="#4c382c">Shallower projection</text>
+<path d="M85 53v161q0 28-10 49" stroke="#8c7260" fill="none"/>
+  <path d="M85 72C107 90 127 115 133 150C139 187 123 207 90 219Z" fill="#eaded2" stroke="#765743" stroke-width="2.1"/>
+  <path d="M85 219h188" stroke="#766553" stroke-dasharray="5 5"/>
+  <path d="M88 153h43" stroke="#688575" stroke-dasharray="3 3"/>
+  <circle cx="131" cy="153" r="3.5" fill="#506e60" stroke="none"/>
+  <text x="251" y="241" font-size="16" font-family="Arial,sans-serif" text-anchor="middle" stroke="none" fill="#4c382c">Chest wall</text>
+  <text x="210" y="126" font-size="15" font-family="Arial,sans-serif" text-anchor="middle" stroke="none" fill="#4c382c">Side section</text>
+  <text x="174" y="288" font-size="15" font-family="Arial,sans-serif" text-anchor="middle" stroke="none" fill="#4c382c">Schematic · projection varies</text>
+
+<text x="538" y="44" font-size="23" font-family="Arial,sans-serif" text-anchor="middle" stroke="none" fill="#4c382c">Bra feature to try</text>
+<g transform="translate(382,17)" stroke="#634735" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M15 192Q87 224 154 205Q214 226 295 192v25Q220 236 154 227Q86 236 15 214Z" fill="#e7d9c9"/>
+    <path d="M18 208q63 26 133 11 63 19 141-11" stroke="#8b6e58" stroke-dasharray="3 2"/>
+    <path d="M31 146 8 157 7 188l37 10" fill="#dce8de"/>
+    <path d="M63 112 53 35q-2-7 6-8 6-1 8 5l13 74" fill="#dbc5b4"/>
+    <path d="M30 150C46 127 57 105 76 105C87 135 115 147 145 165C137 198 116 225 84 224C46 223 29 193 30 150Z" fill="#f0ddc9" stroke-width="1.8"/>
+    <path d="M30 151q34-18 53-10C108 149 122 146 145 165" fill="none" stroke="#8d705d" stroke-dasharray="2 2"/>
+    <path d="M36 173C72 165 84 180 99 220M41 180C69 174 82 188 96 220" fill="none" stroke="#856451" stroke-width="1.1"/>
+    <path d="M35 173q10 45 49 49 37 2 61 -49" fill="none" stroke-width="3.3"/>
+
+
+    <g transform="translate(310,0) scale(-1,1)"><path d="M31 146 8 157 7 188l37 10" fill="#dce8de"/>
+    <path d="M63 112 53 35q-2-7 6-8 6-1 8 5l13 74" fill="#dbc5b4"/>
+    <path d="M30 150C46 127 57 105 76 105C87 135 115 147 145 165C137 198 116 225 84 224C46 223 29 193 30 150Z" fill="#f0ddc9" stroke-width="1.8"/>
+    <path d="M30 151q34-18 53-10C108 149 122 146 145 165" fill="none" stroke="#8d705d" stroke-dasharray="2 2"/>
+    <path d="M36 173C72 165 84 180 99 220M41 180C69 174 82 188 96 220" fill="none" stroke="#856451" stroke-width="1.1"/>
+    <path d="M35 173q10 45 49 49 37 2 61 -49" fill="none" stroke-width="3.3"/>
+
+
+    </g>
+    <path d="M138 176Q155 183 172 176L170 192Q155 188 140 192Z" fill="#e2ccba"/>
+  </g>
+  <text x="539" y="288" font-size="17" font-family="Arial,sans-serif" text-anchor="middle" stroke="none" fill="#4c382c">Open upper edge</text>
+
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 298" width="680" height="298" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Bra construction fitting sketch</title>
+  <desc id="figure-desc">A front view of a seamed bra. Fine lines show the seams, straps, wire channels and underband.</desc>
+  <defs>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M-1 5l6-6m0 8 2-2" fill="none" stroke="#a88d77" stroke-width=".5" opacity=".5"/>
+    </pattern>
+    <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 4l4-4 4 4-4 4Z" fill="none" stroke="#789084" stroke-width=".55" opacity=".66"/>
+      <circle cx="4" cy="4" r=".55" fill="#789084"/>
+    </pattern>
+    <pattern id="oneline" width="18" height="9" patternUnits="userSpaceOnUse">
+      <path d="M.5 0v7m4-7v3m5-3v5m4-5v3" fill="none" stroke="#967965" stroke-width=".72"/>
+    </pattern>
+    <path id="cup" d="M156 149c14-20 24-45 37-70 5-9 11-15 18-16 13 38 43 66 76 92 20 16 37 29 42 44-14 35-36 55-72 61-50 8-85-16-97-57-5-17-5-36-4-54Z"/>
+    <path id="side" d="M156 149c-21 15-47 23-74 26l-31 5 3 20c34 4 80 12 113 24l33 14-15-64Z"/>
+    <path id="upper" d="M158 149c16-22 24-48 36-71 5-9 10-14 17-15 13 38 43 66 76 92l19 16c-33-10-63-17-87-24-22-6-42-5-61 2Z"/>
+    <path id="strap" d="M191 80l-13-56c-2-9 4-15 11-15 6 0 10 3 12 10l14 47-9 18Z"/>
+    <path id="wire" d="M157 168c-1 19 3 37 10 50 15 28 46 48 90 42 36-5 65-25 75-62"/>
+    <g id="bra-half">
+      <use href="#side" fill="#dfebe1"/>
+      <use href="#side" fill="url(#mesh)"/>
+      <use href="#strap" fill="#d5e1d8"/>
+      <use href="#strap" fill="url(#grain)"/>
+      <path d="m183 27 19-5 3 12-19 5Zm2 3 17-5m-11 27 15-4m-12 8 15-4" fill="none" stroke-width="1.35"/>
+      <use href="#cup" fill="#f3e7d7"/>
+      <use href="#cup" fill="url(#grain)" stroke="none"/>
+      <use href="#upper" fill="#e7eee5"/>
+      <use href="#upper" fill="url(#mesh)" stroke="none"/>
+      <path d="M165 146c17-4 34-2 53 3 33 9 65 14 97 27m-104-101c15 36 42 60 73 84l19 16" fill="none" stroke="#745e4f" stroke-width="1.35" stroke-dasharray="2.8 2.6"/>
+      <path d="M167 170c29 2 50 12 66 26 14 12 24 29 26 61m-3-5c-4-25-10-41-25-53-15-14-39-22-62-24" fill="none" stroke="#765e4a" stroke-width="1.28"/>
+      <path d="M291 184q-24 8-45 26m-67-16q16 30 39 41m-31-39q13 24 35 34" fill="none" stroke="#947762" stroke-width="1" opacity=".78"/>
+      <use href="#wire" fill="none" stroke="#604437" stroke-width="3.8"/>
+      <path d="M159 172c0 25 7 44 20 59 17 20 44 33 77 28 33-5 57-20 70-45" fill="none" stroke="#fff8ef" stroke-width="1.1" stroke-dasharray="2.6 2.8"/>
+      <path d="M55 196q63 1 120 31m-118-42q54-4 96-29" fill="none" stroke-width="1.1" stroke-dasharray="3 3.4"/>
+      <path d="m63 181 2 17m5-18 2 17" fill="none" stroke-width="1.1"/>
+    </g>
+  </defs>
+  <rect width="680" height="298" fill="#fffaf3"/>
+  <path d="M20 31V20h11m618 0h11v11m0 236v11h-11m-618 0H20v-11" stroke="#ac9078" stroke-width="1.2" fill="none"/>
+  <path d="M37 280h606v9H37Z" fill="url(#oneline)" opacity=".77"/>
+  <path d="M61 177c107-54 451-54 558 0" stroke="#b8a599" stroke-width=".8" stroke-dasharray="1 5" fill="none"/>
+  <g stroke="#5e493a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M168 216c45 30 89 48 133 31 14-5 27-13 39-23 12 10 25 18 39 23 44 17 88-1 133-31l-6 29c-69 44-120 44-166 13-46 31-97 31-166-13Z" fill="#d3e2d7"/>
+    <path d="M173 240c70 44 122 43 167 13 45 30 97 31 167-13" fill="none" stroke="#7c8d77" stroke-width="1.1" stroke-dasharray="3 3"/>
+    <use href="#bra-half"/>
+    <use href="#bra-half" transform="translate(680 0) scale(-1 1)"/>
+    <path d="M331 193q9 5 18 0l7 29q-16 12-32 0Z" fill="#cfdfd4"/>
+    <path d="M334 200q6 4 12 0m-16 19q10 5 20 0" stroke="#657d6d" stroke-width="1.15" fill="none"/>
+    <path d="M338 207c-7-8-11-7-11-3 0 5 8 7 13 5 4 2 10 1 11-3 0-5-5-6-11 1m-2 2-3 8m5-8 6 7" stroke="#715746" stroke-width="1.15" fill="none"/>
+    <circle cx="340" cy="208" r="2.1" fill="#f7ead7" stroke-width="1"/>
+  </g>
+</svg>

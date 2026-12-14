@@ -5,6 +5,7 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32dd-vs-34d-inch-guide.svg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/six-bra-measurements.svg</image:loc></image:image>
   </url>
   <url>
@@ -28,6 +29,13 @@
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/sister-sizes.svg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://breastcalculator.com/article/bra-cup-gaps-when-sitting/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/bra-gap-vs-spillage.svg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://breastcalculator.com/article/bra-sister-sizes-explained/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -39,6 +47,7 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-pendulous-profile.svg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-side.svg</image:loc></image:image>
   </url>
   <url>
@@ -52,10 +61,19 @@
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/400-cc-volume-cube.svg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://breastcalculator.com/article/buying-a-bra-online-between-sizes/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/us-uk-eu-bra-tag.svg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://breastcalculator.com/article/cups-bra-fit-problems/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-lower-profile.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-shallow-profile.svg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-front.svg</image:loc></image:image>
   </url>
   <url>
@@ -63,6 +81,7 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-uneven-profile.svg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-front.svg</image:loc></image:image>
   </url>
   <url>
@@ -105,7 +124,15 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-uneven-profile.svg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-front.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-pendulous-profile.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/article/sports-bra-running-try-on-test/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://breastcalculator.com/article/straps-bra-fit-problems/</loc>
@@ -119,6 +146,7 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-close-profile.svg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-front.svg</image:loc></image:image>
   </url>
   <url>
@@ -140,6 +168,7 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-outward-profile.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/best-comfort-bras/</loc>
@@ -161,6 +190,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-side.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-projected-profile.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-outward-profile.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-calculator/</loc>
@@ -175,6 +206,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/us-cup-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-close-profile.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/28a/</loc>
@@ -350,6 +382,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32dd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-projected-profile.svg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-side.svg</image:loc></image:image>
   </url>
   <url>
@@ -760,11 +793,39 @@
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/b-cup-vs-c-cup-size-chart.svg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://breastcalculator.com/bra-size-guide/compare/30ddd-vs-32dd/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30ddd-vs-32dd-inch-guide.svg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://breastcalculator.com/bra-size-guide/compare/32d-vs-34c/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32d-vs-34c-size-chart.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/bra-size-guide/compare/32dd-vs-32ddd/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32dd-vs-32ddd-inch-guide.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/bra-size-guide/compare/32dd-vs-34d/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32dd-vs-34d-inch-guide.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/bra-size-guide/compare/32dd-vs-34dd/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32dd-vs-34dd-inch-guide.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/compare/34b-vs-36c/</loc>
@@ -859,11 +920,34 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://breastcalculator.com/guide/bra-fit-by-shape/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-balanced-profile.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-shallow-profile.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-projected-profile.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-lower-profile.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-pendulous-profile.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-wide-profile.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-outward-profile.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-close-profile.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-uneven-profile.svg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://breastcalculator.com/guide/comfortable-wireless-bras/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/wireless-vs-wired-bra.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/guide/half-cup-bra-sizes/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/us-half-cup-labels.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-lower-profile.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/guide/no-underwire-bras/</loc>
@@ -938,16 +1022,43 @@
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/us-cup-size-chart.svg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://breastcalculator.com/tools/bra-comparison/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/compare-two-bra-measurements.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-projected-profile.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/tools/bra-fit-checker/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-lower-profile.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/bra-gap-vs-spillage.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/tools/bra-size-converter/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/us-uk-eu-bra-tag.svg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://breastcalculator.com/tools/breast-expansion-calculator/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-wide-profile.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-outward-profile.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/tools/breast-ptosis-calculator/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-pendulous-profile.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-lower-profile.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/tools/breast-shape-calculator/</loc>
@@ -978,6 +1089,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/six-bra-measurements.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/tools/sister-size-calculator/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/us-sister-sizes-32dd.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/tools/weight-converter/</loc>

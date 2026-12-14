@@ -121,6 +121,7 @@ var QUICK_FILL_DATA = [
 { size: '40B', ub: 39, bust: 42, body: 'Plus', desc: 'Plus' }
 ];
 function renderQuickFill(form){
+if (form.hasAttribute('data-compact')) return;
 if (form.querySelector('.bc-quick-templates')) return;
 var container = document.createElement('div');
 container.className = 'bc-quick-templates';
@@ -331,6 +332,31 @@ var fields = {
 for (var id in fields) fillEl(form, id, fields[id]);
 var elDiffExp = document.getElementById('cup-diff-explain');
 if (elDiffExp) elDiffExp.textContent = 'Bust is ' + result.cupDiff + '″ larger than band = ' + result.cupLetter + ' cup';
+}
+function updateFitDiagram(resultEl, result, underbustInches, bustInches, inputUnit){
+var diagram = resultEl.querySelector('[data-fit-diagram]');
+if (!diagram) return;
+var isMetric = inputUnit === 'cm' || inputUnit === 'mm';
+var unit = isMetric ? 'cm' : 'in';
+var factor = isMetric ? 2.54 : 1;
+var tick = isMetric ? 20 : 10;
+var upper = Math.ceil(Math.max(underbustInches, result.bandSize, bustInches) * factor / tick) * tick;
+var format = new Intl.NumberFormat('en-US', {maximumFractionDigits: 1});
+var values = {underbust: underbustInches, band: result.bandSize, bust: bustInches};
+Object.keys(values).forEach(function(key){
+var row = diagram.querySelector('[data-diagram-row="' + key + '"]');
+var value = values[key] * factor;
+row.querySelector('[data-diagram-value]').textContent = format.format(value) + ' ' + unit;
+row.querySelector('.home-diagram-track span').style.width = (value / upper * 100) + '%';
+});
+diagram.querySelector('[data-diagram-size]').textContent = result.us + ' · US chart';
+var difference = Number(result.cupDiff);
+var diffLabel = format.format(difference) + ' in';
+if (isMetric) diffLabel += ' (' + format.format((bustInches - result.bandSize) * factor) + ' cm)';
+diagram.querySelector('[data-diagram-difference]').textContent = diffLabel + ' · ' + result.cupLetter + ' cup';
+diagram.querySelector('[data-diagram-midpoint]').textContent = format.format(upper / 2);
+diagram.querySelector('[data-diagram-end]').textContent = format.format(upper) + ' ' + unit;
+diagram.hidden = false;
 }
 function renderSisterSizes(container, bandSize, cupLetter){
 if (!container || !BC.getSisterSizes) return;
@@ -1073,6 +1099,7 @@ resultEl.removeAttribute('hidden');
 resultEl.classList.remove('hidden');
 resultEl.style.display = 'block';
 fillAll(form, result);
+updateFitDiagram(resultEl, result, ubIn, bIn, uk);
 ensureCelebrate(form, resultEl);
 }
 var cel = resultEl && resultEl.querySelector('.bc-celebrate');

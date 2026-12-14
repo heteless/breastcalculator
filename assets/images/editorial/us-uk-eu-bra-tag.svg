@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="720" height="254" viewBox="0 0 720 254">
+<title id="title">Read a US, UK and EU bra tag</title><desc id="desc">One bra with three labels. US 34DDD corresponds to UK 34E and EU 75F on this chart.</desc>
+<rect width="720" height="254" fill="#fdfbf7"/>
+<g font-family="Arial, sans-serif" fill="none" stroke="#392f28" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M2 27Q360 4 718 27 M2 57Q360 34 718 57" stroke="#a59586"/>
+<path d="M2 42Q360 19 718 42" stroke-dasharray="8 7" stroke="#a59586"/>
+<path d="M95 25Q360 9 625 25L623 226Q357 213 97 226Z" fill="#faf4eb"/>
+<path d="M108 38Q360 22 612 38L610 212Q360 199 110 212Z" stroke-dasharray="6 7" stroke-width="1.5"/>
+<path d="M285 81v91m150 -91v91" stroke="#bdaa99"/>
+<text x="198" y="100" font-size="26" font-weight="400" stroke="none" fill="#40342d" text-anchor="middle">US</text><text x="198" y="156" font-size="36" font-weight="600" stroke="none" fill="#40342d" text-anchor="middle">34DDD</text><text x="360" y="100" font-size="26" font-weight="400" stroke="none" fill="#40342d" text-anchor="middle">UK</text><text x="360" y="156" font-size="36" font-weight="600" stroke="none" fill="#40342d" text-anchor="middle">34E</text><text x="522" y="100" font-size="26" font-weight="400" stroke="none" fill="#40342d" text-anchor="middle">EU</text><text x="522" y="156" font-size="36" font-weight="600" stroke="none" fill="#40342d" text-anchor="middle">75F</text>
+</g></svg>

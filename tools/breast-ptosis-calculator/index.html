@@ -156,7 +156,10 @@
   <meta name="google-adsense-account" content="ca-pub-7388117485013143">
   <script src="/assets/placements.js?v=1214" data-client="ca-pub-7388117485013143" defer></script>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="I30DECyK+HVGocpBnVdQkw" async></script><template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template>
-</head>
+  <link rel="stylesheet" href="/assets/fit-shapes.css">
+  <script src="/assets/fit-shapes.js" defer></script>
+<script type="application/ld+json" id="fit-images">{"@context":"https://schema.org","@graph":[{"@type":"ImageObject","@id":"https://breastcalculator.com/assets/images/editorial/fit-pendulous-profile.svg","contentUrl":"https://breastcalculator.com/assets/images/editorial/fit-pendulous-profile.svg","encodingFormat":"image/svg+xml","name":"Lower-hanging tissue and Seamed full cup with firm underband","description":"A side section with tissue below the fold beside a seamed full cup with a wide underband.","isPartOf":{"@id":"https://breastcalculator.com/tools/breast-ptosis-calculator/"}},{"@type":"ImageObject","@id":"https://breastcalculator.com/assets/images/editorial/fit-lower-profile.svg","contentUrl":"https://breastcalculator.com/assets/images/editorial/fit-lower-profile.svg","encodingFormat":"image/svg+xml","name":"Fuller below and Shorter cup with a flexible edge","description":"A contour with more fullness below its midpoint beside a lower cup with a flexible upper panel.","isPartOf":{"@id":"https://breastcalculator.com/tools/breast-ptosis-calculator/"}}]}</script>
+  </head>
   <body>
 <a class="skip-to-content" href="#main-content">Skip to main content</a>
     <nav class="navbar classic-navbar" role="navigation" aria-label="Main navigation">
@@ -571,6 +574,17 @@
             <div class="big-val" id="gradeVal"></div>
             <p id="gradeDesc" style="margin-bottom:8px"></p>
             <p id="gradeAdvice" style="font-size:0.85rem;color:var(--text-light);margin-bottom:0"></p>
+<svg class="fit-measure-diagram" viewBox="0 0 360 218" role="img" aria-labelledby="fold-diagram-title fold-diagram-desc">
+  <title id="fold-diagram-title">Vertical distance from the fold</title><desc id="fold-diagram-desc"></desc>
+  <path d="M119 32V196" stroke="#9a7c67" stroke-width="1.3" fill="none"/>
+  <path d="M110 109h182 M113 59h12m-12 25h12m-15 25h18m-15 25h12m-12 25h12m-12 25h12" stroke="#987d67" fill="none"/>
+  <g fill="#4d392c" font-family="system-ui,sans-serif" font-size="13" text-anchor="end">
+    <text x="103" y="63">−10 cm</text><text x="103" y="113">0 · fold</text><text x="103" y="163">+10 cm</text><text x="103" y="188">+15 cm</text>
+  </g>
+  <path data-fold-offset d="" stroke="#4f7262" stroke-width="1.6" stroke-dasharray="3 3" fill="none"/>
+  <circle data-fold-dot cx="119" cy="109" r="5" fill="#4f7262" stroke="#fffaf3" stroke-width="2"/>
+  <text data-fold-readout x="193" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#3e554a"></text>
+</svg>
           </div>
         </div>
         </div>
@@ -723,6 +737,8 @@
       <div class="interpretation-v2"><h4>How to read this result</h4><p>See how your nipple position compares with the breast fold. This measurement alone cannot determine a clinical ptosis grade.</p></div>
         <div class="how-to-measure">
           <h2>How to measure</h2>
+<figure class="fit-shape-reference"><picture><source media="(max-width: 560px)" srcset="/assets/images/editorial/fit-pendulous-profile-mobile.svg" width="360" height="622"><img src="/assets/images/editorial/fit-pendulous-profile.svg" width="720" height="326" alt="A side section with tissue below the fold beside a seamed full cup with a wide underband." loading="lazy" decoding="async"></picture><figcaption><strong>Seamed full cup with firm underband</strong>Try a seamed full cup with a stable, level band and enough lower-cup depth. A supportive wireless design is another option. The breast fold is only a reference in this drawing. <a href="/guide/bra-fit-by-shape/#fit-pendulous">See the illustrated fit guide</a>.</figcaption></figure>
+<figure class="fit-shape-reference"><picture><source media="(max-width: 560px)" srcset="/assets/images/editorial/fit-lower-profile-mobile.svg" width="360" height="622"><img src="/assets/images/editorial/fit-lower-profile.svg" width="720" height="326" alt="A contour with more fullness below its midpoint beside a lower cup with a flexible upper panel." loading="lazy" decoding="async"></picture><figcaption><strong>Shorter cup with a flexible edge</strong>Look for room low in the cup and a shorter or flexible upper edge. A gap confined to the top does not always call for a smaller cup. <a href="/guide/bra-fit-by-shape/#fit-lower">See the illustrated fit guide</a>.</figcaption></figure>
           <p>Stand upright. Compare nipple height with the horizontal level of the fold under the breast. Enter the vertical difference, without tracing the curve of the skin. Use zero for level, a positive number below the fold and a negative number above it.</p>
         </div>
         <section class="tool-faq-v2" aria-labelledby="faqTitle">
@@ -791,6 +807,7 @@
       document.getElementById('gradeVal').textContent = d === 0 ? 'Level with the fold' : Math.abs(cm).toFixed(2) + ' cm ' + position + ' the fold';
       document.getElementById('gradeDesc').textContent = 'The position is based on your signed vertical measurement. Cup size is for reference only.';
       document.getElementById('gradeAdvice').textContent = 'A clinical grade would require additional observations, including the lower breast contour.';
+      if (window.FitShapes) window.FitShapes.updateFold(result, cm);
       result.classList.add('show');
     };
     const fields = [ni];
