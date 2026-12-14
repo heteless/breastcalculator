@@ -21,16 +21,23 @@ for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
   assert(html.includes('href="/about/#accuracy"'),route);
   assert(!/adsbygoogle\.js|window\.adsbygoogle|analytics_storage['"]?\s*:\s*['"]granted/.test(html),route+' bypasses consent');
   const ads = [...html.matchAll(/<aside\b[^>]*data-ad-slot="(\d+)"[^>]*>/g)];
-  assert(ads.length <= 3 && ads.length === new Set(ads.map(m=>m[1])).size,route+' duplicate ads');
+  const limitedPage = route === '/articles/' || route.startsWith('/tools/') ||
+    route.startsWith('/wellness/') || route === '/bra-size-calculator/';
+  assert(ads.length <= (limitedPage ? 1 : 2) && ads.length === new Set(ads.map(m=>m[1])).size,route+' ad count');
+  if (['/about/','/contact/','/privacy/','/terms/','/wellness/breast-self-exam/','/wellness/swelling-after-surgery-bras/'].includes(route)) assert.equal(ads.length,0,route);
   assert.equal(html.split('/assets/placements.js').length-1,ads.length ? 1 : 0,route);
   for (const [tag,unit] of ads) {
     assert(['3789259624','4196453734','7091114344'].includes(unit), route);
     assert(tag.includes('hidden') && tag.includes('aria-label="Advertisement"'),route);
     assert.equal(tag.includes('data-layout="article"'), unit==='3789259624',route);
+    assert(/data-placement="(?:after-tools|after-topic|mid-article|deep-read)"/.test(tag),route+' unnamed placement');
     slots++;
   }
   if (ads.length && /<form\b/i.test(html)) {
     for (const m of html.matchAll(/<form\b[\s\S]*?<\/form>/gi)) assert(!m[0].includes('bc-placement'),route);
+  }
+  for (const m of html.matchAll(/<(figure|nav|details|table)\b[\s\S]*?<\/\1>/gi)) {
+    assert(!m[0].includes('class="bc-placement"'),route+' ad inside '+m[1]);
   }
   const credited = html.includes('id="editorial-review"');
   if (newComparisons.has(route)) {
@@ -69,7 +76,7 @@ for (const route of [...newComparisons,'/guide/half-cup-bra-sizes/','/tools/bra-
   assert(read('sitemap.xml').includes('<loc>https://breastcalculator.com'+route+'</loc>'),route);
   assert(page.includes('rel="canonical" href="https://breastcalculator.com'+route+'"'),route);
   assert(page.match(/<h1\b/g)?.length === 1 && page.includes('id="fit-images"'),route);
-  assert(page.indexOf('data-ad-slot=') > page.indexOf('</figure>'),route);
+  if (page.includes('data-ad-slot=')) assert(page.indexOf('data-ad-slot=') > page.indexOf('</figure>'),route);
 }
 assert.match(read('about/index.html'), /id="dr-cryptomeria"/);
 assert.doesNotMatch(read('common.js'), /initRailAd|rail-ad-inner/);

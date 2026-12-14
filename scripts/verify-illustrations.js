@@ -41,7 +41,9 @@ for (const match of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
 for (const key of Object.keys(pairs)) {
   const html = read(`bra-size-guide/compare/${key}/index.html`);
   assert(html.includes(key+'-size-chart.svg') && html.includes('data-cup-chart='),key);
-  assert(html.indexOf('data-cup-chart=') < html.indexOf('data-ad-slot='),key);
+  if (html.includes('data-ad-slot=')) {
+    assert(html.indexOf('data-cup-chart=') < html.indexOf('data-ad-slot='),key);
+  }
   assert(comparison(data(key)).includes('1 inch'));
 }
 for (const band of [28,34,36,44]) for (const cc of [50,400,3000]) {

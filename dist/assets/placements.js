@@ -46,7 +46,7 @@ try {
 await provider();
 if (!enabled || space.hidden || space.clientWidth < 250) {
 pending.delete(space);
-if (enabled) near?.observe(space);
+if (enabled && !retired.has(space)) near?.observe(space);
 return;
 }
 const unit = document.createElement('ins');
@@ -81,11 +81,19 @@ if (allowed === enabled) return;
 enabled = allowed;
 if (!enabled) {
 near?.disconnect();
-for (const space of spaces) if (!space.querySelector('ins')) space.hidden = true;
+for (const space of spaces) {
+const unit = space.querySelector('ins');
+if (unit) {
+retired.add(space);
+unit.remove();
+}
+vacancy?.unobserve(space);
+space.hidden = true;
+}
 return;
 }
 for (const space of spaces) {
-if (retired.has(space) || space.querySelector('ins')) continue;
+if (retired.has(space) || space.querySelector('ins') || space.parentElement.clientWidth < 250) continue;
 space.hidden = false;
 if (near) near.observe(space);
 else request(space);

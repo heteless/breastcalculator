@@ -8087,7 +8087,7 @@ main .size-guide-content .guide-section:has(.fit-plate) { padding-top: 0; }
 }
 
 
-/* ─── reading.css (3564 B) ─── */
+/* ─── reading.css (3647 B) ─── */
 /* Editorial attribution stays separate from the article title and ad labels. */
 main .bc-review {
   width: min(100%, 45rem);
@@ -8128,13 +8128,14 @@ main aside.bc-placement {
   width: min(100%, 728px);
   min-width: 0;
   padding: 0;
-  margin: clamp(36px, 5vw, 54px) auto;
+  margin: clamp(44px, 6vw, 64px) auto;
   color: #766459;
   background: none;
   border: 0;
   box-shadow: none;
   text-align: center;
   min-height: 124px;
+  border-top: 1px solid #e7dace;
 }
 main aside.bc-placement[hidden] { display:none !important; }
 main aside.bc-placement[data-layout="article"] {
@@ -8149,6 +8150,7 @@ main .bc-placement > span {
   text-transform: uppercase;
 }
 main .bc-vacant > span { visibility:hidden; }
+main .bc-vacant { border-top-color:transparent; }
 /* This section is inserted before the footer. Its height depends on the
    number of available tools, so a guessed intrinsic height shifts the footer. */
 body section.home-tools { content-visibility: visible; contain-intrinsic-size: none; }

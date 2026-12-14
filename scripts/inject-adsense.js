@@ -11,7 +11,7 @@ const PUB_ID = 'ca-pub-7388117485013143';
 // Skip non-canonical / partial HTML files that have no <head>
 const SKIP_FILENAMES = new Set(['404.html', 'footer.html', 'header-wellness-popup.html']);
 
-const ADSENSE_SNIPPET = '<script src="/assets/placements.js?v=1214" data-client="' + PUB_ID + '" defer></script>';
+const ADSENSE_SNIPPET = '<script src="/assets/placements.js?v=20261214-2" data-client="' + PUB_ID + '" defer></script>';
 
 function loadSitemapUrls() {
   if (!fs.existsSync(SITEMAP)) {
