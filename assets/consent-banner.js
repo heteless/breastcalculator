@@ -43,41 +43,56 @@
     document.cookie = parts.join('; ');
   }
 
-  function persist(value) {
-    try {
-      setCookie(CONSENT_COOKIE, value, COOKIE_MAX_AGE);
-      localStorage.setItem(CONSENT_LS, value);
-    } catch (e) {
-      // localStorage may be unavailable in privacy modes
+  function applyAnalytics(allowed) {
+    const template = document.getElementById('bc-pvuv');
+    if (!template) return;
+    if (typeof window.pvuv === 'function') {
+      window.pvuv('consent', allowed ? 'granted' : 'denied');
+      return;
     }
-    // Inform gtag (GA4) and other listeners about consent changes
-    try {
-      if (typeof window.gtag === 'function') {
-        var ads = value === 'true' ? 'granted' : 'denied';
-        var analytics = value === 'true' ? 'granted' : 'granted'; // analytics always on
-        window.gtag('consent', 'update', {
-          ad_storage: ads,
-          ad_user_data: ads,
-          ad_personalization: ads,
-          analytics_storage: analytics
-        });
-      }
-    } catch (e) {}
-    try {
-      window.dispatchEvent(new CustomEvent('bc:consent', { detail: { accepted: value === 'true' } }));
-    } catch (e) {}
+    if (!allowed || document.getElementById('bc-pvuv-live')) return;
+    const source = template.content.querySelector('script');
+    if (!source) return;
+    const script = document.createElement('script');
+    script.id = 'bc-pvuv-live';
+    script.defer = true;
+    script.dataset.site = source.dataset.site;
+    script.dataset.api = source.dataset.api;
+    script.src = source.src;
+    script.onerror = () => script.remove();
+    document.head.appendChild(script);
+  }
+
+  function apply(value) {
+    const ads = value === 'true' || value === 'ads';
+    const analytics = value === 'true' || value === 'analytics';
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        ad_storage: ads ? 'granted' : 'denied',
+        ad_user_data: ads ? 'granted' : 'denied',
+        ad_personalization: ads ? 'granted' : 'denied',
+        analytics_storage: analytics ? 'granted' : 'denied'
+      });
+    }
+    window.__bcAdsAllowed = ads;
+    window.dispatchEvent(new CustomEvent('bc:consent', {detail:{accepted:ads, analytics}}));
+    applyAnalytics(analytics);
+  }
+
+  function persist(value) {
+    try { setCookie(CONSENT_COOKIE, value, COOKIE_MAX_AGE); } catch {}
+    try { localStorage.setItem(CONSENT_LS, value); } catch {}
+    apply(value);
   }
 
   function readExisting() {
-    var c = getCookie(CONSENT_COOKIE);
-    if (c === 'true' || c === 'false') return c;
     try {
-      var ls = localStorage.getItem(CONSENT_LS);
-      if (ls === 'true' || ls === 'false') return ls;
-      // common.js recorded its choice under different keys before its duplicate
-      // banner was retired; honour them so those visitors are not asked again.
-      if (getCookie('bc_consent') || localStorage.getItem('bcConsent')) return 'true';
-    } catch (e) {}
+      const stored = getCookie(CONSENT_COOKIE) || localStorage.getItem(CONSENT_LS);
+      if (['true','false','ads','analytics'].includes(stored)) return stored;
+      const legacy = getCookie('bc_consent') || localStorage.getItem('bcConsent');
+      if (legacy === 'essential' || legacy === 'rejected' || legacy === 'false') return 'false';
+      // The old "all" option could indicate analytics alone. Ask again for ads.
+    } catch {}
     return null;
   }
 
@@ -101,7 +116,12 @@
       '#bc-cookie-banner .bc-cb-reject:hover,#bc-cookie-banner .bc-cb-settings:hover{background:#f4e3d7;border-color:#7a6455;color:#6b5344;}',
       '#bc-cookie-banner .bc-cb-accept{background:#7a6455;border:1px solid #7a6455;color:#fff;font-weight:600;}',
       '#bc-cookie-banner .bc-cb-accept:hover{background:#6b5344;border-color:#6b5344;}',
-      'body.bc-cb-shown{padding-bottom:96px;}'
+      '#bc-cookie-banner .bc-options label{display:inline-block;white-space:nowrap;font-size:14px;padding:8px 4px;}',
+      '#bc-cookie-banner .bc-options input{width:16px;height:16px;vertical-align:middle;accent-color:#684b3a;}',
+      '#bc-cookie-banner .bc-cb-text{margin:0;}#bc-cookie-banner .bc-cb-accept{font-weight:500;}',
+      '#bc-cookie-banner{max-height:85dvh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom);}',
+      '@media(max-width:719px){#bc-cookie-banner .bc-cb-inner{gap:6px;padding:10px 12px;}#bc-cookie-banner .bc-cb-actions{gap:6px;}#bc-cookie-banner button{flex:1;padding:8px 2px;min-height:40px;}}',
+      'body.bc-cb-shown{padding-bottom:150px;}'
     ].join('');
     var style = document.createElement('style');
     style.id = 'bc-cookie-banner-styles';
@@ -120,9 +140,10 @@
     banner.innerHTML = [
       '<div class="bc-cb-inner">',
       '  <p class="bc-cb-text">',
-      '    We use cookies to improve your experience and serve personalized ads. By clicking "Accept All", you consent to our use of cookies.',
+      '    Optional cookies help measure visits and personalize ads.',
       '    <a href="/privacy/">Privacy Policy</a>',
       '  </p>',
+      '  <div class="bc-options" hidden><label><input type="checkbox" name="analytics"> Analytics</label> <label><input type="checkbox" name="ads"> Advertising</label></div>',
       '  <div class="bc-cb-actions">',
       '    <button type="button" class="bc-cb-reject" data-bc-cb="reject">Reject All</button>',
       '    <button type="button" class="bc-cb-settings" data-bc-cb="settings">Settings</button>',
@@ -148,30 +169,42 @@
         removeBanner();
         document.body.classList.remove('bc-cb-shown');
       } else if (action === 'settings') {
-        // Deep-link to the cookies section of the privacy policy
-        window.location.href = '/privacy/#cookies';
+        var options = banner.querySelector('.bc-options');
+        var prefs = readExisting();
+        options.hidden = false;
+        options.querySelector('[name="ads"]').checked = prefs === 'true' || prefs === 'ads';
+        options.querySelector('[name="analytics"]').checked = prefs === 'true' || prefs === 'analytics';
+        t.textContent = 'Save';
+        t.setAttribute('data-bc-cb','save');
+      } else if (action === 'save') {
+        const ads = banner.querySelector('[name="ads"]').checked;
+        const analytics = banner.querySelector('[name="analytics"]').checked;
+        persist(ads ? (analytics ? 'true' : 'ads') : (analytics ? 'analytics' : 'false'));
+        removeBanner();
+        document.body.classList.remove('bc-cb-shown');
       }
     });
   }
 
   function init() {
-    var existing = readExisting();
-    if (existing === 'true' || existing === 'false') {
-      // Already made a choice — make sure gtag reflects the persisted value
-      try {
-        if (typeof window.gtag === 'function') {
-          var ads = existing === 'true' ? 'granted' : 'denied';
-          window.gtag('consent', 'update', {
-            ad_storage: ads,
-            ad_user_data: ads,
-            ad_personalization: ads,
-            analytics_storage: 'granted'
-          });
-        }
-      } catch (e) {}
-      return;
-    }
-    showBanner();
+    const existing = readExisting();
+    if (existing) apply(existing);
+    else showBanner();
+    document.querySelectorAll('[data-bc-preferences]').forEach(button => {
+      button.addEventListener('click', () => {
+        showBanner();
+        const banner = document.getElementById('bc-cookie-banner');
+        if (banner.querySelector('.bc-options').hidden) banner.querySelector('[data-bc-cb=settings]').click();
+        banner.querySelector('input').focus();
+      });
+    });
+    window.addEventListener('storage', event => {
+      if (event.key !== CONSENT_LS) return;
+      apply(event.newValue || 'false');
+      removeBanner();
+      document.body.classList.remove('bc-cb-shown');
+      if (!event.newValue) showBanner();
+    });
   }
 
   if (document.readyState === 'loading') {

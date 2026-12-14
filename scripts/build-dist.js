@@ -16,7 +16,8 @@ const EXCLUDE_FILES = new Set([
   '_tmp.css', 'temp_section29_30.css', 'assets/bra-calculator.css',
   'assets/classic-system.css', 'assets/global-layout.css', 'assets/tool-layout.css',
   'bing_index_status.json', 'skills-lock.json', 'footer.html', 'header-wellness-popup.html',
-  'assets/bra-calculator-enhance.js', 'assets/section27.css',
+  'assets/bra-calculator-enhance.js', 'assets/section27.css', 'diagram-demo.svg',
+  'assets/fit-figures.css', 'assets/reading.css', 'tools/breast-volume-calculator/breast-volume-enhance.js',
 ]);
 const LOCAL_FILE_PATTERNS = [
   /\.(bak|log|tmp|temp)$/i, /~$/, /^test-output\./i,
@@ -25,6 +26,8 @@ const LOCAL_FILE_PATTERNS = [
 
 function shouldSkipFile(name, rel) {
   if (EXCLUDE_FILES.has(rel)) return true;
+  // Only publish the current IndexNow verification file from the project root.
+  if (/^[a-f0-9]{32}\.txt$/i.test(rel) && rel !== '6e4df1e94e534a2698f3ebd64390768f.txt') return true;
   if (LOCAL_FILE_PATTERNS.some(re => re.test(name))) return true;
   // Agent discovery bundles may intentionally expose documentation and scripts.
   if (rel.startsWith('.well-known/')) return false;
@@ -36,6 +39,8 @@ function walk(srcDir, relBase = '') {
   for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
     if (entry.name.startsWith('.') && entry.name !== '.well-known') continue;
     const rel = relBase ? `${relBase}/${entry.name}` : entry.name;
+    // The local-only discovery helpers include DNS exports and deployment scripts.
+    if (rel === '.well-known/agent-skills') continue;
     if (entry.isDirectory()) {
       if (EXCLUDE_DIRS.has(entry.name)) continue;
       out.push(...walk(path.join(srcDir, entry.name), rel));
@@ -46,6 +51,28 @@ function walk(srcDir, relBase = '') {
   return out;
 }
 
+// Keep the provider snippet inert until the visitor enables analytics.
+const pvuv = '<template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template>';
+function addAnalytics(html) {
+  if (!html.includes('id="bc-pvuv"')) html = html.replace(/<\/head>/i, pvuv+'\n</head>');
+  return html.replace(/\/assets\/consent-banner\.js(?:\?v=[\w-]+)?"/g, '/assets/consent-banner.js?v=pvuv1"');
+}
+
+// Reserve the navigation row in the initial HTML. common.js updates its
+// destination when there is a same-site referrer.
+function prepareHtml(html, rel) {
+  html = html.replace('<a href="/about/">About</a>',
+    '$&\n            <a href="/about/#accuracy">Methods and limits</a>');
+  html = html.replace(/(<img\b[^>]*\bsrc=")\/favicon\.ico"/gi, '$1/favicon-96x96.png"');
+  if (rel === 'index.html' || !html.includes('/common.js') || html.includes('class="back-bar"')) return html;
+  const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+  if (!h1) return html;
+  const title = h1[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const bar = '<div class="back-bar"><a class="back-btn" href="/">Back</a>' +
+    '<span class="back-spacer"></span><span class="back-title">' + title + '</span></div>';
+  return html.replace(/<main\b[^>]*>/i, tag => tag + bar);
+}
+
 console.log('[build-dist] Cleaning dist/ …');
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
@@ -54,7 +81,11 @@ let totalBytes = 0;
 for (const { src, rel } of files) {
   const dest = path.join(DIST, rel);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.copyFileSync(src, dest);
+  if (rel.endsWith('.html')) {
+    const html = addAnalytics(fs.readFileSync(src,'utf8'));
+    fs.writeFileSync(dest, rel.endsWith('index.html') ? prepareHtml(html,rel) : html);
+  }
+  else fs.copyFileSync(src, dest);
   totalBytes += fs.statSync(src).size;
 }
 console.log(`[build-dist] Copied ${files.length} files (${(totalBytes / 1024).toFixed(1)} KB) to dist/`);

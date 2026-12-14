@@ -1,14 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
   <head><link rel="stylesheet" href="/main.css"/>
-    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
-    <link rel="preconnect" href="https://googleads.g.doubleclick.net" crossorigin>
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-    
-    
+
+
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5SB8FNFYDV"></script>
     <script>
-      window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('consent', 'default', { 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'analytics_storage': 'granted', 'functionality_storage': 'granted', 'security_storage': 'granted', 'wait_for_update': 500 }); gtag('set', 'url_passthrough', true); gtag('js', new Date()); gtag('config', 'G-5SB8FNFYDV', { 'anonymize_ip': true });
+      window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('consent', 'default', { 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'analytics_storage': 'denied', 'functionality_storage': 'granted', 'security_storage': 'granted', 'wait_for_update': 500 }); gtag('set', 'url_passthrough', true); gtag('js', new Date()); gtag('config', 'G-5SB8FNFYDV', { 'anonymize_ip': true });
     </script>
     <meta charset="utf-8"/>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
@@ -18,25 +16,23 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
     <meta name="apple-mobile-web-app-title" content="Bra Calculator"/>
     <meta name="format-detection" content="telephone=no"/>
-    <title>
-      Breast Weight Calculator (Free &amp; Accurate Estimation)
-    </title>
-    <meta name="description" content="Estimate breast weight based on your current cup and band size inputs. A simple, private, and informational tool for educational purposes."/>
+    <title>Breast Weight Calculator: Grams and kg per Breast</title>
+    <meta name="description" content="Enter base radius and projection in cm. See estimated grams, kilograms and a volume illustration per breast."/>
     <meta name="robots" content="index,follow">
     <meta name="keywords" content="breast weight calculator, breast weight grams, breast weight kg, breast mass estimator, bra fitting weight, breast tissue density">
     <link rel="alternate" hreflang="en" href="https://breastcalculator.com/tools/breast-weight-calculator/">
     <link rel="alternate" hreflang="x-default" href="https://breastcalculator.com/tools/breast-weight-calculator/"/>
-    <meta property="og:title" content="Breast Weight Calculator | Estimate Breast Weight in Grams &amp; kg">
+    <meta property="og:title" content="Breast Weight Calculator: Grams and kg per Breast">
     <meta property="og:image" content="https://breastcalculator.com/images/og-default.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="Breast Calculator">
-    <meta property="og:description" content="Science-based breast weight calculator using BREAST-V formula and tissue density. For bra fitting reference only.">
+    <meta property="og:description" content="Enter base radius and projection in cm. See estimated grams, kilograms and a volume illustration per breast.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://breastcalculator.com/tools/breast-weight-calculator/">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Breast Weight Calculator | Grams &amp; kg Estimator">
-    <meta name="twitter:description" content="Science-based breast weight calculator using BREAST-V formula and tissue density. For bra fitting reference only.">
+    <meta name="twitter:title" content="Breast Weight Calculator: Grams and kg per Breast">
+    <meta name="twitter:description" content="Enter base radius and projection in cm. See estimated grams, kilograms and a volume illustration per breast.">
     <meta name="twitter:image" content="https://breastcalculator.com/images/og-default.jpg">
     <meta name="theme-color" content="#f4e3d7">
     <script type="application/ld+json">
@@ -146,172 +142,78 @@
     <link rel="manifest" href="/site.webmanifest">
     <meta name="msapplication-TileColor" content="#f4e3d7">
     <link rel="canonical" href="https://breastcalculator.com/tools/breast-weight-calculator/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use the Breast Weight Calculator","step":[{"@type":"HowToStep","text":"Find the base radius by halving the base width."},{"@type":"HowToStep","text":"Enter base radius and projection height in centimeters."},{"@type":"HowToStep","text":"Select Calculate Weight to see grams per breast and the paired estimate."}]}</script>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "HowTo",
-        "name": "Breast Weight Calculator",
-        "step": [
-          {
-            "@type": "HowToStep",
-            "position": 1,
-            "name": "Choose your unit and size system",
-            "text": "Select cm or inches, your bra size system, and the population coefficient for best accuracy."
-          },
-          {
-            "@type": "HowToStep",
-            "position": 2,
-            "name": "Select calculation mode (Simple or Advanced)",
-            "text": "Simple mode uses your bra size. Advanced mode uses body measurements (base radius, projection, hemisphere model)."
-          },
-          {
-            "@type": "HowToStep",
-            "position": 3,
-            "name": "Enter your data",
-            "text": "In Simple mode: enter your bra size. In Advanced mode: enter breast base radius, projection, and (optionally) base width."
-          },
-          {
-            "@type": "HowToStep",
-            "position": 4,
-            "name": "Calculate and review",
-            "text": "Click Calculate to see your total breast weight in g and kg, the per-breast average, and the population-calibrated volume used."
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What formula does this calculator use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The model uses a half ellipsoid. Volume in cc is (2/3) × π × R² × H for radius R and projection H in centimeters. Multiply the resulting volume in cc by the assumed density of 0.94 g/cc. This model cannot measure your tissue density."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I see two weights?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The first number is for one breast. The total assumes the same volume on both sides and doubles the unrounded weight. The displayed numbers are rounded separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a cup letter predict weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The same cup letter can represent different capacities across bands. Even at equal volume, different densities give different weights."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the golf ball comparison mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It compares volume only. The model uses a sphere 42.67 mm across, about 40.7 mL. It does not compare the weight of a golf ball to tissue weight."
+      }
+    }
+  ]
+}
     </script>
+
+
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How is breast weight calculated?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Breast weight = Volume × Density. Volume is estimated from breast anthropometry (the BREAST-V formula) or bra size lookup. Density is set to ~0.95-1.0 g/mL for typical breast tissue (a mix of adipose, glandular, and connective tissue)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What population coefficients are used?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The calculator offers population-specific coefficients: Asian (0.92), Caucasian (1.0), African (1.05), and average. These reflect anthropometric differences in average breast volume, density, and fat distribution across populations."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is breast weight the same as breast volume?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Volume is a 3D measurement (cubic centimeters / milliliters). Weight is a mass measurement (grams / kilograms). For breast tissue, which is mostly water and fat, 1 cc ≈ 0.95-1.0 g. The calculator converts between the two."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does breast weight affect health?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Heavier breasts can contribute to chronic shoulder grooving, upper back pain, and posture issues, especially in women with D+ cup sizes. A well-fitted bra with wide, padded straps and full-cup coverage redistributes the load and reduces symptoms."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does pregnancy affect breast weight?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "During pregnancy and lactation, breast weight can increase by 30-50% due to glandular proliferation and milk production. After weaning, breast tissue often returns to near baseline, though some women experience permanent changes."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does breast weight change after breast reduction or augmentation surgery?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Reduction mammoplasty typically removes 300-800g of tissue per breast, immediately lowering breast weight and often relieving back and shoulder pain. Augmentation adds implant weight (a 300cc silicone implant weighs roughly 300g), increasing total breast weight. Post-surgery, bra size and support needs should be recalculated."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does breast volume translate to actual weight in grams?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Breast tissue has a density close to water (about 0.94 g/cm³). This means 1 cc of breast tissue weighs approximately 0.94 grams. So a 500 cc breast volume translates to roughly 470 grams of tissue weight. The calculator applies this density along with a population coefficient for accurate conversion."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can wearing the wrong bra size cause shoulder and back pain from breast weight?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. An ill-fitting bra forces the shoulders and upper back to compensate for unsupported breast weight. Narrow straps dig in and cause grooving, while a loose underband lets the bust hang forward, pulling the spine out of alignment. For heavier breasts, an engineered wireless bra with wide straps and a firm band is the most effective way to prevent chronic pain."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is this breast weight calculator a medical diagnostic tool?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. This calculator is an informational and educational tool that estimates breast weight using average tissue density (approximately 0.95 g/mL) applied to standard bra size inputs. It is not intended to replace professional medical evaluation, imaging, or diagnosis. Individual breast tissue composition varies based on glandular-to-adipose ratio, age, hormonal status, and body composition, so actual breast weight may differ from the estimate. For clinical concerns related to breast mass, asymmetry, or sudden changes, please consult a qualified healthcare provider."
-            }
-          }
-        ]
-      }
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Breast Weight Calculator",
+  "url": "https://breastcalculator.com/tools/breast-weight-calculator/",
+  "description": "Enter base radius and projection in cm. See estimated grams, kilograms and a volume illustration per breast.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Weight in grams and kilograms",
+    "Per-breast and paired estimates",
+    "Equal-volume cube and golf ball comparison"
+  ]
+}
     </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://breastcalculator.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Tools",
-            "item": "https://breastcalculator.com/tools/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Breast Weight Calculator",
-            "item": "https://breastcalculator.com/tools/breast-weight-calculator/"
-          }
-        ]
-      }
-    </script>
-  
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Breast Weight Calculator - Grams, Ounces & Pounds Estimator",
-        "url": "https://breastcalculator.com/tools/breast-weight-calculator/",
-        "description": "Professional breast weight calculator estimating tissue weight in grams, ounces and pounds from band, cup and density. Free, private, no signup.",
-        "applicationCategory": "HealthApplication",
-        "operatingSystem": "All",
-        "browserRequirements": "Requires JavaScript",
-        "inLanguage": "en",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "featureList": [
-              "Breast weight in grams, ounces, pounds",
-              "Density-adjusted estimates",
-              "Per-breast and paired results",
-              "Post-mastectomy consultant reference"
-      ]
-      }
-    </script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7388117485013143" crossorigin="anonymous"></script>
-  <script src="https://analytics.ahrefs.com/analytics.js" data-key="I30DECyK+HVGocpBnVdQkw" async></script></head>
+  <meta name="google-adsense-account" content="ca-pub-7388117485013143">
+  <script src="/assets/placements.js?v=1214" data-client="ca-pub-7388117485013143" defer></script>
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="I30DECyK+HVGocpBnVdQkw" async></script><script src="/assets/volume-cube.js" defer></script>
+  <script type="application/ld+json" id="fit-images">{"@context":"https://schema.org","@graph":[{"@type":"ImageObject","@id":"https://breastcalculator.com/assets/images/editorial/400-cc-volume-cube.svg","contentUrl":"https://breastcalculator.com/assets/images/editorial/400-cc-volume-cube.svg","encodingFormat":"image/svg+xml","name":"400 cc = 400 mL in a cube","description":"A cube with 7.37 cm edges has about the same volume as 9.8 golf balls, modeled as spheres 42.67 mm across.","isPartOf":{"@id":"https://breastcalculator.com/tools/breast-weight-calculator/"}},{"@type":"ImageObject","@id":"https://breastcalculator.com/assets/images/editorial/base-radius-and-projection.svg","contentUrl":"https://breastcalculator.com/assets/images/editorial/base-radius-and-projection.svg","encodingFormat":"image/svg+xml","name":"Base radius and projection height for a breast weight estimate","description":"R runs from the center to the edge of a circular model base. H runs from the base plane to the furthest point of the side profile.","isPartOf":{"@id":"https://breastcalculator.com/tools/breast-weight-calculator/"}}]}</script>
+  <template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template>
+</head>
   <body>
 <a class="skip-to-content" href="#main-content">Skip to main content</a>
     <nav class="navbar classic-navbar" role="navigation" aria-label="Main navigation">
@@ -327,7 +229,7 @@
             <span></span>
           </button>
         </div>
-                
+
         <ul class="nav-categories">
           <li class="nav-category">
             <span class="nav-label" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
@@ -642,38 +544,9 @@
     </nav>
     <header class="tool-hero-v2">
       <div class="container">
-        <h1 class="text-center">
-          Breast Weight Calculator
-        </h1>
-        <p class="subtitle">
-          Estimate the weight of breast tissue in grams and kilograms. Uses population-calibrated volume-to-density models and known bra size data.
-        </p>
-        <div class="trust-badges">
-          <div class="trust-badge">
-            <div class="num">
-              g / kg
-            </div>
-            <div class="lbl">
-              Output
-            </div>
-          </div>
-          <div class="trust-badge">
-            <div class="num">
-              ±12%
-            </div>
-            <div class="lbl">
-              Accuracy
-            </div>
-          </div>
-          <div class="trust-badge">
-            <div class="num">
-              4
-            </div>
-            <div class="lbl">
-              Populations
-            </div>
-          </div>
-        </div>
+        <h1 class="text-center">Breast Weight Calculator</h1>
+        <p class="subtitle">Enter base radius and projection in cm. See estimated grams, kilograms and a volume illustration per breast.</p>
+
       </div>
     </header>
     <div class="steps-bar" id="stepIndicator" aria-label="Calculator progress">
@@ -692,18 +565,9 @@
     <span class="step-label">Result</span>
   </div>
 </div>
-              
-        <!-- Top Banner Ad (responsive horizontal, above the fold) -->
-        <div class="article-top-banner-ad">
-          <ins class="adsbygoogle"
-               style="display:block; text-align:center;"
-               data-ad-client="ca-pub-7388117485013143"
-               data-ad-slot="4196453734"
-               data-ad-format="horizontal"></ins>
-          <script>
-               (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-        </div><div class="tool-calculator-shell">
+
+
+        <div class="tool-calculator-shell">
               <div id="simpleFields">
                 <div class="form-row">
                   <div class="form-group">
@@ -713,7 +577,7 @@
                         (R) &mdash; cm
                       </span>
                     </label>
-                    <input type="number" id="baseRadius" min="3" max="15" step="0.1" placeholder="e.g. 7.0" autocomplete="off">
+                    <input type="number" id="baseRadius" required aria-describedby="errR" min="3" max="15" step="0.1" placeholder="e.g. 7.0" autocomplete="off">
                     <span class="hint">
                       Half the width of breast base on chest wall
                     </span>
@@ -726,54 +590,11 @@
                         (H) &mdash; cm
                       </span>
                     </label>
-                    <input type="number" id="projHeight" min="2" max="12" step="0.1" placeholder="e.g. 5.2" autocomplete="off">
+                    <input type="number" id="projHeight" required aria-describedby="errH" min="2" max="12" step="0.1" placeholder="e.g. 5.2" autocomplete="off">
                     <span class="hint">
                       Distance from chest wall to most forward point
                     </span>
                     <span class="error-msg" id="errH"></span>
-                  </div>
-                </div>
-              </div>
-              <div id="advancedFields" style="display:none">
-                <div class="form-row col-3">
-                  <div class="form-group">
-                    <label for="semiWidth">
-                      Horizontal Semi-Width
-                      <span class="unit-label" id="unitA">
-                        (a) &mdash; cm
-                      </span>
-                    </label>
-                    <input type="number" id="semiWidth" min="4" max="18" step="0.1" placeholder="e.g. 7.5" autocomplete="off">
-                    <span class="hint">
-                      Half the horizontal breast span
-                    </span>
-                    <span class="error-msg" id="errA"></span>
-                  </div>
-                  <div class="form-group">
-                    <label for="apThickness">
-                      AP Half-Thickness
-                      <span class="unit-label" id="unitB">
-                        (b) &mdash; cm
-                      </span>
-                    </label>
-                    <input type="number" id="apThickness" min="2" max="10" step="0.1" placeholder="e.g. 3.8" autocomplete="off">
-                    <span class="hint">
-                      Half the anterior-posterior thickness
-                    </span>
-                    <span class="error-msg" id="errB"></span>
-                  </div>
-                  <div class="form-group">
-                    <label for="vertProjection">
-                      Vertical Projection
-                      <span class="unit-label" id="unitC">
-                        (c) &mdash; cm
-                      </span>
-                    </label>
-                    <input type="number" id="vertProjection" min="2" max="14" step="0.1" placeholder="e.g. 5.5" autocomplete="off">
-                    <span class="hint">
-                      Vertical breast projection height
-                    </span>
-                    <span class="error-msg" id="errC"></span>
                   </div>
                 </div>
               </div>
@@ -788,17 +609,7 @@
             </form>
           </div>
           <div id="result" class="result-card-v2" aria-live="polite">
-            <div class="result-head">
-              <h3 id="resultTitle">
-                Your Result
-              </h3>
-              <span class="accuracy-pill" id="resultAccuracy"></span>
-            </div>
-            <div class="big-value" id="resultValue">
-              —
-            </div>
-            <div class="sub-value" id="resultSub"></div>
-            <div id="resultContent"></div>
+            <div id="resultContent" class="illustrated-result"></div>
             <div class="result-actions" id="resultActions" style="display:none">
               <button onclick="window.print()">
                 Print
@@ -812,43 +623,17 @@
             </div>
           </div>
         </div>
-        <!-- In-Article Ad (in-content, after results) -->
-        <div class="article-middle-ad" style="margin:36px auto;max-width:min(100%, 600px);padding:16px 20px;text-align:center;clear:both;background:var(--sand-light);border:1px solid var(--border);border-radius:var(--radius);min-height:120px;">
-          <ins class="adsbygoogle"
-               style="display:block; text-align:center;"
-               data-ad-layout="in-article"
-               data-ad-format="fluid"
-               data-ad-client="ca-pub-7388117485013143"
-               data-ad-slot="3789259624"></ins>
-          <script>
-               (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-        </div>
+
+
         <div class="psb-bar" id="psbBar" aria-label="Privacy, share, and bookmark tools">
           <div class="psb-notice">
             <svg class="psb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 21.7c-4.5-3-7.7-6.4-7.7-10.4V5.4l7.7-2.7 7.7 2.7v5.9c0 4-3.2 7.4-7.7 10.4z"/>
               <path d="M9.5 11.5l1.8 1.8 3.5-3.8" stroke-width="2.4"/>
             </svg>
-            <span>
-              <strong>
-                Your privacy, gently protected &#x1F495;
-              </strong>
-              Every measurement is calculated right here in your browser &mdash; we
-              <strong>
-                never store, never save, and never share
-              </strong>
-              it. Close this page and everything quietly disappears.
-              <em>
-                Your body, your data, your choice.
-              </em>
-              <span class="psb-save-tip">
-                Want to keep your result? Screenshot or copy it before you go.
-              </span>
-              <br>
-            </span>
-          </div>
-          <div class="psb-actions">
+                  <span>Share the page link without your measurements. <a href="/privacy/">Privacy details</a></span>
+                </div>
+                <div class="psb-actions">
             <button type="button" class="psb-btn psb-copy" onclick="psbCopyLink(this)" aria-label="Copy page link">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
@@ -983,50 +768,19 @@
             </ul>
           </div>
         </div>
-        <div class="interpretation-v2">
+        <aside class="bc-placement" aria-label="Advertisement" data-ad-slot="4196453734" data-layout="display" hidden><span aria-hidden="true">Advertisement</span></aside>
+      <div class="interpretation-v2">
           <h4>
             What does this weight mean?
           </h4>
-          <p>
-            Your estimated breast weight is the combined weight of
-            <strong>
-              both
-            </strong>
-            breasts in grams (g) and kilograms (kg). It is derived from breast volume (cc ≈ mL) multiplied by tissue density (~0.95-1.0 g/mL for adipose + glandular tissue).
-          </p>
-          <ul>
-            <li>
-              <strong>
-                Light (&lt; 500 g)
-              </strong>: A-cup range, minimal breast weight impact on shoulders/back.
-            </li>
-            <li>
-              <strong>
-                Moderate (500-1500 g)
-              </strong>: B-C cup range, some shoulder pressure with poor fit.
-            </li>
-            <li>
-              <strong>
-                Heavy (1500-3000 g)
-              </strong>: D-DD cup range, significant load on shoulders; well-fitted wide-strap bras are critical.
-            </li>
-            <li>
-              <strong>
-                Very heavy (&gt; 3000 g)
-              </strong>: DDD+ cup range, often associated with chronic shoulder grooving, back pain, and posture issues.
-            </li>
-          </ul>
-          <p style="font-size:0.82rem;color:var(--text-muted);margin-top:10px">
-            Read about
-            <a href="/article/breast-volume-guide/">
-              how breast weight affects posture and back pain</a>.
-          </p>
+          <p>The cube represents volume per breast. Weight uses an assumed density of 0.94 g/cc. Your actual density and volume can differ. <a href="/article/breast-volume-guide/">Read about measurement limits</a>.</p>
         </div>
       </div>
       <div class="how-to-measure max-w-[720px] my-7 mx-auto p-6" style="background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-sm)">
-        <h2>
-          Pro Measurement Guide for Professional Weight Calculation
-        </h2>
+        <h2>Reading the weight estimate</h2>
+        <!-- drawing:cube -->
+<figure class="fit-plate"><img src="/assets/images/editorial/400-cc-volume-cube.svg" width="576" height="276" alt="A cube with 7.37 cm edges has about the same volume as 9.8 golf balls, modeled as spheres 42.67 mm across." loading="lazy" decoding="async"><figcaption>A 400 mL example, independent of bra size. The reference ball is a sphere 42.67 mm across. <a href="/bra-size-guide/compare/">Compare two volumes</a>.</figcaption></figure>
+<!-- /drawing -->
         <p class="text-[0.88rem] leading-[1.8] mb-2" style="color:var(--text)">
           Use a soft measuring tape. Stand upright, breathe normally, and avoid compressing breast tissue. Measurements are external body surface values and subject to individual variation.
         </p>
@@ -1056,7 +810,7 @@
             <strong>
               Left-right differences:
             </strong>
-            It is normal for left and right breasts to differ slightly in size. Measure each breast separately for best accuracy.
+            It is normal for left and right breasts to differ slightly in size. Measure each breast separately.
           </li>
           <li>
             <strong>
@@ -1068,6 +822,9 @@
         <h3>
           Step 1 &mdash; Breast Base Radius (R)
         </h3>
+        <!-- drawing:dimensions -->
+<figure class="fit-plate"><img src="/assets/images/editorial/base-radius-and-projection.svg" width="640" height="296" alt="R runs from the center to the edge of a circular model base. H runs from the base plane to the furthest point of the side profile." loading="lazy" decoding="async"><figcaption>R is half the base width. H is the distance perpendicular to the base. Enter both lengths in centimeters.</figcaption></figure>
+<!-- /drawing -->
         <p>
           Measure the horizontal width of one breast where it meets the chest wall. Divide by 2 to get the radius. A larger base indicates wider breast footprint.
         </p>
@@ -1078,10 +835,10 @@
           Stand sideways to a mirror. Measure from the most forward point of the breast (nipple area) straight back to the chest wall plane. This is the projection height.
         </p>
         <h3>
-          Step 3 &mdash; Advanced Mode (Optional)
+          Step 3 &mdash; Check your measurements
         </h3>
         <p>
-          For better accuracy, measure three dimensions: horizontal semi-width (a), anterior-posterior half-thickness (b), and vertical projection (c). This uses an ellipsoid model that better captures real breast shape.
+          Repeat both measurements in centimeters. Small differences in the radius can change the result substantially because the formula squares it. If the sides differ, run a separate estimate for each side.
         </p>
         <p class="text-[0.84rem] leading-[1.8] mb-0" style="color:var(--text)">
           For a complete measurement guide, see our
@@ -1103,69 +860,28 @@
           If your calculated weight causes back discomfort, consider checking our <a href="/guide/comfortable-wireless-bras/">comfortable wireless bras guide</a> for engineered support options designed specifically for heavier busts.
         </p>
       </div>
+      <aside class="bc-placement" aria-label="Advertisement" data-ad-slot="3789259624" data-layout="article" hidden><span aria-hidden="true">Advertisement</span></aside>
       <div class="tool-faq max-w-[720px] mx-auto mb-6">
         <h2>
           Frequently Asked Questions
         </h2>
-        <div>
-          <h3>
-            What formula does this calculator use?
-          </h3>
-          <p>
-            <strong>Simple Mode:</strong> V = (2/3) &times; &pi; &times; R&sup2; &times; H (spherical cap).
-            <strong>Advanced Mode:</strong> V = (4/3) &times; &pi; &times; a &times; b &times; c (ellipsoid).
-            Weight = Volume &times; <strong>0.94 g/cm&sup3;</strong> &times; population coefficient.
-          </p>
-        </div>
-        <div>
-          <h3>
-            What is the typical weight of a breast?
-          </h3>
-          <p>
-            Single breast averages: A cup ~150&ndash;250g, B cup ~250&ndash;350g, C cup ~350&ndash;500g, D cup ~500&ndash;700g, DD+ ~700&ndash;1,000g+. Ranges based on average tissue density and volume.
-          </p>
-        </div>
-        <div>
-          <h3>
-            How does breast weight affect bra selection?
-          </h3>
-          <p>
-            Heavier breasts need wider straps, reinforced underbands, and full-coverage cups for proper weight distribution. Narrow straps dig in and cause shoulder grooving; a loose band lets the bust hang forward.
-          </p>
-        </div>
-        <div>
-          <h3>
-            Can the wrong bra size cause back pain?
-          </h3>
-          <p>
-            Yes. An ill-fitting bra forces the shoulders and upper back to compensate for unsupported weight. For heavier busts, an engineered wireless bra with wide straps and a firm band is the most effective fix. See our <a href="/guide/comfortable-wireless-bras/">comfortable wireless bras guide</a>.
-          </p>
-        </div>
+        <div><h3>What formula does this calculator use?</h3><p>The model uses a half ellipsoid. Volume in cc is (2/3) × π × R² × H for radius R and projection H in centimeters. Multiply the resulting volume in cc by the assumed density of 0.94 g/cc. This model cannot measure your tissue density.</p></div>
+        <div><h3>Why do I see two weights?</h3><p>The first number is for one breast. The total assumes the same volume on both sides and doubles the unrounded weight. The displayed numbers are rounded separately.</p></div>
+        <div><h3>Can a cup letter predict weight?</h3><p>No. The same cup letter can represent different capacities across bands. Even at equal volume, different densities give different weights.</p></div>
+        <div><h3>What does the golf ball comparison mean?</h3><p>It compares volume only. The model uses a sphere 42.67 mm across, about 40.7 mL. It does not compare the weight of a golf ball to tissue weight.</p></div>
       </div>
       <div class="tool-ref">
-        <strong>
-          References
-        </strong>
-        <ol>
-          <li>
-            <cite>
-              Longo B, et al. The BREAST-V formula for unilateral breast volume estimation. <em>Aesthetic Plast Surg.</em> 2020;44(5):1692&ndash;1701.
-            </cite>
-          </li>
-          <li>
-            <cite>
-              Kayar R, et al. Breast volume and weight estimation for mammaplasty: a systematic review. <em>Aesthetic Plast Surg.</em> 2011;35(4):676&ndash;685.
-            </cite>
-          </li>
-        </ol>
-      </div>
+      <strong>Further reading</strong>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/23806950/">Longo et al. on the BREAST-V model</a> describes a different method with additional measurements. Its validation results do not apply to this calculator.</p>
+      <p>The reference sphere uses the <a href="https://www.usga.org/equipment-standards/equipment-rules-2019/equipment-rules/part-4-rule-4.html">USGA minimum golf ball diameter</a>.</p>
+    </div>
       <section class="section" style="text-align:center">
         <div class="cta-banner">
           <h2>
             Need a Personalized Fit Recommendation?
           </h2>
           <p>
-            Use our bra size calculator to find your exact size in US, UK, EU, FR, and AU.
+            Use our bra size calculator to estimate your size in US, UK, EU, FR, and AU.
           </p>
           <a class="btn-primary" style="display:inline-block" href="/bra-size-calculator/">
             Open Bra Size Calculator →
@@ -1184,6 +900,7 @@
         <a href="/contact/">Contact</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/terms/">Terms of Use</a>
+            <button type="button" data-bc-preferences>Cookie settings</button>
       </nav>
       <p class="cf-copy">&copy; 2026 Breast Calculator. For informational purposes only — not a substitute for medical advice.</p>
     </div>
@@ -1191,7 +908,65 @@
 
   <script src="/common.js?v=91b7f18e" defer></script><script src="/calculator.js" defer></script>
   <script>
-    (function(){ 'use strict'; /* Module: CALC_CONFIG — Global Configuration Object */ var CONFIG = { DENSITY: 0.94, POPULATION_COEFF: { asian: 0.92, western: 1.00 }, MIN_VOLUME: 20, MAX_VOLUME: 5000, SIMPLE: { inputs: ['baseRadius','projHeight'], R: { min: 3, max: 15, label: 'Base Radius' }, H: { min: 2, max: 12, label: 'Projection Height' }, accuracy: '\u00b120% ~ \u00b140%' }, ADVANCED: { inputs: ['semiWidth','apThickness','vertProjection'], A: { min: 4, max: 18, label: 'Horizontal Semi-Width' }, B: { min: 2, max: 10, label: 'AP Half-Thickness' }, C: { min: 2, max: 14, label: 'Vertical Projection' }, accuracy: '\u00b110% ~ \u00b120%' }, TISSUE_DENSITY: '0.94 g/cm\u00b3', RECOMMENDATIONS: [ { maxG: 150, cup: 'AA/A', text: 'Light support: wireless or soft-cup bras provide adequate support. Focus on comfort and natural shaping.', daily: 'T-shirt bras, bralettes, wireless everyday styles', heavy: 'N/A \u2014 light support sufficient' }, { maxG: 300, cup: 'B/C', text: 'Moderate support: underwire or soft-wire bras recommended. Standard 3/4 cup styles offer balanced support for daily wear.', daily: 'Underwire bras, demi-cup, balconette styles', heavy: 'Light sports bras, yoga bras' }, { maxG: 500, cup: 'D/DD', text: 'Substantial support: full-cup styles with reinforced underwire. Wide straps (\u22651.5 cm) and side-support panels recommended for weight distribution.', daily: 'Full-cup underwire, side-support bras, minimizer bras', heavy: 'Encapsulation sports bras, high-impact support' }, { maxG: 800, cup: 'DDD/F/G', text: 'Heavy support: full-coverage specialized bras. Wide padded straps (\u22652 cm), reinforced underband, U-back design, and multi-part cup construction essential.', daily: 'Full-coverage underwire, reinforced band bras, posture bras', heavy: 'Maximum-support sports bras, encapsulation+compression hybrid' }, { maxG: 1500, cup: 'H/I/J', text: 'Very heavy support: professional-grade structural bras. Extra-wide straps, 4+ hook back closure, power-mesh wings, and rigid underwire required.', daily: 'Medical-grade support bras, custom-fit structural bras', heavy: 'Maximum-support encapsulation bras, dual-layer compression' }, { maxG: 99999, cup: 'K+', text: 'Maximum support: custom structural undergarments recommended. Consult a professional bra fitter for personalized solutions. Standard off-the-rack bras may not provide adequate support.', daily: 'Custom-made structural bras, orthopedic support garments', heavy: 'Professional-grade sports bras, custom athletic support' } ] }; /* Module: DOM Helpers */ function $(id) { return document.getElementById(id); } var els = { popSel: $('populationSel'), unitSel: $('unitSel'), btnCalc: $('btnCalc'), btnReset: $('btnReset'), btnSimple: $('btnSimple'), btnAdvanced: $('btnAdvanced'), simpleFields: $('simpleFields'), advancedFields: $('advancedFields'), resultDiv: $('result'), resultContent: $('resultContent'), unitLabels: { R: $('unitR'), H: $('unitH'), A: $('unitA'), B: $('unitB'), C: $('unitC') } }; els.R = $('baseRadius'); els.H = $('projHeight'); els.A = $('semiWidth'); els.B = $('apThickness'); els.C = $('vertProjection'); var errEls = { R: $('errR'), H: $('errH'), A: $('errA'), B: $('errB'), C: $('errC') }; var state = { mode: 'simple', unit: 'cm', population: 'asian' }; /* Module: Validation */ function getRange(key) { var cfg = state.mode === 'simple' ? CONFIG.SIMPLE : CONFIG.ADVANCED; return cfg[key] || null; } function clampToUnit(spec) { if (state.unit !== 'inch') return spec; return { min: +(spec.min / 2.54).toFixed(1), max: +(spec.max / 2.54).toFixed(1) }; } function validateField(key, el, errEl) { var spec = clampToUnit(getRange(key)); if (!spec) return false; var v = parseFloat(el.value); if (isNaN(v)) { el.classList.add('invalid'); el.classList.remove('valid'); errEl.textContent = 'Please enter a number'; errEl.classList.add('show'); return false; } if (v < spec.min) { el.classList.add('invalid'); el.classList.remove('valid'); errEl.textContent = 'Minimum: ' + spec.min + ' ' + state.unit; errEl.classList.add('show'); return false; } if (v> spec.max) { el.classList.add('invalid'); el.classList.remove('valid'); errEl.textContent = 'Maximum: ' + spec.max + ' ' + state.unit; errEl.classList.add('show'); return false; } el.classList.remove('invalid'); el.classList.add('valid'); errEl.classList.remove('show'); errEl.textContent = ''; return true; } function validateAll() { if (state.mode === 'simple') { return validateField('R', els.R, errEls.R) && validateField('H', els.H, errEls.H); } else { return validateField('A', els.A, errEls.A) && validateField('B', els.B, errEls.B) && validateField('C', els.C, errEls.C); } } function checkAllFilled() { var inputs = state.mode === 'simple' ? [els.R, els.H] : [els.A, els.B, els.C]; return inputs.every(function(el) { return el.value.trim() !== ''; }); } /* Module: Calculation */ function calcVolume() { var volume; if (state.mode === 'simple') { var r = parseFloat(els.R.value), h = parseFloat(els.H.value); if (state.unit === 'inch') { r *= 2.54; h *= 2.54; } volume = (2 / 3) * Math.PI * r * r * h; } else { var a = parseFloat(els.A.value), b = parseFloat(els.B.value), c = parseFloat(els.C.value); if (state.unit === 'inch') { a *= 2.54; b *= 2.54; c *= 2.54; } volume = (4 / 3) * Math.PI * a * b * c; } volume = Math.max(volume, CONFIG.MIN_VOLUME); return volume; } function getRecommendation(weightG) { var recs = CONFIG.RECOMMENDATIONS; for (var i = 0; i < recs.length; i++) { if (weightG < recs[i].maxG) return recs[i]; } return recs[recs.length - 1]; } /* Module: View Rendering */ function renderResult(volume, weightG) { var weightKg = weightG / 1000; var totalG = Math.round(weightG * 2); var rec = getRecommendation(weightG); var accuracy = state.mode === 'simple' ? CONFIG.SIMPLE.accuracy : CONFIG.ADVANCED.accuracy; var methodLabel = state.mode === 'simple' ? 'Spherical cap model (simple)' : 'Modified ellipsoid model (advanced)'; var coefLabel = state.population === 'asian' ? 'Asian coefficient: 0.92' : 'Western coefficient: 1.00'; var extremeNote = ''; if (volume> CONFIG.MAX_VOLUME) { extremeNote = '<p class="text-[0.8rem] text-[#b8860b] text-center mt-2 mb-0"><strong>\u26a0</strong> Calculated volume exceeds typical physiological range. Please verify your measurements.</p>'; } var html = ''; html += '<h3 class="text-center font-serif mb-3.5 mt-0" style="font-family:var(--font-serif)">Estimated Breast Weight</h3>'; html += '<div class="big-val">~' + Math.round(weightG) + ' g per breast</div>'; html += '<div class="sub-val">~' + totalG + ' g total (both breasts)</div>'; html += '<div class="result-stats">'; html += '<div class="result-stat"><div class="stat-label">Per Breast Vol</div><div class="stat-val">~' + Math.round(volume) + ' cc</div></div>'; html += '<div class="result-stat"><div class="stat-label">Per Breast Wt</div><div class="stat-val">' + weightG.toFixed(1) + ' g</div></div>'; html += '<div class="result-stat"><div class="stat-label">Per Breast Wt</div><div class="stat-val">' + weightKg.toFixed(3) + ' kg</div></div>'; html += '<div class="result-stat"><div class="stat-label">Tissue Density</div><div class="stat-val">' + CONFIG.TISSUE_DENSITY + '</div></div>'; html += '</div>'; html += '<div class="text-center mt-2"><span class="accuracy-badge">Accuracy: ' + accuracy + '</span><span class="accuracy-badge ml-1">' + coefLabel + '</span></div>'; html += extremeNote; html += '<div class="recommendation-box">'; html += '<div class="rec-label">Bra Selection Guidance \u2014 Estimated Cup Range: ' + rec.cup + '</div>'; html += '<p class="rec-text">' + rec.text + '</p>'; html += '<div class="rec-scene-content">'; html += '<strong>Daily Wear:</strong><span class="rec-scene daily">' + rec.daily + '</span><br>'; html += '<strong>Active/Support:</strong><span class="rec-scene heavy">' + rec.heavy + '</span>'; html += '</div>'; html += '</div>'; html += '<div class="pain-point-card bg-pink-50/60 backdrop-blur-sm border border-pink-100 shadow-md rounded-xl p-5 mt-5" role="region" aria-label="Health alert and fit advice">'; html += '<span class="inline-block bg-orange-100/80 text-orange-700 text-xs font-semibold px-2.5 py-1 rounded-full mb-3">\u{1f4a1} Health Alert &amp; Fit Advice</span>'; html += '<h4 class="text-lg font-serif font-semibold text-[#3a2a26] mb-2.5">Did you know? Carrying ' + totalG + 'g of breast weight changes everything.</h4>'; html += '<p class="text-sm text-[#6b5b55] leading-relaxed mb-4">Supporting this much weight daily requires an engineered, highly-supportive wireless bra. Wearing the wrong size or an unsupportive bra is the #1 cause of chronic back pain, shoulder strain, and premature sagging.</p>'; html += '<a href="/best-comfort-bras/" class="sabc-affiliate-trigger inline-block w-full text-center bg-gradient-to-r from-rose-400 to-pink-500 text-white font-bold py-3 px-5 rounded-lg shadow-lg hover:scale-[1.02] hover:shadow-xl transition-all duration-300" onclick="trackOutboundClick()">Find Your Perfect Comfort Bra (All-Day Tested) \u2192</a>'; html += '<p class="text-[0.65rem] text-[#9b8b85] mt-2.5 text-center leading-snug"><strong>FTC Affiliate Disclosure:</strong> As an Amazon Associate, Breast Calculator may earn from qualifying purchases.</p>'; html += '</div>'; html += '<div class="text-center mt-3"><span class="method-badge">' + methodLabel + '</span></div>'; html += '<div class="result-disclaimer"><strong>\u24d8 Reminder:</strong> These results are estimates for bra fitting reference. Not for medical diagnosis or treatment planning. Manual measurement error may affect accuracy.</div>'; els.resultContent.innerHTML = html; requestAnimationFrame(function() { els.resultDiv.classList.add('show'); }); } /* Module: UI Updates */ function updateButtonState() { els.btnCalc.disabled = !checkAllFilled(); } function updateUnitLabels() { var txt = state.unit === 'cm' ? 'cm' : 'inch'; Object.keys(els.unitLabels).forEach(function(k) { if (els.unitLabels[k]) els.unitLabels[k].textContent = '(' + k + ') \u2014 ' + txt; }); } function updateInputAttrs() { var inputs = state.mode === 'simple' ? [{el:els.R,spec:CONFIG.SIMPLE.R},{el:els.H,spec:CONFIG.SIMPLE.H}] : [{el:els.A,spec:CONFIG.ADVANCED.A},{el:els.B,spec:CONFIG.ADVANCED.B},{el:els.C,spec:CONFIG.ADVANCED.C}]; inputs.forEach(function(item) { var s = clampToUnit(item.spec); item.el.min = s.min; item.el.max = s.max; item.el.placeholder = 'e.g. ' + ((s.min + s.max) / 2).toFixed(1); }); } function onUnitChange() { var prevUnit = state.unit; state.unit = els.unitSel.value; if (prevUnit !== state.unit) { convertAllInputs(prevUnit, state.unit); } updateUnitLabels(); updateInputAttrs(); clearAllErrors(); validateAll(); updateButtonState(); } function convertAllInputs(from, to) { var inputs = state.mode === 'simple' ? [els.R, els.H] : [els.A, els.B, els.C]; inputs.forEach(function(el) { var v = parseFloat(el.value); if (!isNaN(v)) { if (from === 'cm' && to === 'inch') el.value = (v / 2.54).toFixed(1); else if (from === 'inch' && to === 'cm') el.value = (v * 2.54).toFixed(1); } }); } function clearAllErrors() { Object.keys(errEls).forEach(function(k) { if (errEls[k]) { errEls[k].classList.remove('show'); errEls[k].textContent = ''; } }); [els.R, els.H, els.A, els.B, els.C].forEach(function(el) { if (el) { el.classList.remove('invalid','valid'); } }); } /* Module: Public Handlers (exposed to onclick) */ window.calcWeight = function() { clearAllErrors(); if (!validateAll()) return; var volume = calcVolume(); var coefficient = CONFIG.POPULATION_COEFF[state.population]; var weightG = volume * CONFIG.DENSITY * coefficient; renderResult(volume, weightG); }; window.switchMode = function(mode) { state.mode = mode; if (mode === 'simple') { els.simpleFields.style.display = ''; els.advancedFields.style.display = 'none'; if (els.btnSimple) els.btnSimple.classList.add('active'); if (els.btnAdvanced) els.btnAdvanced.classList.remove('active'); } else { els.simpleFields.style.display = 'none'; els.advancedFields.style.display = ''; if (els.btnAdvanced) els.btnAdvanced.classList.add('active'); if (els.btnSimple) els.btnSimple.classList.remove('active'); } clearAllErrors(); updateInputAttrs(); updateButtonState(); els.resultDiv.classList.remove('show'); }; window.resetForm = function() { [els.R, els.H, els.A, els.B, els.C].forEach(function(el) { if (el) el.value = ''; }); clearAllErrors(); updateButtonState(); els.resultDiv.classList.remove('show'); }; /* Module: Event Bindings */ if (els.unitSel) els.unitSel.addEventListener('change', onUnitChange); if (els.popSel) els.popSel.addEventListener('change', function() { state.population = els.popSel.value; }); els.btnReset.addEventListener('click', window.resetForm); els.btnCalc.addEventListener('click', window.calcWeight); [els.R, els.H, els.A, els.B, els.C].forEach(function(el) { if (!el) return; el.addEventListener('input', function() { updateButtonState(); if (el.value.trim() !== '') { var keys = Object.keys(errEls); for (var i = 0; i < keys.length; i++) { if (errEls[keys[i]] && els[keys[i]] === el) { validateField(keys[i], el, errEls[keys[i]]); break; } } } }); el.addEventListener('blur', function() { var keys = Object.keys(errEls); for (var i = 0; i < keys.length; i++) { if (errEls[keys[i]] && els[keys[i]] === el) { validateField(keys[i], el, errEls[keys[i]]); break; } } updateButtonState(); }); }); /* Initial */ updateButtonState(); /* Reserved for Breast Shape Calculator tab */ window._shapeTabReserved = function() {}; window._shapeCalcInit = function() {}; window.trackOutboundClick = function() { try { if (typeof gtag === 'function') { gtag('event', 'affiliate_click', { event_category: 'engagement', event_label: 'breast-weight-comfort-bra-cta', transport_type: 'beacon' }); } } catch(e) {} }; })();
+    (function(){ 'use strict'; const get = id => document.getElementById(id);
+    const radius = get('baseRadius'), height = get('projHeight'), button = get('btnCalc');
+    const els = {resultDiv:get('result'), resultContent:get('resultContent')};
+    const density = 0.94;
+    function clearResult(){
+      els.resultDiv.classList.remove('show');
+      els.resultContent.replaceChildren();
+      button.disabled = !radius.value || !height.value;
+    }
+    function validate(field, error){
+      const invalid = field.value && !field.validity.valid;
+      error.textContent = invalid ? 'Enter ' + field.min + ' to ' + field.max + ' cm in steps of 0.1.' : '';
+      error.style.display = invalid ? 'block' : 'none';
+      field.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+    }
+    for(const [field,error] of [[radius,get('errR')],[height,get('errH')]]){
+      field.addEventListener('input', () => {clearResult(); validate(field,error);});
+    }
+    window.resetForm = function(){
+      radius.value = height.value = '';
+      validate(radius,get('errR'));
+      validate(height,get('errH'));
+      clearResult();
+    };
+    window.calcWeight = function(){
+      clearResult();
+      if(!radius.reportValidity() || !height.reportValidity()) return;
+      const volume = 2*Math.PI*radius.valueAsNumber**2*height.valueAsNumber/3;
+      const weightG = volume * density;
+      const weightKg = weightG/1000, totalG = Math.round(weightG*2);
+      const methodLabel = 'Half-ellipsoid model';
+      var html = '';
+      html += '<h3 class="text-center font-serif mb-3.5 mt-0" style="font-family:var(--font-serif)">Estimated Breast Weight</h3>';
+      html += '<div class="big-val" id="resultValue">~' + Math.round(weightG) + ' g per breast</div>';
+      html += '<div class="sub-val">~' + totalG + ' g total (both breasts)</div>';
+      html += '<div class="result-stats">';
+      html += '<div class="result-stat"><div class="stat-label">Per Breast Vol</div><div class="stat-val">~' + Math.round(volume) + ' cc</div></div>';
+      html += '<div class="result-stat"><div class="stat-label">Per Breast Wt</div><div class="stat-val">' + (weightG / 453.59237).toFixed(2) + ' lb</div></div>';
+      html += '<div class="result-stat"><div class="stat-label">Per Breast Wt</div><div class="stat-val">' + weightKg.toFixed(3) + ' kg</div></div>';
+      html += '<div class="result-stat"><div class="stat-label">Assumed density</div><div class="stat-val">' + density + ' g/cc' + '</div></div>';
+      html += '</div>';
+      html += '<div class="text-center mt-2"><span class="accuracy-badge ml-1">Assumes equal volume on both sides</span></div>';
+      html += '<div class="pain-point-card bg-pink-50/60 backdrop-blur-sm border border-pink-100 shadow-md rounded-xl p-5 mt-5" role="region" aria-label="Fit advice">';
+      html += '<span class="inline-block bg-orange-100/80 text-orange-700 text-xs font-semibold px-2.5 py-1 rounded-full mb-3">\u{1f4a1} Fit advice</span>';
+      html += '<h4 class="text-lg font-serif font-semibold text-[#3a2a26] mb-2.5">Check your fit in motion</h4>';
+      html += '<p class="text-sm text-[#6b5b55] leading-relaxed mb-4">Estimated weight alone cannot determine your size or how much support you need. Check that the band stays level and the straps feel comfortable when you move.</p>';
+      html += '<a href="/best-comfort-bras/" class="sabc-affiliate-trigger inline-block w-full text-center font-bold py-3 px-5 rounded-lg" style="color:#fff;background:#664e43" onclick="trackOutboundClick()">Explore comfort bras \u2192</a>';
+      html += '<p class="text-[0.65rem] text-[#9b8b85] mt-2.5 text-center leading-snug"><strong>FTC Affiliate Disclosure:</strong> As an Amazon Associate, Breast Calculator may earn from qualifying purchases.</p>';
+      html += '</div>';
+      html += '<div class="text-center mt-3"><span class="method-badge">' + methodLabel + '</span></div>';
+      html += '<div class="result-disclaimer"><strong>\u24d8 Reminder:</strong> This illustration assumes a uniform density. Do not use it for medical decisions. <a href="/breast-volume/#weight-example">See the calculation</a>.</div>';
+      els.resultContent.innerHTML = html;
+      window.insertVolumeCube?.(els.resultContent,volume);
+      els.resultDiv.classList.add('show');
+    };
+    get('btnReset').addEventListener('click',window.resetForm);
+    button.addEventListener('click',window.calcWeight);
+    clearResult();
+    window.trackOutboundClick = function() { try { if (typeof gtag === 'function') { gtag('event', 'affiliate_click', { event_category: 'engagement', event_label: 'breast-weight-comfort-bra-cta', transport_type: 'beacon' }); } } catch(e) {} }; })();
   </script>
   <script>
     (function(){var dd=document.getElementById('drawer'),dov=document.getElementById('drawerOverlay'),mt=document.getElementById('menuToggle'),dc=document.getElementById('drawerClose');function od(){dd.classList.add('open');dov.classList.add('open');mt.setAttribute('aria-expanded','true')}function cd(){dd.classList.remove('open');dov.classList.remove('open');mt.setAttribute('aria-expanded','false')}window.closeDrawer=cd;if(mt)mt.addEventListener('click',od);if(dc)dc.addEventListener('click',cd);if(dov)dov.addEventListener('click',cd);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('open'))cd()})})(); (function(){})();
@@ -1208,8 +983,8 @@
   <script>
     (function(){ var dd=document.getElementById('drawer'),dov=document.getElementById('drawerOverlay'),mt=document.getElementById('menuToggle'),dc=document.getElementById('drawerClose'); function openDrawer(){if(dd){dd.classList.add('open')}if(dov){dov.classList.add('open')}if(mt){mt.setAttribute('aria-expanded','true')}} function closeDrawer(){if(dd){dd.classList.remove('open')}if(dov){dov.classList.remove('open')}if(mt){mt.setAttribute('aria-expanded','false')}} if(mt){mt.addEventListener('click',openDrawer)} if(dc){dc.addEventListener('click',closeDrawer)} if(dov){dov.addEventListener('click',closeDrawer)} document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dd&&dd.classList.contains('open'))closeDrawer()}); })(); function toggleFooterCol(btn){ var col=btn.nextElementSibling; if(!col) return; var list=col.tagName==='UL'?col:col.querySelector('ul[data-footer-col]'); if(!list) return; var open=btn.getAttribute('aria-expanded')==='true'; btn.setAttribute('aria-expanded',open?'false':'true'); list.classList.toggle('hidden'); var svg=btn.querySelector('svg'); if(svg) svg.style.transform=open?'':'rotate(180deg)'; } /* Privacy + Share + Bookmark (shared on all /tools/* pages) */ (function(){ var pageUrl = (typeof window !== 'undefined' && window.location) ? window.location.href : ''; var pageTitle = (typeof document !== 'undefined' && document.title) ? document.title : 'Breast Calculator'; function getResultText(){ try{ var big=document.getElementById('resultValue')||document.getElementById('conversionResult'); if(big && big.textContent && big.textContent.trim() && big.textContent.trim() !== '\u2014'){ return big.textContent.trim(); } }catch(e){} return ''; } function buildShareText(){ var r=getResultText(); if(r){return pageTitle+' \u2014 '+r+' \u2014 Check it out on Breast Calculator';} return pageTitle+' \u2014 Free tool on Breast Calculator'; } function toast(btn,msg){ var old=btn.innerHTML; btn.innerHTML='<span style="font-size:0.78rem">\u2713 '+msg+'</span>'; setTimeout(function(){btn.innerHTML=old;},1800); } function fallbackCopy(text,btn){ var ta=document.createElement('textarea'); ta.value=text;ta.style.position='fixed';ta.style.opacity='0'; document.body.appendChild(ta);ta.select(); try{document.execCommand('copy');btn.classList.add('copied');toast(btn,'Link copied!');}catch(e){toast(btn,'Press Ctrl+C');} document.body.removeChild(ta); setTimeout(function(){btn.classList.remove('copied');},1800); } window.psbCopyLink=function(btn){ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(pageUrl).then(function(){ btn.classList.add('copied'); toast(btn,'Link copied!'); setTimeout(function(){btn.classList.remove('copied');},1800); }).catch(function(){fallbackCopy(pageUrl,btn);}); }else{fallbackCopy(pageUrl,btn);} return false; }; window.psbShareX=function(e){ if(e) e.preventDefault(); var text=encodeURIComponent(buildShareText()); var url=encodeURIComponent(pageUrl); window.open('https://twitter.com/intent/tweet?text='+text+'&url='+url,'_blank','noopener,width=550,height=420'); return false; }; window.psbSharePinterest=function(e){ if(e) e.preventDefault(); var desc=encodeURIComponent(buildShareText()); var url=encodeURIComponent(pageUrl); var media=encodeURIComponent('https://breastcalculator.com/images/og-default.jpg'); window.open('https://pinterest.com/pin/create/button/?url='+url+'&description='+desc+'&media='+media,'_blank','noopener,width=750,height=550'); return false; }; window.psbShareInstagram=function(e){ if(e) e.preventDefault(); psbCopyLink(document.querySelector('.psb-copy')); alert('Instagram does not allow direct web links.\n\nThe page link has been copied to your clipboard.\n\nOpen Instagram, then paste the link into your Story, DM, or bio.'); return false; }; window.psbShareFacebook=function(e){ if(e) e.preventDefault(); var url=encodeURIComponent(pageUrl); window.open('https://www.facebook.com/sharer/sharer.php?u='+url,'_blank','noopener,width=550,height=420'); return false; }; window.psbShareTikTok=function(e){ if(e) e.preventDefault(); psbCopyLink(document.querySelector('.psb-copy')); alert('TikTok does not allow direct web links in posts.\n\nThe page link has been copied to your clipboard.\n\nOpen TikTok, then paste the link into your bio or DM.'); return false; }; window.psbBookmark=function(btn){ var tip=document.getElementById('psbBookmarkTip'); if(tip){ if(tip.hasAttribute('hidden')){ tip.removeAttribute('hidden'); tip.scrollIntoView({behavior:'smooth',block:'center'}); }else{ tip.setAttribute('hidden',''); } } return false; }; window.shareResult=function(){ var btn=document.querySelector('.psb-copy'); if(btn){return psbCopyLink(btn);} return false; }; })();
   </script>
-  <script src="/assets/consent-banner.js?v=20260721" defer></script>
-  <script src="/assets/classic-ui.js?v=20260721" defer></script>
+  <script src="/assets/consent-banner.js?v=pvuv1" defer></script>
+  <script src="/assets/classic-ui.js?v=1214" defer></script>
 
   </body>
 </html>

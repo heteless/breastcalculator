@@ -108,7 +108,7 @@ var b = BC.BRAND_DATABASE[sel.value];
 if (b){
 hint.textContent = b.specialty + ' — ' + b.fit;
 } else {
-hint.textContent = 'Sizing varies by brand. Pick yours for a more accurate size.';
+hint.textContent = 'Optional brand adjustments are estimates. Check the brand’s size chart.';
 }
 });
 }
@@ -184,7 +184,7 @@ cel.hidden = true;
 cel.innerHTML =
 '<div class="bc-celebrate-confetti" aria-hidden="true"></div>' +
 '<div class="bc-celebrate-icon" id="size-icon">✨</div>' +
-'<div class="bc-celebrate-eyebrow">Your perfect fit</div>' +
+'<div class="bc-celebrate-eyebrow">Your starting size</div>' +
 '<div class="bc-celebrate-size-wrap">' +
 '<div class="bc-celebrate-size" id="size-us-3">—</div>' +
 '<div class="bc-celebrate-rare-pct" id="size-rare">—</div>' +
@@ -235,54 +235,7 @@ cel.innerHTML =
 '</div>' +
 '</div>' +
 '</div>' +
-'<div class="bc-celebrate-sister-card" id="size-sister-card">' +
-'<div class="bc-celebrate-sister-head">' +
-'<div class="bc-celebrate-sister-eyebrow"><span class="bc-celebrate-sister-dot"></span>Sister Size Spectrum</div>' +
-'<div class="bc-celebrate-sister-title">Where you fall on the cup spectrum</div>' +
-'<div class="bc-celebrate-sister-sub" id="size-sister-sub">Calculating your position across 12 cup sizes and 23 band sizes</div>' +
-'</div>' +
-'<div class="bc-celebrate-sister-gauge" id="size-sister-gauge">' +
-'<div class="bc-celebrate-sister-gear bc-celebrate-sister-gear-top" aria-hidden="true"></div>' +
-'<div class="bc-celebrate-sister-gear bc-celebrate-sister-gear-bottom" aria-hidden="true"></div>' +
-'<div class="bc-celebrate-sister-track">' +
-'<div class="bc-celebrate-sister-ruler" id="size-sister-ruler"></div>' +
-'<div class="bc-celebrate-sister-bars" id="size-sister-bars"></div>' +
-'<div class="bc-celebrate-sister-needle" id="size-sister-needle" aria-hidden="true">' +
-'<div class="bc-celebrate-sister-needle-pin"></div>' +
-'<div class="bc-celebrate-sister-needle-line"></div>' +
-'<div class="bc-celebrate-sister-needle-flag">' +
-'<div class="bc-celebrate-sister-needle-cup" id="size-sister-needle-cup">—</div>' +
-'<div class="bc-celebrate-sister-needle-lbl" id="size-sister-needle-lbl">YOU</div>' +
-'</div>' +
-'</div>' +
-'</div>' +
-'<div class="bc-celebrate-sister-axis" id="size-sister-axis" aria-hidden="true"></div>' +
-'<div class="bc-celebrate-sister-readout">' +
-'<div class="bc-celebrate-sister-readout-row">' +
-'<span class="bc-celebrate-sister-readout-label">Your share</span>' +
-'<span class="bc-celebrate-sister-readout-value" id="size-sister-share">—</span>' +
-'</div>' +
-'<div class="bc-celebrate-sister-readout-row">' +
-'<span class="bc-celebrate-sister-readout-label">Percentile</span>' +
-'<span class="bc-celebrate-sister-readout-value" id="size-sister-pct">—</span>' +
-'</div>' +
-'<div class="bc-celebrate-sister-readout-row">' +
-'<span class="bc-celebrate-sister-readout-label">Volume</span>' +
-'<span class="bc-celebrate-sister-readout-value" id="size-sister-vol">—</span>' +
-'</div>' +
-'<div class="bc-celebrate-sister-readout-row">' +
-'<span class="bc-celebrate-sister-readout-label">vs US avg</span>' +
-'<span class="bc-celebrate-sister-readout-value" id="size-sister-vs">—</span>' +
-'</div>' +
-'</div>' +
-'<div class="bc-celebrate-sister-legend">' +
-'<span class="bc-celebrate-sister-legend-item"><span class="bc-celebrate-sister-legend-dot bc-celebrate-sister-legend-you"></span>You</span>' +
-'<span class="bc-celebrate-sister-legend-item"><span class="bc-celebrate-sister-legend-dot bc-celebrate-sister-legend-sister"></span>Sister size</span>' +
-'<span class="bc-celebrate-sister-legend-item"><span class="bc-celebrate-sister-legend-dot bc-celebrate-sister-legend-ext"></span>Extended sister</span>' +
-'<span class="bc-celebrate-sister-legend-item"><span class="bc-celebrate-sister-legend-bar"></span>US women share</span>' +
-'</div>' +
-'</div>' +
-'</div>' +
+'<p><a href="/about/#accuracy">How to interpret your result</a></p>' +
 '<div class="bc-celebrate-brand-card" id="size-brand-card" hidden>' +
 '<div class="bc-celebrate-brand-head">' +
 '<div class="bc-celebrate-brand-title">Brand-specific size</div>' +
@@ -335,40 +288,24 @@ host.appendChild(p);
 }
 }
 var SIZE_INSIGHTS = {
-'AA':{rarity:'Only 2% of US women wear AA cup — a quietly rare size.',icon:'🌸',mood:'Delicate & graceful',styles:['Bralettes','Wireless triangle cups','Lightly-lined t-shirt bras','Plunge styles for V-necks']},
-'A': {rarity:'About 5% of US women share your A cup.',icon:'🌷',mood:'Effortless & feminine',styles:['Push-up plunge','Demi-cup','Lace-trim bralettes','Front-close styles']},
-'B': {rarity:'Around 11% of US women wear B. Solid company.',icon:'🌹',mood:'Naturally classic',styles:['Balconette','T-shirt bra','Strapless','Lace demi']},
-'C': {rarity:'C cup is the most common US size — 28% of American women share yours.',icon:'✨',mood:'Confident & iconic',styles:['Full-coverage T-shirt','Demi','Plunge','Push-up','Strapless']},
-'D': {rarity:'About 18% of US women wear D. A size that walks the line.',icon:'💎',mood:'Bold & sculptural',styles:['Full-coverage','Side-support','Lace balconette','Strapless with grip']},
-'DD':{rarity:'Only 8% of US women wear DD. An exclusive club.',icon:'💫',mood:'Sculptural & statement',styles:['Side-support','Full-coverage lace','Wide-strap T-shirt','Minimizer under T-shirts']},
-'DDD':{rarity:'A real rarity — about 5% of US women share your E/DDD.',icon:'👑',mood:'Powerful & celebrated',styles:['4-hook band','Wide cushioned straps','Side-support','Forward-seam full cup']},
-'G': {rarity:'Less than 4% of US women wear G. Rarified company.',icon:'🌟',mood:'Powerful & celebrated',styles:['Full-cup bra','Wide band with 4+ hooks','Side-support','Sports bra with encapsulation']},
-'H': {rarity:'Less than 2% of US women wear H. A truly rare size.',icon:'👑',mood:'Red-carpet worthy',styles:['Full-cup (no padding)','Wide side panels','Cushioned straps','Longline for support']},
-'I': {rarity:'Less than 1% of US women wear I. Unicorn-tier.',icon:'💎',mood:'Unicorn-tier',styles:['Specialty full-cup','Custom longline','Wide-strapped sports','Front-close for ease']},
-'J': {rarity:'Fewer than 0.5% of US women wear J.',icon:'👑',mood:'Regal',styles:['Bespoke or custom','Full-cup lace','Longline','Sports encapsulation']},
-'K': {rarity:'Top 0.1% of US sizes.',icon:'✨',mood:'Strong & celebrated',styles:['Custom only','Full-cup','Reinforced strap','Bespoke longline']}
+'AA':{icon:'🌸',mood:'Delicate & graceful',styles:['Bralettes','Wireless triangle cups','Lightly-lined t-shirt bras','Plunge styles for V-necks']},
+'A': {icon:'🌷',mood:'Effortless & feminine',styles:['Push-up plunge','Demi-cup','Lace-trim bralettes','Front-close styles']},
+'B': {icon:'🌹',mood:'Naturally classic',styles:['Balconette','T-shirt bra','Strapless','Lace demi']},
+'C': {icon:'✨',mood:'Confident & iconic',styles:['Full-coverage T-shirt','Demi','Plunge','Push-up','Strapless']},
+'D': {icon:'💎',mood:'Bold & sculptural',styles:['Full-coverage','Side-support','Lace balconette','Strapless with grip']},
+'DD':{icon:'💫',mood:'Sculptural & statement',styles:['Side-support','Full-coverage lace','Wide-strap T-shirt','Minimizer under T-shirts']},
+'DDD':{icon:'👑',mood:'Powerful & celebrated',styles:['4-hook band','Wide cushioned straps','Side-support','Forward-seam full cup']},
+'G': {icon:'🌟',mood:'Powerful & celebrated',styles:['Full-cup bra','Wide band with 4+ hooks','Side-support','Sports bra with encapsulation']},
+'H': {icon:'👑',mood:'Red-carpet worthy',styles:['Full-cup (no padding)','Wide side panels','Cushioned straps','Longline for support']},
+'I': {icon:'💎',mood:'Unicorn-tier',styles:['Specialty full-cup','Custom longline','Wide-strapped sports','Front-close for ease']},
+'J': {icon:'👑',mood:'Regal',styles:['Bespoke or custom','Full-cup lace','Longline','Sports encapsulation']},
+'K': {icon:'✨',mood:'Strong & celebrated',styles:['Custom only','Full-cup','Reinforced strap','Bespoke longline']}
 };
-var BAND_INSIGHTS = {
-28:{note:'A rare 28-band means you likely have a slimmer ribcage — UK brands (Boux Avenue, Freya) carry 28.'},
-30:{note:'A 30-band sits at the slimmer end. Look for brands that go down to 30.'},
-32:{note:'A 32-band is the slimmer of the "standard" range. A true 32 is rare — congratulations on knowing your fit.'},
-34:{note:'A 34-band sits right at the US median. You\'re in the most-stocked range.'},
-36:{note:'A 36-band is the most common US band size. Every style available.'},
-38:{note:'A 38-band is widely stocked. The challenge is finding one that truly fits the cup.'},
-40:{note:'A 40-band is well-supported by plus-size specialty brands. Full structure, not scaled-up B-cup designs.'},
-42:{note:'42-band is well-catered for by Elomi, Goddess, and Lane Bryant Cacique.'},
-44:{note:'44-band is the entry to extended sizing. Real engineering from specialty brands.'},
-46:{note:'46-band is extended range. Specialty boutiques will respect your body better.'},
-48:{note:'48-band is extended. Elomi and Goddess craft real support.'},
-50:{note:'50-band is the largest standard size. Specialty brands carry 50 with full-cup engineering.'}
+function buildCelebrationMessage(us){
+return {
+headline: 'A starting size for your next fitting',
+sub: 'Try ' + us + ' in the style you want. The cups should sit smoothly without spilling or gaping.'
 };
-function buildCelebrationMessage(us, band, cup){
-var rarityPct = (SIZE_INSIGHTS[cup] || SIZE_INSIGHTS['C']).rarity.match(/(\d+(?:\.\d+)?)%/) || [,'15'];
-var p = rarityPct[1];
-if (parseFloat(p) < 6) return {headline:'A truly rare size — and a beautiful one.', sub:'You\'re one of only about ' + p + '% of US women who wear your size. Specialty brands are designed with you in mind.', vibe:'rare'};
-if (cup === 'AA' || cup === 'A') return {headline:'A petite, well-proportioned fit.', sub:'Smaller cups offer natural ease of movement and a streamlined silhouette. You\'re in a size range where fit precision matters most.', vibe:'petite'};
-if (cup === 'DD' || cup === 'DDD' || cup === 'G' || cup === 'H' || cup === 'I' || cup === 'J' || cup === 'K') return {headline:'A full, sculpted silhouette.', sub:'You\'re in a fuller cup range — and your shape deserves real engineering, not scaled-up B-cup designs.', vibe:'fuller'};
-return {headline:'Welcome to the most-loved size in America.', sub:'You\'re in the same size as the majority of US women — which means every style, every brand, and every color is designed with you in mind.', vibe:'common'};
 }
 function fillEl(form, id, val){
 var el = document.getElementById(id);
@@ -504,8 +441,6 @@ console.error('[bc-main] renderSisterComparator error:', err);
 function buildSisterCardHtml(ss, i, total, userOriginal, withSpin){
 var role = ss.primary ? 'you' : ((i >= 1 && i <= 2) || (i >= total - 3 && i <= total - 2) ? 'sister' : 'extended');
 var roleLbl = ss.primary ? 'YOU' : (role === 'sister' ? 'SISTER' : 'EXTENDED');
-var userVol = (userOriginal && BC.CUP_VOLUME_ML) ? (BC.CUP_VOLUME_ML[userOriginal.cup] || 380) : 380;
-var vol = userVol;
 var bandCm = (ss.band * 2.54).toFixed(1).replace(/\.0$/, '');
 var isUserOriginal = userOriginal && (ss.band === userOriginal.band && ss.cup === userOriginal.cup);
 var clickable = (!ss.primary) ? ' bc-compass-sister-clickable' : '';
@@ -550,7 +485,6 @@ check +
 '<span class="bc-compass-sister-role">' + roleLbl + '</span>' +
 youIndicator +
 '<span class="bc-compass-sister-size"><span class="bc-compass-sister-size-band">' + ss.band + '</span><span class="bc-compass-sister-size-cup">' + ss.cup + '</span></span>' +
-'<span class="bc-compass-sister-volume"><strong>' + vol + '</strong><span class="bc-compass-sister-unit"> mL</span></span>' +
 '<span class="bc-compass-sister-band">' + bandCm + ' cm</span>' +
 convHtml + comfort + origMark + tapHint +
 '</button>';
@@ -632,17 +566,6 @@ if (youSize){
 youSize.style.setProperty('font-size', '1.5rem', 'important');
 youSize.style.setProperty('margin', '4px 0 4px', 'important');
 }
-}
-var volume = card.querySelector('.bc-compass-sister-volume');
-if (volume){
-volume.style.setProperty('grid-column', '1', 'important');
-volume.style.setProperty('grid-row', '3', 'important');
-volume.style.setProperty('font-size', '0.78rem', 'important');
-volume.style.setProperty('display', 'inline-block', 'important');
-volume.style.setProperty('text-align', 'right', 'important');
-volume.style.setProperty('margin', '0', 'important');
-volume.style.setProperty('vertical-align', 'baseline', 'important');
-volume.style.setProperty('justify-self', 'end', 'important');
 }
 var band = card.querySelector('.bc-compass-sister-band');
 if (band){
@@ -791,19 +714,13 @@ var a = _compareSelection[0];
 var b = _compareSelection[1];
 var ca = BC.getSisterSizeConversion ? BC.getSisterSizeConversion(a.band, a.cup) : null;
 var cb = BC.getSisterSizeConversion ? BC.getSisterSizeConversion(b.band, b.cup) : null;
-var refVol = _userOriginalSize && BC.CUP_VOLUME_ML
-? (BC.CUP_VOLUME_ML[_userOriginalSize.cup] || 0)
-: (BC.CUP_VOLUME_ML ? (BC.CUP_VOLUME_ML[a.cup] || 0) : 0);
-var va = refVol;
-var vb = refVol;
 var bandDiff = Math.abs(parseInt(a.band, 10) - parseInt(b.band, 10));
-var volDiff = Math.abs(va - vb);
 var recommend = bandDiff === 0
 ? 'Same band — pick the one that feels snugger.'
 : (parseInt(a.band, 10) < parseInt(b.band, 10)
 ? (a.label + ' has a snugger band; ' + b.label + ' a roomier fit.')
 : (b.label + ' has a snugger band; ' + a.label + ' a roomier fit.'));
-var volDiffLabel = volDiff === 0 ? 'Equal' : (volDiff + ' mL');
+var volDiffLabel = 'Similar capacity';
 overlay.classList.remove('bc-compass-hidden');
 overlay.setAttribute('data-active', '1');
 overlay.innerHTML =
@@ -870,13 +787,11 @@ var summaryEl = document.getElementById('bc-compass-summary');
 if (!summaryEl || sisters.length === 0) return;
 var first = sisters[0];
 var last = sisters[sisters.length - 1];
-var userVol = (_userOriginalSize && BC.CUP_VOLUME_ML) ? (BC.CUP_VOLUME_ML[_userOriginalSize.cup] || 380) : 380;
 var showReset = (_userOriginalSize && (_userOriginalSize.band !== currentBand || _userOriginalSize.cup !== currentCup));
 var sizeHref = '/bra-size-guide/' + currentBand + String(currentCup).toLowerCase() + '/';
 var summaryHtml =
 '<div class="bc-compass-summary-equal">' +
-'<span class="bc-compass-summary-equal-label">Equal breast volume</span>' +
-'<span class="bc-compass-summary-equal-value">' + userVol + '</span>' +
+'<span class="bc-compass-summary-equal-label">Similar cup capacity</span>' +
 '<span class="bc-compass-summary-equal-hint">across ' + sisters.length + ' sister sizes</span>' +
 '</div>' +
 '<div class="bc-compass-summary-range">' +
@@ -1090,70 +1005,6 @@ _hoverFired = {};
 console.error('[bc-main] resetSisterComparator error:', err);
 }
 }
-function renderSisterSpectrum(cel, result){
-if (!BC.getSisterSizeSpectrum) return;
-var spec = BC.getSisterSizeSpectrum(result);
-if (!spec || !spec.positions) return;
-var total = spec.positions.length;
-var ruler = cel.querySelector('#size-sister-ruler');
-if (ruler){
-var rulerHtml = '';
-for (var i = 0; i < total; i++){
-var p = spec.positions[i];
-var left = (i + 0.5) * (100 / total);
-var cls = 'bc-celebrate-sister-tick';
-if (p.isUser) cls += ' bc-celebrate-sister-tick-you';
-else if (Math.abs(p.diff) === 1) cls += ' bc-celebrate-sister-tick-sister';
-else if (Math.abs(p.diff) === 2) cls += ' bc-celebrate-sister-tick-ext';
-rulerHtml += '<div class="' + cls + '" style="left:' + left.toFixed(2) + '%">';
-rulerHtml += '<div class="bc-celebrate-sister-tick-line"></div>';
-rulerHtml += '<div class="bc-celebrate-sister-tick-cup">' + p.cup + '</div>';
-rulerHtml += '<div class="bc-celebrate-sister-tick-pct">' + p.ownPct + '%</div>';
-if (i < total - 1){
-var midLeft = (i + 1) * (100 / total);
-rulerHtml += '<div class="bc-celebrate-sister-tick-minor" style="left:' + midLeft.toFixed(2) + '%"></div>';
-}
-rulerHtml += '</div>';
-}
-ruler.innerHTML = rulerHtml;
-}
-var bars = cel.querySelector('#size-sister-bars');
-if (bars){
-var barsHtml = '';
-var maxPct = 0;
-for (var j = 0; j < spec.positions.length; j++) if (spec.positions[j].ownPct > maxPct) maxPct = spec.positions[j].ownPct;
-for (var k = 0; k < spec.positions.length; k++){
-var p2 = spec.positions[k];
-var h = Math.max(2, Math.round(80 * p2.ownPct / maxPct));
-var bc = 'bc-celebrate-sister-bar';
-if (p2.isUser) bc += ' bc-celebrate-sister-bar-you';
-else if (Math.abs(p2.diff) === 1) bc += ' bc-celebrate-sister-bar-sister';
-else if (Math.abs(p2.diff) === 2) bc += ' bc-celebrate-sister-bar-ext';
-var leftBar = (k + 0.5) * (100 / total);
-barsHtml += '<div class="' + bc + '" style="left:' + leftBar.toFixed(2) + '%;height:' + h + 'px" title="' + p2.cup + ': ' + p2.ownPct + '% of US women"><span>' + p2.ownPct + '%</span></div>';
-}
-bars.innerHTML = barsHtml;
-}
-var needle = cel.querySelector('#size-sister-needle');
-if (needle){
-var leftN = (spec.userCupIndex + 0.5) * (100 / total);
-needle.style.left = leftN.toFixed(2) + '%';
-}
-var needleCup = cel.querySelector('#size-sister-needle-cup');
-if (needleCup) needleCup.textContent = result.bandSize + result.cupLetter;
-var needleLbl = cel.querySelector('#size-sister-needle-lbl');
-if (needleLbl) needleLbl.textContent = 'YOU · ' + result.bandSize + '″ BAND';
-var sub = cel.querySelector('#size-sister-sub');
-if (sub) sub.innerHTML = 'Of 12 cup sizes in the US market, your <em style="font-style:italic;color:#6b3328;font-weight:600;">' + result.cupLetter + ' cup</em> sits at the <strong style="font-style:italic;color:#8b4a3a;">' + (spec.userCupIndex + 1) + '. position</strong> — with sister sizes at positions ' + Math.max(1, spec.userCupIndex) + ' and ' + Math.min(12, spec.userCupIndex + 2) + '.';
-var share = cel.querySelector('#size-sister-share');
-if (share) share.textContent = spec.userOwnPct + '%';
-var pct = cel.querySelector('#size-sister-pct');
-if (pct) pct.textContent = spec.userCumulativePct + '%ile';
-var vol = cel.querySelector('#size-sister-vol');
-if (vol) vol.textContent = spec.positions[spec.userCupIndex].volume + ' ml';
-var vs = cel.querySelector('#size-sister-vs');
-if (vs) vs.textContent = spec.vsAvgText + ' · ' + spec.cupVsAvg;
-}
 function renderBrandResult(container, adjusted, original){
 if (!container) return;
 if (adjusted.brand && adjusted.brand.name === 'Standard (most brands)'){container.innerHTML = '';return;}
@@ -1165,15 +1016,6 @@ return '<div class="bc-brand-row">' +
 (changed ? '<span class="bc-brand-original">(was ' + orig + ')</span>' : '') +
 '</div>';
 }
-function metric(label, value, unit, hint){
-return '<div class="bc-brand-metric">' +
-'<span class="bc-brand-metric-label">' + label + '</span>' +
-'<span class="bc-brand-metric-value">' + value + '<span class="bc-brand-metric-unit">' + (unit||'') + '</span></span>' +
-(hint ? '<span class="bc-brand-metric-hint">' + hint + '</span>' : '') +
-'</div>';
-}
-var shapeIcon = { shallow: '◡', avg: '◐', projected: '◕' }[adjusted.shape] || '◐';
-var shapeName = ({shallow:'Shallow cut', avg:'Average cut', projected:'Projected cut'})[adjusted.shape] || 'Average cut';
 var adjExplain = (function(){
 var a = adjusted.adjustments;
 var bits = [];
@@ -1182,18 +1024,13 @@ if (a.cupOffset !== 0) bits.push((a.cupOffset > 0 ? '+' : '') + a.cupOffset + ' 
 return bits.length ? '(' + bits.join(', ') + ')' : '(no size change)';
 })();
 var html = '<div class="bc-brand-result">';
-html += '<h4 class="bc-brand-title">Brand-Specific Size: ' + adjusted.brand.name + ' ' + adjExplain + '</h4>';
+html += '<h4 class="bc-brand-title">Suggested size for ' + adjusted.brand.name + ' ' + adjExplain + '</h4>';
 html += '<div class="bc-brand-sizes">';
 html += row('US', adjusted.us, original.us);
 html += row('UK', adjusted.uk, original.uk);
 html += row('EU', adjusted.eu, original.eu);
 html += '</div>';
-html += '<div class="bc-brand-metrics">';
-html += metric('Volume', adjusted.adjustedVolumeMl, ' mL', 'per breast, brand-adjusted');
-html += metric('Projection', adjusted.projectionCm, ' cm', shapeIcon + ' ' + shapeName);
-html += metric('Band (worn)',adjusted.effectiveBandCm, ' cm', 'after stretch (' + (adjusted.brand.bandTightness || 'standard') + ')');
-html += metric('Fit score', adjusted.fitScore, '/100', 'compatibility with standard fit');
-html += '</div>';
+html += '<p class="bc-brand-note">These are suggested adjustments based on cut and fit notes. Check the brand’s chart for this style.</p>';
 html += '<p class="bc-brand-note">' + adjusted.brand.note + '</p>';
 html += '</div>';
 container.innerHTML = html;
@@ -1251,14 +1088,13 @@ var sTip = cel.querySelector('#size-tip');
 var sStyles = cel.querySelector('#size-styles');
 var sConf = cel.querySelector('.bc-celebrate-confetti');
 var si = SIZE_INSIGHTS[result.cupLetter] || SIZE_INSIGHTS['C'];
-var bi = BAND_INSIGHTS[result.bandSize] || BAND_INSIGHTS[36];
-var cm = buildCelebrationMessage(result.us, result.bandSize, result.cupLetter);
+var cm = buildCelebrationMessage(result.us);
 if (sIcon) sIcon.textContent = si.icon;
 if (sUs3) sUs3.textContent = result.us;
-if (sRare) sRare.textContent = si.rarity;
+if (sRare) sRare.textContent = 'US chart estimate';
 if (sHead) sHead.textContent = cm.headline;
 if (sSub) sSub.textContent = cm.sub;
-if (sTip) sTip.textContent = bi.note;
+if (sTip) sTip.textContent = 'Fasten a new bra on the loosest hook. Check that the band stays level as you lift your arms.';
 if (sStyles){
 var h = '';
 for (var j = 0; j < si.styles.length; j++){
@@ -1283,7 +1119,6 @@ for (var r2 = 0; r2 < sizes8.length; r2++){
 var el2 = cel.querySelector('#' + sizes8[r2].id);
 if (el2) el2.textContent = sizes8[r2].v;
 }
-renderSisterSpectrum(cel, result);
 var brandSel2 = getBrandSelect(form);
 var brandCard = cel.querySelector('#size-brand-card');
 var brandGrid = cel.querySelector('#size-brand-grid');
@@ -1291,7 +1126,7 @@ var brandSub = cel.querySelector('#size-brand-sub');
 if (brandSel2 && brandSel2.value && brandCard && brandGrid){
 var adj2 = BC.applyBrandAdjustment(result, brandSel2.value);
 brandCard.hidden = false;
-if (brandSub) brandSub.textContent = 'Adjusted from your US ' + result.us + ' to ' + (adj2.brand && adj2.brand.name ? adj2.brand.name : 'your selected brand') + ' sizing standards.';
+if (brandSub) brandSub.textContent = 'Suggested adjustment from US ' + result.us + ' for ' + (adj2.brand && adj2.brand.name ? adj2.brand.name : 'your selected brand') + '. Verify against the chart for this style.';
 var gridHtml = '';
 var bAdj = [
 { l: 'US', v: adj2.us, o: result.us },

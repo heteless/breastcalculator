@@ -149,6 +149,15 @@ skills-lock.json
 !/scripts/articles-data.js
 # --- Allowlist: scripts required by GitHub Actions workflows ---
 !/scripts/generate-sitemap.js
+!/scripts/size-fit-figures.js
+!/scripts/build-illustrations.js
+!/scripts/fit-drawings.js
+!/scripts/verify-illustrations.js
+!/scripts/verify-claims.js
+!/scripts/indexnow.js
+!/scripts/inject-adsense.js
+.screenshots/
+!/scripts/verify-navbar-layout.js
 
 # === .well-known split ===
 # Production files: keep llms.txt, security.txt, api-catalog

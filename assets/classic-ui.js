@@ -1,5 +1,5 @@
 /* classic-ui.js
- * 微交互：Header 滚动毛玻璃、drawer body 锁滚动、计算按钮防重复提交。
+ * 微交互：Header 滚动毛玻璃、drawer body 锁滚动。
  * 纯 vanilla JS，可重复加载。
  */
 (function () {
@@ -66,49 +66,6 @@
         });
       }
     }
-  }
-
-  // ── 计算按钮防重复提交 ────────────────────────────────────────────
-  function initCalcButtonGuard() {
-    document.addEventListener('submit', function (ev) {
-      var form = ev.target;
-      if (!form || form.tagName !== 'FORM') return;
-      var submitter = ev.submitter || (form.querySelector('[type="submit"], .calc-cta, .btn-primary'));
-      if (!submitter) return;
-      // 只对显式标记的按钮生效，避免误伤普通表单
-      if (!/(calc-cta|btn-primary|btn-tool)/.test(submitter.className || '')) return;
-      lockButton(submitter, 1000);
-    });
-    // 直接绑定 .calc-cta 的 click
-    document.addEventListener('click', function (ev) {
-      var t = ev.target;
-      if (!t || !t.classList) return;
-      if (t.classList.contains('calc-cta') || (t.classList.contains('btn-primary') && t.dataset.guard !== 'off')) {
-        // 不重复锁同一按钮
-        if (t.dataset.bcLocked === '1') {
-          ev.preventDefault();
-          ev.stopImmediatePropagation();
-          return;
-        }
-        lockButton(t, 1000);
-      }
-    }, true);
-  }
-
-  function lockButton(btn, ms) {
-    if (!btn || btn.dataset.bcLocked === '1') return;
-    btn.dataset.bcLocked = '1';
-    var prevText = btn.textContent;
-    btn.dataset.bcPrevText = prevText;
-    btn.classList.add('is-loading');
-    btn.setAttribute('aria-busy', 'true');
-    if (btn.tagName === 'BUTTON') btn.disabled = true;
-    setTimeout(function () {
-      btn.classList.remove('is-loading');
-      btn.removeAttribute('aria-busy');
-      if (btn.tagName === 'BUTTON') btn.disabled = false;
-      btn.dataset.bcLocked = '';
-    }, ms || 1000);
   }
 
   // ── Header 下拉菜单：click 切换 + 外部点击关闭 + Esc 关闭 ───────────
@@ -209,7 +166,7 @@
   function init() {
     initHeaderScroll();
     initDrawerLock();
-    initCalcButtonGuard();
+
     initNavDropdowns();
     initNavHighlight();
     initBackToTop();

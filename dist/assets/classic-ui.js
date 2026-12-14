@@ -56,43 +56,6 @@ document.body.classList.remove('drawer-open');
 }
 }
 }
-function initCalcButtonGuard() {
-document.addEventListener('submit', function (ev) {
-var form = ev.target;
-if (!form || form.tagName !== 'FORM') return;
-var submitter = ev.submitter || (form.querySelector('[type="submit"], .calc-cta, .btn-primary'));
-if (!submitter) return;
-if (!/(calc-cta|btn-primary|btn-tool)/.test(submitter.className || '')) return;
-lockButton(submitter, 1000);
-});
-document.addEventListener('click', function (ev) {
-var t = ev.target;
-if (!t || !t.classList) return;
-if (t.classList.contains('calc-cta') || (t.classList.contains('btn-primary') && t.dataset.guard !== 'off')) {
-if (t.dataset.bcLocked === '1') {
-ev.preventDefault();
-ev.stopImmediatePropagation();
-return;
-}
-lockButton(t, 1000);
-}
-}, true);
-}
-function lockButton(btn, ms) {
-if (!btn || btn.dataset.bcLocked === '1') return;
-btn.dataset.bcLocked = '1';
-var prevText = btn.textContent;
-btn.dataset.bcPrevText = prevText;
-btn.classList.add('is-loading');
-btn.setAttribute('aria-busy', 'true');
-if (btn.tagName === 'BUTTON') btn.disabled = true;
-setTimeout(function () {
-btn.classList.remove('is-loading');
-btn.removeAttribute('aria-busy');
-if (btn.tagName === 'BUTTON') btn.disabled = false;
-btn.dataset.bcLocked = '';
-}, ms || 1000);
-}
 function initNavDropdowns() {
 var navbar = document.querySelector('.classic-navbar') || document.querySelector('.navbar');
 if (!navbar) return;
@@ -174,7 +137,6 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 function init() {
 initHeaderScroll();
 initDrawerLock();
-initCalcButtonGuard();
 initNavDropdowns();
 initNavHighlight();
 initBackToTop();

@@ -1,0 +1,105 @@
+/* Editorial attribution stays separate from the article title and ad labels. */
+main .bc-review {
+  width: min(100%, 45rem);
+  margin: 12px auto 20px;
+  font: 400 .84rem/1.55 system-ui, sans-serif;
+  text-align: center;
+  color: #665247;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+main .bc-review a, main .bc-review a:visited {
+  color: #664533;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+main .bc-review a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+main .bc-review span { display:inline-block; }
+main .bc-review span::before { content: " · "; padding: 0 .2em; }
+#dr-cryptomeria { scroll-margin-top: 6rem; }
+.classic-footer .cf-links [data-bc-preferences] {
+  font: inherit;
+  line-height: inherit;
+  color: var(--text-muted);
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.classic-footer .cf-links [data-bc-preferences]:hover { text-decoration: underline; }
+main aside.bc-placement {
+  display: block;
+  clear: both;
+  box-sizing: border-box;
+  width: min(100%, 728px);
+  min-width: 0;
+  padding: 0;
+  margin: clamp(36px, 5vw, 54px) auto;
+  color: #766459;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-align: center;
+  min-height: 124px;
+}
+main aside.bc-placement[hidden] { display:none !important; }
+main aside.bc-placement[data-layout="article"] {
+  max-width: 640px;
+  min-height: 304px;
+}
+main .bc-placement > span {
+  display: block;
+  height: 24px;
+  font: 500 11px/16px system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+main .bc-vacant > span { visibility:hidden; }
+/* This section is inserted before the footer. Its height depends on the
+   number of available tools, so a guessed intrinsic height shifts the footer. */
+body section.home-tools { content-visibility: visible; contain-intrinsic-size: none; }
+/* Keep mobile reading columns from losing a gutter at each wrapper. */
+@media (max-width: 700px) {
+  body > main:has(.bc-placement) {
+    width: calc(100% - 32px);
+    margin-inline: auto;
+    padding-inline: 0 !important;
+  }
+  body > main:has(.bc-placement) > :is(.container,.article,.tool-calculator-shell,.steps-bar,.how-to-measure,.psb-bar,.tool-hero-v2),
+  main#main-content article.wellness-article,
+  main#main-content article.article,
+  main#main-content form.calc-form,
+  main#main-content .calc-form > .inputs-panel {
+    width: 100%;
+    margin-inline: auto;
+  }
+  body > main:has(.bc-placement) > :is(.container,.article,.tool-calculator-shell),
+  main#main-content article.wellness-article,
+  main#main-content article.article,
+  main#main-content form.calc-form {
+    padding-inline: 0 !important;
+  }
+  main .tool-calculator-shell input[type=number], main .tool-calculator-shell select { font-size: 16px; }
+  main .tool-calculator-shell .calc-form > .inputs-panel {
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  main .calc-form > .inputs-panel .form-row { margin-bottom: 10px; }
+  main .calc-form > .inputs-panel .form-row:last-child { margin-bottom: 0; }
+  main .calc-form > .inputs-panel .hint { line-height: 1.45; }
+  main .bc-review { font-size: .84rem; text-align:center; }
+  main .tool-calculator-shell ~ .psb-bar .psb-notice { margin-block: 6px; }
+  main .tool-calculator-shell .calc-cta { scroll-margin-bottom: 140px; }
+}
+@media (max-width: 480px) {
+  main .bc-review { padding-inline: 8px; font-size: .8rem; }
+  main .bc-review span { display:block; }
+  main .bc-review span::before { content:none; }
+}
+@media print {
+  main aside.bc-placement { display:none !important; }
+}

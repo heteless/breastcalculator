@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="344" viewBox="0 0 640 344" role="img" aria-labelledby="title desc">
+  <title id="title">30AA bra size chart and sister sizes</title><desc id="desc">30AA has a 30-inch fitted band. AA cutoffs vary by brand. Try 28A for a snugger band.</desc>
+  <rect width="100%" height="100%" fill="#fdfcf9"/>
+  <g font-family="Arial,sans-serif" fill="none" stroke="#292824" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(115 25)">
+    <path d="M-21 0H21L23 17Q29 23 69 34C76 76 61 100 54 139Q45 169 61 207Q0 217 -61 207Q-45 169 -54 139C-61 100 -76 76 -69 34Q-29 23 -23 17Z" fill="#eeefeb"/>
+    <path d="M-21 0Q0 7 21 0 M-23 17Q0 32 23 17 M-69 34Q-42 59 -67 88 M69 34Q42 59 67 88" fill="#d9d9d4"/>
+    <path d="M-42 27C-27 74 -38 153 -37 210M42 27C27 74 38 153 37 210M-51 163Q0 170 51 163" stroke-width="1.6" stroke="#8c8980"/>
+    <path d="M0 26V212" stroke-dasharray="5 6" stroke-width="1.4"/>
+    <g transform="translate(-72 91)" aria-label="Fullest bust">
+    <rect width="144" height="16" y="-8" rx="3" fill="#fff"/>
+    <path d="M6 -8v10M12 -8v5M18 -8v5M24 -8v5M30 -8v10M36 -8v5M42 -8v5M48 -8v5M54 -8v10M60 -8v5M66 -8v5M72 -8v5M78 -8v10M84 -8v5M90 -8v5M96 -8v5M102 -8v10M108 -8v5M114 -8v5M120 -8v5M126 -8v10M132 -8v5M138 -8v5" stroke-width="1.4"/>
+    <rect x="80.64000000000001" y="-9" width="15" height="18" rx="2" fill="#d2d3ce"/>
+  </g>
+    <g transform="translate(-63 130)" aria-label="Underbust">
+    <rect width="126" height="16" y="-8" rx="3" fill="#fff"/>
+    <path d="M6 -8v10M12 -8v5M18 -8v5M24 -8v5M30 -8v10M36 -8v5M42 -8v5M48 -8v5M54 -8v10M60 -8v5M66 -8v5M72 -8v5M78 -8v10M84 -8v5M90 -8v5M96 -8v5M102 -8v10M108 -8v5M114 -8v5M120 -8v5" stroke-width="1.4"/>
+    <rect x="70.56" y="-9" width="15" height="18" rx="2" fill="#d2d3ce"/>
+  </g>
+  </g>
+    <path d="M187 116H239L267 88H295M178 155H238L267 180H295" stroke-width="1.7"/>
+    <path d="M304 34V218M25 253H615" stroke-width="1.5" stroke="#bcbcb5"/>
+    <text x="324" y="71" text-anchor="start" font-size="25" stroke="none" fill="#302f2b">Chart bust</text><text x="324" y="114" text-anchor="start" font-size="40" font-weight="700" stroke="none" fill="#302f2b">Varies</text>
+    <text x="324" y="168" text-anchor="start" font-size="25" stroke="none" fill="#302f2b">Fitted band</text><text x="324" y="211" text-anchor="start" font-size="40" font-weight="700" stroke="none" fill="#302f2b">30 in</text>
+    <text x="548" y="134" text-anchor="middle" font-size="44" font-weight="700" stroke="none" fill="#302f2b">30AA</text><text x="548" y="168" text-anchor="middle" font-size="24" stroke="none" fill="#302f2b">US</text>
+    <text x="116" y="288" text-anchor="middle" font-size="23" stroke="none" fill="#302f2b">Snugger</text><text x="116" y="327" text-anchor="middle" font-size="32" font-weight="700" stroke="none" fill="#302f2b">28A</text>
+    <text x="320" y="288" text-anchor="middle" font-size="23" stroke="none" fill="#302f2b">Starting size</text><text x="320" y="327" text-anchor="middle" font-size="32" font-weight="700" stroke="none" fill="#302f2b">30AA</text>
+    <text x="524" y="288" text-anchor="middle" font-size="23" stroke="none" fill="#302f2b">Looser</text><text x="524" y="327" text-anchor="middle" font-size="24" font-weight="700" stroke="none" fill="#302f2b">Check brand</text>
+    <path d="M191 312H253M202 302L191 312L202 322M387 312H449M438 302L449 312L438 322"/>
+  </g></svg>

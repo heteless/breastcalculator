@@ -4,7 +4,7 @@
   "private": true,
   "description": "Breast Calculator — static site deployed to Cloudflare Workers.",
   "scripts": {
-    "build": "node scripts/build-tailwind.js && node scripts/purgecss.js && node scripts/build-css.js && node scripts/split-script.js && node scripts/reflow-fix.js && node scripts/idle-schedule.js && node scripts/dom-reduce.js && node scripts/layout-normalize.js && node scripts/perf-fixes.js && node scripts/generate-sitemap.js && node scripts/build-dist.js && node scripts/optimize.js && node scripts/cache-bust.js && node scripts/verify-build-artifacts.js && echo 'Static site ready in dist/.'",
+    "build": "node scripts/build-illustrations.js && node scripts/build-tailwind.js && node scripts/purgecss.js && node scripts/build-css.js && node scripts/split-script.js && node scripts/reflow-fix.js && node scripts/idle-schedule.js && node scripts/dom-reduce.js && node scripts/layout-normalize.js && node scripts/perf-fixes.js && node scripts/generate-sitemap.js && node scripts/build-dist.js && node scripts/optimize.js && node scripts/cache-bust.js && node scripts/verify-build-artifacts.js && node scripts/verify-illustrations.js && node scripts/verify-claims.js && echo 'Static site ready in dist/.'",
     "reflow-fix": "node scripts/reflow-fix.js",
     "idle-schedule": "node scripts/idle-schedule.js",
     "dom-reduce": "node scripts/dom-reduce.js",
@@ -25,7 +25,7 @@
     "fix:css-preload": "node scripts/fix-css-preload.js",
     "verify:navbar": "node scripts/verify-navbar-layout.js",
     "verify:build": "node scripts/verify-build-artifacts.js",
-    "verify": "npm run verify:navbar && npm run verify:build",
+    "verify": "npm run verify:navbar && npm run verify:build && npm run verify:illustrations && node scripts/verify-claims.js",
     "indexnow": "node scripts/indexnow.js changed",
     "indexnow:submit": "node scripts/indexnow.js submit",
     "indexnow:force": "node scripts/indexnow.js submit --force",
@@ -45,7 +45,8 @@
     "sitemap": "node scripts/generate-sitemap.js",
     "deploy": "npm run build && wrangler deploy",
     "deploy:preview": "npm run build && wrangler deploy --env preview",
-    "deploy:clean": "npm run build && wrangler deploy --clean"
+    "deploy:clean": "npm run build && wrangler deploy --clean",
+    "verify:illustrations": "node scripts/verify-illustrations.js"
   },
   "engines": {
     "node": ">=18"

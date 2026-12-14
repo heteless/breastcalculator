@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="302" viewBox="0 0 640 302" role="img" aria-labelledby="title desc">
+  <title id="title">Wireless vs wired bra construction</title><desc id="desc">The wireless example has a wide fabric band. The wired example has a curved wire channel along the cup base.</desc>
+  <rect width="100%" height="100%" fill="#fdfcf9"/>
+  <g font-family="Arial,sans-serif" fill="none" stroke="#292824" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(160 0)">
+      <text x="0" y="41" text-anchor="middle" font-size="32" font-weight="700" stroke="none" fill="#302f2b">Wireless</text>
+      <path d="M-116 135L-78 75Q-52 127 59 126L130 116V225H-125Z" fill="#f1f1ed"/>
+      <path d="M-83 89L-85 58H-73L-72 93M-116 135L-78 75Q-43 123 59 126Q44 205 -38 205Q-112 204 -116 135Z" fill="#e2e3df"/>
+      <path d="M-105 180Q-51 152 54 145M-44 162Q-56 186 -38 205" stroke-width="1.6"/>
+      <rect x="-125" y="203" width="255" height="26" fill="#c9cbc7"/><path d="M-120 210H125M-120 222H125" stroke-dasharray="3 5" stroke-width="1.4"/>
+      <text x="0" y="275" text-anchor="middle" font-size="26" stroke="none" fill="#302f2b">Fabric band</text>
+    </g><g transform="translate(480 0)">
+      <text x="0" y="41" text-anchor="middle" font-size="32" font-weight="700" stroke="none" fill="#302f2b">Wired</text>
+      <path d="M-116 135L-78 75Q-52 127 59 126L130 116V225H-125Z" fill="#f1f1ed"/>
+      <path d="M-83 89L-85 58H-73L-72 93M-116 135L-78 75Q-43 123 59 126Q44 205 -38 205Q-112 204 -116 135Z" fill="#e2e3df"/>
+      <path d="M-105 180Q-51 152 54 145M-44 162Q-56 186 -38 205" stroke-width="1.6"/>
+      <path d="M-119 139Q-115 209 -38 209Q48 210 64 126" stroke-width="8"/>
+      <text x="0" y="275" text-anchor="middle" font-size="26" stroke="none" fill="#302f2b">Wire channel</text>
+    </g>
+  </g></svg>

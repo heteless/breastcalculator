@@ -1,0 +1,105 @@
+/* Fixed drawing area before decode and during a live redraw. */
+main .fit-feature, main .fit-compare, main figure.fit-plate {
+  width: 100%;
+  max-width: 36rem;
+  margin: 1rem auto;
+  text-align: left;
+  box-sizing: border-box;
+}
+main section.fit-feature { max-width: 40rem; padding: 0; margin-top: 0; }
+main .back-bar .back-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+main .back-bar .back-btn { flex-shrink: 0; }
+main section.hero.fit-intro { margin: 0 auto; padding: 1.25rem 0 .75rem; max-width: 42rem; }
+main section.hero.fit-intro h1 { margin: 0 0 .65rem; font-size: clamp(1.65rem, 5vw, 2.35rem); line-height: 1.15; }
+main section.hero.fit-intro p { margin: 0 auto; font-size: 1.04rem; line-height: 1.55; max-width: 60ch; }
+main .fit-feature h2#chart-heading {
+  text-align: center;
+  color: var(--heading);
+  font: 600 1.2rem/1.3 var(--font-serif);
+  margin: .4rem 0 0;
+}
+main figure.fit-plate { padding: 0; border: 0; background: none; }
+main .fit-plate img, main .fit-plate svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  outline: 1px solid #ded8d0;
+  outline-offset: -1px;
+}
+main .fit-plate [data-drawing] { aspect-ratio: 640 / 458; }
+main .fit-plate figcaption, main .fit-compare .fit-note, main .fit-controls output {
+  margin: .65rem 0;
+  font: 400 .94rem/1.5 var(--font-sans);
+  text-align: left;
+  color: var(--text);
+}
+main .fit-plate a, main .fit-compare a, main a.fit-jump {
+  color: var(--rose-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+main .fit-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: .75rem;
+}
+main .fit-controls label { margin: 0; font: 600 .92rem/1.5 var(--font-sans); }
+main .fit-controls input, main .fit-controls select, main .fit-controls button {
+  display: block;
+  margin: .2rem 0 0;
+  background: #fff;
+  color: #332d28;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #988576;
+  border-radius: 8px;
+  font: 500 1rem/1.4 var(--font-sans);
+}
+main .fit-controls button, main .fit-controls select { cursor: pointer; }
+main .fit-controls button { background: #695044; color: #fff; font-weight: 600; }
+main .fit-controls button:hover { background: #422f26; }
+main .fit-controls :focus-visible { outline: 3px solid #91644d; outline-offset: 2px; }
+main .fit-controls input:invalid { border-color: #a93428; }
+main .fit-controls .fit-pair, main .fit-controls output { grid-column: 1/-1; margin: 0; }
+main .fit-controls output:empty { display: none; }
+main .fit-compare [hidden] { display: none; }
+main #measure-tape { scroll-margin-top: 6rem; }
+main #result figure.volume-model { max-width: 30rem; }
+main #result .illustrated-result .result-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(116px,100%),1fr));
+  gap: 8px;
+}
+main #result .illustrated-result .result-stat { min-width: 0; padding: 10px 4px; }
+main #result .illustrated-result .stat-label { font-size: .76rem; }
+main #result .illustrated-result .stat-val { font-size: 1rem; }
+main .size-guide-header:has(+ .size-guide-content .fit-plate) { padding-block: 1.25rem; }
+main .size-guide-content:has(.fit-plate) { padding-top: 1.25rem; }
+main .size-guide-content .guide-section:has(.fit-plate) { padding-top: 0; }
+@media (scripting: enabled) {
+  main .fit-compare form.fit-controls[hidden] { display: grid; visibility: hidden; }
+}
+@media (max-width: 640px) {
+  .navbar .nav-inner .nav-cta { display: none !important; }
+  main .fit-controls { gap: .5rem; }
+  main .fit-controls label { font-size: .84rem; }
+  main .fit-plate figcaption, main .fit-compare .fit-note { font-size: .9rem; }
+  main .fit-controls input, main .fit-controls button { padding-inline: 7px; }
+  main .fit-feature, main .fit-compare { margin-top: .75rem; }
+  body > main:has(.fit-plate) { width: calc(100% - 32px); padding-inline: 0; }
+  body > main:has(.fit-plate) > :is(.hero,.article,.size-guide-header,.size-guide-content) {
+    width: 100%;
+    padding-inline: 0 !important;
+    margin-inline: auto;
+  }
+  main .size-guide-header:has(+ .size-guide-content .fit-plate) h1 { font-size: 1.65rem; }
+  main .fit-compare .fit-controls input { font-size: 16px; }
+  main #result .illustrated-result .result-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  main #result .illustrated-result .result-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

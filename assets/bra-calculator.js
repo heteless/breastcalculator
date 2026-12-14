@@ -24,11 +24,7 @@ var AU_CUP_MAP = {
   'AA':'AA','A':'A','B':'B','C':'C','D':'D','DD':'DD','DDD':'E','G':'F','H':'FF','I':'G','J':'GG','K':'H','L':'HH','M':'JJ','N':'KK',
   'O':'L','P':'LL','Q':'M','R':'MM','S':'N','T':'NN'
 };
-/* FR cup 映射(简化,Princesse tam.tam / Passionata 标准) */
-var FR_CUP_MAP = {
-  'AA':'AA','A':'A','B':'B','C':'C','D':'D','DD':'E','DDD':'E','G':'F','H':'F','I':'G','J':'G','K':'H','L':'H','M':'J','N':'J',
-  'O':'J','P':'K','Q':'K','R':'L','S':'L','T':'M'
-};
+var FR_CUP_MAP = EU_CUP_MAP;
 
 /* ════════════════════════════════════════════════════════════════════════
    5 大区域品牌数据库 — 数据真实有效
@@ -651,6 +647,7 @@ function getCupIndex(letter) {
 }
 
 /* ════════════ 主计算函数 — 5 大区域尺码 ════════════ */
+function europeanBand(band){ return 60 + Math.round((band - 28) / 2) * 5; }
 function calculateBraSize(underbustInches, bustInches) {
   var bandSize = roundBand(underbustInches);
   var diff = bustInches - bandSize;
@@ -662,7 +659,7 @@ function calculateBraSize(underbustInches, bustInches) {
   var euCup = EU_CUP_MAP[usCup] || usCup;
   var auCup = AU_CUP_MAP[usCup] || usCup;
   var frCup = FR_CUP_MAP[usCup] || usCup;
-  var euBand = Math.round((bandSize * 2.54) / 5) * 5;
+  var euBand = europeanBand(bandSize);
   var frBand = euBand + 15;
   /* 加拿大使用 US 尺码 (Change Lingerie, La Vie en Rose 等),但有些使用 UK */
   var caBand = bandSize; var caCup = usCup;
@@ -707,19 +704,19 @@ function getSisterSizes(bandSize, cupLetter) {
    用于姐妹卡的副标签显示
    ── 换算公式 ──
    UK: band 相同, cup 字母按 UK_CUP_MAP (DDD→E, G→F ...)
-   EU/FR: band 按 5cm 递增, 28→60, 30→65, 32→70, 34→75, 36→80, 38→85, 40→90
+   EU (FR adds 15): band 按 5cm 递增, 28→60, 30→65, 32→70, 34→75, 36→80, 38→85, 40→90
           cup 字母按 EU_CUP_MAP (DDD→F, G→G ...)
-   AU: band 与 US 相同, cup 字母按 AU_CUP_MAP (DDD→E ...) */
+   AU: band = US − 22, cup 字母按 AU_CUP_MAP (DDD→E ...) */
 function getSisterSizeConversion(band, cup){
   if (band == null || cup == null) return null;
   var ukCup = UK_CUP_MAP[cup] || cup;
   var euCup = EU_CUP_MAP[cup] || cup;
   var frCup = FR_CUP_MAP[cup] || cup;
   var auCup = AU_CUP_MAP[cup] || cup;
-  /* EU/FR band: 5cm 步进, 28→60, 30→65, 32→70, 34→75, 36→80, 38→85, 40→90, 42→95, 44→100 */
-  var euBand = 60 + Math.round((band - 28) / 2) * 5;
-  var frBand = euBand;       /* FR 同 EU */
-  var auBand = band;         /* AU 同 US */
+  /* EU band: 5cm 步进, 28→60, 30→65, 32→70, 34→75, 36→80, 38→85, 40→90, 42→95, 44→100 */
+  var euBand = europeanBand(band);
+  var frBand = euBand + 15;
+  var auBand = band - 22;
   return {
     us: band + cup,
     uk: band + ukCup,
@@ -729,37 +726,20 @@ function getSisterSizeConversion(band, cup){
   };
 }
 
-/* ════════════ 品牌调整 — 5 区域尺码全展示 ════════════
-   调整来源 (4 路叠加, 所有品牌字段都进入数学):
-     ① 经验值: brand.bandOffset / brand.cupOffset (被采纳 = 直接覆盖)
-     ② cut 推导: 罩杯深度/体积/投影参与体积+投影+罩杯选择
-     ③ bandTightness 推导: 底围松紧/拉伸率参与底围选择+有效底围长度
-     ④ 文本解析: fit/note/specialty/sisterSizeAdvice 中的 "size up/down" 提示
-
-   最终结果不仅返回尺码, 还返回:
-     - adjustedVolumeMl  按 cupVolumeFactor 调整后的体积 (mL)
-     - projectionCm      按 cut 计算的罩杯投影 (cm)
-     - effectiveBandCm   按 bandStretchFactor 计算的"穿着后"底围 (cm)
-     - shapeProfile      描述形状特征 (shallow/avg/projected), 用于顾问文案
-     - fitScore          综合 0-100 拟合分, 反映该品牌与用户体型的契合度
-   ════════════ */
-
-/* cut → 杯型物理特征
-   shallow 杯较浅较宽 → 同 letter 装不下相同体积 → 升杯 1
-   full 杯较深较窄   → 同 letter 能装更多体积 → 降杯 1 */
+/* Optional fitting heuristics, not measured garment dimensions. */
 function brandCutProfile(cut){
-  if (cut === 'shallow') return { cupDelta: +1, cupVolumeFactor: 0.90, projectionCm: 3.8, shape: 'shallow' };
-  if (cut === 'full')    return { cupDelta: -1, cupVolumeFactor: 1.12, projectionCm: 6.4, shape: 'projected' };
-  return { cupDelta: 0, cupVolumeFactor: 1.0, projectionCm: 5.0, shape: 'avg' };
+  if (cut === 'shallow') return { cupDelta: +1 };
+  if (cut === 'full')    return { cupDelta: -1 };
+  return { cupDelta: 0 };
 }
 
 /* bandTightness → 底围物理特征
    snug  面料紧 → 穿着会拉伸 5% → 升 1 个 band 补偿
    loose 面料松 → 穿着不拉伸     → 降 1 个 band 收紧 */
 function brandTightnessProfile(tightness){
-  if (tightness === 'snug')  return { bandDelta: +1, bandStretchFactor: 0.95 };
-  if (tightness === 'loose') return { bandDelta: -1, bandStretchFactor: 1.06 };
-  return { bandDelta: 0, bandStretchFactor: 1.0 };
+  if (tightness === 'snug')  return { bandDelta: +1 };
+  if (tightness === 'loose') return { bandDelta: -1 };
+  return { bandDelta: 0 };
 }
 
 /* 文本字段解析: 从 fit/note/specialty/bestFor/avoid/sisterSizeAdvice 提取
@@ -793,14 +773,6 @@ function parseBrandTextAdjustments(brand){
   return { band: band, cup: cup };
 }
 
-/* 品牌 key → 稳定 0..1 哈希, 用于为"avg+standard" 16 个品牌
-   提供稳定可复现的体积/投影/拉伸微调 (避免 16 个品牌结果完全相同) */
-function brandKeyHash(key){
-  var h = 5381;
-  for (var i = 0; i < key.length; i++) h = ((h << 5) + h) + key.charCodeAt(i);
-  return (h >>> 0) / 0xffffffff;
-}
-
 /* 综合调整: 优先级 brandOffset > text > tight/cut (避免双计)
    调整后 cap 在 ±2 防止极端 */
 function combineBrandDeltas(empirical, text, derived){
@@ -818,7 +790,6 @@ function applyBrandAdjustment(sizeResult, brandKey){
   var cut = brandCutProfile(brand.cut);
   var tight = brandTightnessProfile(brand.bandTightness);
   var text = parseBrandTextAdjustments(brand);
-  var hash = brandKeyHash(brandKey);
 
   /* 4 路合成, 优先级: 经验值 > 文本信号 > cut/bandTightness 推导 */
   var finalBandDelta = combineBrandDeltas(brand.bandOffset, text.band, tight.bandDelta);
@@ -841,35 +812,11 @@ function applyBrandAdjustment(sizeResult, brandKey){
   var frCup = FR_CUP_MAP[usCup] || usCup;
 
   /* ③ 8 区域尺码 */
-  var euBand = Math.round((band * 2.54) / 5) * 5;
+  var euBand = europeanBand(band);
   var frBand = euBand + 15;
   /* AU/NZ band numbering is 8/10/12/14/16, i.e. UK/US minus 22. See the
      matching note in the other conversion helper. */
   var nzBand = band - 22;
-
-  /* ④ 调整后体积 (mL) — cut 因子 × 品牌哈希微调 (0.96-1.04) */
-  var baseVolume = CUP_VOLUME_ML[sizeResult.cupLetter] || 0;
-  var volumeJitter = 0.96 + hash * 0.08;  /* 0.96 - 1.04 */
-  var adjustedVolumeMl = Math.round(baseVolume * cut.cupVolumeFactor * volumeJitter);
-
-  /* ⑤ 罩杯投影 (cm) — cut 基础 ± 品牌哈希 ±0.6cm */
-  var projectionJitter = (hash - 0.5) * 1.2;
-  var projectionCm = Math.round((cut.projectionCm + projectionJitter) * 10) / 10;
-
-  /* ⑥ 有效底围 (cm) — 穿着后实际长度, 含拉伸 */
-  var effectiveBandCm = Math.round(band * 2.54 * tight.bandStretchFactor * 10) / 10;
-
-  /* ⑦ 拟合分 (0-100) — 综合 cut/bandTightness 与"标准体型"匹配度
-     标准体型假设: 32-36 band, B-D cup, avg 杯型
-     偏离越远, 得分越低 */
-  var fitScore = 100;
-  fitScore -= Math.abs(band - 34) * 3;
-  var idealCupIdx = 2;  /* B */
-  fitScore -= Math.abs(cupIndex - idealCupIdx) * 4;
-  if (cut.shape !== 'avg') fitScore -= 6;
-  if (brand.bandTightness !== 'standard' && brand.bandTightness) fitScore -= 4;
-  if (fitScore < 30) fitScore = 30;
-  if (fitScore > 100) fitScore = 100;
 
   return {
     brand: brand,
@@ -884,12 +831,6 @@ function applyBrandAdjustment(sizeResult, brandKey){
     bandSize: band,
     cupLetter: usCup,
     cupIndex: cupIndex,
-    /* 新增: 衍生量化数据 — 让 cut/bandTightness/品牌特性都进入展示 */
-    adjustedVolumeMl: adjustedVolumeMl,
-    projectionCm: projectionCm,
-    effectiveBandCm: effectiveBandCm,
-    shape: cut.shape,
-    fitScore: fitScore,
     /* 调整明细 (用于"为什么是这个尺码" 说明) */
     adjustments: {
       bandOffset: finalBandDelta,

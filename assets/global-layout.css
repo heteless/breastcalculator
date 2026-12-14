@@ -4951,54 +4951,6 @@ form.calc-form + .bc-debug,
   }
 }
 
-/* ── 移动端统一广告容器预留高度 ──────────────────────────────────────
-   各页面的广告容器原先靠内联 min-height(200/260/120px 混用),窄屏下与
-   AdSense 实际渲染高度不符,既造成未填充时的大块空白,也会在填充时把
-   下方内容推移。这里按广告类型统一到接近移动端真实高度的预留值:
-     in-article / middle ≈ 250px   bottom(auto) ≈ 100px
-   预留值只影响未填充时的高度,广告本体不被裁剪。 */
-@media (max-width: 640px) {
-  .article-in-ad,
-  .article-middle-ad {
-    min-height: 250px !important;
-  }
-
-  .article-middle-ad {
-    margin: 20px auto !important;
-    padding: 10px 12px !important;
-  }
-
-  .article-bottom-ad {
-    min-height: 100px !important;
-    margin: 24px auto 16px !important;
-    padding: 12px 14px !important;
-  }
-}
-
-/* ── 工具页桌面侧边栏广告（fixed, ≥1400px 才显示）────────────────────
-   内容轨道固定 720px 居中：1400px 视口时内容右缘 = 50%+360px，右侧留白
-   320px，刚好容纳 300px 侧栏 + 12px 间距。断点以下 display:none，此时
-   ins 宽度为 0，initRailAd 的 tryPush() 不会 push → 不产生展示请求。
-   fixed 定位脱离文档流 → 零 CLS；滚动时保持可见 → 展示率高于页尾位。 */
-.rail-ad { display: none; }
-@media (min-width: 1400px) {
-  .rail-ad {
-    display: block;
-    position: fixed;
-    top: 108px;
-    left: calc(50% + 372px);
-    width: 300px;
-    z-index: 30;
-  }
-  .rail-ad-inner {
-    background: var(--sand-light);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 12px;
-    min-height: 250px;
-  }
-}
-
 /* ── 一键收藏引导组件（主页 + 文章页；工具页已有 psb-bar 收藏）────── */
 .bc-bkm-row {
   width: min(calc(100% - 32px), 720px);

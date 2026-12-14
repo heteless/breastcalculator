@@ -6,8 +6,37 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const SITEMAP_PATH = path.join(ROOT, 'sitemap.xml');
 const BASE_URL = 'https://breastcalculator.com';
-// Dynamic lastmod: today's date in YYYY-MM-DD (UTC)
-const TODAY = new Date().toISOString().slice(0, 10);
+// A scheduled build by itself is not a page update. If Git history isn't
+// available, keep the previous dates instead of inventing fresh ones.
+function pageDates() {
+  const dates = new Map();
+  if (fs.existsSync(SITEMAP_PATH)) {
+    const xml = fs.readFileSync(SITEMAP_PATH,'utf8');
+    for (const [,url,stamp] of xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([0-9-]+)<\/lastmod>/g)) {
+      dates.set(new URL(url).pathname.slice(1)+'index.html',stamp);
+    }
+  }
+  if (!fs.existsSync(path.join(ROOT,'.git'))) return dates;
+  const git = (...args) => require('node:child_process').execFileSync('git',args,
+    {cwd:ROOT, encoding:'utf8',maxBuffer:32*1024*1024}).trim();
+  const html = ['--','index.html','**/index.html',':(exclude)dist/**'];
+  if (git('rev-parse','--is-shallow-repository') === 'false') {
+    const seen = new Set();
+    let date;
+    for (const row of git('log','--format=%cs','--name-only',...html).split(/\r?\n/)) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(row)) date = row;
+      else if (date && row && !seen.has(row)) {
+        seen.add(row);
+        dates.set(row,date);
+      }
+    }
+  }
+  for (const file of git('diff','--name-only','HEAD',...html).split(/\r?\n/)) {
+    if (file) dates.set(file,new Date().toISOString().slice(0,10));
+  }
+  return dates;
+}
+const dates = pageDates();
 
 // 从现有重定向规则排除 3xx 源 URL，保留源目录中的文章文件。
 const REDIRECT_SOURCES = new Set(
@@ -102,16 +131,23 @@ console.log(`Found ${unique.length} pages`);
 
 const lines = [];
 lines.push('<?xml version="1.0" encoding="UTF-8"?>');
-lines.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+lines.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">');
 
 for (const p of unique) {
   const url = BASE_URL + p;
   const rule = getRule(p);
   lines.push('  <url>');
   lines.push(`    <loc>${url}</loc>`);
-  lines.push(`    <lastmod>${TODAY}</lastmod>`);
+  const modified = dates.get(p.slice(1)+'index.html');
+  if (modified) lines.push(`    <lastmod>${modified}</lastmod>`);
   lines.push(`    <changefreq>${rule.changefreq}</changefreq>`);
   lines.push(`    <priority>${rule.priority}</priority>`);
+  const html = fs.readFileSync(path.join(ROOT, p, 'index.html'), 'utf8');
+  const images = new Set(Array.from(html.matchAll(/<img\b[^>]*\ssrc=["'](\/assets\/images\/editorial\/[\w.-]+\.svg)["']/gi), m => m[1]));
+  for (const image of images) {
+    if (!fs.existsSync(path.join(ROOT, image))) throw new Error(`图解文件缺失: ${p} ${image}`);
+    lines.push(`    <image:image><image:loc>${BASE_URL}${image}</image:loc></image:image>`);
+  }
   lines.push('  </url>');
 }
 

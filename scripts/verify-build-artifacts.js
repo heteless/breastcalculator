@@ -61,7 +61,7 @@ const FORBIDDEN_PATTERNS = [
 
 const FORBIDDEN_PATHS = new Set([
   'bing_index_status.json', 'skills-lock.json', 'footer.html', 'header-wellness-popup.html',
-  'assets/bra-calculator-enhance.js', 'assets/section27.css',
+  'assets/bra-calculator-enhance.js', 'assets/section27.css', 'diagram-demo.svg',
 ]);
 
 const FORBIDDEN_DIRS = new Set([
@@ -100,9 +100,29 @@ function main() {
 
   const files = walk(DIST);
   const violations = [];
+  const headers = fs.readFileSync(path.join(DIST,'_headers'),'utf8');
+  for (const [directive,origin] of [['script-src','https://www.pvuv.ai'],['connect-src','https://in.pvuv.ai']]) {
+    const rule = headers.split(';').find(s => s.trim().startsWith(directive+' '));
+    if (!rule?.split(/\s+/).includes(origin)) throw Error('Missing PVUV origin in '+directive);
+  }
+  let reports = 0;
+  for (const {rel} of files.filter(file=>file.rel.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(DIST,rel),'utf8');
+    const head = html.split('</head>')[0];
+    if (!head.includes('<template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template>') ||
+        html.split('https://www.pvuv.ai/f.js').length !== 2 || !html.includes('/assets/consent-banner.js?v=pvuv1')) {
+      throw Error('Missing or duplicate PVUV integration: '+rel);
+    }
+    reports++;
+  }
+  console.log('[PVUV] '+reports+' page headers and both CSP origins verified.');
   const seenDirs = new Set();
 
   for (const f of files) {
+    if (f.rel.startsWith('.well-known/agent-skills/')) {
+      violations.push({ rel: f.rel, label: 'local-only agent files', size: f.size });
+      continue;
+    }
     // Record top-level dirs we landed in
     const top = f.rel.split('/')[0];
     seenDirs.add(top);

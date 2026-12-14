@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="354" viewBox="0 0 640 354" role="img" aria-labelledby="title desc">
+  <title id="title">Pocketed bra construction and side opening</title><desc id="desc">Inside a pocketed bra, the lining is stitched along the cup edge. An opening at the outer side leads to the pocket between the two fabric layers.</desc>
+  <rect width="100%" height="100%" fill="#fdfcf9"/>
+  <g font-family="Arial,sans-serif" fill="none" stroke="#292824" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M165 110L159 28H187L193 110M162 44H187M163 52H188" fill="#dadbd8"/>
+    <path d="M39 184L156 192L193 90Q226 181 416 155V278Q272 308 39 256Z" fill="#e5e6e1"/>
+    <path d="M42 191L148 200M40 247Q275 299 415 269" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <path d="M154 91Q270 199 415 155Q397 273 248 275Q145 268 154 91Z" fill="#fff"/>
+    <path d="M201 126 Q262 219 415 155 Q397 273 248 275 Q206 253 193 213 Q221 198 201 126Z" fill="#ebebe7" stroke-width="2.8" aria-label="Inner lining"/>
+    <path d="M201 126Q176 192 193 213Q226 190 201 126Z" fill="#bdbdb5" aria-label="Pocket opening"/>
+    <path d="M213 145Q286 219 405 167Q386 262 251 266Q221 254 204 215" stroke-dasharray="4 5" stroke-width="1.6"/>
+    <path d="M211 175L268 70H416M316 213L443 211M299 280L419 316H450" stroke-width="1.6"/>
+    <text x="428" y="78" text-anchor="start" font-size="27" stroke="none" fill="#302f2b">Side opening</text>
+    <text x="456" y="220" text-anchor="start" font-size="27" stroke="none" fill="#302f2b">Lining</text>
+    <text x="461" y="324" text-anchor="start" font-size="27" stroke="none" fill="#302f2b">Band</text>
+  </g></svg>

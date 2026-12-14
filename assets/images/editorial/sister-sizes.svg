@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="600" viewBox="0 0 720 600" role="img" aria-labelledby="title desc">
+  <title id="title">Sister sizes are approximate cup-capacity shifts</title>
+  <desc id="desc">A vertical sequence shows 32C, 34B, and 36A. Each downward step adds two to the band label and lowers the cup letter by one. These are approximate sister-size cup capacities within a sizing system, not identical fits or fixed absolute volumes. Brand and style can vary. Schematic, not to scale.</desc>
+  <rect width="720" height="600" fill="#faf7f0"/>
+  <g font-family="sans-serif" fill="#41413e">
+    <text x="40" y="56" font-size="36">Sister sizes / approximate</text>
+    <text x="40" y="103" font-size="30">Similar cup capacity, different bands</text>
+    <text x="128" y="180" font-size="36">32C</text>
+    <text x="128" y="297" font-size="36">34B</text>
+    <text x="128" y="414" font-size="36">36A</text>
+    <text x="345" y="228" font-size="30">band +2 / cup −1</text>
+    <text x="345" y="345" font-size="30">band +2 / cup −1</text>
+    <text x="40" y="478" font-size="32">Not a fixed absolute volume</text>
+    <text x="40" y="521" font-size="30">Fit varies by brand and style</text>
+    <text x="360" y="582" text-anchor="middle" font-size="28" fill="#706e66">Schematic • not to scale</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#51514c" stroke-width="2.2">
+      <path d="M106 141 H269 V195 H106 Z M106 258 H269 V312 H106 Z M106 375 H269 V429 H106 Z"/>
+      <path d="M187 202 V246 M179 236 L187 246 L195 236 M187 319 V363 M179 353 L187 363 L195 353"/>
+      <path d="M290 168 C312 168 320 185 320 215 H334 M290 285 C312 285 320 302 320 332 H334" stroke-width="1.5"/>
+    </g>
+    <g stroke="#aaa69b" stroke-width="1.1">
+      <path d="M111 137 H265 M111 254 H265 M111 371 H265 M111 188 l17 -17 M111 178 l12 -12 M250 189 l13 -13 M111 305 l17 -17 M111 295 l12 -12 M250 306 l13 -13 M111 422 l17 -17 M111 412 l12 -12 M250 423 l13 -13"/>
+    </g>
+  </g>
+</svg>

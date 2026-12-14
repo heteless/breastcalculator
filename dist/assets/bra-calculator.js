@@ -12,10 +12,7 @@ var AU_CUP_MAP = {
 'AA':'AA','A':'A','B':'B','C':'C','D':'D','DD':'DD','DDD':'E','G':'F','H':'FF','I':'G','J':'GG','K':'H','L':'HH','M':'JJ','N':'KK',
 'O':'L','P':'LL','Q':'M','R':'MM','S':'N','T':'NN'
 };
-var FR_CUP_MAP = {
-'AA':'AA','A':'A','B':'B','C':'C','D':'D','DD':'E','DDD':'E','G':'F','H':'F','I':'G','J':'G','K':'H','L':'H','M':'J','N':'J',
-'O':'J','P':'K','Q':'K','R':'L','S':'L','T':'M'
-};
+var FR_CUP_MAP = EU_CUP_MAP;
 var BRAND_DATABASE = {
 'standard': {
 name: 'Standard (most brands)',
@@ -590,6 +587,7 @@ function getCupIndex(letter) {
 var i = CUP_SIZES.indexOf(letter);
 return i < 0 ? 0 : i;
 }
+function europeanBand(band){ return 60 + Math.round((band - 28) / 2) * 5; }
 function calculateBraSize(underbustInches, bustInches) {
 var bandSize = roundBand(underbustInches);
 var diff = bustInches - bandSize;
@@ -601,7 +599,7 @@ var ukCup = UK_CUP_MAP[usCup] || usCup;
 var euCup = EU_CUP_MAP[usCup] || usCup;
 var auCup = AU_CUP_MAP[usCup] || usCup;
 var frCup = FR_CUP_MAP[usCup] || usCup;
-var euBand = Math.round((bandSize * 2.54) / 5) * 5;
+var euBand = europeanBand(bandSize);
 var frBand = euBand + 15;
 var caBand = bandSize; var caCup = usCup;
 var nzBand = bandSize - 22; var nzCup = auCup;
@@ -638,9 +636,9 @@ var ukCup = UK_CUP_MAP[cup] || cup;
 var euCup = EU_CUP_MAP[cup] || cup;
 var frCup = FR_CUP_MAP[cup] || cup;
 var auCup = AU_CUP_MAP[cup] || cup;
-var euBand = 60 + Math.round((band - 28) / 2) * 5;
-var frBand = euBand;
-var auBand = band;
+var euBand = europeanBand(band);
+var frBand = euBand + 15;
+var auBand = band - 22;
 return {
 us: band + cup,
 uk: band + ukCup,
@@ -650,14 +648,14 @@ au: auBand + auCup
 };
 }
 function brandCutProfile(cut){
-if (cut === 'shallow') return { cupDelta: +1, cupVolumeFactor: 0.90, projectionCm: 3.8, shape: 'shallow' };
-if (cut === 'full') return { cupDelta: -1, cupVolumeFactor: 1.12, projectionCm: 6.4, shape: 'projected' };
-return { cupDelta: 0, cupVolumeFactor: 1.0, projectionCm: 5.0, shape: 'avg' };
+if (cut === 'shallow') return { cupDelta: +1 };
+if (cut === 'full') return { cupDelta: -1 };
+return { cupDelta: 0 };
 }
 function brandTightnessProfile(tightness){
-if (tightness === 'snug') return { bandDelta: +1, bandStretchFactor: 0.95 };
-if (tightness === 'loose') return { bandDelta: -1, bandStretchFactor: 1.06 };
-return { bandDelta: 0, bandStretchFactor: 1.0 };
+if (tightness === 'snug') return { bandDelta: +1 };
+if (tightness === 'loose') return { bandDelta: -1 };
+return { bandDelta: 0 };
 }
 function parseBrandTextAdjustments(brand){
 var all = [
@@ -679,11 +677,6 @@ else if (/cups?\s+(?:are|run)\s+shallow/.test(all)) cup = +1;
 else if (/cups?\s+(?:are|run)\s+deep/.test(all)) cup = -1;
 return { band: band, cup: cup };
 }
-function brandKeyHash(key){
-var h = 5381;
-for (var i = 0; i < key.length; i++) h = ((h << 5) + h) + key.charCodeAt(i);
-return (h >>> 0) / 0xffffffff;
-}
 function combineBrandDeltas(empirical, text, derived){
 var result;
 if (empirical !== 0 && empirical != null) result = empirical;
@@ -698,7 +691,6 @@ var brand = BRAND_DATABASE[brandKey] || BRAND_DATABASE.standard;
 var cut = brandCutProfile(brand.cut);
 var tight = brandTightnessProfile(brand.bandTightness);
 var text = parseBrandTextAdjustments(brand);
-var hash = brandKeyHash(brandKey);
 var finalBandDelta = combineBrandDeltas(brand.bandOffset, text.band, tight.bandDelta);
 var finalCupDelta = combineBrandDeltas(brand.cupOffset, text.cup, cut.cupDelta);
 var band = sizeResult.bandSize + finalBandDelta;
@@ -713,23 +705,9 @@ var ukCup = UK_CUP_MAP[usCup] || usCup;
 var euCup = EU_CUP_MAP[usCup] || usCup;
 var auCup = AU_CUP_MAP[usCup] || usCup;
 var frCup = FR_CUP_MAP[usCup] || usCup;
-var euBand = Math.round((band * 2.54) / 5) * 5;
+var euBand = europeanBand(band);
 var frBand = euBand + 15;
 var nzBand = band - 22;
-var baseVolume = CUP_VOLUME_ML[sizeResult.cupLetter] || 0;
-var volumeJitter = 0.96 + hash * 0.08;
-var adjustedVolumeMl = Math.round(baseVolume * cut.cupVolumeFactor * volumeJitter);
-var projectionJitter = (hash - 0.5) * 1.2;
-var projectionCm = Math.round((cut.projectionCm + projectionJitter) * 10) / 10;
-var effectiveBandCm = Math.round(band * 2.54 * tight.bandStretchFactor * 10) / 10;
-var fitScore = 100;
-fitScore -= Math.abs(band - 34) * 3;
-var idealCupIdx = 2;
-fitScore -= Math.abs(cupIndex - idealCupIdx) * 4;
-if (cut.shape !== 'avg') fitScore -= 6;
-if (brand.bandTightness !== 'standard' && brand.bandTightness) fitScore -= 4;
-if (fitScore < 30) fitScore = 30;
-if (fitScore > 100) fitScore = 100;
 return {
 brand: brand,
 us: band + usCup,
@@ -743,11 +721,6 @@ canada: band + usCup,
 bandSize: band,
 cupLetter: usCup,
 cupIndex: cupIndex,
-adjustedVolumeMl: adjustedVolumeMl,
-projectionCm: projectionCm,
-effectiveBandCm: effectiveBandCm,
-shape: cut.shape,
-fitScore: fitScore,
 adjustments: {
 bandOffset: finalBandDelta,
 cupOffset: finalCupDelta,

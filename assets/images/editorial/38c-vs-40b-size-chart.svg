@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="458" viewBox="0 0 640 458" role="img" aria-labelledby="chart-title chart-info">
+      <title id="chart-title">38C vs 40B cup size comparison chart</title><desc id="chart-info">Example per cup: 38C at 500 cc and 40B at 500 cc. Right minus left: 0 cc, 0.00 lb at 0.94 g/cc. Chart bust difference: 1 in. Side and top views share a scale. Volumes are illustrative.</desc>
+      <defs><pattern id="stitch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#b3b3ad" stroke-width="1.2"/></pattern></defs>
+      <rect width="640" height="458" fill="#fdfcf9"/>
+      <g fill="#2c2c29" font-family="Arial,sans-serif" text-anchor="middle">
+        <path d="M23 225H209M431 225H617M24 279H616" stroke="#b6b5af" stroke-width="1.4"/>
+        <g stroke="#282826" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="none">
+      <g transform="translate(118 154.42000000000002)">
+        <path d="M-93 9.579999999999998 Q-25 5.579999999999998 0 -70.58 V70.58 L-93 58.58Z" fill="url(#stitch)"/>
+        <path d="M-93 16.58 Q-20 15.579999999999998 0 -60.58 M-93 51.58L0 63.58" stroke-width="1.5"/>
+        <path d="M-70 7.579999999999998L-69 60.58 M-64 6.579999999999998L-63 61.58" stroke-width="1.3"/>
+        <path d="M0 -70.58l-9 -28h-9l9 35" fill="#efeeea"/>
+        <path d="M0 -70.58A47.995 70.58 0 0 1 0 70.58Z" fill="#eeeFEB" aria-label="38C side profile, 500 cc"/>
+        <path d="M0 11.9986 Q21.1178 6.3522 47.995 0 M23.037599999999998 6.3522 Q32.6366 45.1712 0 70.58" stroke-width="1.7"/>
+        <path d="M0 -70.58A47.995 70.58 0 0 1 0 70.58" transform="scale(.92 .93)" stroke-dasharray="3 4" stroke-width="1.4"/>
+        <path d="M-5 -66.58V68.58 M-10 -53.58V67.58" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(116 365)">
+        <ellipse rx="88.35" ry="70.58" fill="#eeefeb" aria-label="38C top view, cup resting on its base"/>
+        <ellipse rx="81.72375" ry="65.2865" stroke-dasharray="3 4" stroke-width="1.4"/>
+        <path d="M-88.35 0 Q0 20.4682 88.35 0 M0 10.2341 Q19.436999999999998 42.348 0 70.58" stroke-width="1.8"/>
+        <path d="M-97.35 0 H97.35 M0 -77.58 V77.58" stroke="#6b6a64" stroke-width="1.2" stroke-dasharray="9 5 2 5"/>
+      </g>
+    </g><text x="116" y="42" font-size="35" font-weight="700">38C</text><text x="116" y="261" font-size="28" font-weight="700">500 cc</text><g stroke="#282826" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="none">
+      <g transform="translate(526 154.42000000000002)">
+        <path d="M-93 9.579999999999998 Q-25 5.579999999999998 0 -70.58 V70.58 L-93 58.58Z" fill="url(#stitch)"/>
+        <path d="M-93 16.58 Q-20 15.579999999999998 0 -60.58 M-93 51.58L0 63.58" stroke-width="1.5"/>
+        <path d="M-70 7.579999999999998L-69 60.58 M-64 6.579999999999998L-63 61.58" stroke-width="1.3"/>
+        <path d="M0 -70.58l-9 -28h-9l9 35" fill="#efeeea"/>
+        <path d="M0 -70.58A45.595 70.58 0 0 1 0 70.58Z" fill="#eeeFEB" aria-label="40B side profile, 500 cc"/>
+        <path d="M0 11.9986 Q20.061799999999998 6.3522 45.595 0 M21.8856 6.3522 Q31.0046 45.1712 0 70.58" stroke-width="1.7"/>
+        <path d="M0 -70.58A45.595 70.58 0 0 1 0 70.58" transform="scale(.92 .93)" stroke-dasharray="3 4" stroke-width="1.4"/>
+        <path d="M-5 -66.58V68.58 M-10 -53.58V67.58" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(524 365)">
+        <ellipse rx="93" ry="70.58" fill="#eeefeb" aria-label="40B top view, cup resting on its base"/>
+        <ellipse rx="86.025" ry="65.2865" stroke-dasharray="3 4" stroke-width="1.4"/>
+        <path d="M-93 0 Q0 20.4682 93 0 M0 10.2341 Q20.46 42.348 0 70.58" stroke-width="1.8"/>
+        <path d="M-102 0 H102 M0 -77.58 V77.58" stroke="#6b6a64" stroke-width="1.2" stroke-dasharray="9 5 2 5"/>
+      </g>
+    </g><text x="524" y="42" font-size="35" font-weight="700">40B</text><text x="524" y="261" font-size="28" font-weight="700">500 cc</text>
+        <text x="320" y="40" font-size="24" font-weight="700">Example</text>
+        <text x="320" y="74" font-size="23">Side view</text>
+        <text x="320" y="118" font-size="23">Δ Volume</text><text x="320" y="150" font-size="30" font-weight="700">0 cc</text>
+        <text x="320" y="187" font-size="23">Δ Weight</text><text x="320" y="218" font-size="29" font-weight="700">0.00 lb</text>
+        <text x="320" y="258" font-size="23">Bust +1 in</text>
+        <text x="320" y="342" font-size="23">Top view</text>
+        <path d="M306.306 388v-14m0 7h27.388m0 -7v14" stroke="#282826" stroke-width="2.5" aria-label="One inch at model scale"/>
+        <text x="320" y="419" font-size="23">1 inch</text>
+      </g></svg>

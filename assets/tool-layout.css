@@ -214,27 +214,7 @@ body:has(#resultAccuracy) :is(.tool-breadcrumb, .steps-bar, .inputs-panel, .resu
   }
 }
 
-/* ── 工具页首屏横幅广告 ────────────────────────────────────────────────
-   工具页首屏曾用 in-article fluid 单元(AdSense 自行决定尺寸,390px 屏上
-   实测 334×299),会把计算器输入框顶到首屏底缘。现改为 responsive 单元 +
-   data-ad-format="horizontal",首屏是真正的横向 banner,输入框回到首屏内。
-   正文仍保留一个 in-article 单元(.article-middle-ad),位置在结果区之后。 */
-.article-top-banner-ad {
-  width: min(calc(100% - 32px), 720px);
-  margin: 20px auto;
-  padding: 12px 0;
-  text-align: center;
-  clear: both;
-  background: var(--sand-light);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  min-height: 100px;
-}
-
-/* ── 移动端首屏:压缩 hero / 信任徽章 / 步骤条 ──────────────────────────
-   目标:在 390×844 这类窄屏上,首屏广告保持完整曝光(不裁剪、不变形),
-   同时把计算器第一个输入框抬进首屏,避免用户必须先滚动才能操作。
-   仅压缩外围留白与装饰性排版,不改动广告单元本身。 */
+/* Compact tool heading on mobile. */
 @media (max-width: 640px) {
   .tool-breadcrumb {
     margin-bottom: 4px;
@@ -322,13 +302,6 @@ body:has(#resultAccuracy) :is(.tool-breadcrumb, .steps-bar, .inputs-panel, .resu
     max-width: none;
     flex: 0 1 40px;
     margin: 0 0.35rem;
-  }
-
-  /* 广告容器:收紧外围留白(预留高度由 global-layout.css 统一) */
-  .article-in-ad,
-  .article-top-banner-ad {
-    margin: 12px auto !important;
-    padding: 10px 0 !important;
   }
 
   .tool-calculator-shell {
