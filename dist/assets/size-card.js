@@ -4,7 +4,10 @@ const card = document.querySelector('[data-size-card]');
 const calculator = window.BraCalculator;
 if (!card || !calculator) return;
 const isViewer = card.tagName !== 'DIALOG';
-const canvas = card.querySelector('canvas');
+const preview = card.querySelector('[data-card-image]');
+const canvas = document.createElement('canvas');
+canvas.width = 1080;
+canvas.height = 1350;
 const actions = card.querySelector('[data-card-actions]');
 const fileButton = card.querySelector('[data-card-native]');
 const field = card.querySelector('[data-card-link]');
@@ -57,7 +60,8 @@ const bandStep = (band - 28) / 2;
 const cupScale = .86 + (bandStep + cupStep) * .0075;
 const bandEnd = 310 + bandStep * 3.4;
 ctx.save();
-ctx.translate(540,726);
+ctx.translate(540,731);
+ctx.scale(1.16,1);
 ctx.lineJoin = 'round';
 ctx.lineCap = 'round';
 function draw(path, fill, stroke, width = 3, dash = []) {
@@ -100,13 +104,14 @@ draw('M-211 4 C-209 63-186 97-139 110 C-83 127-28 104-9 62',
 null,'#fff7eb',1.7,[4,4]);
 ctx.restore();
 }
-half();
 ctx.save();
+ctx.scale(1,cupScale);
+draw('M-20 48 Q0 59 20 48 L52 98 Q0 78-52 98 Z','#cadccd','#60483a');
+draw('M-28 85 Q0 76 28 85',null,'#6e8272',2,[3,4]);
+ctx.restore();
+half();
 ctx.scale(-1,1);
 half();
-ctx.restore();
-draw('M-17 48 Q0 59 17 48 L22 82 Q0 96-22 82 Z','#cadccd','#60483a');
-draw('M-14 76 Q0 85 14 76',null,'#6e8272',1.7,[3,4]);
 ctx.restore();
 }
 function drawQr(ctx, makeQr, url) {
@@ -115,7 +120,7 @@ qr.addData(url, 'Byte');
 qr.make();
 const count = qr.getModuleCount();
 const border = 4;
-const unit = Math.floor(410 / (count + border * 2));
+const unit = Math.floor(360 / (count + border * 2));
 const width = unit * (count + border * 2);
 const x = 1008 - width;
 const y = 1310 - width;
@@ -163,15 +168,13 @@ text(label,686,y,'600 32px system-ui, sans-serif','#725646');
 text(size,1005,y,'bold 57px Georgia, serif','#402d24','right',237);
 }
 rule(508);
-text('Bra construction study',73,560,'bold 39px Georgia, serif');
-text('US band ' + sizes.band + ' · cup ' + sizes.cup,1006,559,'600 28px system-ui, sans-serif','#5e493c','right');
 drawBra(ctx,sizes.band,sizes.cupStep);
-text('Chart-based sketch. Actual garment dimensions vary.',540,887,'30px system-ui, sans-serif','#654f42','center',920);
-rule(908);
+text('Size illustration, not to scale',540,919,'37px system-ui, sans-serif','#654f42','center',920);
+rule(948);
 text('Scan to reopen',76,1061,'bold 49px Georgia, serif');
 text('your size card',76,1117,'bold 49px Georgia, serif');
-text('Starting size for trying on.',79,1181,'30px system-ui, sans-serif','#614b3e');
-text('breastcalculator.com',79,1249,'650 29px system-ui, sans-serif','#2d5043');
+text('Fit varies by brand and style.',79,1188,'37px system-ui, sans-serif','#614b3e','left',540);
+text('breastcalculator.com',79,1258,'650 37px system-ui, sans-serif','#2d5043');
 drawQr(ctx, makeQr, url);
 }
 async function setCard(sizes) {
@@ -179,7 +182,10 @@ const version = ++revision;
 if (objectUrl) URL.revokeObjectURL(objectUrl);
 objectUrl = '';
 file = null;
-canvas.hidden = true;
+preview.hidden = true;
+preview.removeAttribute('src');
+field.value = '';
+card.querySelector('[data-card-summary]').textContent = '';
 actions.hidden = !sizes;
 fileButton.hidden = true;
 download.removeAttribute('href');
@@ -195,7 +201,6 @@ try {
 const [logo, encoder] = await Promise.all([loadLogo(), loadQrEncoder()]);
 if (version !== revision) return;
 paint(sizes, logo, encoder, field.value);
-canvas.hidden = false;
 } catch {
 if (version === revision) status.textContent = 'Could not create the image. You can still copy the personal link.';
 return;
@@ -209,6 +214,8 @@ return;
 status.textContent = '';
 file = new File([blob], 'breast-calculator-' + sizes.us + '.png', {type:'image/png'});
 objectUrl = URL.createObjectURL(file);
+preview.src = canvas.toDataURL('image/png');
+preview.hidden = false;
 download.href = objectUrl;
 download.download = file.name;
 fileButton.hidden = !(navigator.share && navigator.canShare?.({files:[file]}));

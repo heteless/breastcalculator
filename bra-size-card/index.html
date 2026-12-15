@@ -10,20 +10,20 @@
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/site-engagement.css">
   <script src="/assets/bra-calculator.js" defer></script>
-  <link rel="stylesheet" href="/assets/size-card.css?v=qr1">
-  <script src="/assets/size-card.js?v=qr1" defer></script>
+  <link rel="stylesheet" href="/assets/size-card.css?v=qr2">
+  <script src="/assets/size-card.js?v=qr2" defer></script>
 </head>
 <body class="site-card-viewer">
   <main>
     <header><a href="/">Breast Calculator</a><h1>My Bra Size Card</h1></header>
     <section class="site-size-card" data-size-card aria-label="Saved size card">
       <p class="site-size-card-summary" data-card-summary></p>
-  <canvas width="1080" height="1350" role="img" aria-label="Bra size labels, a chart-based innerwear sketch, and a QR code for this card" hidden></canvas>
+  <img data-card-image width="1080" height="1350" alt="Bra size illustration and QR code to reopen this card" hidden>
   <div data-card-actions hidden>
     <div class="site-share-options">
       <button type="button" data-share-native data-card-native hidden>Save or share image</button>
       <a data-card-download>Download PNG</a>
-      <button type="button" data-card-copy>Copy personal link</button>
+      <button type="button" data-card-copy>Copy size link</button>
     </div>
     <label class="site-share-field">Personal link with size label<input type="url" readonly data-card-link spellcheck="false"></label>
     <p>Anyone you send this link to can see the size label. The card contains no body measurements.</p>

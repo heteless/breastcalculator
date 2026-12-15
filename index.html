@@ -220,8 +220,8 @@
   <script src="/assets/fit-shapes.js" defer></script>
   <link rel="stylesheet" href="/assets/site-engagement.css">
   <script src="/assets/site-engagement.js?v=2" defer></script>
-  <link rel="stylesheet" href="/assets/size-card.css?v=qr1">
-  <script src="/assets/size-card.js?v=qr1" defer></script>
+  <link rel="stylesheet" href="/assets/size-card.css?v=qr2">
+  <script src="/assets/size-card.js?v=qr2" defer></script>
 </head>
   <body class="home-page">
 <a class="skip-to-content" href="#main-content">Skip to main content</a>
@@ -1387,14 +1387,14 @@
       <h2 id="size-card-heading">My Bra Size Card</h2>
       <form method="dialog"><button type="submit" aria-label="Close size card" autofocus>×</button></form>
     </header>
-    <p>Save a PNG and scan its QR code to reopen the card.</p>
+    <p>On your phone, press and hold the image to save it. Scan the QR code to reopen this card.</p>
     <p class="site-size-card-summary" data-card-summary></p>
-  <canvas width="1080" height="1350" role="img" aria-label="Bra size labels, a chart-based innerwear sketch, and a QR code for this card" hidden></canvas>
+  <img data-card-image width="1080" height="1350" alt="Bra size illustration and QR code to reopen this card" hidden>
   <div data-card-actions hidden>
     <div class="site-share-options">
       <button type="button" data-share-native data-card-native hidden>Save or share image</button>
       <a data-card-download>Download PNG</a>
-      <button type="button" data-card-copy>Copy personal link</button>
+      <button type="button" data-card-copy>Copy size link</button>
     </div>
     <label class="site-share-field">Personal link with size label<input type="url" readonly data-card-link spellcheck="false"></label>
     <p>Anyone you send this link to can see the size label. The card contains no body measurements.</p>
