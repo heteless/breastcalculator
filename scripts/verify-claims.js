@@ -27,7 +27,7 @@ for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
   if (calculatorSharePages.has(route)) {
     assert.equal([...html.matchAll(/\bdata-site-engagement\b/g)].length, 1, route+' share panel');
     assert.equal([...html.matchAll(/\bdata-share-dialog\b/g)].length, 1, route+' share dialog');
-    assert(html.includes('src="/assets/site-engagement.js"'),route+' share script');
+    assert(/src="\/assets\/site-engagement\.js(?:\?[^"]*)?"/.test(html),route+' share script');
   }
   assert(html.includes('href="/about/#accuracy"'),route);
   assert(!/adsbygoogle\.js|window\.adsbygoogle|analytics_storage['"]?\s*:\s*['"]granted/.test(html),route+' bypasses consent');

@@ -130,6 +130,18 @@ if (event.target === dialog) dialog.close();
 for (const panel of panels) {
 panel.querySelector('[data-heart]').addEventListener('click', addHeart);
 panel.querySelector('[data-share-open]').addEventListener('click', event => openShare(event.currentTarget));
+const result = panel.closest('#size-result, #result, #resultModal');
+if (result) {
+const revealed = () => result.id === 'size-result' ? !result.hidden : result.classList.contains('show');
+const watcher = new MutationObserver(() => {
+if (revealed()) {
+loadCount();
+watcher.disconnect();
+}
+});
+if (revealed()) loadCount();
+else watcher.observe(result, { attributes:true, attributeFilter:['hidden', 'class'] });
+}
 }
 if ('IntersectionObserver' in window) {
 const observer = new IntersectionObserver(entries => {
