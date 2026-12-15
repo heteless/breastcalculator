@@ -88,6 +88,19 @@ export class SiteHearts extends DurableObject {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/bra-size-card/' || url.pathname === '/bra-size-card') {
+      const card = await env.ASSETS.fetch(request);
+      if (!card.ok || !card.headers.get('Content-Type')?.includes('text/html')) return card;
+      const headers = new Headers(card.headers);
+      // Cloudflare otherwise injects its Web Analytics beacon at the edge.
+      // The HTML carries no size values: the visitor's browser reads its fragment.
+      headers.set('Cache-Control', 'public, max-age=0, no-transform');
+      headers.set('Referrer-Policy', 'no-referrer');
+      headers.set('Content-Security-Policy',
+        "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'");
+      headers.delete('Speculation-Rules');
+      return new Response(card.body, { status: card.status, statusText: card.statusText, headers });
+    }
     if (url.pathname !== '/api/hearts') return env.ASSETS.fetch(request);
     if (request.method !== 'GET' && request.method !== 'POST') {
       return json({ error: 'Method not allowed' }, 405, { Allow: 'GET, POST' });
