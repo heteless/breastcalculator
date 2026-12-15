@@ -1,0 +1,39 @@
+main.fit-reference article, main .fit-next {
+  max-width:46rem;margin:2rem auto;text-align:left;color:#392b25;
+  font:1.05rem/1.65 system-ui,sans-serif;
+}
+main.fit-reference article {padding:0 clamp(12px,3vw,24px) 2rem;}
+main.fit-reference article nav {font-size:.94rem;}
+main.fit-reference article h1,main.fit-reference article h2,main .fit-next h2 {
+  text-align:left;font:600 clamp(1.35rem,3vw,1.65rem)/1.25 Georgia,serif;
+  margin:1.6rem 0 .65rem;color:#452f25;letter-spacing:normal;
+}
+main.fit-reference article h1 {font-size:clamp(1.85rem,5vw,2.55rem);margin-top:.7rem;}
+main.fit-reference article p,main .fit-next p {font:inherit;color:inherit;margin:.65rem 0;text-align:left;}
+main.fit-reference article a,main .fit-next a,main .fit-result a {color:#285343;text-decoration:underline;text-underline-offset:.18em;}
+main.fit-reference article a:hover, main .fit-next a:hover {color:#683d2b;}
+main.fit-reference article table {width:100%;font-variant-numeric:tabular-nums;box-shadow:none;border-collapse:collapse;}
+main.fit-reference article caption {text-align:left;font-weight:600;padding:.5rem 0;}
+main.fit-reference article :is(th,td) {text-align:left;padding:.65rem .45rem;font-size:clamp(.86rem,2.6vw,1rem);white-space:nowrap;}
+main.fit-reference article th {background:#eee6dc;color:#392b25;}
+main.fit-reference article ul {padding:0;list-style:none;}
+main.fit-reference article li a {display:inline-flex;align-items:center;min-height:44px;}
+main.fit-reference .fit-index {display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));column-gap:.8rem;}
+main .fit-next {border-top:1px solid #cdbbaa;padding:.15rem .8rem 1rem;}
+main .fit-next a {display:inline-block;line-height:2.5;margin-right:1rem;}
+main.fit-reference article td {background:#fffcf8;color:#392b25;}
+main.fit-reference article :is(th,td) {border-bottom:1px solid #d9c9bd;}
+main.fit-reference article h1 {text-align:left!important;}
+main .fit-next table {width:100%;min-width:0;box-shadow:none;}
+main .fit-next table :is(td,th) {text-align:left;padding:.45rem .6rem;font-size:1rem;white-space:normal;}
+main .fit-next table th {background:#eee6dc;color:#392b25;}
+main .fit-next table a {margin:0;min-width:44px;line-height:44px;}
+main .fit-result {text-align:center;margin:1rem auto;}
+main .fit-next button,main.fit-reference .fit-share button {cursor:pointer;background:#2d4c40;color:white;font:600 1rem system-ui,sans-serif;min-height:46px;padding:.65rem 1rem;border:0;border-radius:6px;box-shadow:none;}
+html[data-static-site] .site-engagement-row [data-heart] {display:none!important;}
+html[data-static-site] .site-engagement-row {grid-template-columns:1fr;}
+@media(max-width:480px){
+  main.fit-reference article {margin:1rem auto;padding-inline:5px;}
+  main.fit-reference article :is(th,td) {padding:.6rem .25rem;}
+  main.fit-reference article p,main .fit-next p {font-size:1rem;}
+}

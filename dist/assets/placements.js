@@ -3,6 +3,8 @@
 const spaces = [...document.querySelectorAll('aside[data-ad-slot]')];
 if (!spaces.length || window.__bcPlacements) return;
 window.__bcPlacements = true;
+const mode = document.documentElement.dataset.adMode;
+if (mode !== 'production' || !['breastcalculator.com','www.breastcalculator.com'].includes(location.hostname)) return;
 const client = document.currentScript.dataset.client;
 let enabled = false;
 let library;

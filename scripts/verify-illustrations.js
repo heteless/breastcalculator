@@ -13,7 +13,7 @@ const files = new Set();
 for (const match of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   const route = new URL(match[1].match(/<loc>(.*?)<\/loc>/)[1]).pathname;
   const html = read(route+'index.html');
-  const images = [...html.matchAll(/<img\b[^>]*src="(\/assets\/images\/editorial\/[^"]+\.svg)"[^>]*>/g)];
+  const images = [...html.matchAll(/<img\b[^>]*src="(?:https:\/\/[^/"\s]+)?(\/assets\/images\/editorial\/[^"]+\.svg)"[^>]*>/g)];
   if (/^\/bra-size-guide\/\d+[a-z]+\/$/.test(route)) {
     assert(html.includes(route.split('/')[2]+'-bra-size-chart.svg'),route);
     sizes++;
@@ -32,8 +32,9 @@ for (const match of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     }
     assert(svg.includes('viewBox=') && svg.includes('<title') && svg.includes('<desc'),src);
     assert(!/<(?:image|script|foreignObject)\b|NaN|Infinity/.test(svg),src);
-    assert(graph.some(item=>item['@type']==='ImageObject' && item.contentUrl===base+src),src);
-    assert(match[1].includes(`<image:loc>${base}${src}</image:loc>`),route+src);
+    const url = new URL(tag.match(/src="([^"]+)"/)[1],base).href;
+    assert(graph.some(item=>item['@type']==='ImageObject' && item.contentUrl===url),src);
+    assert(match[1].includes(`<image:loc>${url}</image:loc>`),route+src);
     diagrams++;
     files.add(src);
   }

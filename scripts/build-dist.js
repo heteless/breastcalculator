@@ -4,6 +4,8 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
+const adMode = process.env.AD_MODE || 'production';
+if (!['production','preview','off'].includes(adMode)) throw Error('Invalid AD_MODE');
 const EXCLUDE_DIRS = new Set([
   'node_modules', '.git', '.github', '.vscode', '.idea', 'dist',
   'dist-dryrun', 'scripts', 'test', 'tests', '__tests__', '.wrangler',
@@ -17,7 +19,7 @@ const EXCLUDE_FILES = new Set([
   'assets/classic-system.css', 'assets/global-layout.css', 'assets/tool-layout.css',
   'bing_index_status.json', 'skills-lock.json', 'footer.html', 'header-wellness-popup.html',
   'assets/bra-calculator-enhance.js', 'assets/section27.css', 'diagram-demo.svg',
-  'assets/fit-figures.css', 'assets/reading.css', 'tools/breast-volume-calculator/breast-volume-enhance.js',
+  'assets/fit-figures.css', 'assets/reading.css', 'assets/comparisons.css', 'tools/breast-volume-calculator/breast-volume-enhance.js',
 ]);
 const LOCAL_FILE_PATTERNS = [
   /\.(bak|log|tmp|temp)$/i, /~$/, /^test-output\./i,
@@ -61,6 +63,13 @@ function addAnalytics(html) {
 // Reserve the navigation row in the initial HTML. common.js updates its
 // destination when there is a same-site referrer.
 function prepareHtml(html, rel) {
+  if (html.includes('/assets/placements.js')) {
+    html = html.replace(/<html\b/i, `<html data-ad-mode="${adMode}"`)
+      .replace(/\/assets\/placements\.js(?:\?v=[\w-]+)?/g,'/assets/placements.js?v=static3');
+  }
+  if (process.env.CF_PAGES === '1' && html.includes('data-site-engagement')) {
+    html = html.replace(/<html\b/i, '<html data-static-site');
+  }
   html = html.replace('<a href="/about/">About</a>',
     '$&\n            <a href="/about/#accuracy">Methods and limits</a>');
   html = html.replace(/(<img\b[^>]*\bsrc=")\/favicon\.ico"/gi, '$1/favicon-96x96.png"');
@@ -76,18 +85,23 @@ function prepareHtml(html, rel) {
 console.log('[build-dist] Cleaning dist/ …');
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
+const {pages, integrate} = require('./comparisons');
 const files = walk(ROOT);
+for (const [route,source] of pages) files.push({rel:route.slice(1)+'index.html',source});
 let totalBytes = 0;
-for (const { src, rel } of files) {
+for (const { src, rel, source: generated } of files) {
   const dest = path.join(DIST, rel);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   if (rel.endsWith('.html')) {
-    const source = fs.readFileSync(src,'utf8');
+    const source = integrate(generated ?? fs.readFileSync(src,'utf8'),rel);
     const html = rel.replaceAll('\\','/') === 'bra-size-card/index.html' ? source : addAnalytics(source);
     fs.writeFileSync(dest, rel.endsWith('index.html') ? prepareHtml(html,rel) : html);
   }
-  else fs.copyFileSync(src, dest);
-  totalBytes += fs.statSync(src).size;
+  else if (rel === 'robots.txt') {
+    const policy = fs.readFileSync(src,'utf8').replace(/^Sitemap:.*$/gmi,'').trimEnd();
+    fs.writeFileSync(dest, policy+'\n\nSitemap: https://breastcalculator.com/sitemap.xml\n');
+  } else fs.copyFileSync(src, dest);
+  totalBytes += fs.statSync(dest).size;
 }
 // The card loads this pinned QR encoder locally and only on demand.
 const qrTarget = path.join(DIST, 'assets', 'vendor', 'qrcode-generator-2.0.4.js');

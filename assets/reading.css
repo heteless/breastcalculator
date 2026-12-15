@@ -44,13 +44,21 @@ main aside.bc-placement {
   border: 0;
   box-shadow: none;
   text-align: center;
-  min-height: 124px;
+  min-height: 125px;
   border-top: 1px solid #e7dace;
 }
 main aside.bc-placement[hidden] { display:none !important; }
 main aside.bc-placement[data-layout="article"] {
   max-width: 640px;
-  min-height: 304px;
+  min-height: 305px;
+}
+@media screen {
+  html[data-ad-mode="preview"] main aside.bc-placement[hidden] {display:block!important;pointer-events:none;}
+  html[data-ad-mode="preview"] main aside.bc-placement::after {
+    content:"Ad preview";display:grid;place-items:center;height:100px;
+    color:#614e42;background:#f1ebe4;font:500 14px system-ui,sans-serif;
+  }
+  html[data-ad-mode="preview"] main aside.bc-placement[data-layout="article"]::after {height:280px;}
 }
 main .bc-placement > span {
   display: block;

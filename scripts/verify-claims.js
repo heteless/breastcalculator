@@ -44,6 +44,7 @@ for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
     assert(/data-placement="(?:after-tools|after-topic|mid-article|deep-read)"/.test(tag),route+' unnamed placement');
     slots++;
   }
+  if (ads.length) assert(/data-ad-mode="(?:off|production|preview)"/.test(html),route+' ad mode');
   if (ads.length && /<form\b/i.test(html)) {
     for (const m of html.matchAll(/<form\b[\s\S]*?<\/form>/gi)) assert(!m[0].includes('bc-placement'),route);
   }
@@ -51,7 +52,22 @@ for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
     assert(!m[0].includes('class="bc-placement"'),route+' ad inside '+m[1]);
   }
   const credited = html.includes('id="editorial-review"');
-  if (newComparisons.has(route)) {
+  if (route.startsWith('/bra-size-pairs/')) {
+    assert(!credited && !html.includes('"reviewedBy"'),route);
+    assert(html.includes('"BreadcrumbList"'),route);
+    const pair = route.split('/')[2];
+    if (pair) {
+      const labels = pair.toUpperCase().split('-VS-');
+      const data = [...html.matchAll(/<td>(.*?)<\/td>/g)].map(m=>m[1].replace(/<[^>]*>/g,''));
+      assert.deepEqual(data.slice(0,2),labels,route);
+      assert.equal(new Set(data.slice(0,3)).size,3,route);
+      for (const [i,size] of data.slice(0,3).entries()) {
+        const conversion = api.getSisterSizeConversion(+size.slice(0,2),size.slice(2));
+        assert.equal(data[i+3],conversion.uk,route);
+        assert.equal(data[i+6],conversion.eu,route);
+      }
+    }
+  } else if (newComparisons.has(route)) {
     assert(!credited && !html.includes('"reviewedBy"'),route+' needs a separate review');
     for (const hub of ['bra-size-guide/compare/', 'bra-size-guide/32dd/']) {
       assert(read(hub + 'index.html').includes('href="'+route+'"'),hub+' missing '+route);

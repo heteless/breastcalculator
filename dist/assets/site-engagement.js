@@ -2,7 +2,22 @@
 'use strict';
 const panels = Array.from(document.querySelectorAll('[data-site-engagement]'));
 const dialog = document.querySelector('[data-share-dialog]');
-if (!panels.length || !dialog) return;
+if (!dialog) return;
+const target = document.querySelector('[data-fit-result]');
+if (target) {
+const label = document.getElementById('size-us');
+const updateGuide = () => {
+const size = label.textContent.trim();
+target.replaceChildren();
+if (!/^(28|3[02468]|4[024])(AA?|B|C|D{1,3}|G)$/.test(size)) return;
+const guide = document.createElement('a');
+guide.href = '/bra-size-guide/' + size.toLowerCase() + '/';
+guide.textContent = size + ' fit guide and nearby sizes';
+target.append(guide);
+};
+new MutationObserver(updateGuide).observe(label,{childList:true,characterData:true,subtree:true});
+updateGuide();
+}
 const canonical = new URL(document.querySelector('link[rel="canonical"]')?.href || location.href);
 const publicUrl = new URL('https://breastcalculator.com');
 publicUrl.pathname = canonical.pathname;
@@ -127,9 +142,12 @@ dialog.addEventListener('close', () => opener?.focus());
 dialog.addEventListener('click', event => {
 if (event.target === dialog) dialog.close();
 });
+document.querySelectorAll('[data-share-open]').forEach(button => {
+button.addEventListener('click', () => openShare(button));
+});
+if (!panels.length || document.documentElement.hasAttribute('data-static-site')) return;
 for (const panel of panels) {
 panel.querySelector('[data-heart]').addEventListener('click', addHeart);
-panel.querySelector('[data-share-open]').addEventListener('click', event => openShare(event.currentTarget));
 const result = panel.closest('#size-result, #result, #resultModal');
 if (result) {
 const revealed = () => result.id === 'size-result' ? !result.hidden : result.classList.contains('show');

@@ -144,6 +144,11 @@ skills-lock.json
 !/scripts/layout-normalize.js
 !/scripts/perf-fixes.js
 !/scripts/build-dist.js
+!/scripts/comparison-data.js
+!/scripts/comparisons.js
+!/scripts/verify-discovery.js
+!/scripts/inspect-index.js
+!/scripts/r2-images.js
 !/scripts/optimize.js
 !/scripts/cache-bust.js
 !/scripts/articles-data.js

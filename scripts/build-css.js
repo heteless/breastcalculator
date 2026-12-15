@@ -29,6 +29,7 @@ const SOURCES = [
   path.join(ROOT, 'assets', 'tool-layout.css'),
   path.join(ROOT, 'assets', 'fit-figures.css'),
   path.join(ROOT, 'assets', 'reading.css'),
+  path.join(ROOT, 'assets', 'comparisons.css'),
 ];
 
 const OUT = path.join(ROOT, 'main.css');

@@ -118,7 +118,12 @@ function collectPages(dir, relParts = []) {
   return pages;
 }
 
+const {pages: comparisons} = require('./comparisons');
 const allPages = collectPages(ROOT);
+for (const route of comparisons.keys()) {
+  if (REDIRECT_SOURCES.has(route) || allPages.includes(route)) throw Error('Comparison route conflict: '+route);
+  allPages.push(route);
+}
 
 const pages = [];
 const rootIndex = path.join(ROOT, 'index.html');
@@ -144,7 +149,7 @@ for (const p of unique) {
   if (modified) lines.push(`    <lastmod>${modified}</lastmod>`);
   lines.push(`    <changefreq>${rule.changefreq}</changefreq>`);
   lines.push(`    <priority>${rule.priority}</priority>`);
-  const html = fs.readFileSync(path.join(ROOT, p, 'index.html'), 'utf8');
+  const html = comparisons.get(p) || fs.readFileSync(path.join(ROOT, p, 'index.html'), 'utf8');
   const images = new Set(Array.from(html.matchAll(/<img\b[^>]*\ssrc=["'](\/assets\/images\/editorial\/[\w.-]+\.svg)["']/gi), m => m[1]));
   for (const image of images) {
     if (!fs.existsSync(path.join(ROOT, image))) throw new Error(`图解文件缺失: ${p} ${image}`);
