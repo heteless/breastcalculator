@@ -52,7 +52,7 @@ if (!fs.existsSync(DIST)) {
 
 // Files we never touch.
 const SKIP_DIRS = new Set(['node_modules', '.git', 'scripts', '.wrangler', '.vscode']);
-const SKIP_FILES = new Set(['cache-bust.js', 'package.json', 'package-lock.json', 'bun.lock']);
+const SKIP_FILES = new Set(['cache-bust.js', 'package.json', 'package-lock.json', 'bun.lock', 'qrcode-generator-2.0.4.js']);
 
 // ---------- Minifiers ----------
 

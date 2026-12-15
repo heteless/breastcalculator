@@ -21,56 +21,182 @@
     if (!match) return null;
     const band = Number(match[1]);
     if (band < 28 || band > 72 || band % 2 || !calculator.CUP_SIZES.includes(match[2])) return null;
-    return calculator.getSisterSizeConversion(band, match[2]);
+    return {
+      ...calculator.getSisterSizeConversion(band, match[2]),
+      band, cup:match[2], cupStep:calculator.CUP_SIZES.indexOf(match[2])
+    };
   }
 
-  function paint(sizes) {
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#f6e9dd';
-    ctx.fillRect(0,0,1080,1350);
-    ctx.strokeStyle = '#b18b73';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(60,60,960,1230);
-    ctx.strokeStyle = '#dac2b0';
-    ctx.strokeRect(81,81,918,1188);
 
-    function text(value, x, y, font, color = '#3f2c23') {
+  let qrEncoder;
+  let logoImage;
+
+  function loadQrEncoder() {
+    if (!qrEncoder) qrEncoder = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = '/assets/vendor/qrcode-generator-2.0.4.js';
+      script.onload = () => typeof window.qrcode === 'function' ? resolve(window.qrcode) : reject(new Error('QR encoder missing'));
+      script.onerror = () => {
+        qrEncoder = undefined;
+        script.remove();
+        reject(new Error('QR encoder unavailable'));
+      };
+      document.head.append(script);
+    });
+    return qrEncoder;
+  }
+
+  function loadLogo() {
+    if (!logoImage) logoImage = new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => {
+        logoImage = undefined;
+        reject(new Error('Site logo unavailable'));
+      };
+      image.src = '/favicon-96x96.png';
+    });
+    return logoImage;
+  }
+
+  function drawBra(ctx, band, cupStep) {
+    // Numbered bands move in two-inch label steps. The combined ordinal
+    // keeps adjacent sister sizes on the same *illustrative* cup shape.
+    const bandStep = (band - 28) / 2;
+    const cupScale = .86 + (bandStep + cupStep) * .0075;
+    const bandEnd = 310 + bandStep * 3.4;
+    ctx.save();
+    ctx.translate(540,726);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    function draw(path, fill, stroke, width = 3, dash = []) {
+      const outline = new Path2D(path);
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill(outline);
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = width;
+        ctx.setLineDash(dash);
+        ctx.stroke(outline);
+        ctx.setLineDash([]);
+      }
+    }
+    function half() {
+      draw(`M-190 13 Q-${bandEnd - 46} 12 -${bandEnd} 27 L-${bandEnd} 65
+        Q-272 64 -196 99 Z`, '#dce7dd', '#655145');
+      draw(`M-${bandEnd - 12} 38 Q-266 35 -199 78`, null, '#7d897d', 1.6, [5,5]);
+      draw(`M-${bandEnd - 16} 30 v31 M-${bandEnd - 24} 31 v28`, null, '#8a7363', 2);
+      ctx.save();
+      ctx.translate(-15,0);
+      ctx.scale(cupScale,cupScale);
+      draw('M-163-113 L-184-185 Q-181-197-168-191 L-141-111 Z',
+        '#d0dfd4','#60483a');
+      draw('M-175-164 l18-5 4 13-17 5 Z M-172-157 l17-5',
+        '#f8efe3','#765849',2);
+      draw('M0 49 C-31 35-52 20-87-21 C-119-59-137-115-153-113 C-197-107-215-50-217-11 C-222 52-193 100-141 115 C-78 136-14 101 0 49 Z',
+        '#f1dec9','#654b3d',3);
+      draw('M0 49 C-31 35-52 20-87-21 C-119-59-137-115-153-113 C-185-108-202-78-211-44 C-164-53-115-15-86 1 C-57 18-35 30-2 54 Z',
+        '#e0e9df','#786355',2);
+      draw('M-210-43 C-159-51-117-15-86 2 C-67 14-40 28-3 52',
+        null,'#897264',1.6,[5,5]);
+      draw('M-210-12 C-174-15-147 6-128 33 C-115 51-108 80-111 116 M-208-5 C-177-8-153 9-135 34 C-120 55-116 79-119 115',
+        null,'#8f7461',1.8);
+      draw('M-215-10 C-216 61-190 100-139 115 C-83 132-18 105-2 54',
+        null,'#604739',4.3);
+      draw('M-211 4 C-209 63-186 97-139 110 C-83 127-28 104-9 62',
+        null,'#fff7eb',1.7,[4,4]);
+      ctx.restore();
+    }
+    half();
+    ctx.save();
+    ctx.scale(-1,1);
+    half();
+    ctx.restore();
+    draw('M-17 48 Q0 59 17 48 L22 82 Q0 96-22 82 Z','#cadccd','#60483a');
+    draw('M-14 76 Q0 85 14 76',null,'#6e8272',1.7,[3,4]);
+    ctx.restore();
+  }
+
+  function drawQr(ctx, makeQr, url) {
+    const qr = makeQr(0, 'M');
+    qr.addData(url, 'Byte');
+    qr.make();
+    const count = qr.getModuleCount();
+    const border = 4;
+    const unit = Math.floor(410 / (count + border * 2));
+    const width = unit * (count + border * 2);
+    const x = 1008 - width;
+    const y = 1310 - width;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x, y, width, width);
+    ctx.fillStyle = '#171713';
+    for (let row = 0; row < count; row++) {
+      for (let col = 0; col < count; col++) {
+        if (qr.isDark(row, col)) ctx.fillRect(x + (border + col)*unit, y + (border + row)*unit, unit, unit);
+      }
+    }
+  }
+
+  function paint(sizes, logo, makeQr, url) {
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fcf7ee';
+    ctx.fillRect(0,0,1080,1350);
+    ctx.strokeStyle = '#c4aa94';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(28,28,1024,1294);
+
+    function text(value, x, y, font, color = '#3f2c23', align = 'left', width) {
       ctx.fillStyle = color;
       ctx.font = font;
-      ctx.textAlign = 'center';
-      ctx.fillText(value,x,y);
+      ctx.textAlign = align;
+      ctx.fillText(value,x,y,width || 960);
     }
+    function rule(y) {
+      ctx.strokeStyle = '#d8c2b0';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(68,y);
+      ctx.lineTo(1012,y);
+      ctx.stroke();
+    }
+    ctx.drawImage(logo,73,65,73,73);
+    text('BREAST CALCULATOR',160,113,'bold 35px Georgia, serif');
+    text('FIT CARD',1008,111,'600 29px system-ui, sans-serif','#715747','right');
+    rule(163);
 
-    text('BREAST CALCULATOR',540,190,'600 36px system-ui, sans-serif','#674b3b');
-    text('My bra size',540,322,'600 86px Georgia, serif');
-    ctx.fillStyle = '#dce8df';
-    ctx.fillRect(166,410,748,318);
-    ctx.strokeStyle = '#98af9f';
-    ctx.strokeRect(166,410,748,318);
-    text('US ESTIMATE',540,500,'600 35px system-ui, sans-serif','#345647');
-    text(sizes.us,540,653,'bold 136px Georgia, serif','#274a3b');
-    ctx.strokeStyle = '#b48c72';
-    ctx.beginPath();
-    ctx.moveTo(216,800);
-    ctx.lineTo(864,800);
-    ctx.moveTo(540,862);
-    ctx.lineTo(540,999);
-    ctx.stroke();
-    for (const [x,label,size] of [[350,'UK',sizes.uk],[730,'EU',sizes.eu]]) {
-      text(label,x,884,'600 31px system-ui, sans-serif','#674b3b');
-      text(size,x,970,'600 68px Georgia, serif');
+    text('My bra size',74,242,'bold 63px Georgia, serif');
+    ctx.fillStyle = '#e1ebe3';
+    ctx.fillRect(72,276,560,207);
+    text('US ESTIMATE',99,325,'600 31px system-ui, sans-serif','#375747');
+    text(sizes.us,98,443,'bold 123px Georgia, serif','#234539','left',495);
+    for (const [label,size,y] of [['UK',sizes.uk,343],['EU',sizes.eu,444]]) {
+      text(label,686,y,'600 32px system-ui, sans-serif','#725646');
+      text(size,1005,y,'bold 57px Georgia, serif','#402d24','right',237);
     }
-    text('Starting sizes for trying on',540,1101,'600 37px Georgia, serif');
-    text('Check the size chart for your bra’s brand and style.',540,1164,'28px system-ui, sans-serif','#674b3b');
-    text('breastcalculator.com',540,1230,'600 25px system-ui, sans-serif','#345647');
+    rule(508);
+    text('Bra construction study',73,560,'bold 39px Georgia, serif');
+    text('US band ' + sizes.band + '  ·  cup ' + sizes.cup,1006,559,'600 28px system-ui, sans-serif','#5e493c','right');
+    drawBra(ctx,sizes.band,sizes.cupStep);
+    text('Chart-based sketch. Actual garment dimensions vary.',540,887,'30px system-ui, sans-serif','#654f42','center',920);
+    rule(908);
+
+    text('Scan to reopen',76,1061,'bold 49px Georgia, serif');
+    text('your size card',76,1117,'bold 49px Georgia, serif');
+    text('Starting size for trying on.',79,1181,'30px system-ui, sans-serif','#614b3e');
+    text('breastcalculator.com',79,1249,'650 29px system-ui, sans-serif','#2d5043');
+    drawQr(ctx, makeQr, url);
   }
 
-  function setCard(sizes) {
+
+  async function setCard(sizes) {
     const version = ++revision;
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     objectUrl = '';
     file = null;
-    canvas.hidden = !sizes;
+    canvas.hidden = true;
     actions.hidden = !sizes;
     fileButton.hidden = true;
     download.removeAttribute('href');
@@ -81,10 +207,23 @@
     card.querySelector('[data-card-summary]').textContent =
       'Your estimated size is US ' + sizes.us + ', UK ' + sizes.uk + ', EU ' + sizes.eu + '.';
     field.value = 'https://breastcalculator.com/bra-size-card/#size=' + encodeURIComponent(sizes.us);
-    status.textContent = '';
-    paint(sizes);
+    status.textContent = 'Preparing your image…';
+    try {
+      const [logo, encoder] = await Promise.all([loadLogo(), loadQrEncoder()]);
+      if (version !== revision) return;
+      paint(sizes, logo, encoder, field.value);
+      canvas.hidden = false;
+    } catch {
+      if (version === revision) status.textContent = 'Could not create the image. You can still copy the personal link.';
+      return;
+    }
     canvas.toBlob(blob => {
-      if (version !== revision || !blob) return;
+      if (version !== revision) return;
+      if (!blob) {
+        status.textContent = 'Could not save the image. You can still copy the personal link.';
+        return;
+      }
+      status.textContent = '';
       file = new File([blob], 'breast-calculator-' + sizes.us + '.png', {type:'image/png'});
       objectUrl = URL.createObjectURL(file);
       download.href = objectUrl;

@@ -89,5 +89,10 @@ for (const { src, rel } of files) {
   else fs.copyFileSync(src, dest);
   totalBytes += fs.statSync(src).size;
 }
+// The card loads this pinned QR encoder locally and only on demand.
+const qrTarget = path.join(DIST, 'assets', 'vendor', 'qrcode-generator-2.0.4.js');
+fs.mkdirSync(path.dirname(qrTarget), {recursive:true});
+const qrSource = fs.readFileSync(require.resolve('qrcode-generator'), 'utf8');
+fs.writeFileSync(qrTarget, qrSource.replace(/[ \t]+$/gm, '').trimEnd()+'\n');
 console.log(`[build-dist] Copied ${files.length} files (${(totalBytes / 1024).toFixed(1)} KB) to dist/`);
 console.log('[build-dist] Done.');

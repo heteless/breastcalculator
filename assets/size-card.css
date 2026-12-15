@@ -15,7 +15,7 @@ main .site-size-card-action [data-size-card-open] {
 .site-size-card-action svg {width:19px;height:19px;display:block;flex:none;}
 .site-size-card [hidden] {display:none!important;}
 .site-size-card canvas {
-  display:block;width:min(100%,270px);height:auto;margin:0 auto .9rem;
+  display:block;width:min(100%,334px);height:auto;margin:0 auto .9rem;
   border-radius:9px;box-shadow:0 7px 20px #36241a20;
 }
 .site-size-card .site-share-options a:not([href]) {opacity:.55;pointer-events:none;}
