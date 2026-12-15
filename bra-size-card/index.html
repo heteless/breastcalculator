@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-US">
+<head><link rel="stylesheet" href="/main.css"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>My Bra Size Card | Breast Calculator</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/site-engagement.css">
+  <script src="/assets/bra-calculator.js" defer></script>
+  <link rel="stylesheet" href="/assets/size-card.css">
+  <script src="/assets/size-card.js" defer></script>
+</head>
+<body class="site-card-viewer">
+  <main>
+    <header><a href="/">Breast Calculator</a><h1>My Bra Size Card</h1></header>
+    <section class="site-size-card" data-size-card aria-label="Saved size card">
+      <p class="site-size-card-summary" data-card-summary></p>
+  <canvas width="1080" height="1350" role="img" aria-label="Personal bra size info card" hidden></canvas>
+  <div data-card-actions hidden>
+    <div class="site-share-options">
+      <button type="button" data-share-native data-card-native hidden>Save or share image</button>
+      <a data-card-download>Download PNG</a>
+      <button type="button" data-card-copy>Copy personal link</button>
+    </div>
+    <label class="site-share-field">Personal link with size label<input type="url" readonly data-card-link spellcheck="false"></label>
+    <p>Anyone you send this link to can see the size label. The card contains no body measurements.</p>
+  </div>
+  <p data-card-status role="status"></p>
+      <noscript>Enable JavaScript to open a size card.</noscript>
+    </section>
+    <footer>Need another card? <a href="/bra-size-calculator/">Calculate a fresh starting size</a>.</footer>
+  </main>
+</body>
+</html>

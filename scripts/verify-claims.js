@@ -12,12 +12,23 @@ const patterns = [
   /the band provides approximately 70% of the support/i
 ];
 let pages = 0, schemas = 0, credits = 0, slots = 0;
+const calculatorSharePages = new Set([
+  '/', '/bra-size-calculator/',
+  ...['breast-volume-calculator','breast-weight-calculator','breast-shape-calculator',
+    'breast-ptosis-calculator','breast-expansion-calculator','bra-fit-checker','bra-comparison',
+    'sister-size-calculator','bra-size-converter'].map(slug => '/tools/'+slug+'/')
+]);
 // New shopping comparisons do not inherit review credits from the size guides.
 const newComparisons = new Set(['32dd-vs-34d','32dd-vs-32ddd','32dd-vs-34dd','30ddd-vs-32dd']
   .map(slug => '/bra-size-guide/compare/' + slug + '/'));
 for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const route = new URL(url).pathname;
   const html = read(route + 'index.html');
+  if (calculatorSharePages.has(route)) {
+    assert.equal([...html.matchAll(/\bdata-site-engagement\b/g)].length, 1, route+' share panel');
+    assert.equal([...html.matchAll(/\bdata-share-dialog\b/g)].length, 1, route+' share dialog');
+    assert(html.includes('src="/assets/site-engagement.js"'),route+' share script');
+  }
   assert(html.includes('href="/about/#accuracy"'),route);
   assert(!/adsbygoogle\.js|window\.adsbygoogle|analytics_storage['"]?\s*:\s*['"]granted/.test(html),route+' bypasses consent');
   const ads = [...html.matchAll(/<aside\b[^>]*data-ad-slot="(\d+)"[^>]*>/g)];

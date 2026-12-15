@@ -35,7 +35,9 @@
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="I30DECyK+HVGocpBnVdQkw" async></script>
     <template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template>
   <script type="application/ld+json" id="fit-images">{"@context":"https://schema.org","@graph":[{"@type":"ImageObject","@id":"https://breastcalculator.com/assets/images/editorial/us-uk-eu-bra-tag.svg","contentUrl":"https://breastcalculator.com/assets/images/editorial/us-uk-eu-bra-tag.svg","encodingFormat":"image/svg+xml","name":"Read a US, UK and EU bra tag","description":"One bra with three labels. US 34DDD corresponds to UK 34E and EU 75F on this chart.","isPartOf":{"@id":"https://breastcalculator.com/tools/bra-size-converter/"}}]}</script>
-  </head>
+    <link rel="stylesheet" href="/assets/site-engagement.css">
+  <script src="/assets/site-engagement.js" defer></script>
+</head>
   <body>
 <a class="skip-to-content" href="#main-content">Skip to main content</a>
     <nav class="navbar classic-navbar" role="navigation" aria-label="Main navigation">
@@ -360,6 +362,14 @@
             <dl class="ft-values"><div><dt>US</dt><dd data-size>34DDD</dd></div><div><dt>UK</dt><dd data-size>34E</dd></div><div><dt>EU</dt><dd data-size>75F</dd></div></dl>
             <p data-detail>A US 34DDD is a UK 34E or an EU 75F.</p>
           </div>
+          <div class="site-engagement" data-site-engagement>
+  <div class="site-engagement-row">
+    <button type="button" data-heart aria-label="Add a site heart" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2 7.6 7.6 7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span data-heart-count>—</span></button>
+    <button type="button" data-share-open aria-haspopup="dialog" aria-controls="site-share-sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H4v9h16v-9h-2"/></svg><span>Share</span></button>
+  </div>
+  <span class="site-heart-note">Site-wide hearts · starts at 1,999</span>
+  <span class="site-heart-status" role="status" data-heart-status></span>
+</div>
           <div class="ft-next">
             <a href="/tools/sister-size-calculator/">Sister sizes</a>
             <a href="/tools/bra-fit-checker/">Bra fit checker</a>
@@ -413,5 +423,26 @@
   <script src="/assets/consent-banner.js?v=pvuv1" defer></script>
   <script src="/assets/classic-ui.js?v=1214" defer></script>
 
-  </body>
+  <dialog class="site-share-sheet" id="site-share-sheet" data-share-dialog aria-labelledby="site-share-title">
+  <div class="site-share-inner">
+    <header class="site-share-heading">
+      <h2 id="site-share-title">Share this calculator</h2>
+      <form method="dialog"><button type="submit" aria-label="Close sharing" autofocus>×</button></form>
+    </header>
+    <p>Only the page link is shared. Your measurements and results stay private.</p>
+    <div class="site-share-options">
+      <button type="button" data-share-native hidden>Share on device</button>
+      <button type="button" data-share-copy>Copy link</button>
+      <a data-share-platform="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a data-share-platform="x" target="_blank" rel="noopener noreferrer">X</a>
+      <a data-share-platform="reddit" target="_blank" rel="noopener noreferrer">Reddit</a>
+      <a data-share-platform="pinterest" target="_blank" rel="noopener noreferrer">Pinterest</a>
+      <a data-share-platform="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a data-share-platform="email" target="_blank" rel="noopener noreferrer">Email</a>
+    </div>
+    <label class="site-share-field">Page link<input type="url" readonly data-share-link spellcheck="false"></label>
+    <p data-share-status role="status"></p>
+  </div>
+</dialog>
+</body>
 </html>

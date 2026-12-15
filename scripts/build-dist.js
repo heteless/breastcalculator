@@ -7,7 +7,7 @@ const DIST = path.join(ROOT, 'dist');
 const EXCLUDE_DIRS = new Set([
   'node_modules', '.git', '.github', '.vscode', '.idea', 'dist',
   'dist-dryrun', 'scripts', 'test', 'tests', '__tests__', '.wrangler',
-  '.cache', '_dbg', 'reports',
+  '.cache', '_dbg', 'reports', 'worker',
 ]);
 const EXCLUDE_FILES = new Set([
   'package.json', 'package-lock.json', 'wrangler.toml', 'wrangler.jsonc',
@@ -82,7 +82,8 @@ for (const { src, rel } of files) {
   const dest = path.join(DIST, rel);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   if (rel.endsWith('.html')) {
-    const html = addAnalytics(fs.readFileSync(src,'utf8'));
+    const source = fs.readFileSync(src,'utf8');
+    const html = rel.replaceAll('\\','/') === 'bra-size-card/index.html' ? source : addAnalytics(source);
     fs.writeFileSync(dest, rel.endsWith('index.html') ? prepareHtml(html,rel) : html);
   }
   else fs.copyFileSync(src, dest);

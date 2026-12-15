@@ -53,6 +53,7 @@ const EXCLUDE_DIRS = new Set([
   'dist',
   'dist-dryrun',
   'reports',
+  'bra-size-card',
   'scripts',
   'images',
   '.git',

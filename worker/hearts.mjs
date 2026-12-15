@@ -1,0 +1,100 @@
+import { DurableObject } from 'cloudflare:workers';
+
+const STARTING_TOTAL = 1999;
+const COOKIE = 'bc_site_heart';
+const encoder = new TextEncoder();
+const ID_PATTERN = /^[a-f0-9-]{36}$/;
+const TOKEN_PATTERN = /^(?<id>[a-f0-9-]{36})\.(?<signature>[a-f0-9]{64})$/;
+
+function json(data, status = 200, extra = {}) {
+  return Response.json(data, {
+    status,
+    headers: {
+      'Cache-Control': 'private, no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'Vary': 'Cookie',
+      ...extra
+    }
+  });
+}
+
+function hex(bytes) {
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function fromHex(value) {
+  return Uint8Array.from(value.match(/../g), part => Number.parseInt(part, 16));
+}
+
+function readCookie(request) {
+  for (const item of (request.headers.get('Cookie') || '').split(';')) {
+    const at = item.indexOf('=');
+    if (at >= 0 && item.slice(0, at).trim() === COOKIE) return item.slice(at + 1).trim();
+  }
+  return '';
+}
+
+function makeCookie(token, request) {
+  const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
+  return COOKIE + '=' + token + '; Path=/api/hearts; Max-Age=31536000; HttpOnly; SameSite=Strict' + secure;
+}
+
+export class SiteHearts extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.db = ctx.storage.sql;
+    ctx.storage.transactionSync(() => {
+      this.db.exec('CREATE TABLE IF NOT EXISTS voters (id TEXT PRIMARY KEY)');
+      this.db.exec('CREATE TABLE IF NOT EXISTS counter (id INTEGER PRIMARY KEY CHECK(id = 1), votes INTEGER NOT NULL, secret TEXT NOT NULL)');
+      this.db.exec('INSERT OR IGNORE INTO counter (id, votes, secret) VALUES (1, 0, ?)', hex(crypto.getRandomValues(new Uint8Array(32))));
+    });
+    this.signingKey = crypto.subtle.importKey(
+      'raw', fromHex(this.db.exec('SELECT secret FROM counter WHERE id = 1').one().secret),
+      { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']
+    );
+  }
+
+  async voter(request) {
+    const token = TOKEN_PATTERN.exec(readCookie(request));
+    if (!token) return null;
+    const { id, signature } = token.groups;
+    const valid = await crypto.subtle.verify('HMAC', await this.signingKey, fromHex(signature), encoder.encode(id));
+    return valid && ID_PATTERN.test(id) ? id : null;
+  }
+
+  read(id) {
+    const { votes } = this.db.exec('SELECT votes FROM counter WHERE id = 1').one();
+    const liked = id ? this.db.exec('SELECT 1 AS liked FROM voters WHERE id = ?', id).toArray().length === 1 : false;
+    return { count: STARTING_TOTAL + votes, liked };
+  }
+
+  async fetch(request) {
+    const id = await this.voter(request);
+    if (request.method === 'GET') return json(this.read(id));
+    if (!id) {
+      // Issue the browser identifier only after the first explicit interaction.
+      const voter = crypto.randomUUID();
+      const signature = await crypto.subtle.sign('HMAC', await this.signingKey, encoder.encode(voter));
+      return json(this.read(null), 202, { 'Set-Cookie': makeCookie(voter + '.' + hex(new Uint8Array(signature)), request) });
+    }
+    return this.ctx.storage.transactionSync(() => {
+      const inserted = this.db.exec('INSERT OR IGNORE INTO voters (id) VALUES (?) RETURNING id', id).toArray();
+      if (inserted.length) this.db.exec('UPDATE counter SET votes = votes + 1 WHERE id = 1');
+      return json(this.read(id));
+    });
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname !== '/api/hearts') return env.ASSETS.fetch(request);
+    if (request.method !== 'GET' && request.method !== 'POST') {
+      return json({ error: 'Method not allowed' }, 405, { Allow: 'GET, POST' });
+    }
+    if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) {
+      return json({ error: 'Origin not allowed' }, 403);
+    }
+    return env.HEARTS.getByName('site-counter').fetch(request);
+  }
+};

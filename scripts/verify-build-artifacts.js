@@ -67,6 +67,7 @@ const FORBIDDEN_PATHS = new Set([
 const FORBIDDEN_DIRS = new Set([
   'node_modules',
   'scripts',
+  'worker',
   '.git',
   'reports',
   'test',
@@ -108,6 +109,12 @@ function main() {
   let reports = 0;
   for (const {rel} of files.filter(file=>file.rel.endsWith('.html'))) {
     const html = fs.readFileSync(path.join(DIST,rel),'utf8');
+    if (rel === 'bra-size-card/index.html') {
+      if (!html.includes('content="noindex,nofollow"') || /bc-pvuv|placements\.js|consent-banner\.js|googletagmanager|analytics\.ahrefs/.test(html)) {
+        throw Error('Private size card is missing its indexing or tracking restrictions.');
+      }
+      continue;
+    }
     const head = html.split('</head>')[0];
     if (!head.includes('<template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template>') ||
         html.split('https://www.pvuv.ai/f.js').length !== 2 || !html.includes('/assets/consent-banner.js?v=pvuv1')) {

@@ -2062,7 +2062,7 @@ button:disabled, .calc-cta:disabled, .btn-primary:disabled, .btn-secondary:disab
 
 
 
-/* ─── global-layout.css (203351 B) ─── */
+/* ─── global-layout.css (203720 B) ─── */
 /* ==========================================================================
    global-layout.css — 全站统一布局规范 (Single Source of Truth)
    --------------------------------------------------------------------------
@@ -2442,20 +2442,20 @@ main input[type="button"] {
    system at the end of this file. Without the exclusion a <button class="btn-primary">
    kept this rule's 8px radius while <a class="btn-primary"> got the pill, so the
    same control looked different depending on its tag. */
-main :is(button):not([class*="nav"]):not([class*="drawer"]):not([class*="back-to-top"]):not([class*="back-btn"]):not(.btn-link-secondary):not(.bc-compass-sister):not(.btn-primary):not(.btn-secondary):not(.btn-tool):not(.calc-cta):not(.tool-cta-btn):not(.contact-submit):not(.btn-calc):not(.quiz-btn):not(.size-save),
+main :is(button):not([class*="nav"]):not([class*="drawer"]):not([class*="back-to-top"]):not([class*="back-btn"]):not(.btn-link-secondary):not(.bc-compass-sister):not(.btn-primary):not(.btn-secondary):not(.btn-tool):not(.calc-cta):not(.tool-cta-btn):not(.contact-submit):not(.btn-calc):not(.quiz-btn):not(.size-save):not([data-heart]):not([data-share-open]),
 main :is(input[type="button"]):not(.btn-link-secondary),
 main :is(input[type="submit"]):not(.btn-link-secondary),
 main :is(input[type="reset"]),
-.tool-calculator-shell :is(button),
+.tool-calculator-shell :is(button):not([data-heart]):not([data-share-open]),
 .tool-calculator-shell :is(input[type="button"]),
 .tool-calculator-shell :is(input[type="submit"]),
-.result-card-v2 :is(button),
-.psb-bar :is(button),
-.tool-faq-v2 :is(button),
-article.article :is(button),
-.size-guide-content :is(button),
-.specials-sub :is(button),
-.page-content :is(button):not(.bc-compass-sister):not(.btn-primary):not(.btn-secondary):not(.btn-tool):not(.calc-cta):not(.tool-cta-btn):not(.contact-submit):not(.btn-calc):not(.quiz-btn):not(.size-save) {
+.result-card-v2 :is(button):not([data-heart]):not([data-share-open]),
+.psb-bar :is(button):not([data-heart]):not([data-share-open]),
+.tool-faq-v2 :is(button):not([data-heart]):not([data-share-open]),
+article.article :is(button):not([data-heart]):not([data-share-open]),
+.size-guide-content :is(button):not([data-heart]):not([data-share-open]),
+.specials-sub :is(button):not([data-heart]):not([data-share-open]),
+.page-content :is(button):not(.bc-compass-sister):not(.btn-primary):not(.btn-secondary):not(.btn-tool):not(.calc-cta):not(.tool-cta-btn):not(.contact-submit):not(.btn-calc):not(.quiz-btn):not(.size-save):not([data-heart]):not([data-share-open]) {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;

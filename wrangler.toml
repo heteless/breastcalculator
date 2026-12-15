@@ -1,6 +1,17 @@
 name = "breastcalc"
 compatibility_date = "2026-06-10"
+main = "worker/hearts.mjs"
 
 [assets]
 directory = "./dist"
 not_found_handling = "404-page"
+binding = "ASSETS"
+run_worker_first = ["/api/hearts"]
+
+[[durable_objects.bindings]]
+name = "HEARTS"
+class_name = "SiteHearts"
+
+[[migrations]]
+tag = "hearts-v1"
+new_sqlite_classes = ["SiteHearts"]

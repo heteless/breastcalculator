@@ -159,7 +159,9 @@
   <link rel="stylesheet" href="/assets/fit-shapes.css">
   <script src="/assets/fit-shapes.js" defer></script>
 <script type="application/ld+json" id="fit-images">{"@context":"https://schema.org","@graph":[{"@type":"ImageObject","@id":"https://breastcalculator.com/assets/images/editorial/fit-pendulous-profile.svg","contentUrl":"https://breastcalculator.com/assets/images/editorial/fit-pendulous-profile.svg","encodingFormat":"image/svg+xml","name":"Lower-hanging tissue and Seamed full cup with firm underband","description":"A side section with tissue below the fold beside a seamed full cup with a wide underband.","isPartOf":{"@id":"https://breastcalculator.com/tools/breast-ptosis-calculator/"}},{"@type":"ImageObject","@id":"https://breastcalculator.com/assets/images/editorial/fit-lower-profile.svg","contentUrl":"https://breastcalculator.com/assets/images/editorial/fit-lower-profile.svg","encodingFormat":"image/svg+xml","name":"Fuller below and Shorter cup with a flexible edge","description":"A contour with more fullness below its midpoint beside a lower cup with a flexible upper panel.","isPartOf":{"@id":"https://breastcalculator.com/tools/breast-ptosis-calculator/"}}]}</script>
-  </head>
+    <link rel="stylesheet" href="/assets/site-engagement.css">
+  <script src="/assets/site-engagement.js" defer></script>
+</head>
   <body>
 <a class="skip-to-content" href="#main-content">Skip to main content</a>
     <nav class="navbar classic-navbar" role="navigation" aria-label="Main navigation">
@@ -574,6 +576,14 @@
             <div class="big-val" id="gradeVal"></div>
             <p id="gradeDesc" style="margin-bottom:8px"></p>
             <p id="gradeAdvice" style="font-size:0.85rem;color:var(--text-light);margin-bottom:0"></p>
+          <div class="site-engagement" data-site-engagement>
+  <div class="site-engagement-row">
+    <button type="button" data-heart aria-label="Add a site heart" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2 7.6 7.6 7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span data-heart-count>—</span></button>
+    <button type="button" data-share-open aria-haspopup="dialog" aria-controls="site-share-sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H4v9h16v-9h-2"/></svg><span>Share</span></button>
+  </div>
+  <span class="site-heart-note">Site-wide hearts · starts at 1,999</span>
+  <span class="site-heart-status" role="status" data-heart-status></span>
+</div>
 <svg class="fit-measure-diagram" viewBox="0 0 360 218" role="img" aria-labelledby="fold-diagram-title fold-diagram-desc">
   <title id="fold-diagram-title">Vertical distance from the fold</title><desc id="fold-diagram-desc"></desc>
   <path d="M119 32V196" stroke="#9a7c67" stroke-width="1.3" fill="none"/>
@@ -831,5 +841,26 @@
   <script src="/assets/consent-banner.js?v=pvuv1" defer></script>
   <script src="/assets/classic-ui.js?v=1214" defer></script>
 
-  </body>
+  <dialog class="site-share-sheet" id="site-share-sheet" data-share-dialog aria-labelledby="site-share-title">
+  <div class="site-share-inner">
+    <header class="site-share-heading">
+      <h2 id="site-share-title">Share this calculator</h2>
+      <form method="dialog"><button type="submit" aria-label="Close sharing" autofocus>×</button></form>
+    </header>
+    <p>Only the page link is shared. Your measurements and results stay private.</p>
+    <div class="site-share-options">
+      <button type="button" data-share-native hidden>Share on device</button>
+      <button type="button" data-share-copy>Copy link</button>
+      <a data-share-platform="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a data-share-platform="x" target="_blank" rel="noopener noreferrer">X</a>
+      <a data-share-platform="reddit" target="_blank" rel="noopener noreferrer">Reddit</a>
+      <a data-share-platform="pinterest" target="_blank" rel="noopener noreferrer">Pinterest</a>
+      <a data-share-platform="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a data-share-platform="email" target="_blank" rel="noopener noreferrer">Email</a>
+    </div>
+    <label class="site-share-field">Page link<input type="url" readonly data-share-link spellcheck="false"></label>
+    <p data-share-status role="status"></p>
+  </div>
+</dialog>
+</body>
 </html>
