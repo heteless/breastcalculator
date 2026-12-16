@@ -18,7 +18,9 @@ for (const match of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     assert(html.includes(route.split('/')[2]+'-bra-size-chart.svg'),route);
     sizes++;
   }
+  if (html.includes('data-export="')) assert(images.length,route+' missing public chart');
   if (!images.length) continue;
+  assert(html.includes('max-image-preview:large'),route+' missing preview directive');
   const json = html.match(/<script[^>]*id="fit-images"[^>]*>(.*?)<\/script>/s);
   assert(json,route);
   const graph = JSON.parse(json[1])['@graph'];

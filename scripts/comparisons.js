@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { CUP_SIZES, getSisterSizeConversion, getSisterSizes } = require('../assets/bra-calculator');
 const scenarios = require('./comparison-data');
+const {image, metadata} = require('./build-illustrations');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const origin = 'https://breastcalculator.com';
@@ -89,13 +90,17 @@ function bandDrawing(a, b) {
       <text x="${131+bust*8}" y="52">${bust} in</text>
     </g>`;
   };
-  return `<figure data-export="${a} vs ${b}" data-note="US chart references · Actual garment dimensions vary">
-    <svg xmlns="http://www.w3.org/2000/svg" width="640" height="228" viewBox="0 0 640 228" role="img" font-family="Arial, sans-serif" font-size="23" fill="#382b26">
-      <title>${a} and ${b} band and reference bust in inches</title>
+  const reference = size => Number(size.slice(0,2)) + CUP_SIZES.indexOf(size.slice(2));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="228" viewBox="0 0 640 228" role="img" font-family="Arial, sans-serif" font-size="23" fill="#382b26">
+      <title>${a} vs ${b} bra size chart in inches</title>
+      <desc>US ${a} has a ${a.slice(0,2)} band and ${reference(a)}-inch reference bust. US ${b} has a ${b.slice(0,2)} band and ${reference(b)}-inch reference bust.</desc>
       <rect x="12" y="13" width="22" height="22" fill="#24584a"/><text x="44" y="32">Band label</text>
       <rect x="250" y="13" width="22" height="22" fill="#b97553"/><text x="282" y="32">Reference bust</text>
       ${row(a,61)}${row(b,151)}
-    </svg><figcaption>Top bar for each size shows the band label. Lower bar shows the chart bust in inches. Both start at zero.</figcaption>
+    </svg>`;
+  const slug = (a+'-vs-'+b+'-band-and-bust').toLowerCase();
+  return `<figure data-export="${a} vs ${b}" data-note="US chart references · Actual garment dimensions vary">
+    ${image(slug,svg,true)}<figcaption>Top bar for each size shows the band label. Lower bar shows the chart bust in inches. Both start at zero.</figcaption>
   </figure>`;
 }
 function chart(a,b,other) {
@@ -184,4 +189,5 @@ function integrate(html,rel) {
     .replace(/<section\b[^>]*home-journeys[^>]*>|<aside class="bc-placement"/,block+'$&');
   return html.replace('</main>', block+'$&');
 }
+for (const [route, html] of pages) pages.set(route, metadata(html,route));
 module.exports = {pages,integrate};

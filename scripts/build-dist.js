@@ -71,6 +71,9 @@ function prepareHtml(html, rel) {
     html = html.replace('</head>', '<script src="/assets/chart-save.js" defer></script></head>');
   }
   html = html.replace('/assets/volume-cube.js"', '/assets/volume-cube.js?v=save1"');
+  if (html.includes('id="fit-images"') && !/noindex|noimageindex|nosnippet/i.test(html.split('</head>')[0])) {
+    html = html.replace('</head>', '<meta name="robots" content="max-image-preview:large"></head>');
+  }
   html = readingPaths(html,rel);
   if (html.includes('/assets/placements.js')) {
     html = html.replace(/<html\b/i, `<html data-ad-mode="${adMode}"`)

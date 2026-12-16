@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="276" viewBox="0 0 576 276" role="img" aria-labelledby="cube-title cube-info">
+      <title id="cube-title">500 cc = 500 mL in a cube</title><desc id="cube-info">A cube with 7.94 cm edges has about the same volume as 12.3 golf balls, modeled as spheres 42.67 mm across.</desc>
+      <rect width="576" height="276" fill="#fdfcf9"/>
+      <g stroke="#302e2c" stroke-width="2.2" stroke-linejoin="round" fill="none">
+        <g transform="translate(118 133)" aria-label="Equal-volume cube">
+          <path d="M0 -108.00000000000001L93.5307432 -54.00000000000001V54.00000000000001L0 108.00000000000001L-93.5307432 54.00000000000001V-54.00000000000001Z" fill="#f3f3ee"/>
+          <path d="M0 0L93.5307432 -54.00000000000001V54.00000000000001L0 108.00000000000001Z" fill="#dcded9"/>
+          <path d="M0 0L-93.5307432 -54.00000000000001"/>
+          <path d="M0 -108.00000000000001V0L-93.5307432 54.00000000000001M0 0L93.5307432 54.00000000000001" stroke-dasharray="5 5" stroke-width="1.6"/>
+        </g>
+        <g transform="translate(281 131)" aria-label="Reference golf ball at the same scale">
+          <circle r="35.55538323808048" fill="#fff"/>
+          <g transform="scale(0.7111076647616096)" stroke-width="1.4" stroke="#878581">
+            <path d="M-18 -39q4 6 8 0"/><path d="M-4 -39q4 6 8 0"/><path d="M10 -39q4 6 8 0"/><path d="M-32 -26q4 6 8 0"/><path d="M-18 -26q4 6 8 0"/><path d="M-4 -26q4 6 8 0"/><path d="M10 -26q4 6 8 0"/><path d="M24 -26q4 6 8 0"/><path d="M-46 -13q4 6 8 0"/><path d="M-32 -13q4 6 8 0"/><path d="M-18 -13q4 6 8 0"/><path d="M-4 -13q4 6 8 0"/><path d="M10 -13q4 6 8 0"/><path d="M24 -13q4 6 8 0"/><path d="M38 -13q4 6 8 0"/><path d="M-46 0q4 6 8 0"/><path d="M-32 0q4 6 8 0"/><path d="M-18 0q4 6 8 0"/><path d="M-4 0q4 6 8 0"/><path d="M10 0q4 6 8 0"/><path d="M24 0q4 6 8 0"/><path d="M38 0q4 6 8 0"/><path d="M-46 13q4 6 8 0"/><path d="M-32 13q4 6 8 0"/><path d="M-18 13q4 6 8 0"/><path d="M-4 13q4 6 8 0"/><path d="M10 13q4 6 8 0"/><path d="M24 13q4 6 8 0"/><path d="M38 13q4 6 8 0"/><path d="M-32 26q4 6 8 0"/><path d="M-18 26q4 6 8 0"/><path d="M-4 26q4 6 8 0"/><path d="M10 26q4 6 8 0"/><path d="M24 26q4 6 8 0"/><path d="M-18 39q4 6 8 0"/><path d="M-4 39q4 6 8 0"/><path d="M10 39q4 6 8 0"/>
+          </g>
+        </g>
+      </g>
+      <g font-family="Arial,sans-serif" fill="#302e2c" text-anchor="middle">
+        <text x="408" y="53" font-size="29" font-weight="700">500 cc = 500 mL</text>
+        <text x="447" y="130" font-size="32" font-weight="700">≈ 12.3</text>
+        <text x="447" y="162" font-size="25">golf balls</text>
+        <text x="398" y="233" font-size="24">7.94 cm per edge</text>
+      </g></svg>

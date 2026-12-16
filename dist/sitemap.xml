@@ -174,16 +174,19 @@
     <loc>https://breastcalculator.com/articles/32d-vs-34c-sister-sizes/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32d-vs-34c-size-chart.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/articles/how-much-do-breasts-weigh/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/500-cc-volume-cube.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/articles/what-does-500-cc-look-like/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/500-cc-volume-cube.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/best-comfort-bras/</loc>
@@ -930,221 +933,265 @@
     <loc>https://breastcalculator.com/bra-size-pairs/28b-vs-28c/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/28b-vs-28c-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/28b-vs-30a/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/28b-vs-30a-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/28b-vs-30b/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/28b-vs-30b-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/28d-vs-28dd/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/28d-vs-28dd-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/28d-vs-30c/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/28d-vs-30c-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/28d-vs-30d/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/28d-vs-30d-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/30c-vs-30d/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30c-vs-30d-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/30c-vs-32b/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30c-vs-32b-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/30c-vs-32c/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30c-vs-32c-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/30dd-vs-30ddd/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30dd-vs-30ddd-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/30dd-vs-32d/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30dd-vs-32d-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/30dd-vs-32dd/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30dd-vs-32dd-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/32b-vs-32c/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32b-vs-32c-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/32b-vs-34a/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32b-vs-34a-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/32b-vs-34b/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32b-vs-34b-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/32c-vs-32d/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32c-vs-32d-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/32c-vs-34b/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32c-vs-34b-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/32c-vs-34c/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32c-vs-34c-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/32ddd-vs-32g/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32ddd-vs-32g-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/32ddd-vs-34dd/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32ddd-vs-34dd-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/32ddd-vs-34ddd/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32ddd-vs-34ddd-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/34a-vs-34b/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34a-vs-34b-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/34a-vs-36a/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34a-vs-36a-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/34a-vs-36aa/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34a-vs-36aa-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/34c-vs-34d/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34c-vs-34d-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/34c-vs-36c/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34c-vs-36c-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/34d-vs-34dd/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34d-vs-34dd-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/34d-vs-36c/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34d-vs-36c-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/34d-vs-36d/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34d-vs-36d-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/36d-vs-36dd/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36d-vs-36dd-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/36d-vs-38c/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36d-vs-38c-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/36d-vs-38d/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36d-vs-38d-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/36dd-vs-36ddd/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36dd-vs-36ddd-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/36dd-vs-38d/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36dd-vs-38d-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/36dd-vs-38dd/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36dd-vs-38dd-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/38d-vs-38dd/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/38d-vs-38dd-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/38d-vs-40c/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/38d-vs-40c-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/38d-vs-40d/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/38d-vs-40d-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/40c-vs-40d/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/40c-vs-40d-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/40c-vs-42b/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/40c-vs-42b-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/40c-vs-42c/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/40c-vs-42c-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/42d-vs-42dd/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/42d-vs-42dd-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/42d-vs-44c/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/42d-vs-44c-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-pairs/42d-vs-44d/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/42d-vs-44d-band-and-bust.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/breast-volume/</loc>
@@ -1319,6 +1366,7 @@
     <loc>https://breastcalculator.com/tools/breast-volume-to-weight-calculator/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/500-cc-volume-cube.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/tools/breast-weight-calculator/</loc>

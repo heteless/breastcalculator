@@ -1,4 +1,6 @@
 const articles = require('./measurement-journal');
+const {image} = require('./build-illustrations');
+const cube = require('../assets/volume-cube');
 const route = '/tools/breast-volume-to-weight-calculator/';
 const tool = {
   title: 'Breast Volume to Weight Calculator',
@@ -13,6 +15,10 @@ const tool = {
     </form>
     <script defer src="/assets/volume-to-weight.js"></script>
     <h2>How the estimate works</h2>
+    <figure data-export="500 cc example · 470 g" data-note="Illustrative density of 0.94 g/cc">
+      ${image('500-cc-volume-cube',cube(500),false)}
+      <figcaption>Fixed example for one side at 500 mL. The chart illustrates volume, independent of your inputs.</figcaption>
+    </figure>
     <p>We assume 0.94 grams per cubic centimeter on each side. At 500 cc that gives 470 g, about 1.04 lb. Add the unrounded values before rounding the total. Ounces here measure weight. Fluid ounces measure volume.</p>
     <p>Density varies. This example cannot measure tissue composition or predict implant weight or a surgical outcome. Use it to explore the arithmetic. <a href="/articles/how-much-do-breasts-weigh/">See the worked examples and unit sources</a>.</p>
     <h2>Which measurements do you have?</h2>
@@ -26,15 +32,16 @@ module.exports = function measurementPages({pages, prefix, navbar, footer, origi
     const parent = isArticle ? '/articles/' : '/tools/';
     const label = isArticle ? 'The Fit Journal' : 'All calculators';
     const author = {'@type':'Organization', name:'Breast Calculator', url:origin+'/about/'};
+    const illustration = origin + body.match(/<img src="([^"]+)"/)[1];
     const schema = {
       '@context':'https://schema.org', '@type':isArticle ? 'BlogPosting' : 'WebPage',
-      headline:title, description, url, author, mainEntityOfPage:url, inLanguage:'en-US'
+      headline:title, description, url, author, image:illustration, mainEntityOfPage:url, inLanguage:'en-US'
     };
     const byline = isArticle ? '<p class="journal-credit">By <a href="/about/">Breast Calculator</a> · Editorial review pending</p>' : '';
     pages.set(path, `${prefix}<title>${title}</title>
       <meta name="description" content="${description}"><link rel="canonical" href="${url}">
       <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
-      <meta property="og:url" content="${url}"><meta property="og:type" content="${isArticle?'article':'website'}">
+      <meta property="og:image" content="${origin}/images/og-default.jpg"><meta property="og:url" content="${url}"><meta property="og:type" content="${isArticle?'article':'website'}">
       <script type="application/ld+json">${JSON.stringify(schema)}</script>
       <script src="/common.js" defer></script></head>${navbar}
       <main id="main-content" class="fit-reference"><article>

@@ -123,4 +123,4 @@ if (require.main===module) {
   require('./fit-shapes').build();
   walk();
 }
-module.exports = {pairs, data};
+module.exports = {pairs, data, image, metadata};
