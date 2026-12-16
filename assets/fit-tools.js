@@ -33,8 +33,8 @@
         option.textContent = api.getSisterSizeConversion(b, cups[option.value])[region].replace(/^\d+/, '');
       }
       const sizes = api.getSisterSizeConversion(b, cups[c]);
-      result = [sizes.us, sizes.uk, sizes.eu];
-      note = 'Look for ' + region.toUpperCase() + ' ' + sizes[region] + ' on the sewn-in tag. Check the size system above the store’s dropdown before choosing a size.';
+      result = [sizes.us, sizes.uk, sizes.eu, sizes.au];
+      note = 'Look for ' + region.toUpperCase() + ' ' + sizes[region] + ' on the sewn-in tag. Check the size system above the store’s dropdown before choosing a size. Australian charts usually use a band 22 smaller than the US number and UK-style cup letters; check the retailer’s own chart.';
     } else {
       const tension = field('tension').value, shape = field('shape').value;
       const step = {loose: -1, level: 0, tight: 1}[tension];

@@ -139,6 +139,35 @@ for (const route of pages) {
     if (!html.includes('data-share-open') || !html.includes('data-share-dialog')) report('Missing share controls',route);
     if (!html.includes('class="table-wrap"')) report('Missing comparison table',route);
   }
+  const contents = html.match(/<details class="reading-jumps">([\s\S]*?)<\/details>/)?.[1];
+  if (contents) {
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+    for (const [,id] of contents.matchAll(/href="#([^"]+)"/g)) {
+      if (ids.filter(value=>value===id).length!==1) report('Missing or duplicate reading anchor',route+'#'+id);
+    }
+  }
+  if (/^\/bra-size-guide\/\d+[a-z]+\/$/.test(route)) {
+    const choices = html.match(/<ul class="fit-choices">([\s\S]*?)<\/ul>/)?.[1];
+    if (!choices || /\b(?:26|46)[A-Z]+\b/.test(choices)) report('Invalid fit choices',route);
+  }
+  const shareImage = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  if (shareImage) {
+    const image = path.join(dist, new URL(shareImage).pathname);
+    if (!fs.existsSync(image)) report('Missing share image', shareImage);
+    else {
+      const bytes = fs.readFileSync(image);
+      let offset = 2, size = null;
+      while (offset + 9 < bytes.length && bytes[offset] === 0xFF) {
+        const marker = bytes[offset + 1];
+        if (marker >= 0xC0 && marker <= 0xC3) {
+          size = [bytes.readUInt16BE(offset + 7), bytes.readUInt16BE(offset + 5)];
+          break;
+        }
+        offset += 2 + bytes.readUInt16BE(offset + 2);
+      }
+      if (!size || size[0] !== 1200 || size[1] !== 630) report('Unexpected share image size', shareImage);
+    }
+  }
   const links = new Set();
   graph.set(route, links);
   for (const [tag] of html.matchAll(/<a\s(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) {

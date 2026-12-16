@@ -117,7 +117,7 @@ function main() {
     }
     const head = html.split('</head>')[0];
     if (!head.includes('<template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template>') ||
-        html.split('https://www.pvuv.ai/f.js').length !== 2 || !html.includes('/assets/consent-banner.js?v=pvuv1')) {
+        html.split('https://www.pvuv.ai/f.js').length !== 2 || !html.includes('/assets/consent-banner.js?v=journey2')) {
       throw Error('Missing or duplicate PVUV integration: '+rel);
     }
     reports++;

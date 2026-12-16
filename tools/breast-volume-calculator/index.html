@@ -23,7 +23,7 @@
     <link rel="alternate" hreflang="en" href="https://breastcalculator.com/tools/breast-volume-calculator/">
     <link rel="alternate" hreflang="x-default" href="https://breastcalculator.com/tools/breast-volume-calculator/"/>
     <meta property="og:title" content="Breast Volume Calculator: Visualize cc and mL">
-    <meta property="og:image" content="https://breastcalculator.com/images/og-default.jpg">
+    <meta property="og:image" content="https://breastcalculator.com/images/og-volume-calculator.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="Breast Calculator">
@@ -33,7 +33,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Breast Volume Calculator: Visualize cc and mL">
     <meta name="twitter:description" content="Estimate volume in cc and mL from bust and underbust. See the result as a cube beside a golf ball.">
-    <meta name="twitter:image" content="https://breastcalculator.com/images/og-default.jpg">
+    <meta name="twitter:image" content="https://breastcalculator.com/images/og-volume-calculator.jpg">
     <meta name="theme-color" content="#f4e3d7">
     <script type="application/ld+json">
       {
@@ -847,6 +847,7 @@
       html+='</div>';
       html+='<p style="font-size:0.85rem;color:var(--text-light);margin:14px 0 6px;text-align:center">'+advice+'</p>';
       html+='<div style="text-align:center"><span class="method-badge">Geometric estimate</span></div>';
+      html+='<p class="reading-path">Looking for pounds or grams? The <a href="/tools/breast-weight-calculator/">breast weight calculator</a> uses base radius and projection, not bust circumference. The two models can give different volumes.</p>';
       resultContent.innerHTML=html;
       window.insertVolumeCube?.(resultContent,volPerBreast);
       resultDiv.classList.add('show');

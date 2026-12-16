@@ -16,24 +16,24 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
     <meta name="apple-mobile-web-app-title" content="Bra Calculator"/>
     <meta name="format-detection" content="telephone=no"/>
-    <title>Breast Weight Calculator: Grams and kg per Breast</title>
-    <meta name="description" content="Enter base radius and projection in cm. See estimated grams, kilograms and a volume illustration per breast."/>
+    <title>Breast Weight Calculator: Pounds, Ounces, Grams and kg</title>
+    <meta name="description" content="Enter base radius and projection in inches or cm. Estimate weight per breast and for both sides in pounds, ounces, grams and kilograms."/>
     <meta name="robots" content="index,follow">
     <meta name="keywords" content="breast weight calculator, breast weight grams, breast weight kg, breast mass estimator, bra fitting weight, breast tissue density">
     <link rel="alternate" hreflang="en" href="https://breastcalculator.com/tools/breast-weight-calculator/">
     <link rel="alternate" hreflang="x-default" href="https://breastcalculator.com/tools/breast-weight-calculator/"/>
-    <meta property="og:title" content="Breast Weight Calculator: Grams and kg per Breast">
-    <meta property="og:image" content="https://breastcalculator.com/images/og-default.jpg">
+    <meta property="og:title" content="Breast Weight Calculator: Pounds, Ounces, Grams and kg">
+    <meta property="og:image" content="https://breastcalculator.com/images/og-weight-calculator.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="Breast Calculator">
-    <meta property="og:description" content="Enter base radius and projection in cm. See estimated grams, kilograms and a volume illustration per breast.">
+    <meta property="og:description" content="Enter base radius and projection in inches or cm. Estimate weight per breast and for both sides in pounds, ounces, grams and kilograms.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://breastcalculator.com/tools/breast-weight-calculator/">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Breast Weight Calculator: Grams and kg per Breast">
-    <meta name="twitter:description" content="Enter base radius and projection in cm. See estimated grams, kilograms and a volume illustration per breast.">
-    <meta name="twitter:image" content="https://breastcalculator.com/images/og-default.jpg">
+    <meta name="twitter:title" content="Breast Weight Calculator: Pounds, Ounces, Grams and kg">
+    <meta name="twitter:description" content="Enter base radius and projection in inches or cm. Estimate weight per breast and for both sides in pounds, ounces, grams and kilograms.">
+    <meta name="twitter:image" content="https://breastcalculator.com/images/og-weight-calculator.jpg">
     <meta name="theme-color" content="#f4e3d7">
     <script type="application/ld+json">
       {
@@ -99,7 +99,12 @@
       .btn-calc:disabled { background:#c4b0a8; cursor:not-allowed; opacity:0.7 }
       .btn-reset { display:block; width:100%; padding:10px; background:#fff; color:var(--text); border:1px solid var(--border); border-radius:8px; font-size:0.88rem; font-weight:500; cursor:pointer; transition:border-color 0.2s }
       .btn-reset:hover { border-color:var(--highlight); color:var(--highlight) }
-      .result-box { background:linear-gradient(135deg,#faf7f2,#fdf8f5); border:1px solid var(--border); border-radius:12px; padding:24px; margin-top:20px; opacity:0; transform:translateY(12px); transition:opacity 0.4s,transform 0.4s }
+      #weightForm :is(input,select) {width:100%;min-height:46px;padding:10px;font-size:1rem;border:1px solid #ad998c;border-radius:6px;background:white;color:#392b25}
+      #weightForm #btnCalc {background:#2d4c40;color:white;box-shadow:none}
+      #resultContent .weight-grid {min-width:0;width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}
+      #resultContent .weight-grid :is(td,th) {padding:.55rem .28rem;font-size:clamp(.86rem,3vw,1rem);text-align:right;border-bottom:1px solid #d6c9bc;white-space:normal}
+      #resultContent .weight-grid :first-child:is(td,th) {text-align:left}
+      .result-box { background:#faf7f2; border:1px solid var(--border); border-radius:12px; padding:24px; margin-top:20px; opacity:0; transform:translateY(12px); transition:opacity 0.4s,transform 0.4s }
       .result-box.show { opacity:1; transform:translateY(0) }
       .result-box .big-val { font-size:2.4rem; font-weight:700; color:var(--highlight); font-family:var(--font-serif); text-align:center; margin-bottom:8px }
       .result-box .sub-val { font-size:1rem; color:var(--text-light); text-align:center; margin-bottom:14px }
@@ -142,7 +147,7 @@
     <link rel="manifest" href="/site.webmanifest">
     <meta name="msapplication-TileColor" content="#f4e3d7">
     <link rel="canonical" href="https://breastcalculator.com/tools/breast-weight-calculator/">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use the Breast Weight Calculator","step":[{"@type":"HowToStep","text":"Find the base radius by halving the base width."},{"@type":"HowToStep","text":"Enter base radius and projection height in centimeters."},{"@type":"HowToStep","text":"Select Calculate Weight to see grams per breast and the paired estimate."}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use the Breast Weight Calculator","step":[{"@type":"HowToStep","text":"Find the base radius by halving the base width."},{"@type":"HowToStep","text":"Choose inches or centimeters and enter both lengths in that unit."},{"@type":"HowToStep","text":"Select Calculate Weight to see grams per breast and the paired estimate."}]}</script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -191,7 +196,7 @@
   "@type": "WebApplication",
   "name": "Breast Weight Calculator",
   "url": "https://breastcalculator.com/tools/breast-weight-calculator/",
-  "description": "Enter base radius and projection in cm. See estimated grams, kilograms and a volume illustration per breast.",
+  "description": "Enter base radius and projection in inches or cm. Estimate weight per breast and for both sides in pounds, ounces, grams and kilograms.",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript",
@@ -202,7 +207,7 @@
     "priceCurrency": "USD"
   },
   "featureList": [
-    "Weight in grams and kilograms",
+    "Single and paired estimates in lb, oz, g and kg",
     "Per-breast and paired estimates",
     "Equal-volume cube and golf ball comparison"
   ]
@@ -547,7 +552,7 @@
     <header class="tool-hero-v2">
       <div class="container">
         <h1 class="text-center">Breast Weight Calculator</h1>
-        <p class="subtitle">Enter base radius and projection in cm. See estimated grams, kilograms and a volume illustration per breast.</p>
+        <p class="subtitle">Enter base radius and projection in inches or cm. Estimate weight per breast and for both sides in pounds, ounces, grams and kilograms.</p>
 
       </div>
     </header>
@@ -570,6 +575,11 @@
 
 
         <div class="tool-calculator-shell">
+            <form id="weightForm">
+              <div class="form-group">
+                <label for="weightUnit">Measurement unit</label>
+                <select id="weightUnit"><option value="cm">Centimeters (cm)</option><option value="in">Inches (in)</option></select>
+              </div>
               <div id="simpleFields">
                 <div class="form-row">
                   <div class="form-group">
@@ -601,7 +611,7 @@
                 </div>
               </div>
               <div class="form-row grid-cols-2">
-                <button type="button" class="btn-calc" id="btnCalc" disabled>
+                <button type="submit" class="btn-calc" id="btnCalc" disabled>
                   Calculate Weight
                 </button>
                 <button type="button" class="btn-reset" id="btnReset">
@@ -787,7 +797,7 @@
           Step 1 &mdash; Breast Base Radius (R)
         </h3>
         <!-- drawing:dimensions -->
-<figure class="fit-plate"><img src="/assets/images/editorial/base-radius-and-projection.svg" width="640" height="296" alt="R runs from the center to the edge of a circular model base. H runs from the base plane to the furthest point of the side profile." loading="lazy" decoding="async"><figcaption>R is half the base width. H is the distance perpendicular to the base. Enter both lengths in centimeters.</figcaption></figure>
+<figure class="fit-plate"><img src="/assets/images/editorial/base-radius-and-projection.svg" width="640" height="296" alt="R runs from the center to the edge of a circular model base. H runs from the base plane to the furthest point of the side profile." loading="lazy" decoding="async"><figcaption>R is half the base width. H is the distance perpendicular to the base. Use the same unit for both lengths.</figcaption></figure>
 <!-- /drawing -->
         <p>
           Measure the horizontal width of one breast where it meets the chest wall. Divide by 2 to get the radius. A larger base indicates wider breast footprint.
@@ -802,7 +812,7 @@
           Step 3 &mdash; Check your measurements
         </h3>
         <p>
-          Repeat both measurements in centimeters. Small differences in the radius can change the result substantially because the formula squares it. If the sides differ, run a separate estimate for each side.
+          Repeat both measurements in your chosen unit. One inch equals 2.54 cm. Small differences in the radius can change the result substantially because the formula squares it. If the sides differ, run a separate estimate for each side.
         </p>
         <p class="text-[0.84rem] leading-[1.8] mb-0" style="color:var(--text)">
           For a complete measurement guide, see our
@@ -812,16 +822,16 @@
       </div>
       <div class="tool-support max-w-[720px] mx-auto mb-6">
                 <h2>
-          Breast Weight &amp; Bra Support: Why It Matters for Your Posture
+          How much does a breast weigh? A worked example
         </h2>
         <p class="text-[0.92rem] leading-[1.8] mb-3" style="color:var(--text)">
-          Every gram of breast weight is carried by your bra, your shoulders, and your spine every hour of the day. Once total breast weight passes roughly 800&ndash;1,000g, the load begins to visibly affect posture: the shoulders roll forward, the upper back rounds, and the trapezius muscles overwork to hold the bust upright. For specific full-bust sizes like <a href="/bra-size-guide/34dd/">34DD</a>, the weight distribution shifts noticeably and demands a bra with reinforced side panels and a firm underband. Over months and years, this compensation pattern becomes chronic tension, tension headaches, and deep shoulder grooving from narrow bra straps.
+          A cup letter does not tell you how much a breast weighs. A <a href="/bra-size-guide/34dd/">34DD label</a> describes a band and cup combination, not a measured volume or density. This model cannot predict posture or diagnose the cause of pain.
         </p>
         <p class="text-[0.92rem] leading-[1.8] mb-3" style="color:var(--text)">
-          The single most effective intervention is not weight loss or surgery &mdash; it is switching to a bra engineered for the actual load. A supportive wireless bra with wide straps (at least 1.5&ndash;2 cm), a firm underband that anchors at the root, and full-cup coverage redistributes breast weight across the ribcage instead of hanging it from the shoulders. This is why fitters consistently recommend recalculating your bra size whenever your weight, hormones, or activity level shifts: a bra that fit two years ago may now be the hidden cause of your back pain.
+          For example, a 7 cm radius and 5 cm projection give about 513 mL and 482 g (1.06 lb) per side. The radius is squared, so doubling it would quadruple the estimate at the same projection. Check that you entered half the base width, not the full width.
         </p>
         <p class="text-[0.92rem] leading-[1.8] mb-0" style="color:var(--text)">
-          If your calculated weight causes back discomfort, consider checking our <a href="/guide/comfortable-wireless-bras/">comfortable wireless bras guide</a> for engineered support options designed specifically for heavier busts.
+          For everyday comfort, compare <a href="/guide/comfortable-wireless-bras/">wireless bra features</a>. Discuss persistent pain with a healthcare professional.
         </p>
       </div>
       <div class="tool-faq max-w-[720px] mx-auto mb-6">
@@ -880,19 +890,44 @@
     function clearResult(){
       els.resultDiv.classList.remove('show');
       els.resultContent.replaceChildren();
-      button.disabled = !radius.value || !height.value;
+      button.disabled = !radius.value || !height.value || !radius.validity.valid || !height.validity.valid;
     }
     function validate(field, error){
-      const invalid = field.value && !field.validity.valid;
-      error.textContent = invalid ? 'Enter ' + field.min + ' to ' + field.max + ' cm in steps of 0.1.' : '';
+      const invalid = field.validity.badInput || (field.value && !field.validity.valid);
+      error.textContent = invalid ? `Enter ${field.min} to ${field.max} ${unit.value}.` : '';
       error.style.display = invalid ? 'block' : 'none';
       field.setAttribute('aria-invalid', invalid ? 'true' : 'false');
     }
-    for(const [field,error] of [[radius,get('errR')],[height,get('errH')]]){
-      field.addEventListener('input', () => {clearResult(); validate(field,error);});
+    const unit = get('weightUnit');
+    const fields = [[radius,'R',3,15,7],[height,'H',2,12,5.2]];
+    let factor = 1;
+    const cm = field => Number(field.dataset.cm ?? field.valueAsNumber * factor);
+    function changeUnit(){
+      const next = unit.value === 'in' ? 2.54 : 1;
+      for(const [field,key,min,max,sample] of fields){
+        if(field.value){
+          field.dataset.cm = cm(field);
+          field.value = +(cm(field)/next).toFixed(6);
+        }
+        field.step = 'any';
+        field.min = Math.floor(min/next*100+1e-9)/100;
+        field.max = -Math.floor(-max/next*100+1e-9)/100;
+        field.placeholder = 'e.g. ' + +(sample/next).toFixed(2);
+        get('unit'+key).textContent = `(${key}) · ${unit.value}`;
+        validate(field,get('err'+key));
+      }
+      factor = next;
+      clearResult();
     }
+    for(const [field,key] of fields){
+      field.addEventListener('input', () => {delete field.dataset.cm; clearResult(); validate(field,get('err'+key));});
+    }
+    unit.addEventListener('change',changeUnit);
+    changeUnit();
     window.resetForm = function(){
       radius.value = height.value = '';
+      for (const [field] of fields) delete field.dataset.cm;
+      for (const [field] of fields) delete field.dataset.cm;
       validate(radius,get('errR'));
       validate(height,get('errH'));
       clearResult();
@@ -900,21 +935,21 @@
     window.calcWeight = function(){
       clearResult();
       if(!radius.reportValidity() || !height.reportValidity()) return;
-      const volume = 2*Math.PI*radius.valueAsNumber**2*height.valueAsNumber/3;
+      const volume = 2*Math.PI*cm(radius)**2*cm(height)/3;
       const weightG = volume * density;
-      const weightKg = weightG/1000, totalG = Math.round(weightG*2);
+      const rows = [['lb',453.59237,2],['oz',453.59237/16,2],['g',1,0],['kg',1000,3]];
+      if (unit.value === 'cm') rows.push(...rows.splice(0,2));
       const methodLabel = 'Half-ellipsoid model';
       var html = '';
       html += '<h3 class="text-center font-serif mb-3.5 mt-0" style="font-family:var(--font-serif)">Estimated Breast Weight</h3>';
-      html += '<div class="big-val" id="resultValue">~' + Math.round(weightG) + ' g per breast</div>';
-      html += '<div class="sub-val">~' + totalG + ' g total (both breasts)</div>';
-      html += '<div class="result-stats">';
-      html += '<div class="result-stat"><div class="stat-label">Per Breast Vol</div><div class="stat-val">~' + Math.round(volume) + ' cc</div></div>';
-      html += '<div class="result-stat"><div class="stat-label">Per Breast Wt</div><div class="stat-val">' + (weightG / 453.59237).toFixed(2) + ' lb</div></div>';
-      html += '<div class="result-stat"><div class="stat-label">Per Breast Wt</div><div class="stat-val">' + weightKg.toFixed(3) + ' kg</div></div>';
-      html += '<div class="result-stat"><div class="stat-label">Assumed density</div><div class="stat-val">' + density + ' g/cc' + '</div></div>';
-      html += '</div>';
-      html += '<div class="text-center mt-2"><span class="accuracy-badge ml-1">Assumes equal volume on both sides</span></div>';
+      const [symbol,grams,places] = rows[0];
+      html += `<div class="big-val" id="resultValue">≈ ${(weightG/grams).toFixed(places)} ${symbol}</div><div class="sub-val">per breast</div>`;
+      html += '<div class="table-wrap"><table class="weight-grid"><thead><tr><th scope="col">Unit</th><th scope="col">Per breast</th><th scope="col">Combined</th></tr></thead><tbody>';
+      for(const [name,divisor,digits] of rows){
+        html += `<tr><th scope="row">${name}</th><td>${(weightG/divisor).toFixed(digits)}</td><td>${(2*weightG/divisor).toFixed(digits)}</td></tr>`;
+      }
+      html += '</tbody></table></div><div class="result-stats" hidden></div>';
+      html += `<p>Combined assumes two equal sides. Each side is modeled as ${Math.round(volume)} mL at ${density} g/cc. If the sides differ, calculate each separately and add the two single estimates.</p>`;
       html += '<div class="pain-point-card bg-pink-50/60 backdrop-blur-sm border border-pink-100 shadow-md rounded-xl p-5 mt-5" role="region" aria-label="Fit advice">';
       html += '<span class="inline-block bg-orange-100/80 text-orange-700 text-xs font-semibold px-2.5 py-1 rounded-full mb-3">\u{1f4a1} Fit advice</span>';
       html += '<h4 class="text-lg font-serif font-semibold text-[#3a2a26] mb-2.5">Check your fit in motion</h4>';
@@ -924,12 +959,13 @@
       html += '</div>';
       html += '<div class="text-center mt-3"><span class="method-badge">' + methodLabel + '</span></div>';
       html += '<div class="result-disclaimer"><strong>\u24d8 Reminder:</strong> This illustration assumes a uniform density. Do not use it for medical decisions. <a href="/breast-volume/#weight-example">See the calculation</a>.</div>';
+      html += '<p class="reading-path">Only have bust and underbust measurements? <a href="/tools/breast-volume-calculator/">Estimate volume from circumferences</a> with a different model. The results are not interchangeable.</p>';
       els.resultContent.innerHTML = html;
       window.insertVolumeCube?.(els.resultContent,volume);
       els.resultDiv.classList.add('show');
     };
     get('btnReset').addEventListener('click',window.resetForm);
-    button.addEventListener('click',window.calcWeight);
+    get('weightForm').addEventListener('submit',event=>{event.preventDefault();window.calcWeight();});
     clearResult();
     window.trackOutboundClick = function() { try { if (typeof gtag === 'function') { gtag('event', 'affiliate_click', { event_category: 'engagement', event_label: 'breast-weight-comfort-bra-cta', transport_type: 'beacon' }); } } catch(e) {} }; })();
   </script>

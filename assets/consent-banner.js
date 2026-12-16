@@ -63,6 +63,30 @@
     document.head.appendChild(script);
   }
 
+  // 只统计已授权的页面类别；不保存网址、尺码、围度或点击文本。
+  let measuring = false;
+  function category(path) {
+    if (path === '/' || path === '/bra-size-calculator/') return 'calculator';
+    if (path.startsWith('/bra-size-pairs/') || path.startsWith('/bra-size-guide/compare/')) return 'comparison';
+    if (path.startsWith('/bra-size-guide/')) return 'size_guide';
+    if (path.startsWith('/tools/')) return 'tool';
+    if (['article','articles','guide','specials','wellness'].includes(path.split('/')[1])) return 'reading';
+    return '';
+  }
+  const pageType = category(location.pathname);
+  let recordedView = false;
+  function reportJourney(event,from,to) {
+    if (from && to && typeof window.gtag === 'function') {
+      window.gtag('event',event,{from_type:from,to_type:to,page_location:location.origin+'/',page_referrer:'',page_title:pageType});
+    }
+  }
+  document.addEventListener('click', event => {
+    if (!measuring || !pageType || event.defaultPrevented) return;
+    const link = event.target.closest?.('main a[href]');
+    if (!link || link.origin !== location.origin || link.pathname === location.pathname) return;
+    reportJourney('internal_link_click',pageType,category(link.pathname));
+  });
+
   function apply(value) {
     const ads = value === 'true' || value === 'ads';
     const analytics = value === 'true' || value === 'analytics';
@@ -73,6 +97,11 @@
         ad_personalization: ads ? 'granted' : 'denied',
         analytics_storage: analytics ? 'granted' : 'denied'
       });
+    }
+    measuring = analytics;
+    if (measuring && pageType && !recordedView) {
+      recordedView = true;
+      reportJourney('content_view',pageType,pageType);
     }
     window.__bcAdsAllowed = ads;
     window.dispatchEvent(new CustomEvent('bc:consent', {detail:{accepted:ads, analytics}}));
@@ -190,6 +219,14 @@
     const existing = readExisting();
     if (existing) apply(existing);
     else showBanner();
+    if (measuring && pageType) {
+      if (document.referrer && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+        const ref = new URL(document.referrer);
+        if (ref.origin === location.origin && ref.pathname !== location.pathname) {
+          reportJourney('internal_arrival',category(ref.pathname),pageType);
+        }
+      }
+    }
     document.querySelectorAll('[data-bc-preferences]').forEach(button => {
       button.addEventListener('click', () => {
         showBanner();

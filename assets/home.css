@@ -171,7 +171,7 @@ body.home-page #main-content {
 .home-page .home-feature-figure img {display:block;width:100%;height:auto;border-radius:8px}
 .home-page #main-content .home-feature h2 {margin:.48rem 0}
 .home-page .home-feature-copy p:not(.home-kicker) {font-size:.96rem;line-height:1.5;color:var(--home-muted);margin:.55rem 0}
-.home-page .home-estimates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 32px;}
+.home-page .home-estimates {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0 32px;}
 .home-page #main-content .home-estimates h2 {
   grid-column:1/-1;margin:0;color:var(--home-ink);text-align:left;
   font:600 clamp(1.35rem,3vw,1.8rem)/1.15 var(--font-serif,Georgia);

@@ -80,7 +80,7 @@ function render(kind,slug) {
     case 'closures': return figure('front-clasp-vs-back-hooks',drawings.closures(),
       'These examples show a single center clasp and a back band with three fastening positions. Closure designs vary by style.');
     case 'dimensions': return figure('base-radius-and-projection',drawings.dimensions(),
-      'R is half the base width. H is the distance perpendicular to the base. Enter both lengths in centimeters.');
+      'R is half the base width. H is the distance perpendicular to the base. Use the same unit for both lengths.');
     case 'cube': return figure('400-cc-volume-cube',cube(400),
       'A 400 mL example, independent of bra size. The reference ball is a sphere 42.67 mm across. <a href="/bra-size-guide/compare/">Compare two volumes</a>.');
     default: throw Error('Unknown drawing '+kind);

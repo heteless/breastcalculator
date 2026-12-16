@@ -25,7 +25,7 @@
     "fix:css-preload": "node scripts/fix-css-preload.js",
     "verify:navbar": "node scripts/verify-navbar-layout.js",
     "verify:build": "node scripts/verify-build-artifacts.js",
-    "verify": "npm run verify:navbar && npm run verify:build && npm run verify:illustrations && node scripts/verify-claims.js && node scripts/verify-discovery.js",
+    "verify": "node --check dist/assets/consent-banner.js && npm run verify:navbar && npm run verify:build && npm run verify:illustrations && node scripts/verify-claims.js && node scripts/verify-discovery.js",
     "inspect:index": "node scripts/inspect-index.js",
     "indexnow": "node scripts/indexnow.js changed",
     "indexnow:submit": "node scripts/indexnow.js submit",

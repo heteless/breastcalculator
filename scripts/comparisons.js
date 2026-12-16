@@ -93,13 +93,14 @@ for (const {a,b,i,topic,note,route,other} of pairs) {
     `If ${b} gives you the right band but there is still overflow, ${other} adds one cup step without lengthening that band again.`,
     `If only the band feels tight, compare ${other} with ${b}. Both use the ${b.slice(0,2)} band, but ${other} is the closer capacity match to ${a}.`
   ][i];
-  const related = pairs.filter(p=>p.route!==route && (p.a===a || p.a===b || p.b===a || p.b===b)).slice(0,4);
+  const related = pairs.filter(p=>p.route!==route && p.a===a && p.i<3);
+  const choices = ['Keep the band and add cup room','Loosen the band, keep similar cup room','Try more room in both'];
   const help = [['cups-bra-fit-problems','Check cup fit'],['bra-sister-sizes-explained','How sister sizing works'],['band-bra-fit-problems','Check band tension']][i];
-  page(route,`${title}: ${['Which cup fits?','Are they sister sizes?','Does the cup change?'][i]}`,`${title} bra size`,`${title} in US sizing. ${topic}? Compare UK and EU labels and find out when to try ${other}.`,
+  page(route,`${title} bra size: ${['Which cup is bigger?','Are they sister sizes?','Does the cup change?'][i]}`,`${title} bra size`,`${answer.split('. ')[0]}. Compare UK and EU labels and see when to try ${other}.`,
     `<p>${answer}</p>${chart(a,b,other)}<p>These are chart matches, not garment measurements. Check the brand’s ${link('/article/us-vs-uk-bra-sizes/','cup sequence')} before ordering.</p>
     <h2>${topic}</h2><p>${note}</p><h2>When to try ${other}</h2><p>${alternative}</p>
     <p>Compare the same style, fabric and hook setting. ${link('/article/'+help[0]+'/',help[1])} before changing another variable.</p>
-    ${ad}<h2>Compare another fit</h2><ul>${related.map(p=>`<li>${pairLink(p)}</li>`).join('')}</ul>
+    ${ad}<h2>What else could work instead of ${a}?</h2><ul class="fit-choices">${related.map(p=>`<li>${choices[p.i]}: ${pairLink(p)}</li>`).join('')}</ul>
     <p>${link('/bra-size-calculator/','Calculate from your measurements')} or ${link('/tools/bra-comparison/','record a side-by-side try-on')}.</p>`);
 }
 page(directory,'Bra size comparisons by band and cup | Breast Calculator','Compare two bra sizes','Browse US bra size pairs by fit problem. Compare adjacent cups, sister sizes and the same cup letter across bands, with UK and EU labels.',
@@ -108,6 +109,33 @@ page(directory,'Bra size comparisons by band and cup | Breast Calculator','Compa
   ${groups.map((name,i)=>`<h2>${name}</h2><ul class="fit-index">${pairs.filter(p=>p.i===i).map(p=>`<li>${pairLink(p)}</li>`).join('')}</ul>${i===1?ad:''}`).join('')}
   <h2>Why does the letter change?</h2><p>In the ${link('/about/#accuracy','calculator chart')}, cup letters follow the difference between bust and band, not a fixed volume. Moving up one band and down one cup is a fitting shortcut, not a prediction of cup depth. Different seams, wires and stretch can change the outcome.</p>
   <h2>What if neither size works?</h2><p>When a cup gaps at the top and cuts in at the sides, moving up or down may trade one problem for another. ${link('/guide/bra-fit-by-shape/','Compare cup shapes')} or ${link('/how-to-measure-bra-size/','check tape position')} before ${link('/','calculating again')}.</p>`);
+
+function sizeChoices(size) {
+  const band = Number(size.slice(0,2));
+  const index = CUP_SIZES.indexOf(size.slice(2));
+  const sisters = getSisterSizes(band,size.slice(2));
+  const options = [
+    ['Band fits, cups spill',band+CUP_SIZES[index+1]],
+    ['Band fits, cups feel roomy',index ? band+CUP_SIZES[index-1] : null],
+    ['Band feels tight, cups fit',sisters.find(s=>s.band===band+2)?.label],
+    ['Band rides up, cups fit',sisters.find(s=>s.band===band-2)?.label]
+  ];
+  const used = new Set();
+  const rows = [];
+  for (const [issue,alternative] of options) {
+    if (!alternative || +alternative.slice(0,2)<28 || +alternative.slice(0,2)>44) continue;
+    const match = existing.get(key(size,alternative));
+    const href = `${guide}${alternative.toLowerCase()}/`;
+    if (!match && !fs.existsSync(path.join(root,href,'index.html'))) {
+      rows.push(`<li>${issue}: ${link('/tools/bra-size-converter/',`Convert US ${alternative} to UK and EU labels`)}</li>`);
+      continue;
+    }
+    if (match) used.add(match.route);
+    rows.push(`<li>${issue}: ${match ? link(match.route,`Compare ${size} with ${alternative}`) : link(href,`Check the ${alternative} fit guide`)}</li>`);
+  }
+  const more = pairs.filter(p=>!used.has(p.route) && (p.a===size || p.b===size));
+  return `<p>Use US labels and compare the same style. If only one edge gaps, ${link('/guide/bra-fit-by-shape/','check the cup shape')} before changing sizes.</p><ul class="fit-choices">${rows.join('')}</ul>${more.length ? `<p>Other comparisons: ${more.map(pairLink).join(', ')}</p>` : ''}`;
+}
 
 function integrate(html,rel) {
   const size = rel.match(/^bra-size-guide\/(\d+[a-z]+)\/index.html$/)?.[1].toUpperCase();
@@ -119,17 +147,14 @@ function integrate(html,rel) {
     html = html.replace('</head>','<link rel="stylesheet" href="/assets/site-engagement.css"><script defer src="/assets/site-engagement.js?v=3"></script></head>');
   }
   if (matrix) return html;
-  const nearby = pairs.filter(p=>p.a===size || p.b===size);
-  const links = nearby.map(pairLink);
-  links.push(link(directory,'Browse all size pairs'));
-  if (size && !nearby.length) links.unshift(link('/tools/sister-size-calculator/','Find sister sizes'), link('/tools/bra-size-converter/','Convert '+size));
+  const links = [link(directory,'Browse all size pairs')];
   const example = calculator ? `<p>Starting from US 34D, change one thing at a time. These examples do not use your measurements.</p>
     <div class="table-wrap"><table><thead><tr><th scope="col">What you notice</th><th scope="col">Try next</th></tr></thead><tbody>
     <tr><td>Band fits, cups spill</td><td>${link(directory+'34d-vs-34dd/','34DD')}</td></tr>
     <tr><td>Band tight, cups fit</td><td>${link(directory+'34d-vs-36c/','36C')}</td></tr>
     <tr><td>Both feel tight</td><td>${link(directory+'34d-vs-36d/','36D')}</td></tr>
     </tbody></table></div>` : '';
-  const block = `<section class="fit-next"><h2>${size?'Compare '+size+' with nearby sizes':'Which size should you try next?'}</h2>${example}<p>${links.join(' ')}</p>${size?'<button type="button" data-share-open aria-haspopup="dialog">Share this guide</button>':''}</section>`;
+  const block = `<section class="fit-next"><h2>${size?'Compare '+size+' with nearby sizes':'Which size should you try next?'}</h2>${size ? sizeChoices(size) : example}<p>${links.join(' ')}</p>${size?'<button type="button" data-share-open aria-haspopup="dialog">Share this guide</button>':''}</section>`;
   if (size) return html.replace('</figure>','$&'+block).replace('</main>','$&'+share.replace('Share this comparison','Share this guide'));
   if (calculator) return html.replace('<div class="site-size-card-action">','<div class="fit-result" data-fit-result></div>$&')
     .replace('/assets/site-engagement.js?v=2','/assets/site-engagement.js?v=3').replace('<span>Share</span>','<span>Share tool</span>')
