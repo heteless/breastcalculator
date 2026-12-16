@@ -751,6 +751,7 @@
         </div>
       </div>
       <div class="how-to-measure max-w-[720px] my-7 mx-auto p-6" style="background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-sm)">
+        <p class="reading-path"><a href="/tools/breast-volume-to-weight-calculator/">Convert a known volume to pounds or grams</a> · <a href="/articles/how-much-do-breasts-weigh/">How much do breasts weigh in pounds?</a></p>
         <h2>Reading the weight estimate</h2>
         <!-- drawing:cube -->
 <figure class="fit-plate"><img src="/assets/images/editorial/400-cc-volume-cube.svg" width="576" height="276" alt="A cube with 7.37 cm edges has about the same volume as 9.8 golf balls, modeled as spheres 42.67 mm across." loading="lazy" decoding="async"><figcaption>A 400 mL example, independent of bra size. The reference ball is a sphere 42.67 mm across. <a href="/bra-size-guide/compare/">Compare two volumes</a>.</figcaption></figure>
@@ -922,7 +923,16 @@
     for(const [field,key] of fields){
       field.addEventListener('input', () => {delete field.dataset.cm; clearResult(); validate(field,get('err'+key));});
     }
-    unit.addEventListener('change',changeUnit);
+    let preferred = navigator.language === 'en-US' ? 'in' : 'cm';
+    try {
+      const saved = localStorage.getItem('weightUnit');
+      if (saved === 'cm' || saved === 'in') preferred = saved;
+    } catch {}
+    unit.value = preferred;
+    unit.addEventListener('change', () => {
+      changeUnit();
+      try { localStorage.setItem('weightUnit',unit.value); } catch {}
+    });
     changeUnit();
     window.resetForm = function(){
       radius.value = height.value = '';
@@ -961,7 +971,7 @@
       html += '<div class="result-disclaimer"><strong>\u24d8 Reminder:</strong> This illustration assumes a uniform density. Do not use it for medical decisions. <a href="/breast-volume/#weight-example">See the calculation</a>.</div>';
       html += '<p class="reading-path">Only have bust and underbust measurements? <a href="/tools/breast-volume-calculator/">Estimate volume from circumferences</a> with a different model. The results are not interchangeable.</p>';
       els.resultContent.innerHTML = html;
-      window.insertVolumeCube?.(els.resultContent,volume);
+      window.insertVolumeCube?.(els.resultContent, volume, 'Estimated weight per side · ' + get('resultValue').textContent);
       els.resultDiv.classList.add('show');
     };
     get('btnReset').addEventListener('click',window.resetForm);

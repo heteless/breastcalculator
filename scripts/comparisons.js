@@ -75,6 +75,29 @@ function page(route,title,heading,description,content) {
     <p class="fit-share"><button type="button" data-share-open aria-haspopup="dialog">Share with a friend</button></p>
     </article></main>${share}${footer}`);
 }
+require('./measurement-pages')({pages, prefix, navbar, footer, origin});
+
+function bandDrawing(a, b) {
+  const row = (size, y) => {
+    const band = Number(size.slice(0,2));
+    const bust = band + CUP_SIZES.indexOf(size.slice(2));
+    return `<g transform="translate(0 ${y})">
+      <text x="12" y="41" font-size="28" font-weight="bold">${size}</text>
+      <rect x="121" width="${band*8}" height="24" fill="#24584a" rx="3"/>
+      <rect x="121" y="32" width="${bust*8}" height="24" fill="#b97553" rx="3"/>
+      <text x="${131+band*8}" y="20">${band} in</text>
+      <text x="${131+bust*8}" y="52">${bust} in</text>
+    </g>`;
+  };
+  return `<figure data-export="${a} vs ${b}" data-note="US chart references · Actual garment dimensions vary">
+    <svg xmlns="http://www.w3.org/2000/svg" width="640" height="228" viewBox="0 0 640 228" role="img" font-family="Arial, sans-serif" font-size="23" fill="#382b26">
+      <title>${a} and ${b} band and reference bust in inches</title>
+      <rect x="12" y="13" width="22" height="22" fill="#24584a"/><text x="44" y="32">Band label</text>
+      <rect x="250" y="13" width="22" height="22" fill="#b97553"/><text x="282" y="32">Reference bust</text>
+      ${row(a,61)}${row(b,151)}
+    </svg><figcaption>Top bar for each size shows the band label. Lower bar shows the chart bust in inches. Both start at zero.</figcaption>
+  </figure>`;
+}
 function chart(a,b,other) {
   const sizes = [a,b,other].map(labels);
   return `<div class="table-wrap"><table><caption>Label equivalents by sizing system</caption><thead><tr><th scope="col">System</th><th scope="col">First</th><th scope="col">Second</th><th scope="col">Also try</th></tr></thead><tbody>${['us','uk','eu'].map(k=>`<tr><th scope="row">${k.toUpperCase()}</th>${sizes.map(s=>`<td>${k==='us'?guideLink(s.us):s[k]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -97,7 +120,7 @@ for (const {a,b,i,topic,note,route,other} of pairs) {
   const choices = ['Keep the band and add cup room','Loosen the band, keep similar cup room','Try more room in both'];
   const help = [['cups-bra-fit-problems','Check cup fit'],['bra-sister-sizes-explained','How sister sizing works'],['band-bra-fit-problems','Check band tension']][i];
   page(route,`${title} bra size: ${['Which cup is bigger?','Are they sister sizes?','Does the cup change?'][i]}`,`${title} bra size`,`${answer.split('. ')[0]}. Compare UK and EU labels and see when to try ${other}.`,
-    `<p>${answer}</p>${chart(a,b,other)}<p>These are chart matches, not garment measurements. Check the brand’s ${link('/article/us-vs-uk-bra-sizes/','cup sequence')} before ordering.</p>
+    `<p>${answer}</p>${bandDrawing(a,b)}${chart(a,b,other)}<p>These are chart matches, not garment measurements. Check the brand’s ${link('/article/us-vs-uk-bra-sizes/','cup sequence')} before ordering.</p>
     <h2>${topic}</h2><p>${note}</p><h2>When to try ${other}</h2><p>${alternative}</p>
     <p>Compare the same style, fabric and hook setting. ${link('/article/'+help[0]+'/',help[1])} before changing another variable.</p>
     ${ad}<h2>What else could work instead of ${a}?</h2><ul class="fit-choices">${related.map(p=>`<li>${choices[p.i]}: ${pairLink(p)}</li>`).join('')}</ul>

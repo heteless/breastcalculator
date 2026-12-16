@@ -715,6 +715,7 @@
           <p>One cc equals one mL. The model uses the difference between the two measurements, so tape placement matters. Each side is assumed to have the same volume. <a href="/article/breast-volume-guide/">Read about measurement limits</a>.</p>
         </div>
       <div class="how-to-measure" style="max-width:720px;margin:28px auto;padding:24px;background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-sm)">
+        <p class="reading-path"><a href="/tools/breast-volume-to-weight-calculator/">Convert a known volume to pounds or grams</a> · <a href="/articles/what-does-500-cc-look-like/">What does 500 cc look like?</a></p>
         <h2>Reading the volume estimate</h2>
         <!-- drawing:cube -->
 <figure class="fit-plate"><img src="/assets/images/editorial/400-cc-volume-cube.svg" width="576" height="276" alt="A cube with 7.37 cm edges has about the same volume as 9.8 golf balls, modeled as spheres 42.67 mm across." loading="lazy" decoding="async"><figcaption>A 400 mL example, independent of bra size. The reference ball is a sphere 42.67 mm across. <a href="/bra-size-guide/compare/">Compare two volumes</a>.</figcaption></figure>
@@ -847,7 +848,9 @@
       html+='</div>';
       html+='<p style="font-size:0.85rem;color:var(--text-light);margin:14px 0 6px;text-align:center">'+advice+'</p>';
       html+='<div style="text-align:center"><span class="method-badge">Geometric estimate</span></div>';
-      html+='<p class="reading-path">Looking for pounds or grams? The <a href="/tools/breast-weight-calculator/">breast weight calculator</a> uses base radius and projection, not bust circumference. The two models can give different volumes.</p>';
+      const grams = raw * 0.94;
+      html+=`<p class="reading-path">At an assumed 0.94 g/cc, this volume gives about <strong>${Math.round(grams)} g (${(grams/453.59237).toFixed(2)} lb) per side</strong> before rounding the volume. Actual density varies. <a href="/tools/breast-volume-to-weight-calculator/">Compare separate volumes</a>.</p>`;
+      html+='<p class="reading-path">Have a different set of measurements? The <a href="/tools/breast-weight-calculator/">breast weight calculator</a> uses base radius and projection, not bust circumference. The two models can give different volumes.</p>';
       resultContent.innerHTML=html;
       window.insertVolumeCube?.(resultContent,volPerBreast);
       resultDiv.classList.add('show');

@@ -153,6 +153,8 @@ skills-lock.json
 !/scripts/optimize.js
 !/scripts/cache-bust.js
 !/scripts/articles-data.js
+!/scripts/measurement-journal.js
+!/scripts/measurement-pages.js
 # --- Allowlist: scripts required by GitHub Actions workflows ---
 !/scripts/generate-sitemap.js
 !/scripts/size-fit-figures.js

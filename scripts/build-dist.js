@@ -64,6 +64,13 @@ const readingPaths = require('./reading-paths');
 // Reserve the navigation row in the initial HTML. common.js updates its
 // destination when there is a same-site referrer.
 function prepareHtml(html, rel) {
+  if (/data-cup-chart=|data-export=|volume-cube\.js|id="cc-form"/.test(html)) {
+    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/chart-tools.css"></head>');
+  }
+  if (/data-cup-chart=|data-export=|volume-cube\.js/.test(html)) {
+    html = html.replace('</head>', '<script src="/assets/chart-save.js" defer></script></head>');
+  }
+  html = html.replace('/assets/volume-cube.js"', '/assets/volume-cube.js?v=save1"');
   html = readingPaths(html,rel);
   if (html.includes('/assets/placements.js')) {
     html = html.replace(/<html\b/i, `<html data-ad-mode="${adMode}"`)

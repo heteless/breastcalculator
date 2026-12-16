@@ -52,7 +52,7 @@ function comparisonFigure(key, hub) {
       ${options}${input('left',a,left)}${input('right',b,right)}<button type="reset">Reset</button>
       <output aria-live="polite"></output>
     </form>
-    <p class="fit-note">Differences are right minus left. Weight assumes 0.94 g/cc. <a href="/article/breast-volume-guide/">Why cup letters can’t predict cc</a></p>
+    <p class="fit-note">Differences are right minus left. Weight assumes 0.94 g/cc. <a href="/articles/32d-vs-34c-sister-sizes/">How sister sizes compare</a> · <a href="/article/breast-volume-guide/">Why cup letters can’t predict cc</a></p>
     ${hub?`<a hidden data-guide href="${guide}${key}/">Read the selected comparison</a>`:`<a href="${guide}">Compare other sizes</a>`}
   </div>
   <script src="/assets/cup-visualizer.js" defer></script>`;

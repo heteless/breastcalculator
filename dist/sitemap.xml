@@ -165,10 +165,25 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/articles/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-outward-profile.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/articles/32d-vs-34c-sister-sizes/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/articles/how-much-do-breasts-weigh/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/articles/what-does-500-cc-look-like/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://breastcalculator.com/best-comfort-bras/</loc>
@@ -443,7 +458,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/34dd/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34dd-bra-size-chart.svg</image:loc></image:image>
@@ -507,7 +522,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/36dd/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36dd-bra-size-chart.svg</image:loc></image:image>
@@ -571,7 +586,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/38dd/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/38dd-bra-size-chart.svg</image:loc></image:image>
@@ -627,7 +642,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/40d/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/40d-bra-size-chart.svg</image:loc></image:image>
@@ -787,7 +802,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/compare/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/b-cup-vs-c-cup-size-chart.svg</image:loc></image:image>
@@ -801,7 +816,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/compare/32d-vs-34c/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32d-vs-34c-size-chart.svg</image:loc></image:image>
@@ -829,35 +844,35 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/compare/34b-vs-36c/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34b-vs-36c-size-chart.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/compare/34dd-vs-36d/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34dd-vs-36d-size-chart.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/compare/36b-vs-34c/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36b-vs-34c-size-chart.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/compare/38c-vs-40b/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/38c-vs-40b-size-chart.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/compare/b-cup-vs-c-cup/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/b-cup-vs-c-cup-size-chart.svg</image:loc></image:image>
@@ -880,14 +895,14 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/compare/d-cup-vs-dd-cup/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/d-cup-vs-dd-cup-size-chart.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/compare/dd-cup-vs-ddd-cup/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/dd-cup-vs-ddd-cup-size-chart.svg</image:loc></image:image>
@@ -1241,7 +1256,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/tools/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/us-cup-size-chart.svg</image:loc></image:image>
@@ -1299,6 +1314,11 @@
     <priority>0.9</priority>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/400-cc-volume-cube.svg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/six-bra-measurements.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/tools/breast-volume-to-weight-calculator/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://breastcalculator.com/tools/breast-weight-calculator/</loc>

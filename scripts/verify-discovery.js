@@ -139,6 +139,9 @@ for (const route of pages) {
     if (!html.includes('data-share-open') || !html.includes('data-share-dialog')) report('Missing share controls',route);
     if (!html.includes('class="table-wrap"')) report('Missing comparison table',route);
   }
+  for (const [,href,label] of html.matchAll(/<a[^>]+href="(\/bra-size-guide\/\d+[a-z]+\/)"[^>]*>\s*(\d+[A-Z]+) Guide/g)) {
+    if (href !== '/bra-size-guide/'+label.toLowerCase()+'/') report('Wrong guide label',route+' '+label);
+  }
   const contents = html.match(/<details class="reading-jumps">([\s\S]*?)<\/details>/)?.[1];
   if (contents) {
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);

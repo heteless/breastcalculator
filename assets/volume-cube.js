@@ -42,12 +42,16 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = cube;
   } else {
-    window.insertVolumeCube = (container, volume) => {
+    window.insertVolumeCube = (container, volume, title = "Estimated volume per side") => {
       if (!Number.isFinite(volume) || volume < 0) return;
       const anchor = container.querySelector('.result-stats');
       anchor.insertAdjacentHTML('afterend', `<figure class="fit-plate volume-model">${cube(Math.round(volume))}
         <figcaption>Volume per breast. Each golf ball represents about 40.7 mL by volume. <a href="/article/breast-volume-guide/">How to interpret this estimate</a></figcaption>
       </figure>`);
+      const figure = anchor.nextElementSibling;
+      figure.dataset.export = title;
+      figure.dataset.note = 'Model estimate · One reference ball represents 40.7 mL';
+      figure.dispatchEvent(new Event('volume-drawn', {bubbles:true}));
     };
   }
 })();
