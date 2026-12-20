@@ -4,7 +4,7 @@ body.home-page #main-content {
   --home-ink:#32241e;
   --home-muted:#684e41;
   --home-line:#dbc7b8;
-  --home-green:#294f45;
+  --home-green:#8f4a53;
   max-width:1180px!important;
   width:min(100%,1180px)!important;
   padding-inline:clamp(16px,3.5vw,44px)!important;
@@ -39,7 +39,7 @@ body.home-page #main-content {
 }
 .home-page .home-lead h1 em {color:var(--home-green);font-weight:500}
 .home-page #main-content .home-lead p {font-size:1.05rem;line-height:1.53;margin:0 0 12px;max-width:34ch;color:var(--home-muted);text-align:left}
-.home-page #main-content .home-guide-link {font-weight:650;color:#38594a;text-decoration:underline;text-underline-offset:4px;font-size:.94rem;}
+.home-page #main-content .home-guide-link {font-weight:650;color:#8f4a53;text-decoration:underline;text-underline-offset:4px;font-size:.94rem;}
 .home-page img.home-atelier {
   display:block;width:100%;height:auto;max-width:440px;margin:6px 0 -11px;
 }
@@ -93,7 +93,7 @@ body.home-page #main-content {
   background:var(--home-green)!important;color:#fff;border-color:var(--home-green);
   border-radius:8px!important;box-shadow:none!important;padding:8px 9px;
 }
-.home-page #main-content #calc-submit-btn:hover {background:#203d34!important}
+.home-page #main-content #calc-submit-btn:hover {background:#743942!important}
 .home-page #main-content #bc-debug[hidden] {display:none!important}
 .home-page #main-content .home-privacy {
   font-size:.77rem;line-height:1.5;text-align:left;margin:12px 0 0;color:var(--home-muted);
@@ -136,7 +136,7 @@ body.home-page #main-content {
 }
 .home-page .home-diagram-track span {display:block;height:100%;border-radius:inherit;background:#ab8267}
 .home-page [data-diagram-row="band"] .home-diagram-track span {background:#916449}
-.home-page [data-diagram-row="bust"] .home-diagram-track span {background:#4f7262}
+.home-page [data-diagram-row="bust"] .home-diagram-track span {background:#a65c66}
 .home-page .home-diagram-ruler {
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.22rem;
   font:500 .64rem/1.3 system-ui,sans-serif;color:var(--home-muted);
@@ -163,10 +163,10 @@ body.home-page #main-content {
 .home-page .home-route strong {display:flex;align-items:baseline;justify-content:space-between;gap:5px;font:600 1.23rem/1.3 var(--font-serif,Georgia);margin:.25rem 0}
 .home-page .home-route strong span {color:var(--home-green);font:600 .95rem/1 system-ui,sans-serif;}
 .home-page .home-route p {color:var(--home-muted);font-size:.9rem;margin:0;line-height:1.45;text-align:left}
-.home-page .home-route:hover,.home-page .home-estimates a:hover {border-color:#829c8e;background:#f2f4ec}
+.home-page .home-route:hover,.home-page .home-estimates a:hover {border-color:#c28a92;background:#faf0f1}
 .home-page .home-feature {
   display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:clamp(14px,3vw,36px);
-  align-items:center;border:1px solid #c6d2c5;border-radius:16px;background:#eaf0e8;padding:clamp(15px,3.1vw,34px);
+  align-items:center;border:1px solid #e2c6ca;border-radius:16px;background:#f8ecee;padding:clamp(15px,3.1vw,34px);
 }
 .home-page .home-feature-figure img {display:block;width:100%;height:auto;border-radius:8px}
 .home-page #main-content .home-feature h2 {margin:.48rem 0}

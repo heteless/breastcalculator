@@ -10,7 +10,7 @@ main.fit-reference article h1,main.fit-reference article h2,main .fit-next h2 {
 }
 main.fit-reference article h1 {font-size:clamp(1.85rem,5vw,2.55rem);margin-top:.7rem;}
 main.fit-reference article p,main .fit-next p {font:inherit;color:inherit;margin:.65rem 0;text-align:left;}
-main.fit-reference article a,main .fit-next a,main .fit-result a {color:#285343;text-decoration:underline;text-underline-offset:.18em;}
+main.fit-reference article a,main .fit-next a,main .fit-result a {color:#8f4a53;text-decoration:underline;text-underline-offset:.18em;}
 main.fit-reference article a:hover, main .fit-next a:hover {color:#683d2b;}
 main.fit-reference article table {width:100%;font-variant-numeric:tabular-nums;box-shadow:none;border-collapse:collapse;}
 main.fit-reference article caption {text-align:left;font-weight:600;padding:.5rem 0;}
@@ -39,13 +39,13 @@ main .fit-next .fit-choices a,main.fit-reference article .fit-choices li a {disp
 main .reading-jumps,main .reading-path {font:1rem/1.6 system-ui,sans-serif;text-align:left;max-width:66ch;margin:1.3rem auto;color:#392b25;}
 main .reading-jumps summary {cursor:pointer;padding:.6rem 0;font-weight:600;}
 main .reading-jumps ol {margin:0;padding-left:1.4rem;}
-main .reading-jumps a,main .reading-path a {color:#285343;text-decoration:underline;text-underline-offset:.18em;padding:.35rem 0;display:inline-block;}
+main .reading-jumps a,main .reading-path a {color:#8f4a53;text-decoration:underline;text-underline-offset:.18em;padding:.35rem 0;display:inline-block;}
 main .reading-path {border-top:1px solid #d9c9bd;padding-top:.8rem;}
 main h2[id] {scroll-margin-top:6rem;}
 main article:is(.article,.wellness-article) > p:not(.byline) {max-width:68ch;margin-inline:auto;line-height:1.72;text-align:left;}
 main .size-guide-header,main .home-hero,main .bc-quick-templates,main .fit-jump,main #calc-submit-btn {background-image:none!important;box-shadow:none!important;}
-main #calc-submit-btn {background-color:#2d4c40!important;color:#fff!important;}
-main .fit-next button,main.fit-reference .fit-share button {cursor:pointer;background:#2d4c40;color:white;font:600 1rem system-ui,sans-serif;min-height:46px;padding:.65rem 1rem;border:0;border-radius:6px;box-shadow:none;}
+main #calc-submit-btn {background-color:#8f4a53!important;color:#fff!important;}
+main .fit-next button,main.fit-reference .fit-share button {cursor:pointer;background:#8f4a53;color:white;font:600 1rem system-ui,sans-serif;min-height:46px;padding:.65rem 1rem;border:0;border-radius:6px;box-shadow:none;}
 html[data-static-site] .site-engagement-row [data-heart] {display:none!important;}
 html[data-static-site] .site-engagement-row {grid-template-columns:1fr;}
 @media(max-width:480px){

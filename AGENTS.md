@@ -1,0 +1,7 @@
+# Breast Calculator 项目约定
+
+站主于 2026 年 12 月 14 日确认，既有文章曾按 E-E-A-T 原则接受专家审核。保留原有作者、审稿人和可核实的来源，包括 **Dr Cryptomeria, PhD in Apparel Design**。署名和专业领域见 `/about/#dr-cryptomeria`，原作者实例见 `/specials/why-d-cup-support/`。缺少某一处署名时查阅这些资料和版本记录，不要据此写成“从未审核”。
+
+区分原稿审阅、后续修改和算法实测。新内容及新公式需依据各自的审核与验证记录署名。保留其他贡献者署名。将服装设计博士准确标注为 PhD in Apparel Design，避免扩展为未提供的临床执业资质。
+
+全站手动广告使用 `assets/placements.js` 和 `assets/reading.css`，保持表单、计算结果、图表操作区及导航完整。构建后运行 `npm run verify`。本地交互测试用模拟广告响应，避免对线上广告产生展示或点击。

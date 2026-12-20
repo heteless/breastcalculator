@@ -29,7 +29,7 @@ main .site-size-card-action [data-size-card-open] {
 body.site-card-viewer {background:#f7eee5;color:#3f3027;font:1rem/1.5 system-ui,sans-serif;margin:0;}
 .site-card-viewer main {width:min(94%,34rem);margin:1.3rem auto 2rem;}
 .site-card-viewer .site-size-card {padding:clamp(12px,3vw,22px);border:1px solid #d3bbab;background:#fffcf7;border-radius:12px;}
-.site-card-viewer header a,.site-card-viewer footer a {color:#315447;text-underline-offset:3px;}
+.site-card-viewer header a,.site-card-viewer footer a {color:#8f4a53;text-underline-offset:3px;}
 .site-card-viewer h1 {margin:.5rem 0 1rem;font:600 clamp(1.7rem,6vw,2.35rem)/1.15 Georgia,serif;}
 .site-card-viewer footer {margin:.8rem auto;color:#614b3d;font-size:.86rem;}
 @media print {.site-size-card-action {display:none!important;}}

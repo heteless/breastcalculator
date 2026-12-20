@@ -7,7 +7,7 @@
   padding:.48rem .2rem 0;font:400 .9rem/1.55 system-ui,sans-serif;color:#533f34;text-align:left;
 }
 .fit-shape-reference figcaption strong,.fit-shape-sample figcaption strong {display:block;color:#3d3427;margin-bottom:3px}
-.fit-shape-sample figcaption a,.fit-shape-reference figcaption a {display:inline-block;margin-top:.29rem;color:#325447;text-decoration:underline}
+.fit-shape-sample figcaption a,.fit-shape-reference figcaption a {display:inline-block;margin-top:.29rem;color:#8f4a53;text-decoration:underline}
 .fit-shape-picker {
   display:block;min-width:0;max-width:40rem;padding:.8rem;margin:.6rem auto;background:#fffaf4;border:1px solid #d8c5b5;
   border-radius:10px;color:#49362c;text-align:left;
@@ -23,7 +23,7 @@
 .fit-shape-sample[hidden],[data-neutral-sketch][hidden] {display:none!important}
 .fit-measure-diagram {width:min(100%,29rem);margin:.85rem auto}
 .fit-shape-list {display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.8rem 0 1.4rem}
-.fit-shape-list a {color:#325447;font-size:.89rem;text-decoration:underline;text-underline-offset:3px}
+.fit-shape-list a {color:#8f4a53;font-size:.89rem;text-decoration:underline;text-underline-offset:3px}
 .fit-shape-reference + .fit-shape-reference {padding-top:.5rem;border-top:1px solid #e2d3c6}
 .fit-shape-reference h2 {margin-bottom:.65rem}
 .fit-guide .ft-copy {width:min(100%,45rem)}

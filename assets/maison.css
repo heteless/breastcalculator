@@ -1,0 +1,560 @@
+/* ==========================================================================
+   maison.css — Warm Parisian Atelier refinements & engineering fixes
+   Preserves the site's original warm cream / linen / rose-taupe / champagne
+   gold / heritage forest-green palette while locking in crisp typography,
+   bug-free <select> controls, contrast safety, table spacing, and Le Lexique.
+   ========================================================================== */
+
+/* ── Editorial Display Stack (warm serif with graceful italic) ──────────── */
+:root {
+  --font-serif: "Didot", "Bodoni MT", "Hoefler Text", "Baskerville", "Palatino Linotype", Georgia, serif;
+}
+
+html body {
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Navbar CTA contrast lock (fixes dark text on dark button when active) */
+html body .navbar .nav-cta a,
+html body .navbar .nav-cta a:visited,
+html body .navbar .nav-cta a.is-active,
+html body .navbar .nav-cta a[aria-current] {
+  color: #ffffff !important;
+  border-bottom: none !important;
+  padding: 8px 18px !important;
+}
+html body .navbar .nav-cta a:hover,
+html body .navbar .nav-cta a.is-active:hover {
+  color: #ffffff !important;
+}
+
+/* ── Universal <select> fix (single warm chevron, centered text, zero wrap) */
+html body select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23755b4d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 12px 8px !important;
+  padding: 9px 36px 9px 12px !important;
+  height: auto !important;
+  min-height: 44px !important;
+  line-height: 1.4 !important;
+  box-sizing: border-box !important;
+  cursor: pointer;
+}
+html body select::picker-icon {
+  display: none !important;
+}
+
+/* ── Shape calculator number input: prevent cm suffix overlapping spinner ─ */
+html body .input-group input[type="number"] {
+  padding-right: 48px !important;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+html body .input-group input[type="number"]::-webkit-outer-spin-button,
+html body .input-group input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ── Tables: generous editorial spacing & horizontal scroll safety ──────── */
+html body .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.4rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+html body .data-table,
+html body main table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+html body :is(.data-table, main table) th {
+  padding: 0.72rem 0.9rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+html body :is(.data-table, main table) td {
+  padding: 0.68rem 0.9rem;
+}
+
+/* ── Centered editorial review colophon (warm champagne hairlines) ──────── */
+html body .bc-review {
+  border-left: none !important;
+  border-top: 1px solid #e2d4c6;
+  border-bottom: 1px solid #e2d4c6;
+  padding: 0.55rem 1.25rem;
+  width: fit-content;
+  max-width: min(100%, 42rem);
+  margin: 1rem auto 1.5rem;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* ── Atelier editorial artwork plates (refined warm frame) ──────────────── */
+.atelier-plate {
+  width: min(100%, 42rem);
+  margin: 1.5rem auto 2rem;
+  padding: 0.75rem;
+  background: #fffdf9;
+  border: 1px solid #dfd0c2;
+  border-radius: 10px;
+  box-shadow: 0 8px 26px rgba(75, 42, 26, 0.06);
+  box-sizing: border-box;
+}
+.atelier-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.atelier-plate figcaption {
+  margin: 0.65rem 0.25rem 0.1rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #684e41;
+  text-align: center;
+}
+.home-page img.home-atelier {
+  border-radius: 12px;
+  border: 1px solid #e2d3c4;
+  box-shadow: 0 10px 28px rgba(75, 42, 26, 0.08);
+  margin: 12px 0 0 !important;
+}
+
+/* ── Le Lexique (Parisian Fitting Glossary in warm atelier palette) ─────── */
+.bc-lexique {
+  margin: 3rem auto;
+  padding: 2.4rem clamp(1.25rem, 4vw, 3rem);
+  background: #fffdf9;
+  border: 1px solid #e2d3c4;
+  border-top: 2px solid #c4a882;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(75, 42, 26, 0.05);
+  text-align: left;
+}
+.bc-lexique-kicker {
+  max-width: none !important;
+  margin: 0 auto 0.35rem !important;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: #8b6f5f;
+  text-align: center !important;
+}
+.bc-lexique h2 {
+  font-family: var(--font-serif);
+  text-align: center !important;
+  color: #32241e;
+  margin: 0 0 1.5rem;
+}
+.bc-lexique dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.45rem 2.2rem;
+  margin: 0;
+  text-align: left;
+}
+.bc-lexique dl > div {
+  border-top: 1px solid #eadfd4;
+  padding-top: 0.85rem;
+  text-align: left;
+}
+.bc-lexique dt {
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  font-weight: 600;
+  color: #32241e;
+  text-align: left;
+}
+.bc-lexique dd {
+  margin: 0.35rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #5a4540;
+  max-width: none;
+  text-align: left;
+}
+
+/* ── Wellness related articles & tool grids (no stray bullets, high contrast) */
+html body .related-wellness ul,
+html body ul.related-grid,
+html body ul.hub-link-list {
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+html body .related-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+html body .related-grid li {
+  margin: 0 !important;
+  max-width: none !important;
+}
+html body .related-grid a {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  box-sizing: border-box;
+  text-align: left !important;
+}
+html body .home-tools .tools-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+  gap: 14px !important;
+}
+html body .home-tools .hero-cta-group .btn-tool {
+  background: #755b4d !important;
+  color: #ffffff !important;
+  border: 1px solid #755b4d !important;
+}
+html body .home-tools .hero-cta-group .btn-tool:hover {
+  background: #634b3f !important;
+  color: #ffffff !important;
+}
+html body .home-tools .hero-cta-group .btn-secondary {
+  background: #fffdf9 !important;
+  color: #634b3f !important;
+  border: 1px solid #8b6f5f !important;
+}
+html body .home-tools .hero-cta-group .btn-secondary:hover {
+  background: #f5ede8 !important;
+}
+
+/* ── Footer links baseline alignment (align Cookie settings with <a>) ───── */
+html body .classic-footer .cf-links {
+  align-items: center !important;
+}
+html body .classic-footer .cf-links a,
+html body .classic-footer .cf-links button[data-bc-preferences] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center;
+  min-height: 36px;
+  line-height: 1.4 !important;
+  padding: 0 2px !important;
+  margin: 0 !important;
+  vertical-align: middle;
+}
+
+/* ── Harmonious Rose Badges & Toasts (replace legacy green badges) ──────── */
+html body .result-card-v2 .calibrated-badge {
+  background: #f8ecee !important;
+  color: #8f4a53 !important;
+}
+html body .toast-success,
+html body .bc-toast-success,
+html body [class*="toast"][class*="success"] {
+  background: #8f4a53 !important;
+  border-color: #743942 !important;
+  color: #ffffff !important;
+}
+
+/* ── Homepage Method Comparison & Editorial Authority (E-E-A-T) ────────── */
+.bc-section-kicker {
+  margin: 0 0 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8f4a53;
+}
+.bc-compare-method .section-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.bc-compare-method .bc-section-kicker {
+  text-align: center;
+}
+.bc-method-table-wrap {
+  margin: 1.5rem 0 1rem;
+  overflow-x: auto;
+  border: 1px solid #e3d3c3;
+  border-radius: 14px;
+  background: #fffdf9;
+  box-shadow: 0 10px 28px rgba(50, 36, 30, 0.05);
+}
+.bc-method-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 580px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #4b3933;
+}
+.bc-method-table th,
+.bc-method-table td {
+  padding: 0.95rem 1.15rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #efe4d9;
+}
+.bc-method-table thead th {
+  background: #f8ecee;
+  color: #32241e;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+.bc-method-table tbody th {
+  font-weight: 600;
+  color: #32241e;
+  white-space: nowrap;
+  width: 22%;
+  background: #fdf9f5;
+}
+.bc-method-table tbody tr:last-child th,
+.bc-method-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.bc-method-table a {
+  color: #8f4a53;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bc-method-note {
+  margin: 0.75rem auto 0;
+  max-width: 78ch;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #6b564c;
+  text-align: center;
+}
+.bc-eeat-section {
+  padding-top: 12px !important;
+  padding-bottom: 24px !important;
+}
+.bc-eeat-card {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2rem 2.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 1fr);
+  gap: 1.75rem 2.25rem;
+  align-items: center;
+  background: linear-gradient(135deg, #fffdf9 0%, #f8ecee 100%);
+  border: 1px solid #e2c6ca;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(50, 36, 30, 0.05);
+}
+.bc-eeat-main h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  line-height: 1.25;
+  color: #32241e;
+  text-align: left;
+}
+.bc-eeat-main p {
+  margin: 0 0 0.75rem;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: #4b3933;
+  text-align: left;
+}
+.bc-eeat-main p:last-child {
+  margin-bottom: 0;
+}
+.bc-eeat-note {
+  font-size: 0.88rem !important;
+  color: #6b564c !important;
+}
+.bc-eeat-main a {
+  color: #8f4a53;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bc-eeat-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.bc-eeat-facts li {
+  padding: 0.85rem 1rem;
+  background: rgba(255, 253, 249, 0.88);
+  border: 1px solid #e7d4d7;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-align: left;
+}
+.bc-eeat-facts strong {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  color: #32241e;
+}
+.bc-eeat-facts span {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #6b564c;
+}
+
+/* ── Result-Driven Multi-Tool PV Journey & Guide Cross-Link Strips ──────── */
+.bc-next-journey {
+  margin: 1.25rem 0 1rem;
+  padding: 1.15rem 1.15rem 1.25rem;
+  background: #fffdf9;
+  border: 1px solid #e2c6ca;
+  border-radius: 12px;
+  text-align: left;
+}
+.bc-next-journey-head {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8f4a53;
+}
+.bc-next-journey-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.bc-next-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 0.85rem;
+  background: #fdf8f5;
+  border: 1px solid #e6d6c8;
+  border-radius: 10px;
+  text-decoration: none !important;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+.bc-next-card:hover {
+  border-color: #8f4a53;
+  background: #f8ecee;
+  transform: translateY(-1px);
+}
+.bc-next-card strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #32241e;
+}
+.bc-next-card span {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #6b564c;
+}
+.bc-journey-strip {
+  max-width: 720px;
+  margin: 2rem auto 1.25rem;
+  padding: 1.35rem 1.4rem;
+  background: linear-gradient(135deg, #fffdf9 0%, #f8ecee 100%);
+  border: 1px solid #e2c6ca;
+  border-radius: 14px;
+  text-align: left;
+}
+.bc-journey-kicker {
+  margin: 0 0 0.85rem !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #8f4a53;
+}
+.bc-journey-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.bc-journey-links a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 0.95rem;
+  background: rgba(255, 253, 249, 0.92);
+  border: 1px solid #e6d6c8;
+  border-radius: 10px;
+  text-decoration: none !important;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.bc-journey-links a:hover {
+  border-color: #8f4a53;
+  transform: translateY(-1px);
+}
+.bc-journey-links strong {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  color: #32241e;
+}
+.bc-journey-links span {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #6b564c;
+}
+.bc-ref-table-section {
+  max-width: 720px;
+  margin: 1.5rem auto 2rem;
+}
+.bc-ref-table-section h2 {
+  font-family: var(--font-serif);
+  color: #32241e;
+  margin-bottom: 0.5rem;
+}
+.bc-symptom-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.15rem;
+}
+.bc-symptom-chip {
+  padding: 0.48rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid #d9bfc3;
+  background: #fffdf9;
+  color: #5c3d42;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.bc-symptom-chip:hover,
+.bc-symptom-chip.is-active {
+  background: #8f4a53;
+  border-color: #8f4a53;
+  color: #ffffff;
+}
+@media (max-width: 640px) {
+  .bc-next-journey-grid,
+  .bc-journey-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Mobile polish ──────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .bc-eeat-card {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 1.25rem;
+  }
+}
+@media (max-width: 640px) {
+  .bc-lexique { margin: 2rem 0; padding: 1.75rem 1.25rem; }
+  html body .size-primary-label,
+  html body .size-choice-eyebrow {
+    font-size: 0.7rem !important;
+    letter-spacing: 0.1em !important;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 520px) {
+  html body #tools .card-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

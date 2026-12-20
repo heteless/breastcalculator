@@ -62,17 +62,17 @@
       }
     </script>
     <style>
-      :root { --highlight:#7a6455; --hover:#6b5344 }
+      :root { --highlight:var(--rose-dark, #755b4d); --hover:var(--rose-darker, #634b3f) }
       .tool-hero { background:linear-gradient(135deg,var(--cream) 0%,var(--sand-light) 40%,var(--sand) 100%); padding:44px 0 36px; text-align:center }
       .tool-hero h1 { font-size:clamp(1.5rem,4vw,2.2rem); max-width:640px; margin:0 auto 10px }
       .tool-hero .subtitle { font-size:0.92rem; color:var(--text-light); max-width:520px; margin:0 auto 6px }
-      .medical-disclaimer { background:#fff8f0; border:2px solid #e8a860; border-left:5px solid #e8a860; padding:14px 18px; border-radius:8px; font-size:0.86rem; line-height:1.7; color:#8b6914; margin-bottom:24px }
-      .medical-disclaimer strong { color:#b8860b }
+      .medical-disclaimer { background:var(--rose-light, #f5ede8); border:2px solid var(--rose-dark, #755b4d); border-left:5px solid var(--rose-dark, #755b4d); padding:14px 18px; border-radius:8px; font-size:0.86rem; line-height:1.7; color:var(--text-light, #5a4540); margin-bottom:24px }
+      .medical-disclaimer strong { color:var(--heading, #3d2a26) }
       .tab-nav { display:flex; gap:0; border-radius:8px; overflow:hidden; margin-bottom:20px; border:1px solid var(--border); max-width:720px; margin-left:auto; margin-right:auto }
       .tab-btn { flex:1; padding:11px 16px; font-size:0.9rem; font-weight:600; cursor:pointer; border:none; background:#fff; color:var(--text); transition:all 0.2s; font-family:var(--font-sans) }
       .tab-btn.active { background:var(--highlight); color:#fff }
       .tab-btn.pending { background:#f5f5f5; color:var(--text-muted); cursor:not-allowed }
-      .tab-btn .tab-badge { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:10px; font-size:0.65rem; font-weight:600; background:#e8ddd0; color:#7a6455; letter-spacing:0.02em }
+      .tab-btn .tab-badge { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:10px; font-size:0.65rem; font-weight:600; background:var(--rose-light, #f5ede8); color:var(--rose-dark, #755b4d); letter-spacing:0.02em }
       .options-bar { display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap; margin-bottom:18px }
       .options-bar .opt-group { flex:1; min-width:140px }
       .options-bar .opt-group label { display:block; font-size:0.78rem; font-weight:600; color:var(--text-light); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.04em }
@@ -83,14 +83,14 @@
       .mode-btn.active { background:var(--highlight); color:#fff }
       .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px }
       .form-row.col-3 { grid-template-columns:1fr 1fr 1fr }
-      @media(max-width:640px) { .form-row,.form-row.col-3 { grid-template-columns:1fr }
+      @media(max-width:640px) { .form-row,.form-row.col-3 { grid-template-columns:1fr } }
       .form-group label { display:block; font-size:0.85rem; font-weight:600; color:var(--heading); margin-bottom:4px }
       .form-group .unit-label { font-size:0.75rem; color:var(--text-muted); margin-left:2px; font-weight:400 }
       .form-group .hint { font-size:0.72rem; color:var(--text-light); margin-top:2px; line-height:1.4 }
       .form-group input { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:0.92rem; color:var(--text); background:#fff; transition:border-color 0.2s; box-sizing:border-box }
       .form-group input:focus { outline:none; border-color:var(--highlight); box-shadow:0 0 0 3px rgba(122,100,85,0.1) }
       .form-group input.invalid { border-color:#dc3545; background:#fff5f5 }
-      .form-group input.valid { border-color:#28a745; background:#f8fff8 }
+      .form-group input.valid { border-color:#a65c66; background:#fdf7f8 }
       .form-group .error-msg { font-size:0.73rem; color:#dc3545; margin-top:3px; display:none }
       .form-group .error-msg.show { display:block }
       .btn-calc { display:block; width:100%; padding:12px; background:var(--highlight); color:#fff; border:none; border-radius:8px; font-size:1rem; font-weight:600; cursor:pointer; transition:background 0.2s,transform 0.1s,opacity 0.2s }
@@ -99,12 +99,12 @@
       .btn-calc:disabled { background:#c4b0a8; cursor:not-allowed; opacity:0.7 }
       .btn-reset { display:block; width:100%; padding:10px; background:#fff; color:var(--text); border:1px solid var(--border); border-radius:8px; font-size:0.88rem; font-weight:500; cursor:pointer; transition:border-color 0.2s }
       .btn-reset:hover { border-color:var(--highlight); color:var(--highlight) }
-      #weightForm :is(input,select) {width:100%;min-height:46px;padding:10px;font-size:1rem;border:1px solid #ad998c;border-radius:6px;background:white;color:#392b25}
-      #weightForm #btnCalc {background:#2d4c40;color:white;box-shadow:none}
+      #weightForm :is(input,select) {width:100%;min-height:46px;padding:10px;font-size:1rem;border:1px solid var(--border-strong, #d6c6b6);border-radius:6px;background:white;color:#392b25}
+      #weightForm #btnCalc {background:var(--rose-dark, #755b4d);color:#fff;box-shadow:none}
       #resultContent .weight-grid {min-width:0;width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}
       #resultContent .weight-grid :is(td,th) {padding:.55rem .28rem;font-size:clamp(.86rem,3vw,1rem);text-align:right;border-bottom:1px solid #d6c9bc;white-space:normal}
       #resultContent .weight-grid :first-child:is(td,th) {text-align:left}
-      .result-box { background:#faf7f2; border:1px solid var(--border); border-radius:12px; padding:24px; margin-top:20px; opacity:0; transform:translateY(12px); transition:opacity 0.4s,transform 0.4s }
+      .result-box { background:var(--bg-card, #ffffff); border:1px solid var(--border); border-radius:12px; padding:24px; margin-top:20px; opacity:0; transform:translateY(12px); transition:opacity 0.4s,transform 0.4s }
       .result-box.show { opacity:1; transform:translateY(0) }
       .result-box .big-val { font-size:2.4rem; font-weight:700; color:var(--highlight); font-family:var(--font-serif); text-align:center; margin-bottom:8px }
       .result-box .sub-val { font-size:1rem; color:var(--text-light); text-align:center; margin-bottom:14px }
@@ -113,16 +113,16 @@
       .result-stat .stat-label { font-size:0.73rem; color:var(--text-light); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:3px }
       .result-stat .stat-val { font-size:1.1rem; font-weight:600; color:var(--heading) }
       .accuracy-badge { display:inline-block; background:var(--sand); color:var(--heading-warm); font-size:0.76rem; padding:5px 14px; border-radius:12px; text-align:center; margin-top:12px }
-      .recommendation-box { background:#faf7f2; border:2px solid #d4a76a; border-radius:8px; padding:16px 20px; margin-top:16px }
+      .recommendation-box { background:var(--bg-card, #ffffff); border:2px solid var(--border-strong, #d6c6b6); border-radius:8px; padding:16px 20px; margin-top:16px }
       .recommendation-box .rec-label { font-size:0.78rem; color:var(--text-light); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px }
       .recommendation-box .rec-text { font-size:0.9rem; line-height:1.7; color:var(--text); margin:0 }
       .recommendation-box .rec-scene { display:inline-block; margin:3px 4px 3px 0; padding:2px 10px; border-radius:12px; font-size:0.73rem; font-weight:600; letter-spacing:0.03em }
-      .recommendation-box .rec-scene.daily { background:#e8f0e8; color:#3d6b3d }
+      .recommendation-box .rec-scene.daily { background:#f8ecee; color:#8f4a53 }
       .recommendation-box .rec-scene.heavy { background:#f0e8e8; color:#6b3d3d }
       .recommendation-box .rec-scene-content { margin-top:10px; font-size:0.82rem; color:var(--text-light) }
-      .method-badge { display:inline-block; background:#e8ddd0; color:#7a6455; font-size:0.78rem; padding:4px 12px; border-radius:12px; text-align:center; margin-top:12px }
+      .method-badge { display:inline-block; background:var(--rose-light, #f5ede8); color:var(--rose-dark, #755b4d); font-size:0.78rem; padding:4px 12px; border-radius:12px; text-align:center; margin-top:12px }
       .result-disclaimer { font-size:0.72rem; color:var(--text-muted); margin-top:12px; text-align:center; line-height:1.5; border-top:1px solid var(--border); padding-top:10px }
-      .affiliate-box { border:1px dashed #d4a76a; border-radius:8px; padding:16px 20px; margin-top:16px; background:#fffdf8 }
+      .affiliate-box { border:1px dashed var(--border-strong, #d6c6b6); border-radius:8px; padding:16px 20px; margin-top:16px; background:var(--bg-card, #ffffff) }
       .affiliate-box .affiliate-label { font-size:0.73rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px }
       .affiliate-box .affiliate-placeholder { font-size:0.82rem; color:var(--text-light); text-align:center; padding:8px; border:1px dashed var(--border); border-radius:6px; background:var(--cream) }
       .affiliate-disclosure { font-size:0.7rem; color:var(--text-muted); line-height:1.5; margin-top:6px; padding:6px 10px; background:var(--cream); border-radius:4px }
@@ -130,7 +130,7 @@
       .tool-faq div { margin-bottom:16px }
       .tool-faq h3 { font-size:0.95rem; font-weight:600; color:var(--heading); margin:0 0 6px }
       .tool-faq p { font-size:0.88rem; line-height:1.7; color:var(--text); margin:0 }
-      .tool-faq .formula-symbol { display:inline-block; background:#f0ebe3; color:#6b5344; padding:1px 6px; border-radius:3px; font-family:monospace; font-size:0.85em }
+      .tool-faq .formula-symbol { display:inline-block; background:var(--rose-light, #f5ede8); color:var(--heading, #3d2a26); padding:1px 6px; border-radius:3px; font-family:monospace; font-size:0.85em }
       .tool-ref { max-width:720px; margin:0 auto; padding:16px 20px; background:var(--cream); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:0.82rem; color:var(--text); line-height:1.7 }
       .tool-ref ol { margin:6px 0 0; padding-left:18px }
       .tool-ref cite { font-style:italic }
@@ -750,6 +750,7 @@
           <p>The cube represents volume per breast. Weight uses an assumed density of 0.94 g/cc. Your actual density and volume can differ. <a href="/article/breast-volume-guide/">Read about measurement limits</a>.</p>
         </div>
       </div>
+      <aside class="bc-placement" aria-label="Advertisement" data-ad-slot="4196453734" data-layout="display" data-placement="after-tools" hidden><span aria-hidden="true">Advertisement</span></aside>
       <div class="how-to-measure max-w-[720px] my-7 mx-auto p-6" style="background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-sm)">
         <p class="reading-path"><a href="/tools/breast-volume-to-weight-calculator/">Convert a known volume to pounds or grams</a> · <a href="/articles/how-much-do-breasts-weigh/">How much do breasts weigh in pounds?</a></p>
         <h2>Reading the weight estimate</h2>
@@ -825,6 +826,7 @@
                 <h2>
           How much does a breast weigh? A worked example
         </h2>
+        <figure class="atelier-plate"><img src="/assets/images/atelier-volume-weight.jpg" width="960" height="540" alt="Atelier study of a brass apothecary balance scale, graduated volumetric cylinder, geometric hemisphere, and linen measuring tape." loading="lazy" decoding="async"><figcaption>Volume in cubic centimeters (cc) measures space; weight in grams, ounces, and pounds also reflects tissue density.</figcaption></figure>
         <p class="text-[0.92rem] leading-[1.8] mb-3" style="color:var(--text)">
           A cup letter does not tell you how much a breast weighs. A <a href="/bra-size-guide/34dd/">34DD label</a> describes a band and cup combination, not a measured volume or density. This model cannot predict posture or diagnose the cause of pain.
         </p>
@@ -836,9 +838,38 @@
         </p>
       </div>
       <div class="tool-faq max-w-[720px] mx-auto mb-6">
-
-        <aside class="bc-placement" aria-label="Advertisement" data-ad-slot="4196453734" data-layout="display" data-placement="after-tools" hidden><span aria-hidden="true">Advertisements</span></aside>
-        <h2>
+<h2>Breast weight in pounds, ounces, grams and kg</h2>
+<p>The calculator reports each side and both sides together. To convert by hand: 1 lb = 453.6 g = 16 oz, and 1 kg = 2.205 lb. Using the tool's 0.94 g/cc density, a half-ellipsoid with a 7 cm radius and 5 cm projection is about 513 cc, or roughly 482 g (1.06 lb) per breast and about 965 g (2.13 lb) for both.</p>
+<h2>How heavy are my breasts by cup size?</h2>
+<p>A cup letter cannot give a reliable weight. Cup size depends on the band, so the same letter describes different volumes on different bands, and tissue density varies between people. For a personal estimate, measure base width and projection and enter them above. If you only want a bra starting size, use the <a href="/bra-size-calculator/">bra size calculator</a>, or read <a href="/breast-volume/">how volume converts to weight</a>.</p>
+<div class="bc-ref-table-section">
+  <h2>Reference Volume-to-Weight Chart (at 0.94 g/cc)</h2>
+  <p>Use this reference table to translate cubic centimeters (cc / mL) per breast into grams, ounces, pounds, and kilograms using the calculator&rsquo;s illustrative density of 0.94 g/cc. Actual tissue weight varies with individual density and bilateral symmetry.</p>
+  <div class="bc-method-table-wrap">
+    <table class="bc-method-table">
+      <thead>
+        <tr>
+          <th scope="col">Per-Breast Volume</th>
+          <th scope="col">Single Breast</th>
+          <th scope="col">Both Breasts (lb / kg)</th>
+          <th scope="col">Both Breasts (g)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">150 cc (150 mL)</th><td>141 g · 5.0 oz · 0.31 lb</td><td>0.62 lb · 0.28 kg</td><td>282 g</td></tr>
+        <tr><th scope="row">250 cc (250 mL)</th><td>235 g · 8.3 oz · 0.52 lb</td><td>1.04 lb · 0.47 kg</td><td>470 g</td></tr>
+        <tr><th scope="row">350 cc (350 mL)</th><td>329 g · 11.6 oz · 0.73 lb</td><td>1.45 lb · 0.66 kg</td><td>658 g</td></tr>
+        <tr><th scope="row">450 cc (450 mL)</th><td>423 g · 14.9 oz · 0.93 lb</td><td>1.87 lb · 0.85 kg</td><td>846 g</td></tr>
+        <tr><th scope="row">600 cc (600 mL)</th><td>564 g · 19.9 oz · 1.24 lb</td><td>2.49 lb · 1.13 kg</td><td>1,128 g</td></tr>
+        <tr><th scope="row">750 cc (750 mL)</th><td>705 g · 24.9 oz · 1.55 lb</td><td>3.11 lb · 1.41 kg</td><td>1,410 g</td></tr>
+        <tr><th scope="row">900 cc (900 mL)</th><td>846 g · 29.8 oz · 1.87 lb</td><td>3.73 lb · 1.69 kg</td><td>1,692 g</td></tr>
+        <tr><th scope="row">1,100 cc (1,100 mL)</th><td>1,034 g · 36.5 oz · 2.28 lb</td><td>4.56 lb · 2.07 kg</td><td>2,068 g</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Have a known cc value? Try the <a href="/tools/breast-volume-to-weight-calculator/">cc-to-weight converter</a>, visualize cup volumes with the <a href="/tools/breast-volume-calculator/">breast volume calculator</a>, or browse full-bust support guides for <a href="/bra-size-guide/32dd/">32DD</a>, <a href="/bra-size-guide/34d/">34D</a>, <a href="/bra-size-guide/36d/">36D</a>, and <a href="/bra-size-guide/h-cup/">H cup</a>.</p>
+</div>
+<h2>
           Frequently Asked Questions
         </h2>
         <div><h3>What formula does this calculator use?</h3><p>The model uses a half ellipsoid. Volume in cc is (2/3) × π × R² × H for radius R and projection H in centimeters. Multiply the resulting volume in cc by the assumed density of 0.94 g/cc. This model cannot measure your tissue density.</p></div>
@@ -964,7 +995,7 @@
       html += '<span class="inline-block bg-orange-100/80 text-orange-700 text-xs font-semibold px-2.5 py-1 rounded-full mb-3">\u{1f4a1} Fit advice</span>';
       html += '<h4 class="text-lg font-serif font-semibold text-[#3a2a26] mb-2.5">Check your fit in motion</h4>';
       html += '<p class="text-sm text-[#6b5b55] leading-relaxed mb-4">Estimated weight alone cannot determine your size or how much support you need. Check that the band stays level and the straps feel comfortable when you move.</p>';
-      html += '<a href="/best-comfort-bras/" class="sabc-affiliate-trigger inline-block w-full text-center font-bold py-3 px-5 rounded-lg" style="color:#fff;background:#664e43" onclick="trackOutboundClick()">Explore comfort bras \u2192</a>';
+      html += '<a href="/best-comfort-bras/" class="sabc-affiliate-trigger inline-block w-full text-center font-bold py-3 px-5 rounded-lg" style="color:#fff;background:var(--rose-dark, #755b4d)" onclick="trackOutboundClick()">Explore comfort bras \u2192</a>';
       html += '<p class="text-[0.65rem] text-[#9b8b85] mt-2.5 text-center leading-snug"><strong>FTC Affiliate Disclosure:</strong> As an Amazon Associate, Breast Calculator may earn from qualifying purchases.</p>';
       html += '</div>';
       html += '<div class="text-center mt-3"><span class="method-badge">' + methodLabel + '</span></div>';

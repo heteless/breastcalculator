@@ -15,7 +15,12 @@
 
   var CONSENT_COOKIE = 'cookieConsent';
   var CONSENT_LS = 'bc_consent';
+  var REGION_SS = 'bc_region_v1';
   var COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
+
+  function hasGpc() {
+    try { return navigator.globalPrivacyControl === true; } catch (e) { return false; }
+  }
 
   function getCookie(name) {
     var nameEq = name + '=';
@@ -87,25 +92,85 @@
     reportJourney('internal_link_click',pageType,category(link.pathname));
   });
 
-  function apply(value) {
-    const ads = value === 'true' || value === 'ads';
-    const analytics = value === 'true' || value === 'analytics';
+  function applyState(opts) {
+    const ads = Boolean(opts && opts.ads);
+    const analytics = Boolean(opts && opts.analytics);
+    const personalized = Boolean(ads && opts && opts.personalized && !hasGpc());
+    const mode = !ads ? 'off' : (personalized ? 'personalized' : 'npa');
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', {
         ad_storage: ads ? 'granted' : 'denied',
-        ad_user_data: ads ? 'granted' : 'denied',
-        ad_personalization: ads ? 'granted' : 'denied',
+        ad_user_data: personalized ? 'granted' : 'denied',
+        ad_personalization: personalized ? 'granted' : 'denied',
         analytics_storage: analytics ? 'granted' : 'denied'
       });
     }
     measuring = analytics;
     if (measuring && pageType && !recordedView) {
       recordedView = true;
-      reportJourney('content_view',pageType,pageType);
+      reportJourney('content_view', pageType, pageType);
     }
+    window.__bcAdsMode = mode;
     window.__bcAdsAllowed = ads;
-    window.dispatchEvent(new CustomEvent('bc:consent', {detail:{accepted:ads, analytics}}));
+    window.dispatchEvent(new CustomEvent('bc:consent', {
+      detail: { accepted: ads, personalized, analytics, mode }
+    }));
     applyAnalytics(analytics);
+  }
+
+  function apply(value) {
+    const ads = value === 'true' || value === 'ads';
+    const analytics = value === 'true' || value === 'analytics';
+    applyState({ ads, personalized: ads && !hasGpc(), analytics });
+  }
+
+  function detectRegion() {
+    try {
+      const cached = sessionStorage.getItem(REGION_SS);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && typeof parsed.eea === 'boolean') return Promise.resolve(parsed);
+      }
+    } catch {}
+    if (typeof fetch !== 'function') return Promise.resolve({ eea: true, country: 'XX', fallback: true });
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 2500) : null;
+    return fetch('/api/region', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(res => {
+      if (!res.ok) throw new Error('region ' + res.status);
+      return res.json();
+    }).then(data => {
+      if (!data || typeof data.eea !== 'boolean') throw new Error('invalid region');
+      const region = { eea: data.eea, country: String(data.country || 'XX') };
+      try { sessionStorage.setItem(REGION_SS, JSON.stringify(region)); } catch {}
+      return region;
+    }).catch(() => ({ eea: true, country: 'XX', fallback: true }))
+      .finally(() => { if (timer) clearTimeout(timer); });
+  }
+
+  function bindTcfCmp() {
+    if (typeof window.__tcfapi !== 'function') return false;
+    try {
+      window.__tcfapi('addEventListener', 2, function (tcData, ok) {
+        if (!ok || !tcData || readExisting()) return;
+        if (tcData.gdprApplies === false) {
+          applyState({ ads: true, personalized: false, analytics: false });
+          return;
+        }
+        if (tcData.eventStatus === 'tcloaded' || tcData.eventStatus === 'useractioncomplete') {
+          var p = (tcData.purpose && tcData.purpose.consents) || {};
+          var adsOk = p[1] === true && p[2] === true;
+          var personalOk = adsOk && p[3] === true && p[4] === true;
+          applyState({ ads: adsOk, personalized: personalOk, analytics: false });
+        }
+      });
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   function persist(value) {
@@ -143,10 +208,10 @@
       '#bc-cookie-banner button{font-family:inherit;font-size:13px;line-height:1;padding:9px 16px;border-radius:6px;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease;min-height:36px;}',
       '#bc-cookie-banner .bc-cb-reject,#bc-cookie-banner .bc-cb-settings{background:transparent;border:1px solid #d8c8b6;color:#7a6455;}',
       '#bc-cookie-banner .bc-cb-reject:hover,#bc-cookie-banner .bc-cb-settings:hover{background:#f4e3d7;border-color:#7a6455;color:#6b5344;}',
-      '#bc-cookie-banner .bc-cb-accept{background:#7a6455;border:1px solid #7a6455;color:#fff;font-weight:600;}',
-      '#bc-cookie-banner .bc-cb-accept:hover{background:#6b5344;border-color:#6b5344;}',
+      '#bc-cookie-banner .bc-cb-accept{background:#8f4a53;border:1px solid #8f4a53;color:#fff;font-weight:600;}',
+      '#bc-cookie-banner .bc-cb-accept:hover{background:#743942;border-color:#743942;}',
       '#bc-cookie-banner .bc-options label{display:inline-block;white-space:nowrap;font-size:14px;padding:8px 4px;}',
-      '#bc-cookie-banner .bc-options input{width:16px;height:16px;vertical-align:middle;accent-color:#684b3a;}',
+      '#bc-cookie-banner .bc-options input{width:16px;height:16px;vertical-align:middle;accent-color:#8f4a53;}',
       '#bc-cookie-banner .bc-cb-text{margin:0;}#bc-cookie-banner .bc-cb-accept{font-weight:500;}',
       '#bc-cookie-banner{max-height:85dvh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom);}',
       '@media(max-width:719px){#bc-cookie-banner .bc-cb-inner{gap:6px;padding:10px 12px;}#bc-cookie-banner .bc-cb-actions{gap:6px;}#bc-cookie-banner button{flex:1;padding:8px 2px;min-height:40px;}}',
@@ -201,7 +266,7 @@
         var options = banner.querySelector('.bc-options');
         var prefs = readExisting();
         options.hidden = false;
-        options.querySelector('[name="ads"]').checked = prefs === 'true' || prefs === 'ads';
+        options.querySelector('[name="ads"]').checked = prefs ? (prefs === 'true' || prefs === 'ads') : (window.__bcAdsAllowed === true);
         options.querySelector('[name="analytics"]').checked = prefs === 'true' || prefs === 'analytics';
         t.textContent = 'Save';
         t.setAttribute('data-bc-cb','save');
@@ -217,8 +282,18 @@
 
   function init() {
     const existing = readExisting();
-    if (existing) apply(existing);
-    else showBanner();
+    if (existing) {
+      apply(existing);
+    } else if (!bindTcfCmp()) {
+      detectRegion().then(region => {
+        if (readExisting()) return;
+        if (region && region.eea === false) {
+          applyState({ ads: true, personalized: false, analytics: false });
+        } else {
+          showBanner();
+        }
+      });
+    }
     if (measuring && pageType) {
       if (document.referrer && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
         const ref = new URL(document.referrer);

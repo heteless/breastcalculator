@@ -23,7 +23,7 @@
 .site-engagement-row [data-heart][aria-pressed="true"] svg {fill:currentColor;}
 .site-engagement-row [data-heart][aria-busy="true"] {opacity:.7;}
 .site-engagement-row svg,.site-share-sheet svg {width:20px;height:20px;flex:none;display:block;}
-.site-engagement-row [data-share-open] {background:#2d4c40!important;border-color:#2d4c40!important;color:white!important;}
+.site-engagement-row [data-share-open] {background:#8f4a53!important;border-color:#8f4a53!important;color:white!important;}
 .site-engagement-row button:hover:not(:disabled) {filter:brightness(.94);}
 .site-engagement-row button:focus-visible,.site-share-sheet :focus-visible {outline:2px solid #765542;outline-offset:3px;}
 .site-heart-note,.site-heart-status {
@@ -51,8 +51,8 @@ dialog.site-share-sheet {
   text-align:center;text-decoration:none;font:650 .91rem/1.25 system-ui,sans-serif;padding:.4rem;cursor:pointer;
 }
 .site-share-options a:hover,.site-share-options button:hover {background:#f3e8db;}
-.site-share-options [data-share-native] {background:#2d4c40;color:white;border-color:#2d4c40;}
-.site-share-options [data-share-native]:hover {background:#244136;color:white;}
+.site-share-options [data-share-native] {background:#8f4a53;color:white;border-color:#8f4a53;}
+.site-share-options [data-share-native]:hover {background:#743942;color:white;}
 .site-share-options [hidden] {display:none!important;}
 .site-share-field {display:block;margin-top:.85rem;color:#513a2c;font:600 .81rem/1.4 system-ui,sans-serif;}
 .site-share-field input {

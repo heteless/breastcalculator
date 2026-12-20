@@ -32,16 +32,23 @@ for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
   assert(html.includes('href="/about/#accuracy"'),route);
   assert(!/adsbygoogle\.js|window\.adsbygoogle|analytics_storage['"]?\s*:\s*['"]granted/.test(html),route+' bypasses consent');
   const ads = [...html.matchAll(/<aside\b[^>]*data-ad-slot="(\d+)"[^>]*>/g)];
+  const contentAds = ads.filter(([tag]) => !tag.includes('data-placement="side-rail"'));
+  const railAds = ads.filter(([tag]) => tag.includes('data-placement="side-rail"'));
   const limitedPage = route === '/articles/' || route.startsWith('/tools/') ||
     route.startsWith('/wellness/') || route === '/bra-size-calculator/';
-  assert(ads.length <= (limitedPage ? 1 : 2) && ads.length === new Set(ads.map(m=>m[1])).size,route+' ad count');
+  assert(contentAds.length <= (limitedPage ? 1 : 2) && contentAds.length === new Set(contentAds.map(m=>m[1])).size,route+' ad count');
+  assert(railAds.length <= 1, route + ' rail ad count');
   if (['/about/','/contact/','/privacy/','/terms/','/wellness/breast-self-exam/','/wellness/swelling-after-surgery-bras/'].includes(route)) assert.equal(ads.length,0,route);
   assert.equal(html.split('/assets/placements.js').length-1,ads.length ? 1 : 0,route);
   for (const [tag,unit] of ads) {
     assert(['3789259624','4196453734','7091114344'].includes(unit), route);
     assert(tag.includes('hidden') && tag.includes('aria-label="Advertisement"'),route);
     assert.equal(tag.includes('data-layout="article"'), unit==='3789259624',route);
-    assert(/data-placement="(?:after-tools|after-topic|mid-article|deep-read)"/.test(tag),route+' unnamed placement');
+    if (tag.includes('data-placement="side-rail"')) {
+      assert(tag.includes('data-layout="rail"'), route + ' rail layout');
+    } else {
+      assert(/data-placement="(?:after-tools|after-topic|mid-article|deep-read)"/.test(tag),route+' unnamed placement');
+    }
     slots++;
   }
   if (ads.length) assert(/data-ad-mode="(?:off|production|preview)"/.test(html),route+' ad mode');
@@ -90,10 +97,16 @@ for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
     credits++;
   }
   for (const regex of patterns) assert(!regex.test(html),route+' contains '+html.match(regex)?.[0]);
+  let faqPages = 0;
   for (const [,json] of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
-    assert.doesNotThrow(()=>JSON.parse(json),route);
+    const parsed = JSON.parse(json);
+    if (parsed['@type'] === 'FAQPage') faqPages++;
+    if (Array.isArray(parsed['@graph'])) {
+      for (const node of parsed['@graph']) if (node['@type'] === 'FAQPage') faqPages++;
+    }
     schemas++;
   }
+  assert(faqPages <= 1, route + ' duplicate FAQPage schema (' + faqPages + ')');
   pages++;
 }
 assert.match(read('about/index.html'), /id="accuracy"/);

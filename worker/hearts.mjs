@@ -2,6 +2,11 @@ import { DurableObject } from 'cloudflare:workers';
 
 const STARTING_TOTAL = 1999;
 const COOKIE = 'bc_site_heart';
+const EEA_COUNTRIES = new Set([
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT',
+  'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+  'IS', 'LI', 'NO', 'GB', 'CH'
+]);
 const encoder = new TextEncoder();
 const ID_PATTERN = /^[a-f0-9-]{36}$/;
 const TOKEN_PATTERN = /^(?<id>[a-f0-9-]{36})\.(?<signature>[a-f0-9]{64})$/;
@@ -100,6 +105,15 @@ export default {
         "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'");
       headers.delete('Speculation-Rules');
       return new Response(card.body, { status: card.status, statusText: card.statusText, headers });
+    }
+    if (url.pathname === '/api/region') {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return json({ error: 'Method not allowed' }, 405, { Allow: 'GET, HEAD' });
+      }
+      const country = String(request.cf?.country || '').toUpperCase();
+      const eea = !country || country === 'T1' || country === 'XX' ||
+        request.cf?.isEUCountry === '1' || EEA_COUNTRIES.has(country);
+      return json({ eea, country: country || 'XX' }, 200, { Vary: 'CF-IPCountry' });
     }
     if (url.pathname !== '/api/hearts') return env.ASSETS.fetch(request);
     if (request.method !== 'GET' && request.method !== 'POST') {

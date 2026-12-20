@@ -297,6 +297,7 @@ function ensureCelebrate(form, resultEl){
       '<div class="bc-celebrate-brand-grid" id="size-brand-grid"></div>' +
       '<div class="bc-celebrate-brand-info" id="size-brand-info" hidden></div>' +
     '</div>' +
+    '<div class="bc-next-journey" id="size-next-journey" hidden></div>' +
     '<div class="bc-celebrate-actions">' +
       '<button type="button" class="bc-celebrate-action bc-celebrate-action-primary" data-bc-action="print">' +
         '<span aria-hidden="true">🖨</span><span>Print my size</span>' +
@@ -1411,8 +1412,28 @@ function runCalculation(form){
             brandInfo.innerHTML = infoHtml;
             brandInfo.hidden = false;
           }
-        } else if (brandCard){
+        } else if (brandCard) {
           brandCard.hidden = true;
+        }
+        /* Result-driven multi-tool PV journey (size-specific deep links) */
+        var nextJourney = cel.querySelector('#size-next-journey');
+        if (nextJourney && result && result.bandSize && result.cupLetter) {
+          var bNum = Number(result.bandSize);
+          var cUp = String(result.cupLetter).toUpperCase();
+          var slug72 = bNum >= 28 && bNum <= 44 && bNum % 2 === 0 && ['AA','A','B','C','D','DD','DDD','G'].indexOf(cUp) !== -1;
+          var guideHref = slug72 ? ('/bra-size-guide/' + bNum + cUp.toLowerCase() + '/') : (cUp === 'H' ? '/bra-size-guide/h-cup/' : '/bra-size-guide/');
+          var guideLabel = slug72 ? ('Explore ' + result.us + ' Fit Guide') : (cUp === 'H' ? 'Explore H Cup Fit Guide' : 'Browse All 72 Size Guides');
+          var hashOk = bNum >= 28 && bNum <= 44 && bNum % 2 === 0 && ['AA','A','B','C','D','DD','DDD','G','H','I','J','K','L'].indexOf(cUp) !== -1;
+          var sizeHash = hashOk ? ('#' + bNum + cUp) : '';
+          nextJourney.innerHTML =
+            '<div class="bc-next-journey-head">Continue with your ' + result.us + ' result</div>' +
+            '<div class="bc-next-journey-grid">' +
+              '<a class="bc-next-card" href="' + guideHref + '"><strong>' + guideLabel + ' &rarr;</strong><span>Measurements, UK/EU labels &amp; best cuts</span></a>' +
+              '<a class="bc-next-card" href="/tools/sister-size-calculator/' + sizeHash + '"><strong>' + result.us + ' Sister Sizes &rarr;</strong><span>Compare snugger &amp; looser bands</span></a>' +
+              '<a class="bc-next-card" href="/tools/breast-volume-calculator/"><strong>Volume (cc) &amp; Weight &rarr;</strong><span>Visualize cc/mL &amp; estimate lbs/g</span></a>' +
+              '<a class="bc-next-card" href="/tools/bra-fit-checker/' + sizeHash + '"><strong>Fine-Tune Fit Issues &rarr;</strong><span>Fix gaping, spillage or a rising band</span></a>' +
+            '</div>';
+          nextJourney.hidden = false;
         }
         if (sConf) fireConfetti(sConf);
       }

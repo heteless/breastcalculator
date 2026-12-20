@@ -16,23 +16,23 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
     <meta name="apple-mobile-web-app-title" content="Bra Calculator"/>
     <meta name="format-detection" content="telephone=no"/>
-    <title>Breast Volume Calculator: Visualize cc and mL</title>
-    <meta name="description" content="Estimate volume in cc and mL from bust and underbust. See the result as a cube beside a golf ball."/>
+    <title>Breast Volume Calculator: Estimate Bust Volume in cc and mL</title>
+    <meta name="description" content="Free breast volume calculator: enter bust and underbust to estimate volume per breast in cc and mL, shown as a cube beside a golf ball. Convert to weight next."/>
     <meta name="robots" content="index,follow">
     <meta name="keywords" content="breast volume calculator, cc, mL, bust measurement, volume comparison">
     <link rel="alternate" hreflang="en" href="https://breastcalculator.com/tools/breast-volume-calculator/">
     <link rel="alternate" hreflang="x-default" href="https://breastcalculator.com/tools/breast-volume-calculator/"/>
-    <meta property="og:title" content="Breast Volume Calculator: Visualize cc and mL">
+    <meta property="og:title" content="Breast Volume Calculator: Estimate Bust Volume in cc and mL">
     <meta property="og:image" content="https://breastcalculator.com/images/og-volume-calculator.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="Breast Calculator">
-    <meta property="og:description" content="Estimate volume in cc and mL from bust and underbust. See the result as a cube beside a golf ball.">
+    <meta property="og:description" content="Free breast volume calculator: enter bust and underbust to estimate volume per breast in cc and mL, shown as a cube beside a golf ball. Convert to weight next.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://breastcalculator.com/tools/breast-volume-calculator/">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Breast Volume Calculator: Visualize cc and mL">
-    <meta name="twitter:description" content="Estimate volume in cc and mL from bust and underbust. See the result as a cube beside a golf ball.">
+    <meta name="twitter:title" content="Breast Volume Calculator: Estimate Bust Volume in cc and mL">
+    <meta name="twitter:description" content="Free breast volume calculator: enter bust and underbust to estimate volume per breast in cc and mL, shown as a cube beside a golf ball. Convert to weight next.">
     <meta name="twitter:image" content="https://breastcalculator.com/images/og-volume-calculator.jpg">
     <meta name="theme-color" content="#f4e3d7">
     <script type="application/ld+json">
@@ -65,14 +65,14 @@
       .tool-hero { background:linear-gradient(135deg,var(--cream) 0%,var(--sand-light) 40%,var(--sand) 100%); padding:44px 0 36px; text-align:center }
       .tool-hero h1 { font-size:clamp(1.5rem,4vw,2.2rem); max-width:640px; margin:0 auto 10px }
       .tool-hero .subtitle { font-size:0.92rem; color:var(--text-light); max-width:520px; margin:0 auto 6px }
-      .medical-disclaimer { background:#fff8f0; border:2px solid #e8a860; border-left:5px solid #e8a860; padding:14px 18px; border-radius:8px; font-size:0.86rem; line-height:1.7; color:#8b6914; margin-bottom:24px }
-      .medical-disclaimer strong { color:#b8860b }
+      .medical-disclaimer { background:var(--rose-light, #f5ede8); border:2px solid var(--rose-dark, #755b4d); border-left:5px solid var(--rose-dark, #755b4d); padding:14px 18px; border-radius:8px; font-size:0.86rem; line-height:1.7; color:var(--text-light, #5a4540); margin-bottom:24px }
+      .medical-disclaimer strong { color:var(--heading, #3d2a26) }
       .mode-toggle { display:flex; gap:0; border-radius:8px; overflow:hidden; margin-bottom:20px; border:1px solid var(--border) }
       .mode-btn { flex:1; padding:10px 16px; font-size:0.88rem; font-weight:600; cursor:pointer; border:none; background:#fff; color:var(--text); transition:all 0.2s }
       .mode-btn.active { background:var(--highlight); color:#fff }
       .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px }
       .form-row.col-3 { grid-template-columns:1fr 1fr 1fr }
-      @media(max-width:640px) { .form-row,.form-row.col-3 { grid-template-columns:1fr }
+      @media(max-width:640px) { .form-row,.form-row.col-3 { grid-template-columns:1fr } }
       .form-group label { display:block; font-size:0.85rem; font-weight:600; color:var(--heading); margin-bottom:5px }
       .form-group .hint { font-size:0.75rem; color:var(--text-light); margin-top:2px; line-height:1.4 }
       .form-group input,.form-group select { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:0.92rem; color:var(--text); background:#fff; transition:border-color 0.2s; box-sizing:border-box }
@@ -85,7 +85,7 @@
       .btn-primary:active { transform:scale(0.98) }
       .btn-secondary { display:block; width:100%; padding:10px; background:#fff; color:var(--text); border:1px solid var(--border); border-radius:8px; font-size:0.88rem; font-weight:500; cursor:pointer; transition:border-color 0.2s }
       .btn-secondary:hover { border-color:var(--highlight); color:var(--highlight) }
-      .result-box { background:linear-gradient(135deg,#faf7f2,#fdf8f5); border:1px solid var(--border); border-radius:12px; padding:24px; margin-top:20px; opacity:0; transform:translateY(12px); transition:opacity 0.4s,transform 0.4s }
+      .result-box { background:linear-gradient(135deg,var(--bg-card, #ffffff),var(--cream, #fff9f5)); border:1px solid var(--border); border-radius:12px; padding:24px; margin-top:20px; opacity:0; transform:translateY(12px); transition:opacity 0.4s,transform 0.4s }
       .result-box.show { opacity:1; transform:translateY(0) }
       .result-box .big-val { font-size:2.4rem; font-weight:700; color:var(--highlight); font-family:var(--font-serif); text-align:center; margin-bottom:8px }
       .result-box .sub-val { font-size:1rem; color:var(--text-light); text-align:center; margin-bottom:14px }
@@ -93,7 +93,7 @@
       .result-stat { background:#fff; border:1px solid var(--border); border-radius:8px; padding:12px; text-align:center }
       .result-stat .stat-label { font-size:0.75rem; color:var(--text-light); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:3px }
       .result-stat .stat-val { font-size:1.1rem; font-weight:600; color:var(--heading) }
-      .method-badge { display:inline-block; background:#e8ddd0; color:#7a6455; font-size:0.78rem; padding:4px 12px; border-radius:12px; text-align:center; margin-top:12px }
+      .method-badge { display:inline-block; background:var(--rose-light, #f5ede8); color:var(--rose-dark, #755b4d); font-size:0.78rem; padding:4px 12px; border-radius:12px; text-align:center; margin-top:12px }
       .tool-faq h2 { font-family:var(--font-serif); font-size:1.15rem; margin:0 0 16px; color:var(--heading) }
       .tool-faq div { margin-bottom:16px }
       .tool-faq h3 { font-size:0.95rem; font-weight:600; color:var(--heading); margin:0 0 6px }
@@ -169,7 +169,7 @@
   "@type": "WebApplication",
   "name": "Breast Volume Calculator",
   "url": "https://breastcalculator.com/tools/breast-volume-calculator/",
-  "description": "Estimate volume in cc and mL from bust and underbust. See the result as a cube beside a golf ball.",
+  "description": "Free breast volume calculator: enter bust and underbust to estimate volume per breast in cc and mL, shown as a cube beside a golf ball. Convert to weight next.",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript",
@@ -522,7 +522,7 @@
     <header class="tool-hero-v2">
       <div class="container">
         <h1 class="text-center">Breast Volume Calculator</h1>
-        <p class="subtitle">Estimate volume in cc and mL from bust and underbust. See the result as a cube beside a golf ball.</p>
+        <p class="subtitle">Free breast volume calculator: enter bust and underbust to estimate volume per breast in cc and mL, shown as a cube beside a golf ball. Convert to weight next.</p>
 
       </div>
     </header>
@@ -714,6 +714,8 @@
                 </h4>
           <p>One cc equals one mL. The model uses the difference between the two measurements, so tape placement matters. Each side is assumed to have the same volume. <a href="/article/breast-volume-guide/">Read about measurement limits</a>.</p>
         </div>
+      
+        <aside class="bc-placement" aria-label="Advertisement" data-ad-slot="4196453734" data-layout="display" data-placement="after-tools" hidden><span aria-hidden="true">Advertisement</span></aside>
       <div class="how-to-measure" style="max-width:720px;margin:28px auto;padding:24px;background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-sm)">
         <p class="reading-path"><a href="/tools/breast-volume-to-weight-calculator/">Convert a known volume to pounds or grams</a> · <a href="/articles/what-does-500-cc-look-like/">What does 500 cc look like?</a></p>
         <h2>Reading the volume estimate</h2>
@@ -739,10 +741,40 @@
             guide on measuring bra size at home</a>.
         </p>
       </div>
-
-        <aside class="bc-placement" aria-label="Advertisement" data-ad-slot="4196453734" data-layout="display" data-placement="after-tools" hidden><span aria-hidden="true">Advertisements</span></aside>
-      <section class="tool-faq-v2" aria-labelledby="faqTitle">
-        <h2 id="faqTitle">
+<section class="tool-faq-v2" aria-labelledby="faqTitle">
+        <figure class="atelier-plate"><img src="/assets/images/atelier-volume-weight.jpg" width="960" height="540" alt="Atelier study of a brass apothecary balance scale, graduated volumetric cylinder, geometric hemisphere, and linen measuring tape." loading="lazy" decoding="async"><figcaption>Volume in cubic centimeters (cc) measures space; weight in grams, ounces, and pounds also reflects tissue density.</figcaption></figure>
+      <h2>How to measure for a breast volume estimate</h2>
+<p>Stand relaxed and wear a thin unlined bra or none. Keep the tape level. Measure the underbust snugly against the ribs after a normal exhale, then the bust at the fullest point without compressing the tissue. The bust minus underbust difference drives the result, so remeasure if a number looks off by more than a centimeter or half an inch.</p>
+<h2>What do cc and mL mean for breast size?</h2>
+<p>One cc equals one mL. Volumes are per breast and are not cup sizes, because a cup letter changes with band size. To see approximate weight, open the <a href="/tools/breast-weight-calculator/">breast weight calculator</a>; for a shopping size, use the <a href="/bra-size-calculator/">bra size calculator</a>. The <a href="/breast-volume/">volume and weight explainer</a> has worked examples and a cc-to-ounce table.</p>
+<div class="bc-ref-table-section">
+  <h2>Visual Reference: cc &amp; mL to Cube Size and Weight</h2>
+  <p>Compare common per-breast volumes in cubic centimeters (cc) and milliliters (mL) alongside US fluid ounces, equivalent cube edge length, golf-ball volume equivalents (40.7 mL each), and illustrative weight at 0.94 g/cc.</p>
+  <div class="bc-method-table-wrap">
+    <table class="bc-method-table">
+      <thead>
+        <tr>
+          <th scope="col">Volume (cc / mL)</th>
+          <th scope="col">US Fluid Oz</th>
+          <th scope="col">Cube Edge</th>
+          <th scope="col">Golf Balls</th>
+          <th scope="col">Est. Weight (1 Side)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">150 cc</th><td>5.1 fl oz</td><td>5.3 cm</td><td>3.7</td><td>141 g (0.31 lb)</td></tr>
+        <tr><th scope="row">250 cc</th><td>8.5 fl oz</td><td>6.3 cm</td><td>6.1</td><td>235 g (0.52 lb)</td></tr>
+        <tr><th scope="row">350 cc</th><td>11.8 fl oz</td><td>7.0 cm</td><td>8.6</td><td>329 g (0.73 lb)</td></tr>
+        <tr><th scope="row">450 cc</th><td>15.2 fl oz</td><td>7.7 cm</td><td>11.1</td><td>423 g (0.93 lb)</td></tr>
+        <tr><th scope="row">600 cc</th><td>20.3 fl oz</td><td>8.4 cm</td><td>14.7</td><td>564 g (1.24 lb)</td></tr>
+        <tr><th scope="row">800 cc</th><td>27.1 fl oz</td><td>9.3 cm</td><td>19.7</td><td>752 g (1.66 lb)</td></tr>
+        <tr><th scope="row">1,000 cc</th><td>33.8 fl oz</td><td>10.0 cm</td><td>24.6</td><td>940 g (2.07 lb)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Compare popular sizing references in our <a href="/bra-size-guide/compare/breast-size-chart/">visual breast size chart</a>, check <a href="/bra-size-guide/compare/c-cup-vs-d-cup/">C cup vs D cup</a>, or pair with the <a href="/tools/breast-weight-calculator/">breast weight calculator</a>.</p>
+</div>
+<h2 id="faqTitle">
           Frequently Asked Questions
         </h2>
         <details><summary>How is volume estimated?</summary><p>The model uses the difference d between bust and underbust in centimeters. It sets r = d / (2π) and h = 0.3 × d, then calculates 0.5 × π × r² × h per breast. These are model dimensions. The tape does not measure them directly.</p></details>

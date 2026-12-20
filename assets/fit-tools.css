@@ -38,8 +38,10 @@ main .ft-page {
   min-width:0;
 }
 .ft-page label { display:block; font:600 .9rem/1.4 system-ui,sans-serif; color:#573d33; }
-.ft-page select {
+.ft-page select,
+.ft-page input[type="number"] {
   display:block;
+  box-sizing:border-box;
   margin-top:.35rem;
   width:100%;
   min-height:46px;

@@ -30,6 +30,7 @@ const SOURCES = [
   path.join(ROOT, 'assets', 'fit-figures.css'),
   path.join(ROOT, 'assets', 'reading.css'),
   path.join(ROOT, 'assets', 'comparisons.css'),
+  path.join(ROOT, 'assets', 'maison.css'),
 ];
 
 const OUT = path.join(ROOT, 'main.css');

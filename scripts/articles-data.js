@@ -124,7 +124,7 @@ const ARTICLES = [
       { q: 'When can I wear underwire after augmentation?', a: 'Most surgeons clear underwire between weeks 8 and 12 for augmentation, and only after the implant has settled. Wearing underwire earlier can interfere with pocket formation and implant positioning.' },
       { q: 'Can I shower without my surgical bra?', a: 'Most surgical teams allow brief removal of the surgical bra for showering after drains are out and incisions are sealed (usually day 3-7). Reapply the bra immediately after patting the area dry.' },
       { q: 'How tight should a post-surgery bra be?', a: 'Tight enough to apply light, even pressure&mdash;you should be able to slide one flat finger under the band and breathe deeply without restriction. The straps should hold the bra in place without digging into your shoulders.' },
-      { q: 'Do I need different bras for sleeping?', a: 'For the first 4-6 weeks, yes. A soft, wire-free sleep bra with no compression is usually more comfortable in bed than a structured surgical bra. After clearance, you can sleep braless if your surgeon approves.' }
+      { q: 'Do I need different bras for sleeping?', a: 'For the first 4-6 weeks, yes. A soft, wire-free sleep bra with no compression is usually more comfortable in bed than a structured surgical bra. After clearance, you can sleep without a bra if your surgeon approves.' }
     ],
     related: [
       { slug: 'compression-vs-support-bras', title: 'Compression vs Support Bras', blurb: 'Understand the difference and when to switch.' },
@@ -394,7 +394,7 @@ const ARTICLES = [
 <aside class="bg-[#fff5e6] border-l-4 border-[#d4a76a] p-4 my-6 rounded text-sm" role="note" aria-label="Reviewed by"><p><strong>Reviewed by:</strong> Editorial team, Breast Calculator. Last reviewed: 2026.</p></aside>`,
     faq: [
       { q: 'When can I sleep on my side after breast surgery?', a: 'Most surgeons clear side-sleeping after week 2-3, provided it is comfortable. Use a body pillow to prevent rolling onto your stomach. Some patients prefer back-sleeping for 6-8 weeks to avoid uneven pressure.' },
-      { q: 'When can I sleep without a bra after breast surgery?', a: 'Most surgeons require 24/7 bra wear, including sleep, for the first 4-6 weeks. After that, sleep-bra wear is often optional. Always wait for your surgeon\'s clearance before sleeping braless.' },
+      { q: 'When can I sleep without a bra after breast surgery?', a: 'Most surgeons require 24/7 bra wear, including sleep, for the first 4-6 weeks. After that, sleep-bra wear is often optional. Always wait for your surgeon\'s clearance before sleeping without a bra.' },
       { q: 'Can I sleep in a regular bra after surgery?', a: 'A regular wire-free bralette or T-shirt bra can work as a sleep bra after the first 2-3 weeks, once incisions are sealed and swelling has subsided. Look for soft, seamless, tag-free construction.' },
       { q: 'Why do I wake up more swollen in the morning?', a: 'Lying flat allows fluid to redistribute overnight. Sleeping slightly elevated (with a wedge pillow) reduces morning swelling. A properly fitted sleep bra with light compression also helps.' }
     ],

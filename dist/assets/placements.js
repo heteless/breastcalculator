@@ -7,9 +7,14 @@ const mode = document.documentElement.dataset.adMode;
 if (mode !== 'production' || !['breastcalculator.com','www.breastcalculator.com'].includes(location.hostname)) return;
 const client = document.currentScript.dataset.client;
 let enabled = false;
+let personalized = window.__bcAdsMode === 'personalized';
 let library;
 const retired = new WeakSet();
 const pending = new WeakSet();
+function syncPrivacyFlag() {
+window.adsbygoogle = window.adsbygoogle || [];
+window.adsbygoogle.requestNonPersonalizedAds = personalized ? 0 : 1;
+}
 const vacancy = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
 for (const entry of entries) {
 if (entry.isIntersecting || entry.boundingClientRect.top < 0) continue;
@@ -28,6 +33,7 @@ vacancy?.observe(space);
 }
 }
 function provider() {
+syncPrivacyFlag();
 if (!library) library = new Promise((resolve, reject) => {
 const script = document.createElement('script');
 script.async = true;
@@ -39,14 +45,37 @@ document.head.append(script);
 });
 return library;
 }
+function railFits() {
+const wide = document.body.classList.contains('home-page') || document.body.classList.contains('library-page');
+return window.innerWidth >= (wide ? 1520 : 1140);
+}
+function minWidthFor(space) {
+return space.dataset.layout === 'rail' ? 150 : 250;
+}
+function eligible(space) {
+if (space.dataset.layout === 'rail') return railFits();
+return space.parentElement && space.parentElement.clientWidth >= 250;
+}
+for (const space of spaces) {
+const closeBtn = space.querySelector('[data-ad-close]');
+if (closeBtn) {
+closeBtn.addEventListener('click', () => {
+retired.add(space);
+near?.unobserve(space);
+vacancy?.unobserve(space);
+space.hidden = true;
+});
+}
+}
 async function request(space) {
+const minW = minWidthFor(space);
 if (!enabled || pending.has(space) || retired.has(space) ||
-space.hidden || space.clientWidth < 250) return;
+space.hidden || space.clientWidth < minW) return;
 pending.add(space);
 near?.unobserve(space);
 try {
 await provider();
-if (!enabled || space.hidden || space.clientWidth < 250) {
+if (!enabled || space.hidden || space.clientWidth < minW) {
 pending.delete(space);
 if (enabled && !retired.has(space)) near?.observe(space);
 return;
@@ -59,8 +88,12 @@ if (space.dataset.layout === 'article') {
 unit.style.cssText = 'display:block;text-align:center';
 unit.dataset.adFormat = 'fluid';
 unit.dataset.adLayout = 'in-article';
+} else if (space.dataset.layout === 'rail') {
+const railHeight = window.innerHeight >= 760 ? 600 : 300;
+unit.style.cssText = 'display:block;width:160px;height:' + railHeight + 'px';
 } else {
-unit.style.cssText = 'display:block;width:100%;height:100px';
+const displayHeight = window.innerWidth < 728 ? 250 : 90;
+unit.style.cssText = 'display:block;width:100%;height:' + displayHeight + 'px';
 }
 const status = new MutationObserver(() => {
 const value = unit.dataset.adStatus;
@@ -70,6 +103,7 @@ if (value === 'unfilled') release(space);
 });
 status.observe(unit, {attributes:true, attributeFilter:['data-ad-status']});
 space.append(unit);
+syncPrivacyFlag();
 (window.adsbygoogle = window.adsbygoogle || []).push({});
 } catch {
 release(space);
@@ -95,13 +129,21 @@ space.hidden = true;
 return;
 }
 for (const space of spaces) {
-if (retired.has(space) || space.querySelector('ins') || space.parentElement.clientWidth < 250) continue;
+if (retired.has(space) || space.querySelector('ins') || !eligible(space)) continue;
 space.hidden = false;
-if (near) near.observe(space);
+if (space.dataset.layout === 'rail') request(space);
+else if (near) near.observe(space);
 else request(space);
 }
 }
 window.addEventListener('bc:consent', e => {
+if (typeof e.detail?.personalized === 'boolean') {
+personalized = e.detail.personalized;
+if (enabled) syncPrivacyFlag();
+} else if (e.detail?.mode) {
+personalized = e.detail.mode === 'personalized';
+if (enabled) syncPrivacyFlag();
+}
 if (typeof e.detail?.accepted === 'boolean') setEnabled(e.detail.accepted);
 });
 setEnabled(window.__bcAdsAllowed === true);

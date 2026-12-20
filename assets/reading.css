@@ -37,38 +37,145 @@ main aside.bc-placement {
   box-sizing: border-box;
   width: min(100%, 728px);
   min-width: 0;
-  padding: 0;
-  margin: clamp(44px, 6vw, 64px) auto;
+  padding: 10px 0 14px;
+  margin: clamp(32px, 5vw, 52px) auto;
   color: #766459;
-  background: none;
+  background: rgba(253, 248, 245, 0.72);
   border: 0;
+  border-top: 1px solid #e7dace;
+  border-bottom: 1px solid #e7dace;
   box-shadow: none;
   text-align: center;
-  min-height: 125px;
-  border-top: 1px solid #e7dace;
+  min-height: 128px;
 }
 main aside.bc-placement[hidden] { display:none !important; }
 main aside.bc-placement[data-layout="article"] {
   max-width: 640px;
   min-height: 305px;
 }
+@media (max-width: 727px) {
+  main aside.bc-placement[data-layout="display"] {
+    min-height: 288px;
+  }
+}
 @media screen {
   html[data-ad-mode="preview"] main aside.bc-placement[hidden] {display:block!important;pointer-events:none;}
   html[data-ad-mode="preview"] main aside.bc-placement::after {
-    content:"Ad preview";display:grid;place-items:center;height:100px;
-    color:#614e42;background:#f1ebe4;font:500 14px system-ui,sans-serif;
+    content:"Ad preview · 728 × 90";display:grid;place-items:center;height:90px;
+    color:#614e42;background:#f4ece3;border:1px dashed #d6c6b6;border-radius:6px;
+    font:500 13px system-ui,sans-serif;letter-spacing:.04em;
   }
-  html[data-ad-mode="preview"] main aside.bc-placement[data-layout="article"]::after {height:280px;}
+  html[data-ad-mode="preview"] main aside.bc-placement[data-layout="article"]::after {
+    content:"Ad preview · In-Article";height:268px;
+  }
+  @media (max-width: 727px) {
+    html[data-ad-mode="preview"] main aside.bc-placement[data-layout="display"]::after {
+      content:"Ad preview · 300 × 250";height:250px;
+    }
+  }
 }
 main .bc-placement > span {
   display: block;
-  height: 24px;
-  font: 500 11px/16px system-ui, sans-serif;
-  letter-spacing: .08em;
+  height: 22px;
+  margin-bottom: 4px;
+  font: 500 10.5px/16px system-ui, sans-serif;
+  letter-spacing: .14em;
   text-transform: uppercase;
+  color: #8c7668;
 }
 main .bc-vacant > span { visibility:hidden; }
-main .bc-vacant { border-top-color:transparent; }
+main .bc-vacant { border-top-color:transparent; border-bottom-color:transparent; background:transparent; }
+
+/* Desktop sticky side-rail ad: only appears in clean outer margin, never overlaps content */
+main aside.bc-placement.bc-rail {
+  display: none !important;
+  position: fixed;
+  top: 96px;
+  right: 16px;
+  width: 176px;
+  min-height: 332px;
+  margin: 0;
+  padding: 6px 8px 10px;
+  z-index: 40;
+  background: #fffdf9;
+  border: 1px solid #e7dace;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(75, 42, 26, 0.06);
+  text-align: center;
+}
+main aside.bc-placement.bc-rail[hidden] { display: none !important; }
+main aside.bc-placement.bc-rail .bc-rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  padding: 0 2px;
+}
+main aside.bc-placement.bc-rail .bc-rail-head span {
+  font: 500 10px/1 system-ui, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #8c7668;
+}
+main aside.bc-placement.bc-rail .bc-rail-close {
+  border: 0;
+  background: transparent;
+  color: #8c7668;
+  font-size: 16px;
+  line-height: 1;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 4px;
+}
+main aside.bc-placement.bc-rail .bc-rail-close:hover {
+  background: #f5ede8;
+  color: #32241e;
+}
+@media (min-width: 1140px) {
+  body:not(.home-page):not(.library-page) main aside.bc-placement.bc-rail:not([hidden]) {
+    display: block !important;
+  }
+  html[data-ad-mode="preview"] body:not(.home-page):not(.library-page) main aside.bc-placement.bc-rail[hidden] {
+    display: block !important;
+    pointer-events: none;
+  }
+}
+@media (min-width: 1520px) {
+  body.home-page main aside.bc-placement.bc-rail:not([hidden]),
+  body.library-page main aside.bc-placement.bc-rail:not([hidden]) {
+    display: block !important;
+  }
+  html[data-ad-mode="preview"] body.home-page main aside.bc-placement.bc-rail[hidden],
+  html[data-ad-mode="preview"] body.library-page main aside.bc-placement.bc-rail[hidden] {
+    display: block !important;
+    pointer-events: none;
+  }
+}
+@media (min-height: 760px) {
+  main aside.bc-placement.bc-rail { min-height: 636px; }
+}
+@media screen {
+  html[data-ad-mode="preview"] main aside.bc-placement.bc-rail::after {
+    content: "Side Ad · 160×600";
+    display: grid;
+    place-items: center;
+    width: 160px;
+    height: 300px;
+    margin: 0 auto;
+    color: #614e42;
+    background: #f4ece3;
+    border: 1px dashed #d6c6b6;
+    border-radius: 6px;
+    font: 500 12px system-ui, sans-serif;
+  }
+  @media (min-height: 760px) {
+    html[data-ad-mode="preview"] main aside.bc-placement.bc-rail::after { height: 600px; }
+  }
+}
 /* This section is inserted before the footer. Its height depends on the
    number of available tools, so a guessed intrinsic height shifts the footer. */
 body section.home-tools { content-visibility: visible; contain-intrinsic-size: none; }
