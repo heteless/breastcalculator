@@ -75,6 +75,18 @@ function removeBorderColorAnimations(css) {
   return out;
 }
 
+function neutralizeTransitionAll(css) {
+  let count = 0;
+  const out = css.replace(/transition\s*:\s*all\s+([0-9.]+m?s)(?:\s+([a-z-]+))?(\s*!important)?/gi, (_, dur, easing, imp) => {
+    count++;
+    const e = easing ? ' ' + easing : ' ease';
+    const tail = imp ? ' !important' : '';
+    return `transition:color ${dur}${e},background-color ${dur}${e},border-color ${dur}${e},box-shadow ${dur}${e},transform ${dur}${e},opacity ${dur}${e}${tail}`;
+  });
+  console.log(`[build-css] transition:all expanded to explicit properties: ${count}`);
+  return out;
+}
+
 function build() {
   let total = 0;
   const parts = [BANNER];
@@ -92,6 +104,7 @@ function build() {
   }
   let out = parts.join('');
   out = removeBorderColorAnimations(out);
+  out = neutralizeTransitionAll(out);
   fs.writeFileSync(OUT, out, 'utf8');
   console.log(`[build-css] main.css written: ${(out.length / 1024).toFixed(1)} KB (${(total / 1024).toFixed(1)} KB combined sources)`);
 }

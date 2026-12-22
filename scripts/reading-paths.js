@@ -226,6 +226,42 @@ function getClusterJourney(slug) {
       shareLine: 'Know someone shopping for this fit? Share this privacy-first tool.'
     };
   }
+  if (slug === 'tools') {
+    return {
+      kicker: 'Start With Our Most Popular Checks',
+      sub: 'Everything runs privately inside your browser — zero accounts or uploads.',
+      cards: [
+        ['Most Popular', '/bra-size-calculator/', 'Bra Size Calculator', '2-Step or 6-Step Precision sizing across US, UK, EU, FR & AU'],
+        ['Volume & Weight', '/tools/breast-weight-calculator/', 'Breast Weight Calculator', 'Estimate pounds, ounces, grams & kg from simple tape checks'],
+        ['Garment Engineering', '/tools/cup-depth-ratio-calculator/', 'Cup Depth Ratio Tool', 'Measure shallow vs. deep construction on your favorite bra']
+      ],
+      shareLine: 'Save or share this full fitting toolkit with a friend.'
+    };
+  }
+  if (slug === 'specials') {
+    return {
+      kicker: 'Put Apparel Engineering Into Practice',
+      sub: 'Pair our in-depth research guides with instant private calculators.',
+      cards: [
+        ['Full-Bust Fit', '/tools/plus-size-bra-calculator/', 'Plus-Size & Full-Bust Tool', 'Band-anchored sizing for D+ through HH cups'],
+        ['Active Support', '/tools/sports-bra-size-calculator/', 'Sports Bra Calculator', 'Compare encapsulation & compression sizing for movement'],
+        ['15 Classics', '/guide/diagnostic-bra-reference/', '15 Classic Diagnostic Bras', 'Benchmark styles for narrowing down projection & wire width']
+      ],
+      shareLine: 'Found these engineering deep dives helpful? Pass them along.'
+    };
+  }
+  if (slug === 'wellness') {
+    return {
+      kicker: 'Gentle Comfort & Daily Support Tools',
+      sub: 'Thoughtful fitting checks designed around softness and ease.',
+      cards: [
+        ['Soft Picks', '/best-comfort-bras/', 'Best Comfort Bras Guide', 'Breathable silhouettes that minimize pressure points'],
+        ['Wire-Free', '/tools/bralette-wireless-size-calculator/', 'Wireless & Bralette Sizing', 'Easy XS–3XL starting fit with soft elastic support'],
+        ['Recovery', '/wellness/post-surgery-bra-recovery-timeline/', 'Post-Surgery Fit Timeline', 'Gentle guidance on changing fit stages and soft fabrics']
+      ],
+      shareLine: 'Share this gentle comfort hub with someone who might appreciate it.'
+    };
+  }
   if (/^tools\//.test(slug)) {
     return {
       kicker: 'Explore Connected Fitting Tools',
@@ -384,12 +420,24 @@ function injectComparisonJourney(html, slug) {
 }
 
 function injectGeneralClusterJourney(html, slug) {
-  if (html.includes('bc-journey-strip')) return html;
   if (/^(privacy|terms|contact|about|404|embed|bra-size-card|reports)/.test(slug) || slug === 'index.html' || slug === '') return html;
-  const cfg = getClusterJourney(slug);
-  if (!cfg) return html;
-  const strip = renderJourneyStrip(cfg);
-  return html.replace('</main>', strip + '</main>');
+  if (!html.includes('bc-journey-strip')) {
+    const cfg = getClusterJourney(slug);
+    if (cfg) {
+      const strip = renderJourneyStrip(cfg);
+      html = html.replace('</main>', strip + '</main>');
+    }
+  }
+  if (SHARE_SNIPPET && /^(tools|specials|wellness|brands|articles|bra-size-guide|bra-size-guide\/compare|bra-size-pairs|bra-size-guide\/h-cup)$/.test(slug) && !html.includes('data-site-engagement')) {
+    if (!html.includes('site-engagement.css')) {
+      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/site-engagement.css"><script src="/assets/site-engagement.js?v=3" defer></script></head>');
+    }
+    html = html.replace('</main>', SHARE_SNIPPET.panel + '</main>');
+    if (!html.includes('data-share-dialog')) {
+      html = html.replace('</body>', SHARE_SNIPPET.dialog + '</body>');
+    }
+  }
+  return html;
 }
 
 module.exports = function readingPaths(html, rel) {

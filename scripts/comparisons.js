@@ -68,6 +68,14 @@ function page(route,title,heading,description,content) {
     {'@type':route===directory?'CollectionPage':'WebPage',url,name:title,description,breadcrumb:{'@id':url+'#trail'}},
     {'@type':'BreadcrumbList','@id':url+'#trail',itemListElement:crumbs.map(([href,name],i)=>({'@type':'ListItem',position:i+1,name,item:origin+href}))}
   ]};
+  const pairEngagement = `<div class="site-engagement" data-site-engagement style="margin:2rem auto 1rem">
+  <div class="site-engagement-row">
+    <button type="button" data-heart aria-label="Add a site heart" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2 7.6 7.6 7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span data-heart-count>&mdash;</span></button>
+    <button type="button" data-share-open aria-haspopup="dialog" aria-controls="site-share-sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H4v9h16v-9h-2"/></svg><span>Share</span></button>
+  </div>
+  <span class="site-heart-note">Site-wide hearts &middot; starts at 1,998</span>
+  <span class="site-heart-status" role="status" data-heart-status></span>
+</div>`;
   pages.set(route,`${prefix}<title>${title}</title>
     <meta name="description" content="${description}"><link rel="canonical" href="${url}">
     <link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
@@ -75,12 +83,13 @@ function page(route,title,heading,description,content) {
     <meta property="og:type" content="website"><meta property="og:url" content="${url}">
     <meta property="og:image" content="${ogImg}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogImg}">
+    <link rel="stylesheet" href="/assets/site-engagement.css">
     <script type="application/ld+json">${JSON.stringify(schema)}</script>
-    <script src="/common.js" defer></script>${placements}</head>${navbar}
+    <script src="/common.js" defer></script><script src="/assets/site-engagement.js?v=3" defer></script>${placements}</head>${navbar}
     <main id="main-content" class="fit-reference"><article>
     <nav aria-label="Breadcrumb">${crumbs.slice(0,-1).map(([href,name])=>link(href,name)).join(' / ')}</nav>
     <h1>${heading}</h1>${content}
-    <p class="fit-share"><button type="button" data-share-open aria-haspopup="dialog">Share with a friend</button></p>
+    ${pairEngagement}
     </article></main>${share}${footer}`);
 }
 require('./measurement-pages')({pages, prefix, navbar, footer, origin});

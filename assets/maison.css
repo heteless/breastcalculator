@@ -2337,6 +2337,32 @@ h1, h2, .bc-journey-kicker {
   color: #32241e;
   margin: 0 0 0.65rem;
 }
+/* Keep visual scale identical when calculator card headings are promoted semantically */
+.result-card-v2 h2 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: #32241e;
+}
+.interpretation-v2 h2,
+.interpretation-v2 h3 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 0.45rem;
+  color: #32241e;
+}
+html body main h2.inputs-title {
+  font-family: var(--font-serif) !important;
+  font-size: 1.32rem !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #32241e !important;
+  margin: 0 0 0.85rem !important;
+}
 
 /* Subtle 2px Parisian rose-gold reading progress hairline (GPU scaleX only) */
 .bc-read-progress {
