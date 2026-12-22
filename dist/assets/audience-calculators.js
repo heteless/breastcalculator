@@ -248,11 +248,106 @@ update();
 [ubEl, bustEl].forEach(el => el && el.addEventListener('input', update));
 update();
 }
+function initSwimTool(root) {
+const ubEl = root.querySelector('input[name="underbust"]');
+const bustEl = root.querySelector('input[name="bust"]');
+const unitEl = root.querySelector('select[name="unit"]');
+const braOut = root.querySelector('[data-swim-bra]');
+const alphaOut = root.querySelector('[data-swim-alpha]');
+const intlOut = root.querySelector('[data-swim-intl]');
+const noteOut = root.querySelector('[data-swim-note]');
+function update() {
+const unit = unitEl ? unitEl.value : 'in';
+const rawUb = parseFloat(ubEl.value);
+const rawBust = parseFloat(bustEl.value);
+if (!Number.isFinite(rawUb) || !Number.isFinite(rawBust) || rawUb <= 0 || rawBust <= 0) return;
+const ubIn = unit === 'cm' ? rawUb / 2.54 : rawUb;
+const bustIn = unit === 'cm' ? rawBust / 2.54 : rawBust;
+const res = calcFromInches(ubIn, bustIn);
+let alpha = 'M';
+if (res.usBand <= 30) alpha = 'XS';
+else if (res.usBand === 32) alpha = 'S';
+else if (res.usBand === 34) alpha = 'M';
+else if (res.usBand === 36) alpha = 'L';
+else if (res.usBand === 38) alpha = 'XL';
+else alpha = '2XL';
+const cupTier = res.cupIdx >= 6 ? alpha + '-DDD / F' : res.cupIdx === 5 ? alpha + '-DD' : res.cupIdx === 4 ? alpha + '-D' : alpha + ' (Standard)';
+if (braOut) braOut.textContent = 'US ' + res.us + ' / UK ' + res.uk;
+if (alphaOut) alphaOut.textContent = cupTier;
+if (intlOut) intlOut.textContent = 'EU ' + res.eu + ' · FR ' + res.fr + ' · AU ' + res.au;
+if (noteOut) {
+noteOut.textContent = res.cupIdx >= 4
+? 'Swimwear elastane relaxes once wet. For ' + res.us + ' (D+), bra-sized underwire swim tops (such as Freya, Panache, or Fantasie in UK ' + res.uk + ') or ' + cupTier + ' fuller-bust cuts prevent neck strain and band float in the water.'
+: 'For ' + res.us + ', look for a snug dry band fit in ' + cupTier + ' so wet nylon-spandex stays anchored while swimming. Adjustable tie-back or hook-clasp closures outlast fixed pullover bands.';
+}
+}
+if (unitEl) {
+unitEl.addEventListener('change', () => {
+const rawUb = parseFloat(ubEl.value);
+const rawBust = parseFloat(bustEl.value);
+if (unitEl.value === 'cm') {
+if (Number.isFinite(rawUb) && rawUb < 60) ubEl.value = (rawUb * 2.54).toFixed(1);
+if (Number.isFinite(rawBust) && rawBust < 70) bustEl.value = (rawBust * 2.54).toFixed(1);
+} else {
+if (Number.isFinite(rawUb) && rawUb >= 55) ubEl.value = (rawUb / 2.54).toFixed(1);
+if (Number.isFinite(rawBust) && rawBust >= 60) bustEl.value = (rawBust / 2.54).toFixed(1);
+}
+update();
+});
+}
+[ubEl, bustEl].forEach(el => el && el.addEventListener('input', update));
+update();
+}
+function initStraplessTool(root) {
+const ubEl = root.querySelector('input[name="underbust"]');
+const bustEl = root.querySelector('input[name="bust"]');
+const unitEl = root.querySelector('select[name="unit"]');
+const primaryOut = root.querySelector('[data-strap-primary]');
+const anchorOut = root.querySelector('[data-strap-anchor]');
+const intlOut = root.querySelector('[data-strap-intl]');
+const noteOut = root.querySelector('[data-strap-note]');
+function update() {
+const unit = unitEl ? unitEl.value : 'in';
+const rawUb = parseFloat(ubEl.value);
+const rawBust = parseFloat(bustEl.value);
+if (!Number.isFinite(rawUb) || !Number.isFinite(rawBust) || rawUb <= 0 || rawBust <= 0) return;
+const ubIn = unit === 'cm' ? rawUb / 2.54 : rawUb;
+const bustIn = unit === 'cm' ? rawBust / 2.54 : rawBust;
+const res = calcFromInches(ubIn, bustIn);
+const firmerBand = Math.max(28, res.usBand - 2);
+const firmerCup = US_CUPS[Math.min(US_CUPS.length - 1, res.cupIdx + 1)];
+const firmerLabel = res.usBand > 28 ? 'US ' + firmerBand + firmerCup + ' (if band feels stretchy)' : 'Stay at 28 band with firm silicone grip';
+if (primaryOut) primaryOut.textContent = 'US ' + res.us;
+if (anchorOut) anchorOut.textContent = firmerLabel;
+if (intlOut) intlOut.textContent = 'UK ' + res.uk + ' · EU ' + res.eu + ' · FR ' + res.fr + ' · AU ' + res.au;
+if (noteOut) {
+noteOut.textContent = 'Without shoulder straps, the underband and side boning carry the entire load. Fasten your strapless bra on the loosest hook and jump gently—if the center gore dips or the band slides down, compare ' + firmerLabel + ' and look for 3-hook wide wings with dual silicone grip strips.';
+}
+}
+if (unitEl) {
+unitEl.addEventListener('change', () => {
+const rawUb = parseFloat(ubEl.value);
+const rawBust = parseFloat(bustEl.value);
+if (unitEl.value === 'cm') {
+if (Number.isFinite(rawUb) && rawUb < 60) ubEl.value = (rawUb * 2.54).toFixed(1);
+if (Number.isFinite(rawBust) && rawBust < 70) bustEl.value = (rawBust * 2.54).toFixed(1);
+} else {
+if (Number.isFinite(rawUb) && rawUb >= 55) ubEl.value = (rawUb / 2.54).toFixed(1);
+if (Number.isFinite(rawBust) && rawBust >= 60) bustEl.value = (rawBust / 2.54).toFixed(1);
+}
+update();
+});
+}
+[ubEl, bustEl].forEach(el => el && el.addEventListener('input', update));
+update();
+}
 document.addEventListener('DOMContentLoaded', () => {
 document.querySelectorAll('[data-cm-tool]').forEach(initCmTool);
 document.querySelectorAll('[data-maternity-tool]').forEach(initMaternityTool);
 document.querySelectorAll('[data-bralette-tool]').forEach(initBraletteTool);
 document.querySelectorAll('[data-region-conv]').forEach(initRegionConverter);
 document.querySelectorAll('[data-teen-tool]').forEach(initTeenTool);
+document.querySelectorAll('[data-swim-tool]').forEach(initSwimTool);
+document.querySelectorAll('[data-strapless-tool]').forEach(initStraplessTool);
 });
 })();

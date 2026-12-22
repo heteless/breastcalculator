@@ -200,3 +200,7 @@ _dbg/
 # copied into dist/ by build-dist.js locally but must not be committed, because
 # CI rebuilds dist/ from the repo and would then publish a DNS zone dump.
 .well-known/agent-skills/
+.trae-html-share-packages/
+.screenshots/
+diagram-demo.svg
+debug-cloudflare-deploy-failed.md

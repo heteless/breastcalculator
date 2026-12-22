@@ -1,0 +1,17 @@
+# Breast Calculator (breastcalculator.com)
+
+> Privacy-first, zero-upload bra fitting, garment geometry, and breast measurement toolkit built on transparent apparel-design arithmetic. All calculations run 100% client-side inside the visitor's browser.
+
+## Primary Tools & Reference Hubs
+
+- Main Bra Size Calculator (2-Step & 6-Step Precision): https://breastcalculator.com/bra-size-calculator/
+- All 24+ Fitting & Conversion Calculators: https://breastcalculator.com/tools/
+- 12 Global Brand Size Calculators: https://breastcalculator.com/brands/
+- International Bra Size Converter (US/UK/EU/FR/AU/JP): https://breastcalculator.com/tools/bra-size-converter/
+- Cup Depth Ratio Calculator (Depth / Width): https://breastcalculator.com/tools/cup-depth-ratio-calculator/
+- Sister Size Calculator & Linked Matrix: https://breastcalculator.com/tools/sister-size-calculator/
+- 15 Classic Diagnostic Bras Reference: https://breastcalculator.com/guide/diagnostic-bra-reference/
+- Breast Weight & Volume Calculators: https://breastcalculator.com/tools/breast-weight-calculator/
+- Free Ad-Free Embeddable Widget (WordPress/Shopify): https://breastcalculator.com/tools/embed-widget/
+- Editorial Standards & Dr Cryptomeria (PhD in Apparel Design): https://breastcalculator.com/about/#dr-cryptomeria
+- Full Index & RSS: https://breastcalculator.com/sitemap.xml | https://breastcalculator.com/feed.xml

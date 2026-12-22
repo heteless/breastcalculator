@@ -50,6 +50,10 @@
   bottom: 1.5rem
 }
 
+.bottom-full {
+  bottom: 100%
+}
+
 .right-6 {
   right: 1.5rem
 }

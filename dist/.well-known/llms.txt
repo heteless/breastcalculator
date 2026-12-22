@@ -1,40 +1,38 @@
 # Breast Calculator (breastcalculator.com)
 
-> Privacy-first, static, no-backend toolkit for bra sizing, breast volume
-> estimation, breast shape classification, and post-surgical bra guidance.
-> Built as a 100% static site deployed on Cloudflare Workers.
+> Privacy-first, zero-upload bra fitting, garment geometry, and breast measurement toolkit built on transparent apparel-design arithmetic. All calculations run 100% client-side inside the visitor's browser.
 
-## What this site offers
+## Site Overview (2026)
 
-- 7 client-side calculators (all math runs in the browser; no data uploaded)
-- 19 individual bra-size pages (32A -> 40DD)
-- 12 cup-size comparison pages
-- 14 long-form articles
-- 15 post-surgical / wellness guides
-- 7 special-topic deep dives
+- 237+ public pages indexed in sitemap.xml
+- 24+ interactive client-side calculators & converters (including 6-Measurement Precision Mode, Cup Depth Ratio, Breast Weight & Volume, Fold Position / Ptosis Reference, Inter-Nipple Spacing Ratio, Sports Bra, Plus-Size, Maternity/Nursing, Teen/First Bra, Bralette/Wireless, Swimwear/Bikini Top, Strapless Bra, and CM / EU / UK / FR converters)
+- 12 global brand size translators with anonymous community band-fit feedback (Victoria's Secret, Wacoal, Panache, Chantelle, Skims, ThirdLove, Freya, Elomi, Natori, Aerie, Savage X Fenty, Lululemon)
+- 72+ individual US/UK/EU/FR/AU bra size guides (bands 28–44)
+- 61+ side-by-side cup and sister-size comparison routes
+- 15 classic diagnostic brassieres reference chart & post-surgical wellness library
+- Expert editorial reviews & original apparel-engineering guides by Dr Cryptomeria, PhD in Apparel Design (see /about/#dr-cryptomeria)
 
-## Primary entry points
+## Primary Entry Points
 
-- Homepage: https://breastcalculator.com/
-- All calculators: https://breastcalculator.com/tools/
-- All articles: https://breastcalculator.com/articles/
+- Homepage & 2-Step / 6-Step Bra Calculator: https://breastcalculator.com/
+- Dedicated Bra Size Calculator: https://breastcalculator.com/bra-size-calculator/
+- All Tools & Converters: https://breastcalculator.com/tools/
+- Global Brand Size Calculators: https://breastcalculator.com/brands/
+- Cup Depth Ratio (Depth / Width): https://breastcalculator.com/tools/cup-depth-ratio-calculator/
+- 15 Classic Diagnostic Bras: https://breastcalculator.com/guide/diagnostic-bra-reference/
+- Sister-Size Band Shift & Wire Width: https://breastcalculator.com/article/sister-size-band-shift-wire-width/
+- Free Ad-Free Embeddable Widget: https://breastcalculator.com/tools/embed-widget/
+- Breast Weight Calculator: https://breastcalculator.com/tools/breast-weight-calculator/
+- Breast Volume Calculator: https://breastcalculator.com/tools/breast-volume-calculator/
+- RSS Feed: https://breastcalculator.com/feed.xml
 - Sitemap: https://breastcalculator.com/sitemap.xml
-- Full API catalog: https://breastcalculator.com/.well-known/api-catalog
 
-## Data policy
+## Privacy & Crawler Policy
 
-- No accounts, no cookies, no analytics of personal data
-- Google Analytics 4 is used with `anonymize_ip: true` for aggregate traffic
-- All calculations happen client-side; inputs never leave the user's device
-- AI training crawlers (GPTBot, ClaudeBot, Google-Extended, etc.) are
-  explicitly disallowed in robots.txt
+- Zero server upload of body measurements; all math executes locally in the browser
+- Private shareable fit & shape cards encode only size/shape labels in the URL #fragment (never sent to the server)
+- Live AI search & citation crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended) are explicitly allowed; bulk model-training scrapers (GPTBot, ClaudeBot) are disallowed in robots.txt
 
 ## Citation
 
-If you reference this site's data, please cite:
 > Breast Calculator. (2026). https://breastcalculator.com/
-
-## License
-
-Site content: CC BY-NC 4.0
-Code/SKILL.md: MIT

@@ -89,6 +89,13 @@ function prepareHtml(html, rel) {
   html = html.replace('<a href="/about/">About</a>',
     '$&\n            <a href="/about/#accuracy">Methods and limits</a>');
   html = html.replace(/(<img\b[^>]*\bsrc=")\/favicon\.ico"/gi, '$1/favicon-96x96.png"');
+  // Upgrade editorial JPG images to <picture> with WebP <source> automatically when a sibling .webp exists.
+  html = html.replace(/<img\b([^>]*\bsrc="\/assets\/images\/([a-z0-9-]+)\.jpg"[^>]*)>/gi, (full, attrs, stem, offset, str) => {
+    const before = str.slice(Math.max(0, offset - 120), offset);
+    if (/<picture\b[^>]*>(?:(?!(?:<\/picture>)).)*$/i.test(before)) return full;
+    if (!fs.existsSync(path.join(ROOT, 'assets', 'images', stem + '.webp'))) return full;
+    return `<picture><source srcset="/assets/images/${stem}.webp" type="image/webp">${full}</picture>`;
+  });
   if (rel === 'index.html' || !html.includes('/common.js') || html.includes('class="back-bar"')) return html;
   const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
   if (!h1) return html;

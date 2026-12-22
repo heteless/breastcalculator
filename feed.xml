@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Breast Calculator — Science-Based Bra Fitting &amp; Garment Engineering</title>
+    <link>https://breastcalculator.com/</link>
+    <atom:link href="https://breastcalculator.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Privacy-first bra size calculators, international brand sizing translators, cup depth ratio geometry, and expert-reviewed fitting guides.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 22 Dec 2026 07:30:00 GMT</lastBuildDate>
+    <item>
+      <title>Global Bra Brand Size Calculators (12 Major Brands)</title>
+      <link>https://breastcalculator.com/brands/</link>
+      <guid>https://breastcalculator.com/brands/</guid>
+      <pubDate>Tue, 22 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Translate your real ribcage and bust measurements into native US, UK, and French sizing across Victoria's Secret, Wacoal, Panache, Chantelle, Skims, ThirdLove, Freya, Elomi, Natori, Aerie, Savage X Fenty, and Lululemon.</description>
+    </item>
+    <item>
+      <title>Swimwear &amp; Bikini Top Bra Size Calculator</title>
+      <link>https://breastcalculator.com/tools/swimwear-bikini-top-size-calculator/</link>
+      <guid>https://breastcalculator.com/tools/swimwear-bikini-top-size-calculator/</guid>
+      <pubDate>Tue, 22 Dec 2026 06:55:00 GMT</pubDate>
+      <description>Convert your bra measurements into bra-sized US/UK swimwear and fuller-bust D/DD/DDD bikini top alpha sizes.</description>
+    </item>
+    <item>
+      <title>Strapless Bra Size &amp; Stay-Up Fit Calculator</title>
+      <link>https://breastcalculator.com/tools/strapless-bra-size-calculator/</link>
+      <guid>https://breastcalculator.com/tools/strapless-bra-size-calculator/</guid>
+      <pubDate>Tue, 22 Dec 2026 06:50:00 GMT</pubDate>
+      <description>Find a secure strapless band and cup size with side-boning, silicone grip, and sister-size adjustment guidance.</description>
+    </item>
+    <item>
+      <title>Cup Depth Ratio Calculator (Depth / Width Geometry)</title>
+      <link>https://breastcalculator.com/tools/cup-depth-ratio-calculator/</link>
+      <guid>https://breastcalculator.com/tools/cup-depth-ratio-calculator/</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Measure wire width and inside cup depth on one favorite bra to quantify shallow, balanced, or projected cup geometry.</description>
+    </item>
+    <item>
+      <title>Sister-Size Band Shift &amp; Wire Width Visual Guide</title>
+      <link>https://breastcalculator.com/article/sister-size-band-shift-wire-width/</link>
+      <guid>https://breastcalculator.com/article/sister-size-band-shift-wire-width/</guid>
+      <pubDate>Mon, 21 Dec 2026 11:30:00 GMT</pubDate>
+      <description>Why 32DD, 34D, and 36C share comparable cup volume yet differ in strap spacing, wing length, and underwire arc.</description>
+    </item>
+    <item>
+      <title>15 Classic Diagnostic Bras Reference Chart</title>
+      <link>https://breastcalculator.com/guide/diagnostic-bra-reference/</link>
+      <guid>https://breastcalculator.com/guide/diagnostic-bra-reference/</guid>
+      <pubDate>Mon, 21 Dec 2026 11:00:00 GMT</pubDate>
+      <description>Representative wire width, cup depth, and anonymous community fit feedback across 15 classic fitting-room diagnostic styles.</description>
+    </item>
+    <item>
+      <title>Free Embeddable Bra Size &amp; Cup Depth Widget</title>
+      <link>https://breastcalculator.com/tools/embed-widget/</link>
+      <guid>https://breastcalculator.com/tools/embed-widget/</guid>
+      <pubDate>Tue, 22 Dec 2026 04:00:00 GMT</pubDate>
+      <description>Add a free, ad-free, privacy-first mini bra calculator widget to WordPress, Shopify, Squarespace, or Webflow.</description>
+    </item>
+    <item>
+      <title>CM to Bra Size Calculator (EU, FR, UK, US &amp; AU)</title>
+      <link>https://breastcalculator.com/tools/cm-to-bra-size-calculator/</link>
+      <guid>https://breastcalculator.com/tools/cm-to-bra-size-calculator/</guid>
+      <pubDate>Tue, 22 Dec 2026 03:55:00 GMT</pubDate>
+      <description>Convert centimeter underbust and bust directly into European 65–105, French 80–120, UK, US, and Australian sizes.</description>
+    </item>
+    <item>
+      <title>Maternity &amp; Nursing Bra Size Calculator</title>
+      <link>https://breastcalculator.com/tools/maternity-nursing-bra-calculator/</link>
+      <guid>https://breastcalculator.com/tools/maternity-nursing-bra-calculator/</guid>
+      <pubDate>Tue, 22 Dec 2026 03:50:00 GMT</pubDate>
+      <description>Trimester- and nursing-stage aware sizing with hook-extender and stretch-cup comfort guidance.</description>
+    </item>
+    <item>
+      <title>D+ Cup Support Science (by Dr Cryptomeria, PhD in Apparel Design)</title>
+      <link>https://breastcalculator.com/specials/why-d-cup-support/</link>
+      <guid>https://breastcalculator.com/specials/why-d-cup-support/</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Garment engineering analysis of underband tension, wing anchoring, and cup-seam load distribution for D+ cups.</description>
+    </item>
+  </channel>
+</rss>

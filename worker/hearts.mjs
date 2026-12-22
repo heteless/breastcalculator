@@ -48,7 +48,10 @@ const ALLOWED_FIT_VOTES = new Set(['tight', 'true', 'loose']);
 const ALLOWED_STYLE_SLUGS = new Set([
   'natori-feathers', 'wacoal-lacie', 'chantelle-norah', 'freya-fancies', 'panache-envy',
   'panache-jasmine', 'elomi-matilda', 'elomi-morgan', 'curvy-kate-victory', 'fantasie-illusion',
-  'ewa-michalak-s', 'comexim-padded-plunge', 'goddess-keira', 'panache-sport-wired', 'shock-absorber-run'
+  'ewa-michalak-s', 'comexim-padded-plunge', 'goddess-keira', 'panache-sport-wired', 'shock-absorber-run',
+  'brand-victorias-secret', 'brand-wacoal', 'brand-panache', 'brand-chantelle',
+  'brand-skims', 'brand-thirdlove', 'brand-freya', 'brand-elomi',
+  'brand-natori', 'brand-aerie', 'brand-savage-x-fenty', 'brand-lululemon'
 ]);
 
 export class SiteHearts extends DurableObject {
@@ -126,6 +129,16 @@ export class SiteHearts extends DurableObject {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/embed/bra-size-widget/' || url.pathname === '/embed/bra-size-widget') {
+      const widget = await env.ASSETS.fetch(request);
+      if (!widget.ok) return widget;
+      const headers = new Headers(widget.headers);
+      headers.delete('X-Frame-Options');
+      headers.set('Cache-Control', 'public, no-cache, must-revalidate');
+      headers.set('Content-Security-Policy',
+        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'self'; base-uri 'self'; frame-ancestors *");
+      return new Response(widget.body, { status: widget.status, statusText: widget.statusText, headers });
+    }
     if (url.pathname === '/bra-size-card/' || url.pathname === '/bra-size-card') {
       const card = await env.ASSETS.fetch(request);
       if (!card.ok || !card.headers.get('Content-Type')?.includes('text/html')) return card;

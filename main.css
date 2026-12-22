@@ -8,7 +8,7 @@
  * <link> pattern.
  */
 
-/* ─── tailwind-built.css (10279 B) ─── */
+/* ─── tailwind-built.css (10312 B) ─── */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -59,6 +59,10 @@
 
 .bottom-6 {
   bottom: 1.5rem
+}
+
+.bottom-full {
+  bottom: 100%
 }
 
 .right-6 {
@@ -8379,7 +8383,7 @@ html[data-static-site] .site-engagement-row {grid-template-columns:1fr;}
 }
 
 
-/* ─── maison.css (24646 B) ─── */
+/* ─── maison.css (26560 B) ─── */
 /* ==========================================================================
    maison.css — Warm Parisian Atelier refinements & engineering fixes
    Preserves the site's original warm cream / linen / rose-taupe / champagne
@@ -9353,6 +9357,98 @@ button.btn-primary,
 .bc-symptom-chip {
   min-height: 38px;
   padding: 0.42rem 0.9rem;
+}
+
+/* 2026 AI Overview Short-Answer Summary Card & Live UGC Band Fit Verdict */
+.bc-quick-answer {
+  margin: 0 auto 1.35rem;
+  padding: 1rem 1.2rem;
+  background: linear-gradient(135deg, #fffdf9 0%, #f8ecee 100%);
+  border: 1px solid #e1c4ca;
+  border-left: 4px solid #8f4a53;
+  border-radius: 12px;
+  text-align: left;
+}
+.bc-quick-answer-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8f4a53;
+  margin-bottom: 0.3rem;
+}
+.bc-quick-answer p {
+  margin: 0 !important;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #32241e;
+}
+.bc-ugc-verdict {
+  margin: 1.25rem 0 0.75rem;
+  padding: 1rem 1.15rem;
+  background: #fdf8f4;
+  border: 1px solid #e3cfc2;
+  border-radius: 12px;
+  text-align: left;
+}
+.bc-ugc-verdict-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+.bc-ugc-verdict-head strong {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  color: #32241e;
+}
+.bc-ugc-verdict-head span {
+  font-size: 0.76rem;
+  color: #725a4e;
+}
+.bc-ugc-bars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 0.7rem;
+}
+.bc-ugc-bar-item {
+  background: #fff;
+  border: 1px solid #ead8cb;
+  border-radius: 8px;
+  padding: 0.45rem 0.55rem;
+  font-size: 0.78rem;
+  color: #4f3d34;
+}
+.bc-ugc-bar-track {
+  height: 6px;
+  background: #f0e3d9;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.3rem;
+}
+.bc-ugc-bar-fill {
+  height: 100%;
+  background: #8f4a53;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.bc-ugc-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.bc-ugc-actions small {
+  font-size: 0.76rem;
+  color: #725a4e;
+  margin-right: 0.2rem;
+}
+@media (max-width: 560px) {
+  .bc-ugc-bars { grid-template-columns: 1fr; }
 }
 
 /* Diagnostic reference table filters & anonymous feedback buttons */
