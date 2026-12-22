@@ -583,8 +583,15 @@
         </div>
         <div class="home-calc" id="home-calculator">
           <div class="home-calc-heading">
-            <span>US band &amp; cup</span>
-            <h2>Bra Size Calculator</h2>
+            <div class="home-calc-heading-copy">
+              <span>US band &amp; cup</span>
+              <h2>Bra Size Calculator</h2>
+            </div>
+            <div class="bc-unit-switch" data-unit-switch data-unit="inches" role="group" aria-label="Measurement unit">
+              <span class="bc-unit-thumb" aria-hidden="true"></span>
+              <button type="button" data-unit-value="inches" aria-pressed="true" aria-label="Inches">in</button>
+              <button type="button" data-unit-value="cm" aria-pressed="false" aria-label="Centimeters">cm</button>
+            </div>
           </div>
         <div class="bra-calculator">
           <form class="calc-form" id="size-form" data-compact onsubmit="return false;" novalidate>
@@ -621,11 +628,11 @@
                 </select>
                 <p class="field-hint" id="brand-hint">Brand adjustments are estimates. Check the brand’s size chart.</p>
               </details>
-              <div class="calc-field home-unit">
+              <div class="calc-field home-unit sr-only" aria-hidden="true">
                 <label for="unit">
                   Unit
                 </label>
-                <select id="unit">
+                <select id="unit" tabindex="-1">
                   <option value="inches" selected="">
                     Inches
                   </option>

@@ -1465,9 +1465,61 @@ function wireUnitSwitch(){
 var sel = document.getElementById('unit');
 if (!sel || sel.dataset.bcUnitWired === '1') return;
 sel.dataset.bcUnitWired = '1';
-setUnit(sel.value || 'inches');
+var existingSwitch = document.querySelector('[data-unit-switch]');
+if (!existingSwitch) {
+var header = document.querySelector('.bra-calculator .calc-header');
+if (header) {
+var sw = document.createElement('div');
+sw.className = 'bc-unit-switch';
+sw.setAttribute('data-unit-switch', '');
+sw.setAttribute('data-unit', sel.value || 'inches');
+sw.setAttribute('role', 'group');
+sw.setAttribute('aria-label', 'Measurement unit');
+var thumb = document.createElement('span');
+thumb.className = 'bc-unit-thumb';
+thumb.setAttribute('aria-hidden', 'true');
+sw.appendChild(thumb);
+[['inches', 'in', 'Inches'], ['cm', 'cm', 'Centimeters']].forEach(function(pair){
+var b = document.createElement('button');
+b.type = 'button';
+b.dataset.unitValue = pair[0];
+b.textContent = pair[1];
+b.setAttribute('aria-label', pair[2]);
+b.setAttribute('aria-pressed', String((sel.value || 'inches') === pair[0]));
+sw.appendChild(b);
+});
+header.appendChild(sw);
+var fieldWrap = sel.closest('.calc-field');
+if (fieldWrap) {
+fieldWrap.classList.add('sr-only');
+fieldWrap.setAttribute('aria-hidden', 'true');
+sel.tabIndex = -1;
+}
+}
+}
+function syncUnitSwitches(unit){
+var u = unit === 'cm' ? 'cm' : 'inches';
+document.querySelectorAll('[data-unit-switch]').forEach(function(sw){
+sw.setAttribute('data-unit', u);
+sw.querySelectorAll('button[data-unit-value]').forEach(function(btn){
+btn.setAttribute('aria-pressed', String(btn.dataset.unitValue === u));
+});
+});
+}
+document.querySelectorAll('[data-unit-switch] button[data-unit-value]').forEach(function(btn){
+btn.addEventListener('click', function(){
+var next = btn.dataset.unitValue;
+if (sel.value === next) return;
+sel.value = next;
+sel.dispatchEvent(new Event('change', { bubbles: true }));
+});
+});
+var initUnit = sel.value || 'inches';
+setUnit(initUnit);
+syncUnitSwitches(initUnit);
 sel.addEventListener('change', function(){
 setUnit(sel.value);
+syncUnitSwitches(sel.value);
 });
 }
 if (document.readyState === 'loading'){

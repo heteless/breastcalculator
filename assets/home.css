@@ -48,8 +48,9 @@ body.home-page #main-content {
   padding:clamp(19px,3vw,32px);border:1px solid var(--home-line);border-radius:15px;
   box-shadow:0 8px 28px #4b2a1a0d;scroll-margin-top:5.5rem;
 }
-.home-page .home-calc-heading {margin-bottom:15px}
-.home-page .home-calc-heading > span {
+.home-page .home-calc-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.home-page .home-calc-heading-copy {min-width:0}
+.home-page .home-calc-heading-copy > span {
   display:block;text-transform:uppercase;font:650 .71rem/1.4 var(--font-sans, "DM Sans", sans-serif);
   letter-spacing:.105em;color:var(--home-muted);margin-bottom:3px;
 }
