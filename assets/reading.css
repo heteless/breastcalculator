@@ -37,16 +37,15 @@ main aside.bc-placement {
   box-sizing: border-box;
   width: min(100%, 728px);
   min-width: 0;
-  padding: 10px 0 14px;
-  margin: clamp(32px, 5vw, 52px) auto;
+  padding: 12px 12px 16px;
+  margin: clamp(36px, 5vw, 56px) auto;
   color: #766459;
-  background: rgba(253, 248, 245, 0.72);
-  border: 0;
-  border-top: 1px solid #e7dace;
-  border-bottom: 1px solid #e7dace;
+  background: #fbf5ef;
+  border: 1px solid #eadcd0;
+  border-radius: 14px;
   box-shadow: none;
   text-align: center;
-  min-height: 128px;
+  min-height: 132px;
 }
 main aside.bc-placement[hidden] { display:none !important; }
 main aside.bc-placement[data-layout="article"] {
@@ -81,16 +80,26 @@ main aside.bc-placement[data-placement="after-tools"] {
   }
 }
 main .bc-placement > span {
-  display: block;
-  height: 22px;
-  margin-bottom: 4px;
-  font: 500 10.5px/16px system-ui, sans-serif;
-  letter-spacing: .14em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 20px;
+  margin-bottom: 8px;
+  font: 500 10px/14px system-ui, sans-serif;
+  letter-spacing: .16em;
   text-transform: uppercase;
-  color: #8c7668;
+  color: #9b8273;
+}
+main .bc-placement > span::before,
+main .bc-placement > span::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: #dfd0c3;
 }
 main .bc-vacant > span { visibility:hidden; }
-main .bc-vacant { border-top-color:transparent; border-bottom-color:transparent; background:transparent; }
+main .bc-vacant { border-color:transparent; background:transparent; }
 
 /* Desktop sticky side-rail ad: only appears in clean outer margin, never overlaps content */
 main aside.bc-placement.bc-rail {

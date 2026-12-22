@@ -8,8 +8,8 @@
     <image:image><image:loc>https://breastcalculator.com/images/og/home.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/home-fit-atelier.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/home-result-bra.jpg</image:loc></image:image>
-    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32dd-vs-34d-inch-guide.svg</image:loc></image:image>
-    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-home-flatlay.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32dd-vs-34d-band-loops.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/measure-bra-at-home.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/about/</loc>
@@ -256,7 +256,7 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/bra-size-calculator.jpg</image:loc></image:image>
-    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-bra-calc.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/how-to-measure-two-loops.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/</loc>
@@ -1533,6 +1533,7 @@
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/how-to-measure-bra-size.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/measure-bra-at-home.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/how-to-measure-two-loops.svg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/sister-sizes.svg</image:loc></image:image>
   </url>
   <url>

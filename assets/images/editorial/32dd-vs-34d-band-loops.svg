@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" role="img" aria-labelledby="title desc">
+  <title id="title">32DD vs 34D Circumferential Band Loops</title>
+  <desc id="desc">Comparison of two three-dimensional horizontal measuring-tape loops wrapped around the torso: 32DD pairs a snug 32-inch band loop with a 5-inch bust projection curve (37-inch bust), while 34D pairs a 2-inch longer 34-inch band loop with a 4-inch bust projection curve (38-inch bust) for approximately similar cup pocket capacity.</desc>
+  <defs>
+    <linearGradient id="bg-cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="100%" stop-color="#f8efe7"/>
+    </linearGradient>
+    <linearGradient id="torso-fill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f0e4d8"/>
+      <stop offset="50%" stop-color="#fbf5ef"/>
+      <stop offset="100%" stop-color="#ead9cb"/>
+    </linearGradient>
+    <linearGradient id="band-tape" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b89375"/>
+      <stop offset="50%" stop-color="#d8b89b"/>
+      <stop offset="100%" stop-color="#a88162"/>
+    </linearGradient>
+    <linearGradient id="cup-arc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8f4a53"/>
+      <stop offset="50%" stop-color="#be7b84"/>
+      <stop offset="100%" stop-color="#7c3d46"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="720" height="330" rx="12" fill="url(#bg-cream)"/>
+
+  <!-- Subtle editorial header -->
+  <text x="360" y="34" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="600" fill="#32241e" letter-spacing="0.2">Why Sister Sizes Are Curved Loops, Not Flat Rulers</text>
+  <line x1="210" y1="46" x2="510" y2="46" stroke="#e4d0c1" stroke-width="1"/>
+
+  <!-- Soft center divider -->
+  <line x1="360" y1="68" x2="360" y2="256" stroke="#e4d0c1" stroke-width="1" stroke-dasharray="3 5"/>
+
+  <!-- LEFT LOOP: 32DD -->
+  <g transform="translate(185, 160)">
+    <!-- Label badge -->
+    <rect x="-44" y="-96" width="88" height="28" rx="14" fill="#fffaf5" stroke="#d9bfb6" stroke-width="1.2"/>
+    <text x="0" y="-77" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#32241e">32DD</text>
+
+    <!-- Rear torso cylinder hint (subtle ellipse) -->
+    <ellipse cx="0" cy="-12" rx="74" ry="31" fill="url(#torso-fill)" stroke="#d9c4b4" stroke-width="1.2" opacity="0.65"/>
+
+    <!-- Back half of full bust loop (dashed, behind torso) -->
+    <path d="M -78 -18 C -78 -44, 78 -44, 78 -18" fill="none" stroke="#be7b84" stroke-width="2" stroke-dasharray="4 4" opacity="0.7"/>
+
+    <!-- Back half of 32" underbust band loop -->
+    <path d="M -70 22 C -70 -2, 70 -2, 70 22" fill="none" stroke="#b89375" stroke-width="2" stroke-dasharray="4 4" opacity="0.75"/>
+
+    <!-- Soft projected torso contour -->
+    <path d="M -74 -16 C -78 2, -72 20, -70 24 L -70 42 C -70 58, 70 58, 70 42 L 70 24 C 72 20, 78 2, 74 -16" fill="url(#torso-fill)" stroke="#cbb3a1" stroke-width="1" opacity="0.7"/>
+
+    <!-- Front sculpted cup curve (37" bust: deeper 5" projection) -->
+    <path d="M -78 -18 C -78 26, -38 42, 0 42 C 38 42, 78 26, 78 -18" fill="none" stroke="url(#cup-arc)" stroke-width="5.5" stroke-linecap="round"/>
+    <!-- Subtle projection arcs -->
+    <path d="M -46 3 C -36 30, -10 34, -3 16" fill="#dfb3b9" fill-opacity="0.28" stroke="#9e5a63" stroke-width="1.3"/>
+    <path d="M 46 3 C 36 30, 10 34, 3 16" fill="#dfb3b9" fill-opacity="0.28" stroke="#9e5a63" stroke-width="1.3"/>
+    <!-- Center bust tick -->
+    <line x1="0" y1="36" x2="0" y2="48" stroke="#7c3d46" stroke-width="1.5"/>
+
+    <!-- Front 32" underbust band loop (solid champagne cloth tape) -->
+    <path d="M -70 22 C -70 48, 70 48, 70 22" fill="none" stroke="url(#band-tape)" stroke-width="8" stroke-linecap="round"/>
+    <!-- Cloth tape tick marks -->
+    <path d="M -52 35 v 5 M -34 39 v 6 M -17 41 v 5 M 0 42 v 6 M 17 41 v 5 M 34 39 v 6 M 52 35 v 5" stroke="#fffaf5" stroke-width="1.1" opacity="0.85"/>
+
+    <!-- Measurement callouts -->
+    <text x="0" y="76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#7c3d46">37″ full bust · 5″ depth difference</text>
+    <text x="0" y="95" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#684e41">32″ snug band loop (firmer hold)</text>
+  </g>
+
+  <!-- Center sister-size pill -->
+  <g transform="translate(360, 160)">
+    <rect x="-26" y="-14" width="52" height="28" rx="14" fill="#fffaf5" stroke="#d4b4b8" stroke-width="1.2"/>
+    <text x="0" y="5" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-style="italic" font-weight="600" fill="#8f4a53">≈ vol</text>
+  </g>
+
+  <!-- RIGHT LOOP: 34D -->
+  <g transform="translate(535, 160)">
+    <!-- Label badge -->
+    <rect x="-44" y="-96" width="88" height="28" rx="14" fill="#fffaf5" stroke="#d9bfb6" stroke-width="1.2"/>
+    <text x="0" y="-77" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#32241e">34D</text>
+
+    <!-- Wider torso cylinder hint -->
+    <ellipse cx="0" cy="-12" rx="88" ry="33" fill="url(#torso-fill)" stroke="#d9c4b4" stroke-width="1.2" opacity="0.65"/>
+
+    <!-- Back half of full bust loop -->
+    <path d="M -92 -18 C -92 -45, 92 -45, 92 -18" fill="none" stroke="#be7b84" stroke-width="2" stroke-dasharray="4 4" opacity="0.7"/>
+
+    <!-- Back half of 34" underbust band loop -->
+    <path d="M -85 22 C -85 -3, 85 -3, 85 22" fill="none" stroke="#b89375" stroke-width="2" stroke-dasharray="4 4" opacity="0.75"/>
+
+    <!-- Wider torso contour -->
+    <path d="M -88 -16 C -92 2, -87 20, -85 24 L -85 42 C -85 58, 85 58, 85 42 L 85 24 C 87 20, 92 2, 88 -16" fill="url(#torso-fill)" stroke="#cbb3a1" stroke-width="1" opacity="0.7"/>
+
+    <!-- Front cup curve (38" bust: slightly shallower 4" projection) -->
+    <path d="M -92 -18 C -92 20, -45 36, 0 36 C 45 36, 92 20, 92 -18" fill="none" stroke="url(#cup-arc)" stroke-width="5.5" stroke-linecap="round"/>
+    <!-- Subtle shallower projection arcs -->
+    <path d="M -52 5 C -41 25, -12 28, -3 15" fill="#dfb3b9" fill-opacity="0.28" stroke="#9e5a63" stroke-width="1.3"/>
+    <path d="M 52 5 C 41 25, 12 28, 3 15" fill="#dfb3b9" fill-opacity="0.28" stroke="#9e5a63" stroke-width="1.3"/>
+    <line x1="0" y1="30" x2="0" y2="42" stroke="#7c3d46" stroke-width="1.5"/>
+
+    <!-- Front 34" underbust band loop -->
+    <path d="M -85 22 C -85 50, 85 50, 85 22" fill="none" stroke="url(#band-tape)" stroke-width="8" stroke-linecap="round"/>
+    <!-- Cloth tape tick marks -->
+    <path d="M -68 35 v 5 M -50 40 v 6 M -32 42 v 5 M -16 43 v 6 M 0 43 v 6 M 16 43 v 5 M 32 42 v 6 M 50 40 v 5 M 68 35 v 5" stroke="#fffaf5" stroke-width="1.1" opacity="0.85"/>
+
+    <!-- Measurement callouts -->
+    <text x="0" y="76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#7c3d46">38″ full bust · 4″ depth difference</text>
+    <text x="0" y="95" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#684e41">34″ wider band loop (+2″ longer)</text>
+  </g>
+
+  <!-- Clean bottom legend pill -->
+  <g transform="translate(360, 294)">
+    <rect x="-252" y="-15" width="504" height="30" rx="15" fill="#fffaf5" stroke="#e4d0c1" stroke-width="1"/>
+    <circle cx="-222" cy="0" r="4.5" fill="#8f4a53"/>
+    <text x="-211" y="4" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#513a2c">Full bust circumference</text>
+    <circle cx="-46" cy="0" r="4.5" fill="#c8a384"/>
+    <text x="-35" y="4" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#513a2c">Underbust ribcage loop</text>
+    <text x="115" y="4" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-style="italic" fill="#684e41">Schematic · not to scale</text>
+  </g>
+</svg>
