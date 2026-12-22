@@ -1,6 +1,6 @@
 main.fit-reference article, main .fit-next {
   max-width:46rem;margin:2rem auto;text-align:left;color:#392b25;
-  font:1.05rem/1.65 system-ui,sans-serif;
+  font:1.05rem/1.65 var(--font-sans, "DM Sans", sans-serif);
 }
 main.fit-reference article {padding:0 clamp(12px,3vw,24px) 2rem;}
 main.fit-reference article nav {font-size:.94rem;}
@@ -36,7 +36,7 @@ main .fit-next p a {display:inline;line-height:inherit;margin:0;}
 @media(max-width:480px){main .fit-next ul.fit-choices li a {display:block;padding:.2rem 0;}}
 main .fit-choices li {padding:.4rem 0;border-bottom:1px solid #ded7cd;line-height:1.55;}
 main .fit-next .fit-choices a,main.fit-reference article .fit-choices li a {display:inline;line-height:inherit;margin:0;}
-main .reading-jumps,main .reading-path {font:1rem/1.6 system-ui,sans-serif;text-align:left;max-width:66ch;margin:1.3rem auto;color:#392b25;}
+main .reading-jumps,main .reading-path {font:1rem/1.6 var(--font-sans, "DM Sans", sans-serif);text-align:left;max-width:66ch;margin:1.3rem auto;color:#392b25;}
 main .reading-jumps summary {cursor:pointer;padding:.6rem 0;font-weight:600;}
 main .reading-jumps ol {margin:0;padding-left:1.4rem;}
 main .reading-jumps a,main .reading-path a {color:#8f4a53;text-decoration:underline;text-underline-offset:.18em;padding:.35rem 0;display:inline-block;}
@@ -45,7 +45,7 @@ main h2[id] {scroll-margin-top:6rem;}
 main article:is(.article,.wellness-article) > p:not(.byline) {max-width:68ch;margin-inline:auto;line-height:1.72;text-align:left;}
 main .size-guide-header,main .home-hero,main .bc-quick-templates,main .fit-jump,main #calc-submit-btn {background-image:none!important;box-shadow:none!important;}
 main #calc-submit-btn {background-color:#8f4a53!important;color:#fff!important;}
-main .fit-next button,main.fit-reference .fit-share button {cursor:pointer;background:#8f4a53;color:white;font:600 1rem system-ui,sans-serif;min-height:46px;padding:.65rem 1rem;border:0;border-radius:6px;box-shadow:none;}
+main .fit-next button,main.fit-reference .fit-share button {cursor:pointer;background:#8f4a53;color:white;font:600 1rem var(--font-sans, "DM Sans", sans-serif);min-height:46px;padding:.65rem 1rem;border:0;border-radius:6px;box-shadow:none;}
 html[data-static-site] .site-engagement-row [data-heart] {display:none!important;}
 html[data-static-site] .site-engagement-row {grid-template-columns:1fr;}
 @media(max-width:480px){

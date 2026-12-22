@@ -55,12 +55,12 @@ if (!sel) return;
 if (sel.dataset.bcPopulated === '1') return;
 sel.dataset.bcPopulated = '1';
 var groups = {
-'US': { label: '🇺🇸 United States', items: [] },
-'UK': { label: '🇬🇧 United Kingdom', items: [] },
-'EU': { label: '🇪🇺 Europe (EU)', items: [] },
-'AU': { label: '🇦🇺 Australia', items: [] },
-'NZ': { label: '🇳🇿 New Zealand', items: [] },
-'CA': { label: '🇨🇦 Canada', items: [] }
+'US': { label: 'United States', items: [] },
+'UK': { label: 'United Kingdom', items: [] },
+'EU': { label: 'Europe (EU)', items: [] },
+'AU': { label: 'Australia', items: [] },
+'NZ': { label: 'New Zealand', items: [] },
+'CA': { label: 'Canada', items: [] }
 };
 var keys = Object.keys(BC.BRAND_DATABASE);
 for (var i = 0; i < keys.length; i++){
@@ -101,16 +101,91 @@ og.appendChild(opt);
 }
 sel.appendChild(og);
 }
-sel.addEventListener('change', function(){
+var FEATURED_MONOGRAMS = [
+{ key: 'victorias-secret', code: 'VS', short: "Victoria's Secret", bg: '#f4dfe3', fg: '#7d3844' },
+{ key: 'wacoal', code: 'Wa', short: 'Wacoal', bg: '#f3e9df', fg: '#66493a' },
+{ key: 'panache', code: 'Pa', short: 'Panache', bg: '#ece3e8', fg: '#653c4f' },
+{ key: 'chantelle', code: 'Ch', short: 'Chantelle', bg: '#f5ece0', fg: '#704f32' },
+{ key: 'skims', code: 'Sk', short: 'SKIMS', bg: '#ede2d8', fg: '#5e473b' },
+{ key: 'thirdlove', code: 'TL', short: 'ThirdLove', bg: '#f7e8e6', fg: '#81434c' },
+{ key: 'freya', code: 'Fr', short: 'Freya', bg: '#f1e1e3', fg: '#743d46' },
+{ key: 'elomi', code: 'El', short: 'Elomi', bg: '#ede0d9', fg: '#5d3e34' },
+{ key: 'natori', code: 'Na', short: 'Natori', bg: '#f6eadf', fg: '#73513a' },
+{ key: 'aerie', code: 'Ae', short: 'Aerie', bg: '#f6e8e4', fg: '#7a4c44' },
+{ key: 'savage-x-fenty', code: 'SX', short: 'Savage X', bg: '#ebe0e6', fg: '#5d3448' },
+{ key: 'lululemon', code: 'LL', short: 'Lululemon', bg: '#eee5e3', fg: '#694346' }
+];
+var chips = [];
+var clearBtn = null;
+var field = sel.closest('.bc-brand-field');
+if (field && !field.querySelector('.bc-maison-picker')) {
+var picker = document.createElement('div');
+picker.className = 'bc-maison-picker';
+picker.setAttribute('role', 'group');
+picker.setAttribute('aria-label', 'Featured lingerie houses');
+var grid = document.createElement('div');
+grid.className = 'bc-maison-grid';
+FEATURED_MONOGRAMS.forEach(function(m){
+if (!BC.BRAND_DATABASE[m.key]) return;
+var btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'bc-maison-chip';
+btn.dataset.brandKey = m.key;
+btn.setAttribute('aria-pressed', 'false');
+btn.style.setProperty('--mm-bg', m.bg);
+btn.style.setProperty('--mm-fg', m.fg);
+var mono = document.createElement('span');
+mono.className = 'bc-maison-monogram';
+mono.setAttribute('aria-hidden', 'true');
+mono.textContent = m.code;
+var labelEl = document.createElement('span');
+labelEl.className = 'bc-maison-name';
+labelEl.textContent = m.short;
+btn.appendChild(mono);
+btn.appendChild(labelEl);
+btn.addEventListener('click', function(){
+sel.value = sel.value === m.key ? '' : m.key;
+sel.dispatchEvent(new Event('change', { bubbles: true }));
+});
+grid.appendChild(btn);
+chips.push(btn);
+});
+picker.appendChild(grid);
+var sub = document.createElement('div');
+sub.className = 'bc-maison-sublabel';
+var subText = document.createElement('span');
+subText.textContent = 'Or choose from all ' + (keys.length - 1) + ' houses below';
+sub.appendChild(subText);
+clearBtn = document.createElement('button');
+clearBtn.type = 'button';
+clearBtn.className = 'bc-maison-clear';
+clearBtn.textContent = 'Clear';
+clearBtn.hidden = true;
+clearBtn.addEventListener('click', function(){
+sel.value = '';
+sel.dispatchEvent(new Event('change', { bubbles: true }));
+});
+sub.appendChild(clearBtn);
+picker.appendChild(sub);
+sel.parentNode.insertBefore(picker, sel);
+}
+function syncBrandPicker(){
+var v = sel.value;
+for (var ci = 0; ci < chips.length; ci++){
+chips[ci].setAttribute('aria-pressed', String(chips[ci].dataset.brandKey === v));
+}
+if (clearBtn) clearBtn.hidden = !v;
 var hint = document.getElementById('brand-hint');
 if (!hint) return;
-var b = BC.BRAND_DATABASE[sel.value];
+var b = BC.BRAND_DATABASE[v];
 if (b){
 hint.textContent = b.specialty + ' — ' + b.fit;
 } else {
 hint.textContent = 'Optional brand adjustments are estimates. Check the brand’s size chart.';
 }
-});
+}
+sel.addEventListener('change', syncBrandPicker);
+syncBrandPicker();
 }
 var QUICK_FILL_DATA = [
 { size: '32A', ub: 31, bust: 33, body: 'Petite', desc: 'Petite' },

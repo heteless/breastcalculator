@@ -7,7 +7,7 @@ main button.save-chart {
   border-radius: .5rem;
   background: #8f4a53;
   color: #fff;
-  font: 600 1rem/1.4 system-ui, sans-serif;
+  font: 600 1rem/1.4 var(--font-sans, "DM Sans", sans-serif);
   cursor: pointer;
 }
 main button.save-chart:hover { background: #743942; }
@@ -15,7 +15,7 @@ main button.save-chart:focus-visible { outline: 3px solid #bb7045; outline-offse
 main.fit-reference figure[data-export] { margin: 1.4rem 0 .5rem; background: #fdfcf9; }
 figure[data-export] :is(svg,img) { display: block; width: 100%; height: auto; }
 main.fit-reference figure figcaption, main.fit-reference article .journal-credit {
-  font: .94rem/1.5 system-ui, sans-serif;
+  font: .94rem/1.5 var(--font-sans, "DM Sans", sans-serif);
   color: #655449;
   padding: .5rem 0;
 }
@@ -25,7 +25,7 @@ main.fit-reference figure figcaption, main.fit-reference article .journal-credit
   display: block;
   width: 100%;
   box-sizing: border-box;
-  font: 600 1.4rem/1.5 system-ui, sans-serif;
+  font: 600 1.4rem/1.5 var(--font-sans, "DM Sans", sans-serif);
   padding: .4rem .75rem;
   margin-top: .35rem;
   background: white;

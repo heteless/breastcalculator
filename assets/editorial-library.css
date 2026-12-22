@@ -1,7 +1,7 @@
 /* The editorial library uses the same paper, ink and serif headings as the fitting tools. */
 body.library-page #main-content {max-width:1090px!important;width:min(100%,1090px)!important;margin:auto;padding-inline:clamp(16px,4vw,42px)!important;color:#3d2e27}
 .library-masthead {margin:1.1rem 0 1.3rem;padding:clamp(20px,4vw,44px);background:#f2e7db;border:1px solid #dfccbb;border-radius:16px}
-.library-kicker {font:650 .75rem/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#655146;margin:0 0 .55rem}
+.library-kicker {font:650 .75rem/1.3 var(--font-sans, "DM Sans", sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#655146;margin:0 0 .55rem}
 .library-page #main-content h1,.library-page #main-content h2 {font-family:var(--font-serif,Georgia);letter-spacing:-.027em;line-height:1.13;color:#35241c;text-align:left;margin:0}
 .library-page #main-content h1 {font-size:clamp(2.15rem,5.2vw,4rem);max-width:18ch;text-wrap:balance}
 .library-page #main-content h2 {font-size:clamp(1.5rem,3.4vw,2.35rem)}

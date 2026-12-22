@@ -15,7 +15,7 @@ main .ft-page {
 }
 .ft-page .ft-heading p { max-width:56ch; margin:auto; text-wrap:pretty; }
 .ft-page .ft-kicker, .ft-page .ft-values dt {
-  font:600 .73rem/1.45 system-ui,sans-serif;
+  font:600 .73rem/1.45 var(--font-sans, "DM Sans", sans-serif);
   text-transform: uppercase;
   letter-spacing: .11em;
   color: #725347;
@@ -37,7 +37,7 @@ main .ft-page {
   padding:0;
   min-width:0;
 }
-.ft-page label { display:block; min-width:0; font:600 .9rem/1.4 system-ui,sans-serif; color:#573d33; }
+.ft-page label { display:block; min-width:0; font:600 .9rem/1.4 var(--font-sans, "DM Sans", sans-serif); color:#573d33; }
 .ft-page select,
 .ft-page input[type="number"] {
   display:block;
@@ -53,7 +53,7 @@ main .ft-page {
   color:#32241e;
   border:1px solid #cbb4a4;
   border-radius:9px;
-  font:500 16px/1.25 system-ui,sans-serif;
+  font:500 16px/1.25 var(--font-sans, "DM Sans", sans-serif);
   font-variant-numeric:tabular-nums;
 }
 .ft-page select {
