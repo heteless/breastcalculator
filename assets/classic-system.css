@@ -296,7 +296,7 @@ a.btn-tool:hover {
   border-radius: var(--radius-sm);
   padding: 0.7rem 1.6rem;
   min-height: var(--tap-min);
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   text-decoration: none;
   white-space: nowrap;
   text-align: center;
@@ -583,7 +583,7 @@ a.btn-tool:hover {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   font-family: var(--font-sans);
 }
 .step-label {
@@ -748,7 +748,7 @@ a.btn-tool:hover {
   justify-content: center;
   border: 1px solid var(--border);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   text-decoration: none;
   background-image: none;
   flex-shrink: 0;
@@ -1135,7 +1135,7 @@ button:disabled, .calc-cta:disabled, .btn-primary:disabled, .btn-secondary:disab
   transition: color 0.18s ease;
 }
 .classic-navbar .nav-label:hover,
-.classic-navbar .nav-label:focus-visible { color: #1f1412; outline: none; }
+.classic-navbar .nav-label:focus-visible { color: #1f1412; outline: 2px solid var(--rose-dark, #755b4d); outline-offset: 2px; border-radius: 6px; }
 /* 导航高亮：当前页链接加粗 + 底部边框 */
 .classic-navbar a.is-active {
   color: #1f1412 !important;

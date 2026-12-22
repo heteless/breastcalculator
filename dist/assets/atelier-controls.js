@@ -42,10 +42,12 @@ return svg;
 let activeMenu = null;
 function closeActiveMenu(restoreFocus) {
 if (!activeMenu) return;
-const { overlay, trigger, onKey } = activeMenu;
+const { overlay, trigger, onKey, onScroll, onResize } = activeMenu;
 activeMenu = null;
 trigger.setAttribute('aria-expanded', 'false');
 document.removeEventListener('keydown', onKey, true);
+window.removeEventListener('scroll', onScroll, true);
+window.removeEventListener('resize', onResize);
 overlay.remove();
 if (restoreFocus && trigger.isConnected) trigger.focus();
 }
@@ -164,9 +166,26 @@ panel.appendChild(head);
 }
 const list = document.createElement('div');
 list.className = 'bc-atelier-list';
+let searchInput = null;
+let emptyNote = null;
+const groupRows = [];
+const optionEntries = [];
+if (sel.options.length >= 10) {
+const searchWrap = document.createElement('div');
+searchWrap.className = 'bc-atelier-search-wrap';
+searchInput = document.createElement('input');
+searchInput.type = 'search';
+searchInput.className = 'bc-atelier-search';
+searchInput.placeholder = 'Search options\u2026';
+searchInput.setAttribute('aria-label', 'Filter ' + getLabelFor(sel));
+searchInput.setAttribute('autocomplete', 'off');
+searchInput.setAttribute('spellcheck', 'false');
+searchWrap.appendChild(searchInput);
+panel.appendChild(searchWrap);
+}
 let selectedRow = null;
 const optionButtons = [];
-function addOptionRow(opt) {
+function addOptionRow(opt, groupEl) {
 const btn = document.createElement('button');
 btn.type = 'button';
 btn.className = 'bc-atelier-opt';
@@ -194,6 +213,7 @@ closeActiveMenu(true);
 });
 list.appendChild(btn);
 optionButtons.push(btn);
+optionEntries.push({ btn, text: opt.textContent.trim().toLowerCase(), groupEl });
 }
 for (const child of sel.children) {
 if (child.tagName === 'OPTGROUP') {
@@ -201,12 +221,35 @@ const grpLbl = document.createElement('div');
 grpLbl.className = 'bc-atelier-group';
 grpLbl.textContent = child.label;
 list.appendChild(grpLbl);
+groupRows.push(grpLbl);
 for (const opt of child.children) {
-if (opt.tagName === 'OPTION') addOptionRow(opt);
+if (opt.tagName === 'OPTION') addOptionRow(opt, grpLbl);
 }
 } else if (child.tagName === 'OPTION') {
-addOptionRow(child);
+addOptionRow(child, null);
 }
+}
+if (searchInput) {
+emptyNote = document.createElement('p');
+emptyNote.className = 'bc-atelier-empty';
+emptyNote.textContent = 'No matching options.';
+emptyNote.hidden = true;
+list.appendChild(emptyNote);
+searchInput.addEventListener('input', () => {
+const q = searchInput.value.trim().toLowerCase();
+let visibleCount = 0;
+const visibleGroups = new Set();
+for (const entry of optionEntries) {
+const match = !q || entry.text.includes(q);
+entry.btn.hidden = !match;
+if (match) {
+visibleCount++;
+if (entry.groupEl) visibleGroups.add(entry.groupEl);
+}
+}
+for (const grp of groupRows) grp.hidden = !visibleGroups.has(grp);
+emptyNote.hidden = visibleCount > 0;
+});
 }
 panel.appendChild(list);
 overlay.appendChild(panel);
@@ -215,41 +258,67 @@ if (!isMobile) {
 const rect = trigger.getBoundingClientRect();
 const spaceBelow = window.innerHeight - rect.bottom - 16;
 const spaceAbove = rect.top - 16;
-const menuWidth = Math.max(rect.width, 210);
+const menuWidth = Math.max(rect.width, 224);
 const left = Math.min(Math.max(12, rect.left), window.innerWidth - menuWidth - 12);
 panel.style.width = menuWidth + 'px';
 panel.style.left = left + 'px';
-if (spaceBelow < 220 && spaceAbove > spaceBelow) {
+if (spaceBelow < 240 && spaceAbove > spaceBelow) {
 panel.style.bottom = (window.innerHeight - rect.top + 6) + 'px';
-panel.style.maxHeight = Math.min(290, spaceAbove) + 'px';
+panel.style.maxHeight = Math.min(340, spaceAbove) + 'px';
 } else {
 panel.style.top = (rect.bottom + 6) + 'px';
-panel.style.maxHeight = Math.min(290, Math.max(160, spaceBelow)) + 'px';
+panel.style.maxHeight = Math.min(340, Math.max(180, spaceBelow)) + 'px';
 }
 }
 overlay.addEventListener('click', (e) => {
 if (e.target === overlay) closeActiveMenu(true);
 });
+const visibleButtons = () => optionButtons.filter(b => !b.hidden && !b.disabled);
+const getFocusable = () => Array.from(panel.querySelectorAll('button:not([hidden]):not(:disabled), input:not([hidden]):not(:disabled)'));
 const onKey = (e) => {
 if (e.key === 'Escape') {
 e.preventDefault();
 closeActiveMenu(true);
-} else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-const idx = optionButtons.indexOf(document.activeElement);
-const next = e.key === 'ArrowDown'
-? (idx + 1) % optionButtons.length
-: (idx <= 0 ? optionButtons.length - 1 : idx - 1);
-if (optionButtons[next]) {
+} else if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
+const vis = visibleButtons();
+if (!vis.length) return;
+if ((e.key === 'Home' || e.key === 'End') && document.activeElement === searchInput) return;
+const idx = vis.indexOf(document.activeElement);
+let next = 0;
+if (e.key === 'ArrowDown') next = idx < 0 ? 0 : (idx + 1) % vis.length;
+else if (e.key === 'ArrowUp') next = idx <= 0 ? vis.length - 1 : idx - 1;
+else if (e.key === 'End') next = vis.length - 1;
 e.preventDefault();
-optionButtons[next].focus();
+vis[next].focus();
+} else if (e.key === 'Tab') {
+if (isMobile) {
+const items = getFocusable();
+if (!items.length) return;
+const first = items[0];
+const last = items[items.length - 1];
+if (e.shiftKey && document.activeElement === first) {
+e.preventDefault();
+last.focus();
+} else if (!e.shiftKey && document.activeElement === last) {
+e.preventDefault();
+first.focus();
+}
+} else {
+closeActiveMenu(false);
 }
 }
 };
+const onScroll = (e) => {
+if (!isMobile && !panel.contains(e.target)) closeActiveMenu(false);
+};
+const onResize = () => closeActiveMenu(false);
 document.addEventListener('keydown', onKey, true);
+window.addEventListener('scroll', onScroll, true);
+window.addEventListener('resize', onResize);
 trigger.setAttribute('aria-expanded', 'true');
-activeMenu = { overlay, trigger, onKey };
+activeMenu = { overlay, trigger, onKey, onScroll, onResize };
 if (selectedRow) selectedRow.scrollIntoView({ block: 'nearest' });
-(selectedRow || optionButtons[0])?.focus({ preventScroll: true });
+(searchInput && !isMobile ? searchInput : (selectedRow || optionButtons[0]))?.focus({ preventScroll: true });
 }
 trigger.addEventListener('click', openMenu);
 sel.parentNode.insertBefore(wrap, sel);
@@ -288,10 +357,71 @@ badge.appendChild(makeIcon(['M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l
 sum.prepend(badge);
 });
 }
+function initReadProgress() {
+if (document.body.dataset.atelierEmbed === '1' || document.querySelector('.bc-read-progress')) return;
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const main = document.querySelector('main');
+if (!main) return;
+const path = location.pathname || '/';
+if (path === '/' || /^\/(privacy|terms|contact)\//.test(path)) return;
+const bar = document.createElement('div');
+bar.className = 'bc-read-progress';
+bar.setAttribute('aria-hidden', 'true');
+let ticking = false;
+function update() {
+ticking = false;
+const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+if (max < 420) {
+bar.style.opacity = '0';
+return;
+}
+bar.style.opacity = '1';
+const pct = Math.min(1, Math.max(0, window.scrollY / max));
+bar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+}
+document.body.appendChild(bar);
+window.addEventListener('scroll', () => {
+if (!ticking) { ticking = true; requestAnimationFrame(update); }
+}, { passive: true });
+window.addEventListener('resize', () => {
+if (!ticking) { ticking = true; requestAnimationFrame(update); }
+}, { passive: true });
+update();
+}
+function initInlineShareTriggers() {
+document.querySelectorAll('[data-journey-share]').forEach(btn => {
+if (btn.dataset.bcShareBound === '1') return;
+btn.dataset.bcShareBound = '1';
+btn.addEventListener('click', async () => {
+const dialogBtn = document.querySelector('[data-share-open]');
+if (dialogBtn) {
+dialogBtn.click();
+return;
+}
+const canonical = document.querySelector('link[rel="canonical"]')?.href || location.href;
+const shareData = { title: document.querySelector('main h1')?.textContent.trim() || document.title, url: canonical };
+if (typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(shareData))) {
+try { await navigator.share(shareData); return; } catch (err) { if (err.name === 'AbortError') return; }
+}
+try {
+await navigator.clipboard.writeText(canonical);
+const orig = btn.textContent;
+btn.textContent = 'Link copied \u2713';
+setTimeout(() => { btn.textContent = orig; }, 2200);
+} catch {
+const orig = btn.textContent;
+btn.textContent = canonical;
+setTimeout(() => { btn.textContent = orig; }, 3500);
+}
+});
+});
+}
 function boot() {
 enhanceAll();
 enhanceSummaries();
-setTimeout(() => { enhanceAll(); enhanceSummaries(); }, 120);
+initReadProgress();
+initInlineShareTriggers();
+setTimeout(() => { enhanceAll(); enhanceSummaries(); initInlineShareTriggers(); }, 120);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();

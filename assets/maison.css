@@ -1263,9 +1263,17 @@ html body [class*="toast"][class*="success"] {
 .input-group input:focus,
 #bra-calc-form input:focus,
 #bra-calc-form select:focus {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: #8f4a53 !important;
   box-shadow: 0 0 0 3px rgba(143, 74, 83, 0.16) !important;
+}
+.tool-calculator-shell input:focus-visible,
+.inputs-panel input:focus-visible,
+.bc-pm-panel input:focus-visible,
+.input-group input:focus-visible,
+#bra-calc-form input:focus-visible {
+  outline: 2px solid #8f4a53 !important;
+  outline-offset: 2px !important;
 }
 
 /* Uniform dead-center text alignment across all CTA & interactive buttons */
@@ -1538,6 +1546,23 @@ select.bc-atelier-native {
 .bc-atelier-seg.is-compact {
   width: 104px;
   min-width: 104px;
+  flex: 0 0 104px;
+}
+/* Clean breathing room when a bare text label wraps an Atelier pill switch (e.g. brand calculators) */
+label:has(> .bc-atelier-seg.is-compact) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+}
+label:has(> .bc-atelier-seg.is-compact) > .bc-atelier-seg {
+  margin-top: 0;
+}
+label:has(> .bc-atelier-seg:not(.is-compact)) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
 }
 .bc-atelier-seg-thumb {
   position: absolute;
@@ -1626,10 +1651,14 @@ html body .bc-atelier-seg button[data-atelier-ctrl]:focus-visible {
   background: #fffdf9;
 }
 .bc-atelier-trigger[aria-expanded="true"],
-.bc-atelier-trigger:focus-visible {
-  outline: none;
+.bc-atelier-trigger:focus {
+  outline: 2px solid transparent;
   border-color: #8f4a53;
   box-shadow: 0 0 0 3px rgba(143, 74, 83, 0.14);
+}
+.bc-atelier-trigger:focus-visible {
+  outline: 2px solid #8f4a53;
+  outline-offset: 2px;
 }
 .bc-atelier-trigger.is-placeholder .bc-atelier-trigger-text {
   color: #7d6455;
@@ -1755,7 +1784,8 @@ html body .bc-atelier-seg button[data-atelier-ctrl]:focus-visible {
 }
 .bc-atelier-opt:hover,
 .bc-atelier-opt:focus-visible {
-  outline: none;
+  outline: 2px solid #8f4a53;
+  outline-offset: -2px;
   background: #f6e9ea;
   color: #743942;
 }
@@ -2266,5 +2296,214 @@ main .btn-calc:disabled,
     padding: 4px 6px !important;
     font-size: 0.76rem !important;
     white-space: nowrap;
+  }
+}
+
+/* ── Web Design Guidelines, A11y, Motion & Editorial Retention Polish ───── */
+html {
+  scroll-padding-top: 84px;
+}
+a, button, summary, input, select, textarea, [role="button"], [role="tab"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(143, 74, 83, 0.12);
+}
+.bc-atelier-list,
+.drawer,
+.drawer-nav,
+.site-share-sheet,
+.bc-tip-modal,
+.classic-navbar .dropdown-menu {
+  overscroll-behavior: contain;
+}
+.data-table td,
+.data-table th,
+.bc-size-stat,
+.calc-result strong,
+[data-heart-count] {
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, .bc-journey-kicker {
+  text-wrap: balance;
+}
+.bc-journey-links span,
+.bc-journey-sub {
+  text-wrap: pretty;
+}
+/* Match .guide-card h3 visually when semantic headings are promoted from h4 -> h3 */
+.guide-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #32241e;
+  margin: 0 0 0.65rem;
+}
+
+/* Subtle 2px Parisian rose-gold reading progress hairline (GPU scaleX only) */
+.bc-read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 1050;
+  background: linear-gradient(90deg, #8f4a53 0%, #c49a73 65%, #d9b69a 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+/* Quick search bar inside tall Atelier dropdowns (10+ options) */
+.bc-atelier-search-wrap {
+  padding: 8px 10px 6px;
+  border-bottom: 1px solid #f0e3d9;
+  background: #fffaf5;
+}
+.bc-atelier-search {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #dfc9b9;
+  border-radius: 10px;
+  background: #fffdfb;
+  color: #32241e;
+  font-family: var(--font-sans) !important;
+  font-size: 0.92rem;
+  box-sizing: border-box;
+}
+.bc-atelier-search:focus-visible {
+  outline: 2px solid #8f4a53;
+  outline-offset: 1px;
+  border-color: #8f4a53;
+}
+.bc-atelier-empty {
+  margin: 0;
+  padding: 14px 12px;
+  font-size: 0.88rem;
+  color: #7d6455;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Enhanced Journey Strip + Subtle Friend-Share Row */
+.bc-journey-strip {
+  max-width: 780px !important;
+  box-shadow: 0 8px 24px rgba(75, 42, 26, 0.05);
+}
+.bc-journey-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.85rem;
+}
+.bc-journey-head .bc-journey-kicker {
+  margin: 0 !important;
+}
+.bc-journey-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #6b564c;
+  font-style: italic;
+  font-family: var(--font-serif);
+}
+.bc-journey-links a {
+  min-height: 44px;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.bc-journey-links a:hover {
+  box-shadow: 0 6px 16px rgba(143, 74, 83, 0.08);
+}
+.bc-journey-links a:focus-visible,
+.bc-journey-share-btn:focus-visible,
+.bc-atelier-sheet-close:focus-visible {
+  outline: 2px solid #8f4a53;
+  outline-offset: 2px;
+}
+.bc-journey-step {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 0.15rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8f4a53;
+}
+.bc-journey-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-top: 0.95rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed rgba(143, 74, 83, 0.25);
+  font-size: 0.84rem;
+  color: #684e41;
+}
+.bc-journey-share-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.35rem;
+  min-height: 36px !important;
+  padding: 0.42rem 0.95rem !important;
+  border: 1px solid #c99ca2 !important;
+  border-radius: 999px !important;
+  background: #fffdfb !important;
+  color: #743942 !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.bc-journey-share-btn:hover {
+  background: #f8ecee !important;
+  border-color: #8f4a53 !important;
+  transform: translateY(-1px);
+}
+@media (max-width: 760px) {
+  .bc-journey-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 560px) {
+  .bc-journey-strip {
+    padding: 1.1rem 1rem !important;
+    margin: 1.6rem 0.75rem 1.2rem !important;
+  }
+  .bc-journey-links {
+    grid-template-columns: 1fr !important;
+  }
+  .bc-journey-share-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .bc-journey-share-btn {
+    width: 100%;
+    min-height: 44px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bc-read-progress {
+    display: none !important;
+  }
+  .bc-journey-links a,
+  .bc-journey-share-btn,
+  .bc-atelier-seg-thumb,
+  .bc-atelier-chev,
+  .bc-atelier-trigger,
+  .bc-atelier-opt {
+    transition: none !important;
+    animation: none !important;
+  }
+  .bc-journey-links a:hover,
+  .bc-journey-share-btn:hover {
+    transform: none !important;
   }
 }

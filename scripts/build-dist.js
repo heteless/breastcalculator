@@ -76,8 +76,35 @@ function prepareHtml(html, rel) {
   if (/data-cup-chart=|data-export=|volume-cube\.js/.test(html)) {
     html = html.replace('</head>', '<script src="/assets/chart-save.js" defer></script></head>');
   }
-  if (/<select\b|<details\b/i.test(html) && !rel.startsWith('embed/') && rel !== 'bra-size-card/index.html' && !html.includes('/assets/atelier-controls.js')) {
-    html = html.replace('</head>', '<script src="/assets/atelier-controls.js" defer></script></head>');
+  if (/<select\b|<details\b|bc-journey-strip|data-journey-share/i.test(html) ||
+      /^(article|articles|wellness|specials|guide|brands|tools|bra-size-guide|bra-size-pairs)\//.test(rel)) {
+    if (!rel.startsWith('embed/') && rel !== 'bra-size-card/index.html' && !html.includes('/assets/atelier-controls.js')) {
+      html = html.replace('</head>', '<script src="/assets/atelier-controls.js" defer></script></head>');
+    }
+  }
+  // Auto-add inputmode="decimal" to numeric inputs missing it so mobile shows the decimal keypad.
+  html = html.replace(/<input\b([^>]*\btype=["']number["'][^>]*)>/gi, (tag, attrs) => {
+    if (/\binputmode=/i.test(attrs)) return tag;
+    return `<input${attrs} inputmode="decimal">`;
+  });
+  // Deduplicate repeated hreflang="en" alternate tags in <head>.
+  const seenHreflang = new Set();
+  html = html.replace(/<link\b[^>]*\bhreflang=["']([^"']+)["'][^>]*>\s*/gi, (m, code) => {
+    const key = code.toLowerCase();
+    if (seenHreflang.has(key)) return '';
+    seenHreflang.add(key);
+    return m;
+  });
+  // Guarantee accessible skip-to-content link & #main-content target on public pages.
+  if (!rel.startsWith('embed/') && rel !== 'bra-size-card/index.html' && !rel.startsWith('404')) {
+    if (/<main\b(?![^>]*\bid=)/i.test(html)) {
+      html = html.replace(/<main\b/i, '<main id="main-content"');
+    }
+    const mainIdM = html.match(/<main\b[^>]*\bid=["']([^"']+)["']/i);
+    const skipTarget = mainIdM ? mainIdM[1] : 'main-content';
+    if (!/skip-to-content|skip-link|skip to main content/i.test(html) && /<body\b[^>]*>/i.test(html)) {
+      html = html.replace(/<body\b[^>]*>/i, tag => `${tag}\n<a class="skip-to-content" href="#${skipTarget}">Skip to main content</a>`);
+    }
   }
   html = html.replace('/assets/volume-cube.js"', '/assets/volume-cube.js?v=save1"');
   if (!/noindex|noimageindex|nosnippet/i.test(html.split('</head>')[0])) {
@@ -114,6 +141,11 @@ function prepareHtml(html, rel) {
     }
   }
   html = readingPaths(html,rel);
+  // Load atelier-controls.js if readingPaths injected a journey strip / share trigger after the initial pass.
+  if (!rel.startsWith('embed/') && rel !== 'bra-size-card/index.html' &&
+      /bc-journey-strip|data-journey-share/.test(html) && !html.includes('/assets/atelier-controls.js')) {
+    html = html.replace('</head>', '<script src="/assets/atelier-controls.js" defer></script></head>');
+  }
   if (html.includes('/assets/placements.js')) {
     html = html.replace(/<html\b/i, `<html data-ad-mode="${adMode}"`)
       .replace(/\/assets\/placements\.js(?:\?v=[\w-]+)?/g,'/assets/placements.js?v=static6');

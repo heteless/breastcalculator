@@ -1,6 +1,53 @@
 'use strict';
 
+const fs = require('node:fs');
+const path = require('node:path');
 const { getSisterSizeConversion } = require('../assets/bra-calculator');
+
+const ROOT = path.resolve(__dirname, '..');
+
+// Cache existing direct compare slugs so size guides link straight to real pages.
+const COMPARE_SLUGS = (() => {
+  try {
+    return new Set(
+      fs.readdirSync(path.join(ROOT, 'bra-size-guide', 'compare'))
+        .filter(n => !n.includes('.') && n !== 'breast-size-chart')
+    );
+  } catch {
+    return new Set();
+  }
+})();
+
+// Load canonical share dialog once from home page so high-impression size guides
+// collect real hearts & friend shares without duplicating markup in 84 source files.
+const SHARE_SNIPPET = (() => {
+  try {
+    const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const dialog = home.match(/<dialog class="site-share-sheet"[\s\S]*?<\/dialog>/i)?.[0] || '';
+    if (!dialog) return null;
+    const panel =
+      '<div class="site-engagement" data-site-engagement style="margin:1.85rem auto 1.25rem">' +
+      '<div class="site-engagement-row">' +
+      '<button type="button" data-heart aria-label="Add a site heart" aria-pressed="false">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2 7.6 7.6 7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg>' +
+      '<span data-heart-count>&mdash;</span></button>' +
+      '<button type="button" data-share-open aria-haspopup="dialog" aria-controls="site-share-sheet">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H4v9h16v-9h-2"/></svg>' +
+      '<span>Share</span></button>' +
+      '</div>' +
+      '<span class="site-heart-note">Site-wide hearts &middot; starts at 1,998</span>' +
+      '<span class="site-heart-status" role="status" data-heart-status></span>' +
+      '</div>';
+    return {
+      panel,
+      dialog: dialog
+        .replace('Share this calculator', 'Share this guide')
+        .replace('Only the page link is shared. Your measurements and results stay private.', 'Only the page link is shared. Your measurements and reading stay private.')
+    };
+  } catch {
+    return null;
+  }
+})();
 
 // 同一问题的解释页和操作页相互连接，不为同义词另建页面。
 const actions = [
@@ -26,6 +73,234 @@ const actions = [
   [/^bra-size-guide\/compare\/.+\-vs-/, 'Have both bras with you?', 'tools/bra-comparison', 'Compare the fit of the two bras you own']
 ];
 
+const BRAND_GROUPS = {
+  us_everyday: [
+    ['brands/victorias-secret-bra-size-calculator', "Victoria's Secret", 'Compare band tension & push-up cup depth'],
+    ['brands/thirdlove-bra-size-chart', 'ThirdLove', 'Check half-cup letter increments'],
+    ['brands/skims-bra-size-guide', 'SKIMS', 'See wireless & stretch-knit band guidance'],
+    ['brands/aerie-bra-size-calculator', 'Aerie', 'Compare soft bralette & everyday sizing'],
+    ['brands/savage-x-fenty-bra-size-calculator', 'Savage X Fenty', 'Check lingerie band & cup notes']
+  ],
+  uk_full: [
+    ['brands/panache-uk-to-us-size', 'Panache (UK)', 'US-to-UK cup progression past DD'],
+    ['brands/freya-uk-to-us-size', 'Freya (UK)', 'Lighter wires & forward-projection cuts'],
+    ['brands/elomi-bra-size-calculator', 'Elomi (UK)', 'Full-figure band scaling (32–48)']
+  ],
+  atelier_intl: [
+    ['brands/chantelle-french-to-us-size', 'Chantelle (FR)', 'Convert French bands (+15) & European cups'],
+    ['brands/wacoal-bra-size-chart', 'Wacoal', 'Compare firmer US/JP band fit & cup depth'],
+    ['brands/natori-bra-size-chart', 'Natori', 'Shallow-contour & plunge silhouette notes'],
+    ['brands/lululemon-sports-bra-size-calculator', 'Lululemon', 'High- & medium-impact sports bra sizing']
+  ]
+};
+
+const ALL_BRANDS = [...BRAND_GROUPS.us_everyday, ...BRAND_GROUPS.uk_full, ...BRAND_GROUPS.atelier_intl];
+
+const TOOL_CHAINS = {
+  'bra-size-calculator': [
+    ['Step 1', '/tools/breast-shape-calculator/', 'Check Breast Shape & Cut', 'Match shallow vs. projected curve to the right cup seam'],
+    ['Step 2', '/brands/', 'Check 12 Brand Charts', 'See how VS, Panache, Wacoal & Chantelle translate your size'],
+    ['Step 3', '/tools/breast-volume-calculator/', 'Estimate Volume (cc)', 'Visualize cup capacity in cubic centimeters & mL']
+  ],
+  'tools/breast-weight-calculator': [
+    ['Compare', '/tools/breast-volume-calculator/', 'Volume Visualizer (cc & mL)', 'Convert bust & underbust into estimated cup capacity'],
+    ['Size Check', '/bra-size-calculator/', 'Bra Size Calculator', 'Confirm your band & cup with 2-step or 6-step precision'],
+    ['Comfort', '/article/back-pain-heavy-breasts-solutions/', 'Support & Back Relief Guide', 'Why band tension carries weight better than shoulder straps']
+  ],
+  'tools/breast-volume-calculator': [
+    ['Weight', '/tools/breast-weight-calculator/', 'Breast Weight Calculator', 'Convert estimated cc into pounds, ounces, grams & kg'],
+    ['Depth Ratio', '/tools/cup-depth-ratio-calculator/', 'Cup Depth Ratio Tool', 'Measure wire width vs. cup depth on your best-fitting bra'],
+    ['Fit Guide', '/article/breast-volume-guide/', 'What cc Means in Bra Fitting', 'Why identical volumes look different on wider vs. narrower bands']
+  ],
+  'tools/breast-shape-calculator': [
+    ['Wire Check', '/tools/cup-depth-ratio-calculator/', 'Cup Depth Ratio Calculator', 'Turn your shape notes into a measurable depth-to-width ratio'],
+    ['Cut Guide', '/guide/bra-fit-by-shape/', 'Best Cup Cuts by Shape', 'See illustrated balconette, plunge & side-support profiles'],
+    ['15 Classics', '/guide/diagnostic-bra-reference/', '15 Diagnostic Reference Bras', 'Find classic fitting-room benchmarks for your silhouette']
+  ],
+  'tools/cup-depth-ratio-calculator': [
+    ['Compare', '/tools/bra-comparison/', 'Side-by-Side Bra Comparison', 'Log wire width & depth ratio difference across two bras'],
+    ['15 Classics', '/guide/diagnostic-bra-reference/', '15 Classic Diagnostic Bras', 'Match shallow, balanced, or deep ratios to reference styles'],
+    ['Shape', '/tools/breast-shape-calculator/', '5-Point Shape Assessment', 'Pair your ratio with fullness & root-width cues']
+  ],
+  'tools/bra-size-converter': [
+    ['Sister Sizes', '/tools/sister-size-calculator/', 'Sister Size Calculator', 'Swap bands without losing approximate cup capacity'],
+    ['Brands', '/brands/', 'Verified 12-Brand Matrix', 'Check US, UK, EU & FR brand quirks before ordering'],
+    ['Guide', '/article/us-vs-uk-bra-sizes/', 'US vs. UK Cup Progression', 'Avoid the #1 DDD / E / F international checkout mistake']
+  ],
+  'tools/sister-size-calculator': [
+    ['Engineering', '/article/bra-sister-sizes-explained/', 'How Sister Sizing Works', 'See why strap spacing & wire curve shift with every band'],
+    ['Band Shift', '/article/sister-size-band-shift-wire-width/', 'Band Shift & Wire Width', 'Visual guide to 32DD vs. 34D vs. 36C geometry'],
+    ['Compare', '/bra-size-guide/compare/34dd-vs-36d/', 'Popular Sister Pair: 34DD vs 36D', 'Real-world comparison table with UK & EU labels']
+  ],
+  'tools/bra-fit-checker': [
+    ['Shape Cut', '/guide/bra-fit-by-shape/', 'Match Gaps to Cup Shape', 'Why gaping often signals a molded shell, not a wrong letter'],
+    ['Depth Ratio', '/tools/cup-depth-ratio-calculator/', 'Cup Depth Ratio Tool', 'Measure why wires slide down or dig into the ribs'],
+    ['Re-Measure', '/bra-size-calculator/', 'Try 6-Measurement Mode', 'Account for soft tissue with leaning & lying bust checks']
+  ],
+  'tools/bra-comparison': [
+    ['Depth Ratio', '/tools/cup-depth-ratio-calculator/', 'Measure Cup Depth Ratio', 'Quantify shallow vs. deep cuts in one formula'],
+    ['Pairs', '/bra-size-pairs/', '45 Size-Pair Comparisons', 'Browse common side-by-side label shifts'],
+    ['Diagnostic', '/guide/diagnostic-bra-reference/', '15 Classic Diagnostic Bras', 'Benchmark a new bra against industry reference fits']
+  ]
+};
+
+function renderJourneyStrip({ kicker, sub, cards, shareLine }) {
+  const links = cards.map(([step, href, title, desc]) =>
+    `<a href="${href}"><span class="bc-journey-step">${step}</span><strong>${title}&nbsp;&rarr;</strong><span>${desc}</span></a>`
+  ).join('');
+  const share = shareLine
+    ? `<div class="bc-journey-share-row"><span>${shareLine}</span><button type="button" class="bc-journey-share-btn" data-journey-share>Send to a friend&nbsp;&rarr;</button></div>`
+    : '';
+  return `<section class="bc-journey-strip" aria-label="${kicker}">` +
+    `<div class="bc-journey-head"><p class="bc-journey-kicker">${kicker}</p>` +
+    (sub ? `<p class="bc-journey-sub">${sub}</p>` : '') +
+    `</div><div class="bc-journey-links">${links}</div>${share}</section>`;
+}
+
+function getBrandJourney(slug) {
+  let group = BRAND_GROUPS.us_everyday;
+  if (BRAND_GROUPS.uk_full.some(([s]) => s === slug)) group = BRAND_GROUPS.uk_full;
+  else if (BRAND_GROUPS.atelier_intl.some(([s]) => s === slug)) group = BRAND_GROUPS.atelier_intl;
+  const peers = [...group, ...ALL_BRANDS].filter(([s], i, arr) => s !== slug && arr.findIndex(x => x[0] === s) === i).slice(0, 2);
+  return {
+    kicker: 'Compare Before You Order',
+    sub: 'Most shoppers check one sibling brand and one depth tool before checkout.',
+    cards: [
+      ['Sibling Brand', '/' + peers[0][0] + '/', peers[0][1] + ' Size Guide', peers[0][2]],
+      ['Alternative', '/' + peers[1][0] + '/', peers[1][1] + ' Size Guide', peers[1][2]],
+      ['All 12 Houses', '/brands/', 'Verified Brand Sizing Matrix', 'Compare US, UK, EU & FR fit tendencies side by side']
+    ],
+    shareLine: 'Shopping with a friend? Share this brand chart — only the public link is sent.'
+  };
+}
+
+function getClusterJourney(slug) {
+  if (TOOL_CHAINS[slug]) {
+    return {
+      kicker: 'Your Next Fitting Step',
+      sub: 'One number rarely tells the whole fit story — pair it with a second check.',
+      cards: TOOL_CHAINS[slug],
+      shareLine: 'Found this calculator useful? Pass it along to a friend who shops online.'
+    };
+  }
+  if (/^brands\/.+/.test(slug)) return getBrandJourney(slug);
+  if (slug === 'brands') {
+    return {
+      kicker: 'Turn Brand Charts Into Your Exact Fit',
+      sub: 'Start with a fresh tape check, then confirm cup depth before ordering.',
+      cards: [
+        ['Step 1', '/bra-size-calculator/', '2-Step or 6-Step Calculator', 'Find your US, UK, EU & FR starting label in 60 seconds'],
+        ['Step 2', '/tools/cup-depth-ratio-calculator/', 'Cup Depth Ratio Tool', 'Measure shallow vs. deep construction on a bra you own'],
+        ['Step 3', '/guide/diagnostic-bra-reference/', '15 Diagnostic Reference Bras', 'Classic industry styles for narrowing down shape & wire width']
+      ],
+      shareLine: 'Bookmark or share this 12-brand matrix with someone tired of bra returns.'
+    };
+  }
+  if (/^tools\/(eu|uk|french|cm)-to-/.test(slug) || slug === 'tools/bra-size-converter') {
+    return {
+      kicker: 'International Fit Essentials',
+      sub: 'Tag labels change across regions — double-check cup progression and brand tension.',
+      cards: [
+        ['All Regions', '/tools/bra-size-converter/', 'US · UK · EU · FR · AU Converter', 'Convert any tag in one click with sister sizes'],
+        ['Brands', '/brands/', 'Verified 12-Brand Matrix', 'Check Panache, Freya, Chantelle, Wacoal & US house quirks'],
+        ['Why It Differs', '/article/us-vs-uk-bra-sizes/', 'US vs. UK Cup Sequences', 'Why US DDD = UK E and where EU letters diverge']
+      ],
+      shareLine: 'Ordering from abroad? Send this converter to a friend.'
+    };
+  }
+  if (/^tools\/(maternity|teen|bralette|plus-size|sports|strapless|swimwear|breast-ptosis|breast-expansion)/.test(slug)) {
+    const isActive = /sports|swimwear/.test(slug);
+    const isLifeStage = /maternity|teen|bralette/.test(slug);
+    return {
+      kicker: 'Complete Your Fitting Check',
+      sub: 'Pair specialty sizing with everyday fit verification and comfort guidance.',
+      cards: [
+        ['Everyday Base', '/bra-size-calculator/', 'Main Bra Size Calculator', 'Verify your core band & cup with Precision 6-Step mode'],
+        isActive
+          ? ['Science', '/sports-bra-guide/', 'Sports Bra Support Guide', 'Compare encapsulation vs. compression support for movement']
+          : isLifeStage
+            ? ['Comfort', '/best-wireless-bras/', 'Soft Wireless Bra Guide', 'Gentle silhouettes for changing bodies & all-day wear']
+            : ['Support', '/specials/why-d-cup-support/', 'D+ Support Engineering', 'Why the band carries the load — not your shoulders'],
+        ['Shape Match', '/guide/bra-fit-by-shape/', 'Best Cup Cuts by Shape', 'Choose breathable fabrics & wire profiles that stay level']
+      ],
+      shareLine: 'Know someone shopping for this fit? Share this privacy-first tool.'
+    };
+  }
+  if (/^tools\//.test(slug)) {
+    return {
+      kicker: 'Explore Connected Fitting Tools',
+      sub: 'Translate measurements into confident sizing across brands and shapes.',
+      cards: [
+        ['Start Here', '/bra-size-calculator/', 'Bra Size Calculator', 'Calculate band & cup across US, UK, EU, FR & AU'],
+        ['Volume', '/tools/breast-volume-calculator/', 'Breast Volume (cc & mL)', 'Visualize cup capacity from bust & underbust'],
+        ['Weight', '/tools/breast-weight-calculator/', 'Breast Weight Estimator', 'Estimate weight in pounds, ounces, grams & kg']
+      ],
+      shareLine: 'Helpful tool? Share the link — your numbers never leave your device.'
+    };
+  }
+  if (/^wellness\//.test(slug)) {
+    return {
+      kicker: 'Gentle Fit & Comfort Resources',
+      sub: 'Thoughtful guidance reviewed for everyday comfort and garment support.',
+      cards: [
+        ['Soft Picks', '/best-comfort-bras/', 'Best Comfort Bras Guide', 'Breathable, gentle silhouettes that minimize pressure points'],
+        ['Wireless', '/best-wireless-bras/', 'Best Wireless Silhouettes', 'Flexible everyday support without rigid underwires'],
+        ['Measure Calmly', '/tools/bralette-wireless-size-calculator/', 'Wireless & Bralette Calculator', 'Find an easy XS–3XL starting fit with soft tension']
+      ],
+      shareLine: 'Share this gentle guide with someone looking for softer comfort.'
+    };
+  }
+  if (/^article\/(breast-volume|back-pain|measure-heavy)|^breast-volume/.test(slug)) {
+    return {
+      kicker: 'Put the Numbers Into Practice',
+      sub: 'Test the concepts privately in your browser — nothing is uploaded.',
+      cards: [
+        ['Weight Tool', '/tools/breast-weight-calculator/', 'Breast Weight Calculator', 'Estimate pounds, ounces, grams & kg from geometry'],
+        ['Volume Tool', '/tools/breast-volume-calculator/', 'Volume Visualizer (cc & mL)', 'Compare cubic centimeters across band and cup steps'],
+        ['Full-Bust Fit', '/bra-size-calculator/', '6-Measurement Bra Calculator', 'Get a band-and-cup starting size tailored for support']
+      ],
+      shareLine: 'Enjoyed this deep dive? Share it with a friend.'
+    };
+  }
+  if (/^article\/(bra-sister|us-vs-uk|sister-size|buying-a-bra|why-80)/.test(slug)) {
+    return {
+      kicker: 'Compare Labels Before You Buy',
+      sub: 'Check the math on sister sizes and brand differences in one click.',
+      cards: [
+        ['Popular Pair', '/bra-size-guide/compare/34dd-vs-36d/', '34DD vs. 36D Comparison', 'Chart dimensions, UK/EU labels & sister-size notes'],
+        ['Calculator', '/tools/sister-size-calculator/', 'Sister Size Calculator', 'Move one band up or down while preserving cup room'],
+        ['12 Brands', '/brands/', 'Verified Brand Sizing Matrix', 'See how top US, UK & French brands shift in the band']
+      ],
+      shareLine: 'Clear up the sister-size myth — send this guide to a friend.'
+    };
+  }
+  if (/^(article|articles|guide|specials)\//.test(slug) || /^(articles|bra-size-guide|bra-size-guide\/compare|bra-size-guide\/h-cup|bra-size-pairs|best-comfort-bras|best-wireless-bras|bra-buying-guide|sports-bra-guide|how-to-measure-bra-size)$/.test(slug)) {
+    return {
+      kicker: 'Apply This to Your Own Fit',
+      sub: 'Pair reading with our private, on-device garment-engineering tools.',
+      cards: [
+        ['Diagnose', '/tools/bra-fit-checker/', 'Interactive Fit Checker', 'Pinpoint band ride-up, gaping cups, or digging wires'],
+        ['Cup Geometry', '/tools/cup-depth-ratio-calculator/', 'Cup Depth Ratio Tool', 'Measure shallow vs. deep construction on a favorite bra'],
+        ['Compare Cups', '/bra-size-guide/compare/c-cup-vs-d-cup/', 'C Cup vs. D Cup Visual Guide', 'See what a 1-inch bust step actually looks like']
+      ],
+      shareLine: 'Found this guide helpful? Share it with a friend who loves smart fit tips.'
+    };
+  }
+  if (/^bra-size-pairs\/.+/.test(slug)) {
+    return {
+      kicker: 'Go Beyond Label Comparisons',
+      sub: 'Measurements tell you the cut to try — labels only give the starting volume.',
+      cards: [
+        ['Verify Tape', '/bra-size-calculator/', 'Bra Size Calculator', 'Re-check band & cup in 2-Step or 6-Step mode'],
+        ['Wire & Depth', '/tools/cup-depth-ratio-calculator/', 'Cup Depth Ratio Tool', 'Quantify why two bras with the same tag fit differently'],
+        ['Brand Matrix', '/brands/', 'Verified 12-Brand Sizing Matrix', 'Check how your favorite lingerie houses run in the band']
+      ],
+      shareLine: 'Debating between two tags? Send this comparison to a friend.'
+    };
+  }
+  return null;
+}
+
 function injectSizeGuideEnhancements(html, slug) {
   const m = slug.match(/^bra-size-guide\/(\d{2})([a-z]{1,3})$/);
   if (!m) return html;
@@ -35,10 +310,15 @@ function injectSizeGuideEnhancements(html, slug) {
   const conv = getSisterSizeConversion(band, cup);
   if (!conv) return html;
   const sizeLabel = band + cup;
+  const slugLower = sizeLabel.toLowerCase();
+
+  // Promote semantic h4 -> h3 inside .guide-card to fix H2 -> H4 skipped heading hierarchy
+  html = html.replace(/<div class="guide-card">\s*<h4>([\s\S]*?)<\/h4>/gi, '<div class="guide-card"><h3>$1</h3>');
+
   if (html.includes('<div class="guide-grid">') && !html.includes('bc-intl-card')) {
     const intlCard =
       '<div class="guide-card bc-intl-card">' +
-      '<h4>International labels &amp; tools</h4>' +
+      '<h3>International labels &amp; tools</h3>' +
       '<div class="table-wrap"><table class="data-table"><tbody>' +
       `<tr><th scope="row">UK / EU</th><td>UK ${conv.uk} · EU ${conv.eu}</td></tr>` +
       `<tr><th scope="row">FR / AU</th><td>FR ${conv.fr} · AU ${conv.au}</td></tr>` +
@@ -51,53 +331,91 @@ function injectSizeGuideEnhancements(html, slug) {
       '$1' + intlCard + '$2'
     );
   }
+
   if (!html.includes('bc-journey-strip')) {
-    const strip =
-      `<section class="bc-journey-strip" aria-label="Continue your ${sizeLabel} fit check">` +
-      `<p class="bc-journey-kicker">Continue Your ${sizeLabel} Fit Check</p>` +
-      '<div class="bc-journey-links">' +
-      `<a href="/bra-size-calculator/"><strong>Recalculate Your Size &rarr;</strong><span>Verify ${sizeLabel} from fresh tape measurements</span></a>` +
-      `<a href="/tools/breast-volume-calculator/"><strong>Volume (cc) &amp; Weight &rarr;</strong><span>Visualize cubic centimeters &amp; estimate weight in lbs/g</span></a>` +
-      `<a href="/tools/bra-fit-checker/#${sizeLabel}"><strong>Diagnose ${sizeLabel} Fit Issues &rarr;</strong><span>Fix band ride-up, gaping cups, or upper-cup bulge</span></a>` +
-      '</div></section>';
+    // Link directly to a high-value existing comparison page when one involves this size
+    const directCmp = [...COMPARE_SLUGS].find(c => c.startsWith(slugLower + '-vs-') || c.endsWith('-vs-' + slugLower));
+    const firstCard = directCmp
+      ? ['Compare Pair', `/bra-size-guide/compare/${directCmp}/`, directCmp.toUpperCase().replace('-VS-', ' vs '), 'Side-by-side chart dimensions, band fit & UK/EU tags']
+      : ['Brand Fit', '/brands/', `How 12 Brands Fit ${sizeLabel}`, 'Check VS, Panache, Wacoal & Chantelle sizing notes'];
+    const strip = renderJourneyStrip({
+      kicker: `Continue Your ${sizeLabel} Fit Check`,
+      sub: `Save time before ordering a ${sizeLabel} online — verify cut, volume & sister labels.`,
+      cards: [
+        firstCard,
+        ['Volume & Weight', '/tools/breast-volume-calculator/', 'Volume & Weight Tools', 'Visualize cubic centimeters (cc) & estimate weight in lbs/g'],
+        ['Diagnose Fit', `/tools/bra-fit-checker/#${sizeLabel}`, `Fix ${sizeLabel} Fit Issues`, 'Solve band ride-up, gaping cups, or upper-cup bulge']
+      ],
+      shareLine: `Shopping for ${sizeLabel} with a friend? Share this chart link.`
+    });
     html = html.replace('</main>', strip + '</main>');
+  }
+
+  // Add real Site Hearts (1,998+) + Friend-Share Dialog on size guides missing engagement
+  if (SHARE_SNIPPET && !html.includes('data-site-engagement')) {
+    if (!html.includes('site-engagement.css')) {
+      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/site-engagement.css"><script src="/assets/site-engagement.js?v=3" defer></script></head>');
+    }
+    html = html.replace('</main>', SHARE_SNIPPET.panel + '</main>');
+    if (!html.includes('data-share-dialog')) {
+      html = html.replace('</body>', SHARE_SNIPPET.dialog + '</body>');
+    }
   }
   return html;
 }
 
 function injectComparisonJourney(html, slug) {
-  if (!/^bra-size-guide\/compare\/.+/.test(slug) || html.includes('bc-journey-strip')) return html;
-  const strip =
-    '<section class="bc-journey-strip" aria-label="Next fitting tools">' +
-    '<p class="bc-journey-kicker">Explore More Sizing Tools</p>' +
-    '<div class="bc-journey-links">' +
-    '<a href="/bra-size-calculator/"><strong>Bra Size Calculator &rarr;</strong><span>Find your starting band &amp; cup in US, UK, EU, FR &amp; AU</span></a>' +
-    '<a href="/tools/breast-weight-calculator/"><strong>Breast Weight Calculator &rarr;</strong><span>Estimate weight in pounds, ounces, grams &amp; kg</span></a>' +
-    '<a href="/tools/breast-volume-calculator/"><strong>Breast Volume Visualizer &rarr;</strong><span>Compare cubic centimeters (cc) and mL visually</span></a>' +
-    '</div></section>';
+  if (!/^bra-size-guide\/compare\/.+/.test(slug)) return html;
+  // Promote .guide-card h4 -> h3 to maintain clean H2 -> H3 semantic outline
+  html = html.replace(/<div class="guide-card">\s*<h4>([\s\S]*?)<\/h4>/gi, '<div class="guide-card"><h3>$1</h3>');
+  html = html.replace(/<h4\b([^>]*)>([\s\S]*?)<\/h4>/gi, (m, attrs, body) => `<h3${attrs}>${body}</h3>`);
+  if (html.includes('bc-journey-strip')) return html;
+  const strip = renderJourneyStrip({
+    kicker: 'Explore More Sizing Tools',
+    sub: 'Most readers check their own measurements or brand chart next.',
+    cards: [
+      ['Start Here', '/bra-size-calculator/', 'Bra Size Calculator', 'Find your starting band & cup in US, UK, EU, FR & AU'],
+      ['Weight Tool', '/tools/breast-weight-calculator/', 'Breast Weight Calculator', 'Estimate weight in pounds, ounces, grams & kg'],
+      ['12 Brands', '/brands/', 'Verified Brand Sizing Matrix', 'See how top brands run tight, true, or roomy in the band']
+    ],
+    shareLine: 'Found this size comparison clear? Share it with a friend.'
+  });
   return html.replace('</main>', strip + '</main>');
 }
 
-module.exports = function readingPaths(html,rel) {
-  const slug = rel.replace(/\/index\.html$/, '');
+function injectGeneralClusterJourney(html, slug) {
+  if (html.includes('bc-journey-strip')) return html;
+  if (/^(privacy|terms|contact|about|404|embed|bra-size-card|reports)/.test(slug) || slug === 'index.html' || slug === '') return html;
+  const cfg = getClusterJourney(slug);
+  if (!cfg) return html;
+  const strip = renderJourneyStrip(cfg);
+  return html.replace('</main>', strip + '</main>');
+}
+
+module.exports = function readingPaths(html, rel) {
+  const slug = rel.replace(/\\/g, '/').replace(/\/index\.html$/, '');
   if (/^(article|wellness|specials)\//.test(slug) && !/aria-label="Table of contents"/i.test(html)) {
     const items = [];
-    const updated = html.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi,(heading,attrs,body)=>{
-      const text = body.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim().replace(/^\d+\.\d+\s+/,'').replace(/\s*\(#\d+\)$/,'');
+    const updated = html.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi, (heading, attrs, body) => {
+      const text = body.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().replace(/^\d+\.\d+\s+/, '').replace(/\s*\(#\d+\)$/, '');
       if (!text || /^(related|sources|references|recommended|more articles)/i.test(text)) return heading;
       const id = attrs.match(/\bid="([^"]+)"/)?.[1];
-      const anchor = id || 'read-section-'+(items.length+1);
+      const anchor = id || 'read-section-' + (items.length + 1);
       items.push(`<li><a href="#${anchor}">${text}</a></li>`);
       return id ? heading : `<h2 id="${anchor}"${attrs}>${body}</h2>`;
     });
-    if (items.length>=4) html = updated.replace(/<\/h1>\s*?(?:<!--[\s\S]*?-->\s*)?<p\b[^>]*>[\s\S]*?<\/p>/i,
+    if (items.length >= 4) html = updated.replace(/<\/h1>\s*?(?:<!--[\s\S]*?-->\s*)?<p\b[^>]*>[\s\S]*?<\/p>/i,
       `$&<details class="reading-jumps"><summary>On this page (${items.length} sections)</summary><ol>${items.join('')}</ol></details>`);
   }
+  // Also run comparison heading promotion even when journey strip already exists
   html = injectSizeGuideEnhancements(html, slug);
   html = injectComparisonJourney(html, slug);
-  const action = actions.find(([pattern])=>pattern.test(slug));
-  if (!action) return html;
-  const [,question,route,label] = action;
-  const next = `<div class="reading-path">${question} <a href="/${route}/">${label}</a></div>`;
-  return html.replace('</main>', next+'</main>');
+  const action = actions.find(([pattern]) => pattern.test(slug));
+  if (action && !html.includes('class="reading-path"')) {
+    const [, question, route, label] = action;
+    const next = `<div class="reading-path">${question} <a href="/${route}/">${label}</a></div>`;
+    html = html.replace('</main>', next + '</main>');
+  }
+  html = injectGeneralClusterJourney(html, slug);
+  return html;
 };

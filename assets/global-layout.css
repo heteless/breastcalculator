@@ -1181,7 +1181,7 @@ article.article h2,
   background: linear-gradient(180deg, #b87a5a 0%, #a85d3e 100%) !important;
   color: #fff !important;
   box-shadow: 0 4px 12px -4px rgba(184, 96, 84, 0.4) !important;
-  transition: all 0.32s ease !important;
+  transition: background-color 0.32s ease, color 0.32s ease, box-shadow 0.32s ease !important;
 }
 .bra-calculator.embedded .bc-form-calculated .btn-primary::after {
   content: '✓' !important;
@@ -2574,7 +2574,7 @@ article.article h2,
   border: 1px solid rgba(184,151,130,0.4) !important;
   border-radius: 10px !important;
   cursor: pointer !important;
-  transition: all 0.2s ease !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
 }
 .bc-history-clear:hover {
   background: #fff5ec !important;
@@ -2629,7 +2629,7 @@ article.article h2,
     linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(252,247,240,0.92) 100%) !important;
   border: 1px solid rgba(184,151,130,0.25) !important;
   border-radius: 12px !important;
-  transition: all 0.2s ease !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease !important;
 }
 .bc-history-item::before {
   content: '' !important;
@@ -2702,7 +2702,7 @@ article.article h2,
   font-weight: 500 !important;
   border-radius: 8px !important;
   cursor: pointer !important;
-  transition: all 0.18s ease !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
   background: transparent !important;
 }
 .bc-history-restore {
@@ -2772,7 +2772,7 @@ article.article h2,
   background: rgba(255,255,255,0.65) !important;
   border: 1px solid rgba(184,151,130,0.22) !important;
   border-radius: 10px !important;
-  transition: all 0.2s ease !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease !important;
 }
 .bc-celebrate-size-region:hover {
   transform: translateY(-2px) !important;
@@ -3086,7 +3086,7 @@ form.calc-form + .bc-debug[hidden],
 .size-primary-value::after { content: '' !important; display: block !important; width: 56px !important; height: 2px !important; background: #b89782 !important; margin: 14px auto 0 !important; border-radius: 2px !important; }
 .size-primary-note { font-family: var(--font-serif) !important; font-style: italic !important; font-size: 1.05rem !important; line-height: 1.65 !important; color: #5a3a30 !important; margin: 18px auto 0 !important; max-width: 480px !important; letter-spacing: 0.005em !important; }
 .size-grid { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; margin: 24px auto 18px !important; max-width: 600px !important; }
-.size-cell { text-align: center !important; padding: 14px 8px 16px !important; background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(252,247,240,0.92) 100%) !important; border: 1px solid rgba(184,151,130,0.25) !important; border-radius: 10px !important; transition: all 0.25s ease !important; }
+.size-cell { text-align: center !important; padding: 14px 8px 16px !important; background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(252,247,240,0.92) 100%) !important; border: 1px solid rgba(184,151,130,0.25) !important; border-radius: 10px !important; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important; }
 .size-cell:hover { transform: translateY(-2px) !important; border-color: rgba(184,96,84,0.45) !important; box-shadow: 0 6px 16px -4px rgba(184,151,130,0.32) !important; }
 .size-cell span { display: block !important; font-family: var(--font-sans) !important; font-size: 0.62rem !important; font-weight: 700 !important; letter-spacing: 0.22em !important; text-transform: uppercase !important; color: #b86054 !important; margin-bottom: 5px !important; }
 .size-cell strong { display: block !important; font-family: var(--font-serif) !important; font-style: italic !important; font-weight: 600 !important; font-size: 1.35rem !important; color: #6b3328 !important; line-height: 1 !important; letter-spacing: 0.005em !important; }
@@ -3142,7 +3142,7 @@ form.calc-form + .bc-debug[hidden],
 .bc-celebrate-sister-tick-pct { position: absolute !important; top: 4px !important; left: 50% !important; transform: translateX(-50%) !important; font-family: var(--font-sans) !important; font-size: 0.55rem !important; font-weight: 500 !important; color: #8b6f5f !important; opacity: 0.75 !important; }
 /* Bars (US female share) */
 .bc-celebrate-sister-bars { position: absolute !important; inset: 0 !important; padding-top: 14px !important; }
-.bc-celebrate-sister-bar { position: absolute !important; bottom: 18px !important; transform: translateX(-50%) !important; width: 5% !important; min-width: 14px !important; max-width: 28px !important; background: linear-gradient(180deg, rgba(212,165,116,0.5) 0%, rgba(184,151,130,0.3) 100%) !important; border-radius: 2px 2px 0 0 !important; transition: all 0.3s ease !important; cursor: help !important; }
+.bc-celebrate-sister-bar { position: absolute !important; bottom: 18px !important; transform: translateX(-50%) !important; width: 5% !important; min-width: 14px !important; max-width: 28px !important; background: linear-gradient(180deg, rgba(212,165,116,0.5) 0%, rgba(184,151,130,0.3) 100%) !important; border-radius: 2px 2px 0 0 !important; transition: opacity 0.3s ease, filter 0.3s ease !important; cursor: help !important; }
 .bc-celebrate-sister-bar-sister { background: linear-gradient(180deg, rgba(184,96,84,0.6) 0%, rgba(184,96,84,0.35) 100%) !important; }
 .bc-celebrate-sister-bar-ext { background: linear-gradient(180deg, rgba(184,151,130,0.4) 0%, rgba(184,151,130,0.2) 100%) !important; opacity: 0.7 !important; }
 .bc-celebrate-sister-bar-you { background: linear-gradient(180deg, #9e535d 0%, #823f49 100%) !important; box-shadow: 0 0 0 2px rgba(158, 83, 93,0.18) !important; }
