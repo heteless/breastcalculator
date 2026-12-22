@@ -17,6 +17,7 @@
     <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-volume-explainer.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-shape-cover.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/measure-bra-at-home.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/measure-bust-at-home.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/about/</loc>
@@ -1540,6 +1541,7 @@
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/how-to-measure-bra-size.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/measure-bra-at-home.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/measure-bust-at-home.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/how-to-measure-two-loops.svg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/sister-sizes.svg</image:loc></image:image>
   </url>

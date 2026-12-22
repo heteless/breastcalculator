@@ -76,6 +76,9 @@ function prepareHtml(html, rel) {
   if (/data-cup-chart=|data-export=|volume-cube\.js/.test(html)) {
     html = html.replace('</head>', '<script src="/assets/chart-save.js" defer></script></head>');
   }
+  if (/<select\b|<details\b/i.test(html) && !rel.startsWith('embed/') && rel !== 'bra-size-card/index.html' && !html.includes('/assets/atelier-controls.js')) {
+    html = html.replace('</head>', '<script src="/assets/atelier-controls.js" defer></script></head>');
+  }
   html = html.replace('/assets/volume-cube.js"', '/assets/volume-cube.js?v=save1"');
   if (!/noindex|noimageindex|nosnippet/i.test(html.split('</head>')[0])) {
     if (!/max-image-preview:/i.test(html.split('</head>')[0])) {
