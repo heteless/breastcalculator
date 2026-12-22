@@ -1112,3 +1112,83 @@ button.btn-primary,
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ── Atelier Fit Passport Share Bar (PNG + QR + Engineering Summary) ────── */
+.bc-passport-bar {
+  margin: 1.1rem 0 0.85rem;
+  padding: 1rem 1.15rem;
+  background: linear-gradient(135deg, #fffaf6 0%, #f8ecee 100%);
+  border: 1px solid #e0c3c8;
+  border-radius: 12px;
+  text-align: left;
+}
+.bc-passport-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  margin-bottom: 0.72rem;
+}
+.bc-passport-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8f4a53;
+}
+.bc-passport-sub {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #5d473d;
+}
+.bc-passport-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.bc-passport-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid #c9a8ad;
+  background: #ffffff;
+  color: #5c2c34;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.bc-passport-btn:hover {
+  background: #fdf4f6;
+  border-color: #8f4a53;
+}
+.bc-passport-btn-primary {
+  background: #8f4a53;
+  border-color: #8f4a53;
+  color: #ffffff;
+}
+.bc-passport-btn-primary:hover {
+  background: #743942;
+  border-color: #743942;
+}
+.bc-passport-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.bc-passport-status {
+  margin: 0.5rem 0 0;
+  min-height: 1.1em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #743942;
+}
+@media (max-width: 520px) {
+  .bc-passport-actions {
+    flex-direction: column;
+  }
+  .bc-passport-btn {
+    width: 100%;
+  }
+}

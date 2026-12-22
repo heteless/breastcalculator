@@ -5,6 +5,7 @@
   const US_CUPS = ['AA', 'A', 'B', 'C', 'D', 'DD', 'DDD', 'G', 'H', 'I', 'J', 'K', 'L'];
   const UK_CUPS = ['AA', 'A', 'B', 'C', 'D', 'DD', 'E', 'F', 'FF', 'G', 'GG', 'H', 'HH'];
   const EU_CUPS = ['AA', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
+  const THIRDLOVE_CUPS = ['AA', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
 
   const BRANDS = {
     'victorias-secret': {
@@ -34,13 +35,13 @@
     'skims': {
       name: 'Skims',
       system: 'US',
-      fitCue: 'Skims sculpting microfiber and Seamless Sculpt styles can feel noticeably snugger on the first wear than relaxed cotton bralettes. Check whether the style is numbered (30–46) or alpha-sized (XXS–4X) before ordering.',
-      maxCupIndex: 8
+      fitCue: 'Skims Fits Everybody spans US 30A–46J with soft second-skin recovery, while Seamless Sculpt and compression styles feel noticeably snugger around the ribcage. Verify whether a style uses numbered bands (30–46) or alpha tiers (XXS–4X).',
+      maxCupIndex: 10
     },
     'thirdlove': {
       name: 'ThirdLove',
-      system: 'US',
-      fitCue: 'ThirdLove uses US band and cup letters plus half-cup increments (A½–E½). If your bust-minus-underbust difference lands right near a half-inch (such as 3.5" or 4.5"), a half-cup can soften minor top-edge gaping.',
+      system: 'THIRDLOVE',
+      fitCue: 'ThirdLove uses US band numbers with native single-letter cups after D (E = US DD, F = US DDD, G, H, I) plus half-cup increments (A½–E½). If your bust-minus-underbust difference sits near a half-inch (such as 3.5" or 4.5"), a half-cup often softens minor top-edge gaping.',
       supportsHalfCup: true,
       maxCupIndex: 9
     },
@@ -60,25 +61,25 @@
       name: 'Natori',
       system: 'US',
       fitCue: 'Natori (famous for the Feathers plunge) runs firm and snug in the band out of the box with wider, shallower cups. If you sit at the top of a band number, compare one roomier sister size or try a hook extender during week one.',
-      maxCupIndex: 8
+      maxCupIndex: 9
     },
     'aerie': {
       name: 'Aerie',
       system: 'US',
-      fitCue: 'Aerie uses US sizing (30–42, AA–DDD/G). Structured and push-up lines can feel snugger in the band at first, whereas Real Sunnie and cotton wireless styles relax gently after a few washes.',
-      maxCupIndex: 7
+      fitCue: 'Aerie uses US sizing (30–42, AA–DDD core with select online G styles). Structured and push-up lines can feel snugger in the band at first, whereas Real Sunnie and cotton wireless styles relax gently after a few washes.',
+      maxCupIndex: 6
     },
     'savage-x-fenty': {
       name: 'Savage X Fenty',
       system: 'US',
-      fitCue: 'Many wearers report Savage X Fenty bands—especially unlined lace and mesh styles—running snug and less forgiving. Start from your true +0 measurement rather than a +4 chart, and compare your roomier sister size if between bands.',
-      maxCupIndex: 8
+      fitCue: 'Many wearers report Savage X Fenty bands—especially unlined lace and mesh styles—running snug and less forgiving across its 30A–46I range. Start from your true +0 measurement rather than a +4 chart, and compare your roomier sister size if between bands.',
+      maxCupIndex: 9
     },
     'lululemon': {
       name: 'Lululemon',
       system: 'LULU',
-      fitCue: 'Lululemon compressive sports bras (such as Energy Bra) run noticeably snug around the ribcage for bounce control. If you sit between two numeric sizes (e.g., 6 and 8), sizing up one number usually improves breathing comfort.',
-      maxCupIndex: 7
+      fitCue: 'Lululemon compressive sports bras (such as Energy Bra) run noticeably snug around the ribcage for bounce control across numeric sizes 0–20. If you sit between two numeric sizes (e.g., 6 and 8), sizing up one number usually improves breathing comfort.',
+      maxCupIndex: 8
     }
   };
 
@@ -88,15 +89,23 @@
 
   function toLululemonSize(usBand, cupIdx) {
     let num = 6;
-    if (usBand <= 28) num = 2;
+    if (usBand <= 26) num = 0;
+    else if (usBand === 28) num = 2;
     else if (usBand === 30) num = 4;
     else if (usBand === 32) num = 6;
     else if (usBand === 34) num = 8;
     else if (usBand === 36) num = 10;
     else if (usBand === 38) num = 12;
-    else num = 14;
-    const cupTier = cupIdx <= 2 ? 'A/B Cup' : cupIdx <= 4 ? 'B/C–C/D Cup' : 'DD/DDD Cup';
-    return { num, nextNum: Math.min(14, num + 2), cupTier };
+    else if (usBand === 40) num = 14;
+    else if (usBand === 42) num = 16;
+    else if (usBand === 44) num = 18;
+    else num = 20;
+    const cupTier = cupIdx <= 2 ? 'A/B Cup'
+      : cupIdx === 3 ? 'B/C Cup'
+      : cupIdx === 4 ? 'C/D Cup'
+      : cupIdx <= 6 ? 'DD/DDD Cup'
+      : 'G+ Cup (choose bra-sized clasp style)';
+    return { num, nextNum: Math.min(20, num + 2), cupTier };
   }
 
   function mountCommunityVerdict(root, brandKey, brandName) {
@@ -233,16 +242,24 @@
         const lulu = toLululemonSize(usBand, cupIdx);
         brandDisplay = 'Size ' + lulu.num + ' (' + lulu.cupTier + ')';
         sisterText = 'Size ' + lulu.nextNum + ' (for compressive Energy Bra) · Bra-sized ' + usLabel;
-      } else if (brand.supportsHalfCup) {
+      } else if (brand.system === 'THIRDLOVE' || brand.supportsHalfCup) {
+        const tlCup = THIRDLOVE_CUPS[cupIdx];
+        const tlLabel = usBand + tlCup;
+        const usAlias = tlCup !== usCup ? ' (US ' + usLabel + ')' : '';
         const frac = exactDiff - Math.floor(exactDiff);
         const baseIdx = clamp(Math.floor(exactDiff), 1, 5);
         if (frac >= 0.35 && frac <= 0.65 && exactDiff >= 1.35 && exactDiff <= 5.65) {
-          brandDisplay = usBand + US_CUPS[baseIdx] + '½ (or ' + usLabel + ')';
+          brandDisplay = usBand + THIRDLOVE_CUPS[baseIdx] + '½ (or ' + tlLabel + usAlias + ')';
+        } else {
+          brandDisplay = tlLabel + usAlias;
         }
       }
 
       if (!sisterText) {
-        const cupArr = brand.system === 'UK' ? UK_CUPS : brand.system === 'FR' ? EU_CUPS : US_CUPS;
+        const cupArr = brand.system === 'UK' ? UK_CUPS
+          : brand.system === 'FR' ? EU_CUPS
+          : brand.system === 'THIRDLOVE' ? THIRDLOVE_CUPS
+          : US_CUPS;
         const bandBase = brand.system === 'FR' ? frBand : usBand;
         const bandStep = brand.system === 'FR' ? 5 : 2;
         const sisterParts = [];
@@ -259,7 +276,9 @@
       if (primaryLabelEl) {
         primaryLabelEl.textContent = brand.system === 'LULU'
           ? 'Lululemon Numeric Size'
-          : brand.name + ' (' + brand.system + ' sizing)';
+          : brand.system === 'THIRDLOVE'
+            ? 'ThirdLove Native Tag (US Bands)'
+            : brand.name + ' (' + brand.system + ' sizing)';
       }
       if (sistersEl) sistersEl.textContent = sisterText;
       if (intlEl) intlEl.textContent = 'US ' + usLabel + ' · UK ' + ukLabel + ' · EU ' + euLabel + ' · FR ' + frLabel + ' · AU ' + auLabel;

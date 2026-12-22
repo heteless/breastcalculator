@@ -774,6 +774,10 @@
   </div>
   <p>Compare popular sizing references in our <a href="/bra-size-guide/compare/breast-size-chart/">visual breast size chart</a>, check <a href="/bra-size-guide/compare/c-cup-vs-d-cup/">C cup vs D cup</a>, or pair with the <a href="/tools/breast-weight-calculator/">breast weight calculator</a>.</p>
 </div>
+<div class="bc-quick-answer" role="note" style="margin:1.25rem 0">
+  <span class="bc-quick-answer-label">Engineering Basis &middot; Circumference Model vs. Direct Geometry</span>
+  <p><strong>How this model works:</strong> Using bust minus underbust difference <code>d</code> (in cm), it sets proxy radius <code>r = d / (2&pi;)</code> and projection <code>h = 0.3d</code>, computing paraboloid capacity <code>V = 0.5 &times; &pi; &times; r&sup2; &times; h</code> per side and pairing it with an illustrative tissue density of <strong>0.94 g/cc</strong> (literature ranges span ~0.90&ndash;0.95 g/cm&sup3; for predominantly adipose tissue up to ~1.02&ndash;1.04 g/cm&sup3; for dense fibroglandular tissue). For direct base-radius and projection modeling, compare with our <a href="/tools/breast-weight-calculator/">half-ellipsoid weight calculator</a>.</p>
+</div>
 <h2 id="faqTitle">
           Frequently Asked Questions
         </h2>
@@ -878,6 +882,7 @@
       html+='<div class="result-stat"><div class="stat-label">Bust Diff</div><div class="stat-val">'+diff.toFixed(1)+' cm</div></div>';
       html+='<div class="result-stat"><div class="stat-label">Per breast</div><div class="stat-val">'+volPerBreast+' mL</div></div>';
       html+='</div>';
+      html+='<p class="bc-calc-formula-line" style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:0.8rem;background:#fbf4ef;border:1px solid #eadad1;border-radius:10px;padding:10px 12px;margin:12px 0;color:#4a342c;text-align:center">d = '+diff.toFixed(1)+' cm &nbsp;&middot;&nbsp; r = '+r.toFixed(2)+' cm &nbsp;&middot;&nbsp; h = '+h.toFixed(2)+' cm &nbsp;&middot;&nbsp; V = 0.5&pi;r&sup2;h = <strong>'+raw.toFixed(1)+' mL</strong></p>';
       html+='<p style="font-size:0.85rem;color:var(--text-light);margin:14px 0 6px;text-align:center">'+advice+'</p>';
       html+='<div style="text-align:center"><span class="method-badge">Geometric estimate</span></div>';
       const grams = raw * 0.94;

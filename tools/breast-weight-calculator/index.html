@@ -869,6 +869,10 @@
   </div>
   <p>Have a known cc value? Try the <a href="/tools/breast-volume-to-weight-calculator/">cc-to-weight converter</a>, visualize cup volumes with the <a href="/tools/breast-volume-calculator/">breast volume calculator</a>, or browse full-bust support guides for <a href="/bra-size-guide/32dd/">32DD</a>, <a href="/bra-size-guide/34d/">34D</a>, <a href="/bra-size-guide/36d/">36D</a>, and <a href="/bra-size-guide/h-cup/">H cup</a>.</p>
 </div>
+<div class="bc-quick-answer" role="note" style="margin:1.25rem 0">
+  <span class="bc-quick-answer-label">Engineering Basis &middot; Tissue Density &amp; Half-Ellipsoid Model</span>
+  <p><strong>Why 0.94 g/cm&sup3;?</strong> Published surgical and mammographic specimen studies report adipose (fatty) breast tissue near <strong>0.90&ndash;0.95 g/cm&sup3;</strong> and denser fibroglandular tissue near <strong>1.02&ndash;1.04 g/cm&sup3;</strong>. This calculator uses <strong>0.94 g/cm&sup3;</strong> as a transparent population midpoint paired with the half-ellipsoid volume equation <code>V = (2/3) &times; &pi; &times; R&sup2; &times; H</code>. Individual tissue composition and breast footprint shape will shift actual mass.</p>
+</div>
 <h2>
           Frequently Asked Questions
         </h2>
@@ -968,7 +972,6 @@
     window.resetForm = function(){
       radius.value = height.value = '';
       for (const [field] of fields) delete field.dataset.cm;
-      for (const [field] of fields) delete field.dataset.cm;
       validate(radius,get('errR'));
       validate(height,get('errH'));
       clearResult();
@@ -976,7 +979,8 @@
     window.calcWeight = function(){
       clearResult();
       if(!radius.reportValidity() || !height.reportValidity()) return;
-      const volume = 2*Math.PI*cm(radius)**2*cm(height)/3;
+      const rCm = cm(radius), hCm = cm(height);
+      const volume = 2*Math.PI*rCm**2*hCm/3;
       const weightG = volume * density;
       const rows = [['lb',453.59237,2],['oz',453.59237/16,2],['g',1,0],['kg',1000,3]];
       if (unit.value === 'cm') rows.push(...rows.splice(0,2));
@@ -990,6 +994,7 @@
         html += `<tr><th scope="row">${name}</th><td>${(weightG/divisor).toFixed(digits)}</td><td>${(2*weightG/divisor).toFixed(digits)}</td></tr>`;
       }
       html += '</tbody></table></div><div class="result-stats" hidden></div>';
+      html += `<p class="bc-calc-formula-line" style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:0.8rem;background:#fbf4ef;border:1px solid #eadad1;border-radius:10px;padding:10px 12px;margin:12px 0;color:#4a342c;text-align:center">V = (2/3) &times; &pi; &times; ${rCm.toFixed(1)}&sup2; &times; ${hCm.toFixed(1)} = <strong>${volume.toFixed(1)} mL</strong> &nbsp;&middot;&nbsp; W = ${volume.toFixed(1)} &times; ${density} g/cc = <strong>${Math.round(weightG)} g</strong></p>`;
       html += `<p>Combined assumes two equal sides. Each side is modeled as ${Math.round(volume)} mL at ${density} g/cc. If the sides differ, calculate each separately and add the two single estimates.</p>`;
       html += '<div class="pain-point-card bg-pink-50/60 backdrop-blur-sm border border-pink-100 shadow-md rounded-xl p-5 mt-5" role="region" aria-label="Fit advice">';
       html += '<span class="inline-block bg-orange-100/80 text-orange-700 text-xs font-semibold px-2.5 py-1 rounded-full mb-3">\u{1f4a1} Fit advice</span>';

@@ -1056,9 +1056,16 @@ html += '<div class="bc-brand-sizes">';
 html += row('US', adjusted.us, original.us);
 html += row('UK', adjusted.uk, original.uk);
 html += row('EU', adjusted.eu, original.eu);
+html += row('FR', adjusted.fr, original.fr);
+html += row('AU', adjusted.au, original.au);
 html += '</div>';
-html += '<p class="bc-brand-note">These are suggested adjustments based on cut and fit notes. Check the brand’s chart for this style.</p>';
 html += '<p class="bc-brand-note">' + adjusted.brand.note + '</p>';
+if (adjusted.brand.sisterSizeAdvice) {
+html += '<p class="bc-brand-note"><strong>Fitting-room tip:</strong> ' + adjusted.brand.sisterSizeAdvice + '</p>';
+}
+if (adjusted.brand.guideUrl) {
+html += '<p class="bc-brand-note"><a href="' + adjusted.brand.guideUrl + '" style="color:#8f4a53;font-weight:600;text-decoration:underline;text-underline-offset:3px">Open dedicated ' + adjusted.brand.name + ' calculator &amp; live community fit verdict &rarr;</a></p>';
+}
 html += '</div>';
 container.innerHTML = html;
 }

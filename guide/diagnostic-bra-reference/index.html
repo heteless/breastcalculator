@@ -144,19 +144,64 @@
             rows.forEach(r => { r.hidden = f !== 'all' && r.dataset.profile !== f; });
           });
         });
+
+        function renderRowCounts(tr, counts) {
+          if (!tr || !counts) return;
+          const map = { tight: 'Snug', true: 'True', loose: 'Loose' };
+          const total = (counts.tight || 0) + (counts.true || 0) + (counts.loose || 0);
+          tr.querySelectorAll('.bc-diag-vote button').forEach(b => {
+            const k = b.dataset.v;
+            const n = counts[k] || 0;
+            b.textContent = total > 0 ? map[k] + ' (' + n + ')' : map[k];
+          });
+        }
+
+        // Restore local votes so readers see their previous choice
+        rows.forEach(tr => {
+          const style = tr.dataset.style;
+          let saved = '';
+          try { saved = localStorage.getItem('bc_diag_vote_' + style) || ''; } catch {}
+          if (saved) {
+            tr.querySelectorAll('.bc-diag-vote button').forEach(b => {
+              b.classList.toggle('is-voted', b.dataset.v === saved);
+            });
+          }
+        });
+
+        // Load live anonymous community counts from Cloudflare Durable Object
+        fetch('/api/fit-feedback', { credentials: 'omit' })
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (!data) return;
+            rows.forEach(tr => {
+              const c = data[tr.dataset.style];
+              if (c) renderRowCounts(tr, c);
+            });
+          })
+          .catch(() => {});
+
         document.querySelectorAll('.bc-diag-vote button').forEach(btn => {
           btn.addEventListener('click', async () => {
             const tr = btn.closest('tr');
-            const style = tr?.dataset.style;
+            const style = tr && tr.dataset.style;
             const vote = btn.dataset.v;
+            if (!style || !vote) return;
+            const key = 'bc_diag_vote_' + style;
+            let prev = '';
+            try { prev = localStorage.getItem(key) || ''; } catch {}
+            if (prev) return;
+            try { localStorage.setItem(key, vote); } catch {}
             tr.querySelectorAll('.bc-diag-vote button').forEach(b => b.classList.toggle('is-voted', b === btn));
-            if (location.hostname !== 'breastcalculator.com' && location.hostname !== 'www.breastcalculator.com') return;
             try {
-              await fetch('/api/fit-feedback', {
+              const res = await fetch('/api/fit-feedback', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ style, vote })
               });
+              if (res.ok) {
+                const payload = await res.json();
+                if (payload && payload.counts) renderRowCounts(tr, payload.counts);
+              }
             } catch {}
           });
         });

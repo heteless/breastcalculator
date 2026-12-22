@@ -159,6 +159,16 @@
   document.querySelectorAll('[data-share-open]').forEach(button => {
     button.addEventListener('click', () => openShare(button));
   });
+
+  // Lazy-load Atelier Fit Passport (PNG + QR + Engineering Summary) on calculator pages only
+  if (document.querySelector('[data-brand-calc],[data-depth-ratio-tool],[data-precision-mode],[data-cm-tool],[data-maternity-tool],[data-bralette-tool],[data-region-conv],[data-teen-tool],[data-swim-tool],[data-strapless-tool],[data-specialty-tool],[data-fit-tool],#weightForm,#unitToggle') &&
+      !document.querySelector('script[src*="/assets/fit-passport-share.js"]')) {
+    const fp = document.createElement('script');
+    fp.src = '/assets/fit-passport-share.js';
+    fp.defer = true;
+    document.head.appendChild(fp);
+  }
+
   if (!panels.length || document.documentElement.hasAttribute('data-static-site')) return;
   for (const panel of panels) {
     panel.querySelector('[data-heart]').addEventListener('click', addHeart);

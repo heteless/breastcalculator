@@ -67,14 +67,15 @@ var BRAND_DATABASE = {
     name: "Victoria's Secret",
     country: 'USA',
     region: 'US',
-    bandOffset: -1, cupOffset: -1,
+    bandOffset: 0, cupOffset: 0,
     cut: 'shallow', bandTightness: 'loose',
-    specialty: 'Body by Victoria, Bombshell, Very Sexy',
-    fit: 'Bands run loose; cups run shallow and projected. Often customers size DOWN in band, UP in cup.',
-    note: "Tends to run small in the band and shallow in the cup. Size down in band, up in cup.",
-    bestFor: 'Shallow breast shape, full-on-top, less projection.',
-    avoid: 'Heavily projected busts — gape at the top of the cup.',
-    sisterSizeAdvice: 'If 34C gaps, try 32D in this brand.'
+    guideUrl: '/brands/victorias-secret-bra-size-calculator/',
+    specialty: 'Body by Victoria, Love Cloud, Very Sexy, smooth T-shirt cups',
+    fit: 'Softer, stretchier microfiber wings with shallow-to-moderate molded cups. Use your snug +0 band rather than a +4 chart.',
+    note: "Softer microfiber bands stretch faster over time. If between two even bands, compare one band down + one cup up (sister size) on the loosest hook.",
+    bestFor: 'Shallow-to-average shapes, smooth under-knitwear T-shirt styles.',
+    avoid: 'Very projected tissue in molded foam cups — try unlined seamed cuts.',
+    sisterSizeAdvice: 'If 34C feels loose in the back, test 32D (same cup capacity, firmer anchor).'
   },
   'thirdlove': {
     name: 'ThirdLove',
@@ -82,12 +83,13 @@ var BRAND_DATABASE = {
     region: 'US',
     bandOffset: 0, cupOffset: 0,
     cut: 'avg', bandTightness: 'standard',
-    specialty: 'Half-cup sizing, foam memory cups, T-shirt bras',
-    fit: 'True to size overall. Their signature half-cup increments (B, B½, C, C½) allow more precise fit.',
-    note: 'Half-cup sizing. Cups run slightly shallow. Use their app for half-cup fit.',
-    bestFor: 'Asymmetric breasts (mix two half-cup sizes).',
-    avoid: 'Very projected busts above D cup — the half-cup system maxes out.',
-    sisterSizeAdvice: 'Their half-cup system replaces the need for traditional sister sizing.'
+    guideUrl: '/brands/thirdlove-bra-size-chart/',
+    specialty: '24/7 Classic, half-cup sizing (A½–E½), memory-foam T-shirt cups',
+    fit: 'True to US bands; native cup labels run D, E (=US DD), F (=US DDD), G, H, I plus A½–E½ half-cups.',
+    note: 'Uses native E (=US DD) and F (=US DDD) tags plus A½–E½ half-cups for in-between bust measurements.',
+    bestFor: 'Between-cup measurements and mild asymmetry in smooth foam cups.',
+    avoid: 'Very projected busts needing narrow, deep seamed wires.',
+    sisterSizeAdvice: 'Test a half-cup when your bust difference lands near .5 inches (e.g., 3.5" → C½).'
   },
   'soma': {
     name: 'Soma',
@@ -95,25 +97,26 @@ var BRAND_DATABASE = {
     region: 'US',
     bandOffset: 0, cupOffset: 0,
     cut: 'avg', bandTightness: 'standard',
-    specialty: 'Enbliss wireless, Cool Embrace, supportive everyday bras',
-    fit: 'Generally true to size with comfortable, generous cups. Bands run true.',
-    note: 'Generally true to size. Excellent wireless options in their Enbliss line.',
-    bestFor: 'Comfort-first customers, post-surgery, all-day wear.',
-    avoid: 'Looking for high-impact push-up — Soma is comfort-focused.',
-    sisterSizeAdvice: 'Stick to calculated size; little adjustment needed.'
+    specialty: 'Enbliss wireless, Vanishing Back, supportive everyday bras',
+    fit: 'Generally true to size with comfortable, smoothing wings and forgiving stretch.',
+    note: 'Generally true to size. Well-known for wireless Enbliss comfort styles.',
+    bestFor: 'Comfort-first wearers, gentle smoothing, all-day everyday support.',
+    avoid: 'High-impact running — Soma focuses on everyday comfort.',
+    sisterSizeAdvice: 'Start with your calculated US size; wireless styles tolerate mild fluctuation.'
   },
   'wacoal': {
     name: 'Wacoal',
     country: 'USA / Japan',
     region: 'US',
     bandOffset: 0, cupOffset: 0,
-    cut: 'full', bandTightness: 'standard',
-    specialty: 'Halo, Embraceable, Red Carpet, full-coverage minimizers',
-    fit: 'Generous cup construction, true-to-band. Engineering-grade support, especially in DD+ sizes.',
-    note: 'Generally true to size with excellent support — especially above D cup.',
-    bestFor: 'DD+ sizes needing real engineering, fuller figures, mature customers.',
-    avoid: 'Trendy or fashion-forward shoppers — Wacoal is supportive but conservative.',
-    sisterSizeAdvice: 'Stick to size; their cup engineering handles projection well.'
+    cut: 'full', bandTightness: 'snug',
+    guideUrl: '/brands/wacoal-bra-size-chart/',
+    specialty: 'Basic Beauty, Retro Chic, Halo Lace, Red Carpet Strapless (US AA–I)',
+    fit: 'Structured, firm bands that hold elasticity longer than soft mall brands; true-to-measure cups.',
+    note: 'Wacoal America uses US cups (D, DD, DDD, G, H, I) with crisp, firm bands; Wacoal Europe uses UK double letters.',
+    bestFor: 'DD–I cups needing dependable patternmaking and seamed lift.',
+    avoid: 'Ultra-stretchy lounge feel — bands feel firm on day one (try on the loosest hook).',
+    sisterSizeAdvice: 'If at the top of a band number, pair with a hook extender or compare one band up, one cup down.'
   },
   'natori': {
     name: 'Natori',
@@ -121,12 +124,41 @@ var BRAND_DATABASE = {
     region: 'US',
     bandOffset: 0, cupOffset: 0,
     cut: 'shallow', bandTightness: 'snug',
-    specialty: 'Feathers (signature plunge), sleek contour, smooth cup',
-    fit: 'Bands run snug (stretches ½ size with wear). Cups are shallow. Their Feathers plunge is iconic.',
-    note: 'True to size but bands run snug at first; cups are shallow.',
-    bestFor: 'Petite frames, shallow shapes, V-neck outfits (Feathers plunge).',
-    avoid: 'Heavy projection — Natori cups will gap at the top.',
-    sisterSizeAdvice: 'If band feels tight initially, sister up one band (e.g. 34→36) before sistering down.'
+    guideUrl: '/brands/natori-bra-size-chart/',
+    specialty: 'Feathers Plunge, Pure Luxe, Flora, shallow wide-wire contour',
+    fit: 'Firm out-of-box bands with wider, shallower cups. Feathers Plunge is a benchmark shallow-cup silhouette.',
+    note: 'Bands feel snug when brand-new; cups are wider and shallower than UK seamed styles.',
+    bestFor: 'Shallow-to-balanced projection, wider roots, deep V-necklines.',
+    avoid: 'Immediate lower-cup projection — wires may slide below the fold.',
+    sisterSizeAdvice: 'If between bands, compare one band up + one cup down (e.g., 32D → 34C) or use an extender.'
+  },
+  'aerie': {
+    name: 'Aerie',
+    country: 'USA',
+    region: 'US',
+    bandOffset: 0, cupOffset: 0,
+    cut: 'shallow', bandTightness: 'standard',
+    guideUrl: '/brands/aerie-bra-size-calculator/',
+    specialty: 'Real Sunnie, Smoothiez, Sunnie Wireless, S-DD curvy bralettes (30–42, AA–DDD/G)',
+    fit: 'True to US sizing; push-up lines feel slightly firmer while Real Sunnie and cotton wireless styles relax softly.',
+    note: 'US sizing (30–42, AA–DDD/G). Check S-DD / M-DD curvy bralettes for fuller cups on smaller bands.',
+    bestFor: 'Everyday soft microfiber, wireless comfort, first structured bras.',
+    avoid: 'Narrow-wire projected shapes above DDD.',
+    sisterSizeAdvice: 'Stick to calculated size in Real Sunnie; try one sister band up in tightly structured push-ups if snug.'
+  },
+  'lululemon': {
+    name: 'Lululemon',
+    country: 'Canada / USA',
+    region: 'US',
+    bandOffset: 0, cupOffset: 0,
+    cut: 'avg', bandTightness: 'snug',
+    guideUrl: '/brands/lululemon-sports-bra-size-calculator/',
+    specialty: 'Energy Bra, Like a Cloud, Run Times (numeric 0–20 & bra-sized high-impact)',
+    fit: 'Compressive activewear bands (like Energy Bra) run snug across the ribcage for bounce control.',
+    note: 'Numeric sizes roughly map 30→4, 32→6, 34→8, 36→10, 38→12, 40→14. Size up one number in high-compression styles if between sizes.',
+    bestFor: 'Yoga, studio training, and bra-sized running support.',
+    avoid: 'Pullover compression tops for DD+ high-impact running — choose clasp-back bra-sized styles.',
+    sisterSizeAdvice: 'Open the dedicated Lululemon calculator for numeric 0–20 + cup tier mapping.'
   },
   'calvin-klein': {
     name: 'Calvin Klein',
@@ -134,25 +166,25 @@ var BRAND_DATABASE = {
     region: 'US',
     bandOffset: 0, cupOffset: 0,
     cut: 'avg', bandTightness: 'standard',
-    specialty: 'Modern Cotton, Iconic Cotton, push-up, bralettes',
-    fit: 'True to size. Cotton line runs slightly snug; modal/synthetic lines run standard.',
-    note: 'True to size. Cotton line may need a break-in period.',
-    bestFor: 'T-shirt bras, daily wear, minimalists.',
-    avoid: 'Above DD cup — CK doesn\'t engineer full-bust support well.',
-    sisterSizeAdvice: 'Stick to calculated size.'
+    specialty: 'Modern Cotton, Invisibles, Perfectly Fit T-shirt bras',
+    fit: 'True to US size. Cotton elastic bands feel slightly firmer initially; microfiber lines run standard.',
+    note: 'True to US size. Cotton elastic relaxes slightly after the first few wears.',
+    bestFor: 'Minimalist everyday T-shirt bras and soft cotton bralettes.',
+    avoid: 'Full-bust projected shapes above DD.',
+    sisterSizeAdvice: 'Stick to your calculated US size.'
   },
   'spanx': {
     name: 'Spanx',
     country: 'USA',
     region: 'US',
-    bandOffset: -1, cupOffset: 0,
+    bandOffset: 1, cupOffset: -1,
     cut: 'shallow', bandTightness: 'snug',
-    specialty: 'Bra-llelujah wireless, shaping, smooth cup',
-    fit: 'Compression fit. Band runs 1 size tight; cups are shallow.',
-    note: 'Compression fit. Band runs tight. Size up one band for daily comfort.',
-    bestFor: 'Smoothing under clothing, post-surgery, wireless comfort.',
-    avoid: 'Heavily projected busts — the compression won\'t contour to projection.',
-    sisterSizeAdvice: 'Size UP one band (e.g. 34→36) and keep cup.'
+    specialty: 'Bra-llelujah! smoothing wings, wireless contour, seamless back',
+    fit: 'Hosiery-knit compression wings feel snugger than average; sister-sizing up one band (+2") and down one cup preserves cup volume.',
+    note: 'Compression back wings run snug — many wearers sister-size UP one band and DOWN one cup (e.g., 34D → 36C) for all-day comfort.',
+    bestFor: 'Back-smoothing under knitwear and wireless compression.',
+    avoid: 'Deeply projected shapes needing structured side-support seams.',
+    sisterSizeAdvice: 'Sister-size UP one band and DOWN one cup to keep equal cup capacity.'
   },
   'cosabella': {
     name: 'Cosabella',
@@ -160,12 +192,26 @@ var BRAND_DATABASE = {
     region: 'US',
     bandOffset: 0, cupOffset: 0,
     cut: 'shallow', bandTightness: 'standard',
-    specialty: 'Never Say Never lace, sweet bralettes, Italian cut',
-    fit: 'European-inspired cut. Lace bands may run snug initially.',
-    note: 'European cut. Lingerie sizing — bands may need a stretch-out period.',
-    bestFor: 'Lace and bralette lovers, A–C cups, fashion-conscious customers.',
-    avoid: 'Full-bust customers above D — limited support range.',
-    sisterSizeAdvice: 'Try one band larger if lace band feels tight on first wear.'
+    specialty: 'Never Say Never Curvy Sweetie, Italian stretch-lace bralettes',
+    fit: 'Italian-crafted stretch lace; Curvy & Ultra Curvy bralette ranges accommodate DD–H cups on small bands.',
+    note: 'True to calculated size; choose their Curvy or Ultra Curvy bralette line for DD+ cups.',
+    bestFor: 'Lace bralettes across both petite and small-band full-bust frames.',
+    avoid: 'Firm underwire encapsulation needs.',
+    sisterSizeAdvice: 'Use your calculated US/UK band-cup pair to choose Standard vs. Curvy alpha tiers.'
+  },
+  'chantelle': {
+    name: 'Chantelle',
+    country: 'France',
+    region: 'EU',
+    bandOffset: 0, cupOffset: 0,
+    cut: 'avg', bandTightness: 'standard',
+    guideUrl: '/brands/chantelle-french-to-us-size/',
+    specialty: 'Norah, C Magnifique, Parisian Allure, Rive Gauche (FR 80–115, single-letter cups)',
+    fit: 'Native French grading (FR band = EU + 15; single-letter cups D, E, F, G, H with no DD/FF).',
+    note: 'Always check the FR size on the tag (e.g., US 34DDD = EU 75F = FR 90F). Norah runs forgiving and shallow-to-balanced.',
+    bestFor: 'Refined Parisian lace, smooth comfort bands, wide-to-balanced roots.',
+    avoid: 'Double-converting US/UK tags — read the native FR/EU letter directly.',
+    sisterSizeAdvice: 'FR bands step in 5 cm increments (85, 90, 95 = US 32, 34, 36).'
   },
   'prima-donna': {
     name: 'Prima Donna',
@@ -173,38 +219,53 @@ var BRAND_DATABASE = {
     region: 'EU',
     bandOffset: 0, cupOffset: 0,
     cut: 'full', bandTightness: 'standard',
-    specialty: 'Deauville, Couture, full-bust engineering, side support',
-    fit: 'European sizing with generous, projected cups. True to band.',
-    note: 'European sizing, generous cups. Top pick for full-bust engineering.',
-    bestFor: 'DD+ cups needing real projection and engineering.',
-    avoid: 'Petite or shallow shapes — the projection will gap.',
-    sisterSizeAdvice: 'Stick to calculated size; cups run deep and well-engineered.'
+    specialty: 'Deauville, Madison, full-bust Belgian patternmaking & side support',
+    fit: 'European single-letter grading with generous, deeply engineered cups and true-to-measure bands.',
+    note: 'European grading (EU D, E, F, G, H, I). Known for deep, supportive three-part cups.',
+    bestFor: 'Full-bust projected shapes seeking luxury Belgian engineering.',
+    avoid: 'Very shallow roots — the apex depth may leave extra room.',
+    sisterSizeAdvice: 'Stick to calculated EU size; if between cups in Deauville, compare one cup down.'
   },
   'freya': {
     name: 'Freya',
     country: 'UK',
     region: 'UK',
-    bandOffset: 0, cupOffset: 1,
+    bandOffset: 0, cupOffset: 0,
+    cut: 'full', bandTightness: 'loose',
+    guideUrl: '/brands/freya-uk-to-us-size/',
+    specialty: 'Fancies Plunge, Offbeat, Deco, Sonic Sports (UK 28–40, up to K cup)',
+    fit: 'Native UK grading with softer, stretchier bands than Panache and deeper projected plunges.',
+    note: 'Shop native UK letters (DD, E, F, FF, G, GG, H). Wings stretch comfortably; if between bands, test the firmer band on the loosest hook.',
+    bestFor: 'Small-to-average bands (28–38) with projected shapes and softer tissue.',
+    avoid: 'Shoppers who confuse US DDD/G with UK E/F — always use the UK tag.',
+    sisterSizeAdvice: 'If between bands, try one band down + one cup up (e.g., UK 34E → 32F).'
+  },
+  'fantasie': {
+    name: 'Fantasie',
+    country: 'UK',
+    region: 'UK',
+    bandOffset: 0, cupOffset: 0,
     cut: 'full', bandTightness: 'standard',
-    specialty: 'Deco, plunge, balconette, active wear (high-impact)',
-    fit: 'UK brand. Cups run slightly large and projected. Bands true.',
-    note: 'UK brand. Cups run slightly large — try one cup down if borderline.',
-    bestFor: 'DD+ sizes, projected shapes, fuller figures.',
-    avoid: 'Very petite customers — the brand runs slightly larger overall.',
-    sisterSizeAdvice: 'If borderline between cups, size DOWN in cup (e.g. 34DD → 34D).'
+    specialty: 'Illusion, Fusion, Ana Side Support, bra-sized swimwear (UK 30–42, D–JJ)',
+    fit: 'Native UK grading with smooth flat-seamed side-support cups and comfortable true-to-measure bands.',
+    note: 'UK sizing (D, DD, E, F, FF, G, GG, H). Smooth side-support panels center tissue cleanly under fine knits.',
+    bestFor: 'Balanced-to-projected fuller busts wanting smooth side-support framing.',
+    avoid: 'Very narrow roots needing Polish wire widths.',
+    sisterSizeAdvice: 'Stick to your calculated UK size.'
   },
   'panache': {
     name: 'Panache',
     country: 'UK',
     region: 'UK',
     bandOffset: 0, cupOffset: 0,
-    cut: 'full', bandTightness: 'standard',
-    specialty: 'Envy, Cleo, sports (high-impact), wireless, side support',
-    fit: 'UK brand. True to size with strong support engineering. Sports bras are top-tier.',
-    note: 'UK brand. True to size with strong support. Top-rated sports bras in the industry.',
-    bestFor: 'DD+ customers, projected shapes, high-impact sports (running, CrossFit).',
-    avoid: 'Petite customers — their proportions favor fuller figures.',
-    sisterSizeAdvice: 'Stick to calculated size.'
+    cut: 'full', bandTightness: 'snug',
+    guideUrl: '/brands/panache-uk-to-us-size/',
+    specialty: 'Envy, Jasmine, Ana, Wired Sports (UK 28–40, D–K)',
+    fit: 'Native UK grading with firm, structured bands and benchmark projected seamed cups.',
+    note: 'Always shop native UK letters (DD, E, F, FF, G, GG, H). Firm bands provide crisp anchor stability.',
+    bestFor: 'Projected shapes, full-bust everyday lift, and high-impact encapsulation sports bras.',
+    avoid: 'Ultra-stretchy lounge expectations — use a hook extender during break-in if between bands.',
+    sisterSizeAdvice: 'Stick to calculated UK size; test one sister band up only if your snug underbust sits at the top of a band.'
   },
   'bali': {
     name: 'Bali',
@@ -264,12 +325,13 @@ var BRAND_DATABASE = {
     region: 'UK',
     bandOffset: 0, cupOffset: 0,
     cut: 'full', bandTightness: 'standard',
-    specialty: 'Macy, Cate, full-bust 36–56 band, side support, plunge',
-    fit: 'UK brand. Top engineering for full-bust. True to size.',
-    note: 'UK brand. Top engineering for full-bust (G+ cups), true to size.',
-    bestFor: 'G+ cup sizes, projected shapes, full-bust engineering.',
-    avoid: 'Petite or small-bust — designed for fuller figures.',
-    sisterSizeAdvice: 'Stick to calculated size.'
+    guideUrl: '/brands/elomi-bra-size-calculator/',
+    specialty: 'Matilda, Morgan, Cate, full-bust UK 32–48 (DD–K+), side support & plunge',
+    fit: 'Native UK full-bust specialist with comfortable true-to-size bands and slightly wider wires.',
+    note: 'Shop native UK cup letters (DD, E, F, FF, G, GG, H, HH, J, JJ, K). Matilda and Morgan are benchmark full-bust styles.',
+    bestFor: 'Extended bands (32–48) with DD–K+ cups and wider-to-average roots.',
+    avoid: 'Bands below 32 — explore Panache or Freya for 28–30 bands.',
+    sisterSizeAdvice: 'Stick to your calculated UK size; Matilda can fit generously in the upper cup.'
   },
 
   /* ════════════════════ UK Brands ════════════════════ */
@@ -398,27 +460,14 @@ var BRAND_DATABASE = {
     name: 'La Vie en Rose',
     country: 'Canada',
     region: 'CA',
-    bandOffset: -1, cupOffset: 0,
-    cut: 'shallow', bandTightness: 'loose',
-    specialty: 'Canadian brand, fashion lingerie, push-up, bralettes, sleepwear',
-    fit: 'Bands run loose; cups are shallow. Canadian sizing.',
-    note: 'CA sizing, bands run loose, cups shallow. Size DOWN in band.',
-    bestFor: 'Fashion-forward Canadian shoppers, bralettes, push-up styles.',
-    avoid: 'Full-bust customers — limited support above D cup.',
-    sisterSizeAdvice: 'Size DOWN one band (e.g. 34→32) if band rides up.'
-  },
-  'sephora-canada': {
-    name: 'Sephora Collection (CA)',
-    country: 'Canada',
-    region: 'CA',
     bandOffset: 0, cupOffset: 0,
-    cut: 'avg', bandTightness: 'standard',
-    specialty: 'ThirdLove, Savage X Fenty, and other US brands shipped to CA',
-    fit: 'Aggregator. Follow the brand-specific advice for the inner brand you buy.',
-    note: 'Sephora stocks ThirdLove, Savage X Fenty, and others. Use brand-specific fit advice.',
-    bestFor: 'Canadian shoppers who want US brands without customs hassle.',
-    avoid: 'Traditional bra shopping — limited in-store fitting.',
-    sisterSizeAdvice: 'Use the inner brand\'s specific advice (ThirdLove / Savage X Fenty).'
+    cut: 'shallow', bandTightness: 'loose',
+    specialty: 'Canadian lingerie, smooth T-shirt cups, bralettes, sleepwear',
+    fit: 'Canadian/US sizing with softer stretch wings and shallow-to-moderate cups.',
+    note: 'Canadian/US sizing with softer bands. If the back rides up, sister-size DOWN one band and UP one cup (e.g., 34C → 32D).',
+    bestFor: 'Everyday fashion lingerie, bralettes, and smooth contour styles.',
+    avoid: 'Very projected full-bust shapes above DD.',
+    sisterSizeAdvice: 'Sister-size DOWN one band and UP one cup if the band feels loose on the loosest hook.'
   },
 
   /* ════════════════════ NZ Brands ════════════════════ */
@@ -450,31 +499,33 @@ var BRAND_DATABASE = {
   },
 
   /* ════════════════════ Other International / US popular ════════════════════ */
-  'savage-x_fenty': {
+  'savage-x-fenty': {
     name: 'Savage X Fenty',
     country: 'USA',
     region: 'US',
-    bandOffset: -1, cupOffset: -1,
-    cut: 'shallow', bandTightness: 'loose',
-    specialty: 'Inclusive sizing (32A–46DDD), fashion-forward, lace, push-up',
-    fit: 'Bands run loose; cups shallow. Inclusive sizing makes it accessible.',
-    note: 'Inclusive sizing 32A–46DDD. Bands run loose, cups shallow. Size DOWN in band.',
-    bestFor: 'Inclusive sizing, fashion lingerie, 32A–46DDD range.',
-    avoid: 'Heavily projected busts.',
-    sisterSizeAdvice: 'Size DOWN one band, UP one cup if borderline.'
+    bandOffset: 0, cupOffset: 0,
+    cut: 'avg', bandTightness: 'snug',
+    guideUrl: '/brands/savage-x-fenty-bra-size-calculator/',
+    specialty: 'Inclusive US 30A–46I range, unlined lace, mesh, and smooth T-shirt silhouettes',
+    fit: 'Unlined lace and mesh bands frequently feel snug with less stretch; start from your true +0 measurement rather than a +4 chart.',
+    note: 'US 30A–46I range. Lace and mesh bands often run snug — if between bands, compare your roomier sister size (band up, cup down).',
+    bestFor: 'Fashion-forward lace, mesh, and inclusive US band-cup variety.',
+    avoid: 'Using outdated +4 charts — always start from your true snug ribcage measurement.',
+    sisterSizeAdvice: 'If a lace band feels tight on the loosest hook, compare one sister size up (e.g., 34DD → 36D).'
   },
   'skims': {
     name: 'SKIMS',
     country: 'USA',
     region: 'US',
     bandOffset: 0, cupOffset: 0,
-    cut: 'shallow', bandTightness: 'standard',
-    specialty: 'Solutions-focused fit (smoothing, T-shirt, push-up, bralette), inclusive sizing',
-    fit: 'True to size. Smoothing fabric. Cups are shallow-to-average.',
-    note: 'True to size. Smoothing fabric with inclusive sizing 30A–46H.',
-    bestFor: 'Smoothing under clothing, inclusive sizing, modern T-shirt bras.',
-    avoid: 'Heavy projection — cups run shallow.',
-    sisterSizeAdvice: 'Stick to calculated size.'
+    cut: 'shallow', bandTightness: 'snug',
+    guideUrl: '/brands/skims-bra-size-guide/',
+    specialty: 'Fits Everybody (30A–46J), Seamless Sculpt, Naked Scoop, XXS–4X wireless',
+    fit: 'True to US bands in Fits Everybody; sculpting Seamless Sculpt styles feel noticeably firmer around the ribcage.',
+    note: 'US sizing (Fits Everybody up to J cup). Sculpting microfiber runs snugger than soft cotton bralettes.',
+    bestFor: 'Second-skin smoothing under fitted silhouettes and modern neutral tones.',
+    avoid: 'Very deep forward projection in molded contour cups.',
+    sisterSizeAdvice: 'Stay true to size in Fits Everybody; compare one roomier sister size in Seamless Sculpt if between bands.'
   },
   'knix': {
     name: 'Knix',
@@ -609,7 +660,7 @@ function validatePair(underbustInches, bustInches) {
     return { valid: false, code: 'bust-smaller', message: 'Bust measurement should be at least equal to the underbust.', suggestion: 'Swap the two values, or re-measure.' };
   }
   var diff = bustInches - underbustInches;
-  if (diff > 12) {
+  if (diff > 20) {
     return { valid: false, code: 'diff-too-large', message: 'The difference between bust and underbust is unusually large (' + diff.toFixed(1) + ' in).', suggestion: 'Please re-measure both values.' };
   }
   if (diff < 0) {
@@ -786,17 +837,21 @@ function combineBrandDeltas(empirical, text, derived){
 }
 
 function applyBrandAdjustment(sizeResult, brandKey){
-  var brand = BRAND_DATABASE[brandKey] || BRAND_DATABASE.standard;
+  var normalizedKey = brandKey === 'savage-x_fenty' ? 'savage-x-fenty' : brandKey;
+  var brand = BRAND_DATABASE[normalizedKey] || BRAND_DATABASE.standard;
   var cut = brandCutProfile(brand.cut);
   var tight = brandTightnessProfile(brand.bandTightness);
   var text = parseBrandTextAdjustments(brand);
 
-  /* 4 路合成, 优先级: 经验值 > 文本信号 > cut/bandTightness 推导 */
-  var finalBandDelta = combineBrandDeltas(brand.bandOffset, text.band, tight.bandDelta);
-  var finalCupDelta  = combineBrandDeltas(brand.cupOffset,  text.cup,  cut.cupDelta);
+  /* Explicit brand offsets are the single source of truth (0 = true-to-measure baseline).
+     bandOffset is expressed in band steps (+1 = +2 in / one band up, -1 = -2 in / one band down).
+     Cut/tightness heuristics are preserved in metadata for display without silently altering
+     true-to-size brands. */
+  var finalBandDelta = typeof brand.bandOffset === 'number' ? Math.max(-2, Math.min(2, brand.bandOffset)) : 0;
+  var finalCupDelta  = typeof brand.cupOffset  === 'number' ? Math.max(-2, Math.min(2, brand.cupOffset))  : 0;
 
-  /* ① 底围 */
-  var band = sizeResult.bandSize + finalBandDelta;
+  /* ① 底围 (each band step = 2 inches) */
+  var band = sizeResult.bandSize + (finalBandDelta * 2);
   if (band % 2 !== 0) band += 1;
   if (band < 28) band = 28;
   if (band > 72) band = 72;
@@ -937,9 +992,9 @@ var CUP_VOLUME_ML = {
 };
 /* 平均测量值 — UK bra survey (110,000 women, 2017) */
 var AVG_MEASUREMENTS = {
-  /* US avg: 36C */
-  band: 36, cup: 'C', bust: 37,
-  /* UK avg (Princess Diana 时期至今): 36D */
+  /* US avg: 36C (36 band + 3 in = 39 in bust) */
+  band: 36, cup: 'C', bust: 39,
+  /* UK avg: 36D */
   ukBand: 36, ukCup: 'D'
 };
 
