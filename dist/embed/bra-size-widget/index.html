@@ -1,0 +1,63 @@
+<!DOCTYPE html> <html lang="en-US"><head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/><link rel="stylesheet" href="/main.css?v=2ad22faf"/> <meta charset="utf-8"/> <meta name="viewport" content="width=device-width, initial-scale=1"/> <meta name="robots" content="noindex,follow"/> <title>Embeddable Bra Size &amp; Cup Depth Widget | Breast Calculator</title> <link rel="icon" href="/favicon.svg"> <style>
+      html,body{margin:0;padding:0;background:#fcf7f2;color:#32241e;font-family:system-ui,-apple-system,sans-serif}
+      .bc-w-wrap{max-width:440px;margin:0 auto;padding:18px;background:#fffdf9;border:1px solid #dfcdbf;border-radius:16px;box-sizing:border-box}
+      .bc-w-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+      .bc-w-brand{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;color:#32241e;margin:0}
+      .bc-w-tabs{display:inline-flex;gap:4px;background:#f5ebe2;padding:3px;border-radius:999px}
+      .bc-w-tab{border:0;background:transparent;color:#5c463c;font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer}
+      .bc-w-tab.is-active{background:#8f4a53;color:#fff}
+      .bc-w-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+      .bc-w-field{display:block;font-size:.78rem;font-weight:600;color:#5c463c;min-width:0}
+      .bc-w-field input,.bc-w-field select{display:block;width:100%;height:42px;margin-top:4px;padding:0 10px;border:1px solid #cbb4a4;border-radius:8px;font-size:15px;color:#32241e;background:#fff;box-sizing:border-box;font-variant-numeric:tabular-nums}
+      .bc-w-res{background:#f8ecee;border:1px solid #e2c2c8;border-radius:12px;padding:12px 14px;text-align:center}
+      .bc-w-kicker{font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:#8f4a53;font-weight:700}
+      .bc-w-big{font-family:Georgia,serif;font-size:1.85rem;font-weight:700;color:#743942;margin:2px 0 4px;line-height:1.15}
+      .bc-w-sub{font-size:.8rem;color:#5c463c;margin:0}
+      .bc-w-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #ead9cb;font-size:.74rem;color:#725a4e}
+      .bc-w-foot a{color:#8f4a53;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+      [hidden]{display:none!important}
+    </style> <template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template></head> <body><div class="bc-w-wrap" role="region" aria-label="Mini Bra Size and Cup Depth Widget"> <div class="bc-w-head"><p class="bc-w-brand">Atelier Fit Calculator</p><div class="bc-w-tabs" role="tablist"> <button type="button" class="bc-w-tab is-active" data-tab="size" role="tab" aria-selected="true">Bra Size</button> <button type="button" class="bc-w-tab" data-tab="depth" role="tab" aria-selected="false">Depth Ratio</button></div> </div><div data-panel="size"> <div class="bc-w-grid"><label class="bc-w-field">Underbust<input type="number" id="wUb" step="0.1" min="24" max="150" value="32"></label> <label class="bc-w-field">Full bust<input type="number" id="wBust" step="0.1" min="26" max="180" value="37"></label> <label class="bc-w-field" style="grid-column:1/-1">Unit<select id="wUnit"><option value="in" selected>Inches (in)</option><option value="cm">Centimeters (cm)</option></select></label></div> <div class="bc-w-res" aria-live="polite"><div class="bc-w-kicker">Estimated Starting Size</div><div class="bc-w-big" id="wSizeOut">US 32DD</div><p class="bc-w-sub" id="wSizeIntl">UK 32DD · EU 70E · FR 85E · AU 10DD</p></div> </div><div data-panel="depth" hidden> <div class="bc-w-grid"><label class="bc-w-field">Wire width<input type="number" id="wWidth" step="0.1" min="2" max="35" value="5.5"></label> <label class="bc-w-field">Cup depth<input type="number" id="wDepth" step="0.1" min="2" max="50" value="8.5"></label></div> <div class="bc-w-res" aria-live="polite"><div class="bc-w-kicker">Cup Depth Ratio (Depth &divide; Width)</div><div class="bc-w-big" id="wRatioOut">1.55</div><p class="bc-w-sub" id="wRatioClass">Projected / Deep Cup Profile</p></div> </div><div class="bc-w-foot"> <span>100% private · local browser math</span> <a href="https://breastcalculator.com/bra-size-calculator/" target="_blank" rel="noopener">Powered by Breast Calculator &rarr;</a></div> </div> <script>
+      (function(){
+        var US=['AA','A','B','C','D','DD','DDD','G','H','I','J','K','L'];
+        var UK=['AA','A','B','C','D','DD','E','F','FF','G','GG','H','HH'];
+        var EU=['AA','A','B','C','D','E','F','G','H','I','J','K','L'];
+        var ub=document.getElementById('wUb'), bust=document.getElementById('wBust'), unit=document.getElementById('wUnit');
+        var sOut=document.getElementById('wSizeOut'), sIntl=document.getElementById('wSizeIntl');
+        var wIn=document.getElementById('wWidth'), dIn=document.getElementById('wDepth');
+        var rOut=document.getElementById('wRatioOut'), rCls=document.getElementById('wRatioClass');
+
+        function calcSize(){
+          var u=parseFloat(ub.value), b=parseFloat(bust.value);
+          if(!isFinite(u)||!isFinite(b)||u<=0||b<=0) return;
+          var uIn=unit.value==='cm'?u/2.54:u, bIn=unit.value==='cm'?b/2.54:b;
+          var band=Math.max(28,Math.min(50,Math.round(uIn/2)*2));
+          var idx=Math.max(0,Math.min(US.length-1,Math.round(Math.max(0,bIn-band))));
+          var euBand=Math.round((band-28)*2.5+60);
+          sOut.textContent='US '+band+US[idx];
+          sIntl.textContent='UK '+band+UK[idx]+' · EU '+euBand+EU[idx]+' · FR '+(euBand+15)+EU[idx]+' · AU '+Math.max(6,band-22)+UK[idx];
+        }
+        function calcDepth(){
+          var w=parseFloat(wIn.value), d=parseFloat(dIn.value);
+          if(!isFinite(w)||!isFinite(d)||w<=0||d<=0) return;
+          var r=d/w;
+          rOut.textContent=r.toFixed(2);
+          rCls.textContent=r<1.30?'Shallow Cup Profile (< 1.30)':r<=1.50?'Balanced / Moderate Profile (1.30–1.50)':r<=1.75?'Projected / Deep Cup Profile (1.50–1.75)':'Very Deep Cup Profile (> 1.75)';
+        }
+        [ub,bust].forEach(function(el){el.addEventListener('input',calcSize)});
+        unit.addEventListener('change',function(){
+          var u=parseFloat(ub.value), b=parseFloat(bust.value);
+          if(unit.value==='cm'){if(u<60)ub.value=(u*2.54).toFixed(1);if(b<70)bust.value=(b*2.54).toFixed(1);}
+          else{if(u>=55)ub.value=(u/2.54).toFixed(1);if(b>=60)bust.value=(b/2.54).toFixed(1);}
+          calcSize();
+        });
+        [wIn,dIn].forEach(function(el){el.addEventListener('input',calcDepth)});
+        var tabs=document.querySelectorAll('[data-tab]');
+        function setTab(name){
+          tabs.forEach(function(t){var on=t.getAttribute('data-tab')===name;t.classList.toggle('is-active',on);t.setAttribute('aria-selected',on?'true':'false');});
+          document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.getAttribute('data-panel')!==name;});
+        }
+        tabs.forEach(function(t){t.addEventListener('click',function(){setTab(t.getAttribute('data-tab'))})});
+        if(new URLSearchParams(location.search).get('mode')==='depth') setTab('depth');
+        calcSize(); calcDepth();
+      })();
+    </script> </body></html>

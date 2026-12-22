@@ -77,9 +77,9 @@ function prepareHtml(html, rel) {
   html = readingPaths(html,rel);
   if (html.includes('/assets/placements.js')) {
     html = html.replace(/<html\b/i, `<html data-ad-mode="${adMode}"`)
-      .replace(/\/assets\/placements\.js(?:\?v=[\w-]+)?/g,'/assets/placements.js?v=static5');
+      .replace(/\/assets\/placements\.js(?:\?v=[\w-]+)?/g,'/assets/placements.js?v=static6');
     if (html.includes('</main>') && !html.includes('data-placement="side-rail"')) {
-      const rail = '<aside class="bc-placement bc-rail" aria-label="Advertisement" data-ad-slot="7091114344" data-layout="rail" data-placement="side-rail" hidden><div class="bc-rail-head"><span aria-hidden="true">Ad</span><button type="button" class="bc-rail-close" data-ad-close aria-label="Dismiss advertisement">&times;</button></div></aside>';
+      const rail = '<aside class="bc-placement bc-rail" aria-label="Advertisement" data-ad-slot="2864677225" data-layout="rail" data-placement="side-rail" hidden><div class="bc-rail-head"><span aria-hidden="true">Ad</span><button type="button" class="bc-rail-close" data-ad-close aria-label="Dismiss advertisement">&times;</button></div></aside>';
       html = html.replace(/<\/main>/i, rail + '\n</main>');
     }
   }

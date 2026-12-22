@@ -44,6 +44,13 @@ function makeCookie(token, request) {
   return COOKIE + '=' + token + '; Path=/api/hearts; Max-Age=31536000; HttpOnly; SameSite=Strict' + secure;
 }
 
+const ALLOWED_FIT_VOTES = new Set(['tight', 'true', 'loose']);
+const ALLOWED_STYLE_SLUGS = new Set([
+  'natori-feathers', 'wacoal-lacie', 'chantelle-norah', 'freya-fancies', 'panache-envy',
+  'panache-jasmine', 'elomi-matilda', 'elomi-morgan', 'curvy-kate-victory', 'fantasie-illusion',
+  'ewa-michalak-s', 'comexim-padded-plunge', 'goddess-keira', 'panache-sport-wired', 'shock-absorber-run'
+]);
+
 export class SiteHearts extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
@@ -51,6 +58,7 @@ export class SiteHearts extends DurableObject {
     ctx.storage.transactionSync(() => {
       this.db.exec('CREATE TABLE IF NOT EXISTS voters (id TEXT PRIMARY KEY)');
       this.db.exec('CREATE TABLE IF NOT EXISTS counter (id INTEGER PRIMARY KEY CHECK(id = 1), votes INTEGER NOT NULL, secret TEXT NOT NULL)');
+      this.db.exec('CREATE TABLE IF NOT EXISTS fit_votes (style TEXT PRIMARY KEY, tight INTEGER NOT NULL DEFAULT 0, true_fit INTEGER NOT NULL DEFAULT 0, loose INTEGER NOT NULL DEFAULT 0)');
       this.db.exec('INSERT OR IGNORE INTO counter (id, votes, secret) VALUES (1, 0, ?)', hex(crypto.getRandomValues(new Uint8Array(32))));
     });
     this.signingKey = crypto.subtle.importKey(
@@ -73,7 +81,32 @@ export class SiteHearts extends DurableObject {
     return { count: STARTING_TOTAL + votes, liked };
   }
 
+  readFitFeedback() {
+    const out = {};
+    for (const row of this.db.exec('SELECT style, tight, true_fit, loose FROM fit_votes').toArray()) {
+      out[row.style] = { tight: row.tight, true: row.true_fit, loose: row.loose };
+    }
+    return out;
+  }
+
   async fetch(request) {
+    const reqUrl = new URL(request.url);
+    if (reqUrl.pathname === '/api/fit-feedback') {
+      if (request.method === 'GET') return json(this.readFitFeedback());
+      let body;
+      try { body = await request.json(); } catch { return json({ error: 'Invalid JSON' }, 400); }
+      const style = String(body?.style || '');
+      const vote = String(body?.vote || '');
+      if (!ALLOWED_STYLE_SLUGS.has(style) || !ALLOWED_FIT_VOTES.has(vote)) {
+        return json({ error: 'Invalid style or vote' }, 400);
+      }
+      const col = vote === 'tight' ? 'tight' : (vote === 'loose' ? 'loose' : 'true_fit');
+      this.ctx.storage.transactionSync(() => {
+        this.db.exec('INSERT OR IGNORE INTO fit_votes (style, tight, true_fit, loose) VALUES (?, 0, 0, 0)', style);
+        this.db.exec(`UPDATE fit_votes SET ${col} = ${col} + 1 WHERE style = ?`, style);
+      });
+      return json({ style, counts: this.readFitFeedback()[style] });
+    }
     const id = await this.voter(request);
     if (request.method === 'GET') return json(this.read(id));
     if (!id) {
@@ -114,6 +147,15 @@ export default {
       const eea = !country || country === 'T1' || country === 'XX' ||
         request.cf?.isEUCountry === '1' || EEA_COUNTRIES.has(country);
       return json({ eea, country: country || 'XX' }, 200, { Vary: 'CF-IPCountry' });
+    }
+    if (url.pathname === '/api/fit-feedback') {
+      if (request.method !== 'GET' && request.method !== 'POST') {
+        return json({ error: 'Method not allowed' }, 405, { Allow: 'GET, POST' });
+      }
+      if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) {
+        return json({ error: 'Origin not allowed' }, 403);
+      }
+      return env.HEARTS.getByName('site-counter').fetch(request);
     }
     if (url.pathname !== '/api/hearts') return env.ASSETS.fetch(request);
     if (request.method !== 'GET' && request.method !== 'POST') {

@@ -29,6 +29,8 @@
     <meta name="twitter:description" content="Calculate your bra-sized and S-3XL sports bra size from underbust, bust, and activity impact level.">
     <link rel="icon" href="/favicon.svg">
     <link rel="stylesheet" href="/assets/fit-tools.css">
+    <link rel="stylesheet" href="/assets/site-engagement.css">
+    <script src="/assets/site-engagement.js?v=2" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://breastcalculator.com/tools/sports-bra-size-calculator/","url":"https://breastcalculator.com/tools/sports-bra-size-calculator/","name":"Sports Bra Size Calculator","description":"Calculate your bra-sized and S-3XL sports bra size from underbust, bust, and activity impact level.","inLanguage":"en-US","breadcrumb":{"@id":"https://breastcalculator.com/tools/sports-bra-size-calculator/#path"}},{"@type":"WebApplication","name":"Sports Bra Size & Impact Support Calculator","url":"https://breastcalculator.com/tools/sports-bra-size-calculator/","applicationCategory":"HealthApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","@id":"https://breastcalculator.com/tools/sports-bra-size-calculator/#path","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://breastcalculator.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://breastcalculator.com/tools/"},{"@type":"ListItem","position":3,"name":"Sports Bra Size Calculator","item":"https://breastcalculator.com/tools/sports-bra-size-calculator/"}]}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should my sports bra be the same size as my everyday bra?","acceptedAnswer":{"@type":"Answer","text":"Start with your everyday band and cup size, then check ribcage comfort on a deep inhale. High-impact sports bras use firmer elastics, so a bra-sized model with hook-and-eye clasps lets you fine-tune band tension without crushing cup volume."}},{"@type":"Question","name":"When should I choose bra-sized encapsulation over S/M/L compression?","acceptedAnswer":{"@type":"Answer","text":"S/M/L compression tops work well for low-impact practice and A-C cups. For high-impact running, HIIT, or D+ cups, bra-sized encapsulation or hybrid styles stabilize each breast independently while keeping the underband anchored."}}]}</script>
     <script src="/assets/bra-calculator.js?v=fit12" defer></script>
@@ -138,6 +140,14 @@
             <p><strong>Alpha range:</strong> <span data-sports-alpha>S (or S-DD for fuller cups)</span></p>
             <p><strong>Recommended construction:</strong> <span data-sports-style>Encapsulation + Compression Hybrid (Bra-Sized)</span></p>
             <p data-sports-note>For 32DD under high-impact movement, choose a bra-sized encapsulation sports bra with individual cups, a firm moisture-wicking underband, and a hook-and-eye clasp so the band stays secure without over-tightening the straps.</p>
+            <div class="site-engagement" data-site-engagement>
+              <div class="site-engagement-row">
+                <button type="button" data-heart aria-label="Add a site heart" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2 7.6 7.6 7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span data-heart-count>—</span></button>
+                <button type="button" data-share-open aria-haspopup="dialog" aria-controls="site-share-sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H4v9h16v-9h-2"/></svg><span>Share</span></button>
+              </div>
+              <span class="site-heart-note">Site-wide hearts · starts at 1,999</span>
+              <span class="site-heart-status" role="status" data-heart-status></span>
+            </div>
           </div>
           <div class="ft-next">
             <a href="/sports-bra-guide/">Sports Bra Science Guide</a>
@@ -150,6 +160,7 @@
 
         <div class="ft-copy">
           <h2>Bra-Sized vs. S/M/L Sports Bras</h2>
+          <figure class="atelier-plate"><img src="/assets/images/sports-bra-support-types.jpg" width="960" height="540" alt="Sunlit flat-lay photograph comparing an ivory seamless compression sports bralette on the left with a structured dusty-rose bra-sized encapsulation sports brassiere on the right." loading="lazy" decoding="async"><figcaption><strong>Left:</strong> seamless compression top for low-impact movement. <strong>Right:</strong> structured bra-sized encapsulation sports brassiere with contoured cups and a hook-and-eye back clasp for high-impact stability.</figcaption></figure>
           <p>Pull-over alpha sizing (XS&ndash;3XL) averages band and cup proportions into a single letter, which works comfortably for low-impact movement and smaller cup differences. Once cup volume increases above a C cup or workouts involve vertical running impact, an elastic pullover band that clears the bust often sits too loosely on the ribcage.</p>
           <p>Bra-sized encapsulation or hybrid sports brassieres pair an exact ribcage band with shaped cups and a hook-and-eye clasp, stabilizing movement without flattening tissue or forcing straps to absorb impact alone.</p>
           <h2>Impact Support Matrix</h2>
@@ -195,5 +206,26 @@
     </footer>
     <script src="/assets/consent-banner.js?v=pvuv1" defer></script>
     <script src="/assets/classic-ui.js?v=1214" defer></script>
+    <dialog class="site-share-sheet" id="site-share-sheet" data-share-dialog aria-labelledby="site-share-title">
+      <div class="site-share-inner">
+        <header class="site-share-heading">
+          <h2 id="site-share-title">Share this calculator</h2>
+          <form method="dialog"><button type="submit" aria-label="Close sharing" autofocus>&times;</button></form>
+        </header>
+        <p>Only the page link is shared. Your measurements and results stay private.</p>
+        <div class="site-share-options">
+          <button type="button" data-share-native hidden>Share on device</button>
+          <button type="button" data-share-copy>Copy link</button>
+          <a data-share-platform="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a data-share-platform="x" target="_blank" rel="noopener noreferrer">X</a>
+          <a data-share-platform="reddit" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a data-share-platform="pinterest" target="_blank" rel="noopener noreferrer">Pinterest</a>
+          <a data-share-platform="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a data-share-platform="email" target="_blank" rel="noopener noreferrer">Email</a>
+        </div>
+        <label class="site-share-field">Page link<input type="url" readonly data-share-link spellcheck="false"></label>
+        <p data-share-status role="status"></p>
+      </div>
+    </dialog>
   </body>
 </html>

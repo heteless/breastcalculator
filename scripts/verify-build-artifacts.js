@@ -115,6 +115,12 @@ function main() {
       }
       continue;
     }
+    if (rel === 'embed/bra-size-widget/index.html') {
+      if (!/content=["']?noindex,follow["']?/i.test(html) || /placements\.js|consent-banner\.js|googletagmanager|analytics\.ahrefs/.test(html)) {
+        throw Error('Embed widget must remain noindex,follow and tracker/ad-free.');
+      }
+      continue;
+    }
     const head = html.split('</head>')[0];
     if (!head.includes('<template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template>') ||
         html.split('https://www.pvuv.ai/f.js').length !== 2 || !html.includes('/assets/consent-banner.js?v=geo1')) {

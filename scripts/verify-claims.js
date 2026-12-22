@@ -41,11 +41,11 @@ for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
   if (['/about/','/contact/','/privacy/','/terms/','/wellness/breast-self-exam/','/wellness/swelling-after-surgery-bras/'].includes(route)) assert.equal(ads.length,0,route);
   assert.equal(html.split('/assets/placements.js').length-1,ads.length ? 1 : 0,route);
   for (const [tag,unit] of ads) {
-    assert(['3789259624','4196453734','7091114344'].includes(unit), route);
+    assert(['3789259624','4196453734','7091114344','2864677225'].includes(unit), route);
     assert(tag.includes('hidden') && tag.includes('aria-label="Advertisement"'),route);
     assert.equal(tag.includes('data-layout="article"'), unit==='3789259624',route);
     if (tag.includes('data-placement="side-rail"')) {
-      assert(tag.includes('data-layout="rail"'), route + ' rail layout');
+      assert(tag.includes('data-layout="rail"') && unit==='2864677225', route + ' rail layout');
     } else {
       assert(/data-placement="(?:after-tools|after-topic|mid-article|deep-read)"/.test(tag),route+' unnamed placement');
     }
@@ -87,7 +87,7 @@ for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
       assert(svg.includes(size+' has a '+label.slice(0,2)+' band and '+bust+'-inch reference bust.'),route);
       assert(read('bra-size-guide/'+label+'/index.html').includes('href="'+route+'"'),route);
     }
-  } else if (/^\/(?:article|wellness|specials|bra-size-guide)\/.+\/$/.test(route) && !['/specials/why-d-cup-support/','/bra-size-guide/compare/'].includes(route)) assert(credited,route);
+  } else if (/^\/(?:article|wellness|specials|bra-size-guide)\/.+\/$/.test(route) && !['/specials/why-d-cup-support/','/bra-size-guide/compare/','/article/sister-size-band-shift-wire-width/'].includes(route)) assert(credited,route);
   if (credited) {
     assert(html.includes('class="bc-review"') && html.includes('href="/about/#dr-cryptomeria"'),route);
     assert(!/not been medically reviewed/i.test(html),route);

@@ -37,20 +37,36 @@ main .ft-page {
   padding:0;
   min-width:0;
 }
-.ft-page label { display:block; font:600 .9rem/1.4 system-ui,sans-serif; color:#573d33; }
+.ft-page label { display:block; min-width:0; font:600 .9rem/1.4 system-ui,sans-serif; color:#573d33; }
 .ft-page select,
 .ft-page input[type="number"] {
   display:block;
   box-sizing:border-box;
   margin-top:.35rem;
   width:100%;
+  max-width:100%;
+  min-width:0;
+  height:46px;
   min-height:46px;
-  padding:8px 10px;
+  padding:0 12px;
   background:#fff;
-  color:#392b25;
+  color:#32241e;
   border:1px solid #cbb4a4;
-  border-radius:7px;
-  font:400 1rem/1.45 system-ui,sans-serif;
+  border-radius:9px;
+  font:500 16px/1.25 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.ft-page select {
+  appearance:none;
+  -webkit-appearance:none;
+  padding-right:36px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  overflow:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23573d33' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 11px center;
+  background-size:15px 15px;
 }
 .ft-page :focus-visible { outline:2px solid #71452d; outline-offset:3px; }
 .ft-page .ft-convert { grid-template-columns:1.3fr 1fr 1fr; }

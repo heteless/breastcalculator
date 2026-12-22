@@ -8090,7 +8090,7 @@ main .size-guide-content .guide-section:has(.fit-plate) { padding-top: 0; }
 }
 
 
-/* ─── reading.css (7233 B) ─── */
+/* ─── reading.css (7486 B) ─── */
 /* Editorial attribution stays separate from the article title and ad labels. */
 main .bc-review {
   width: min(100%, 45rem);
@@ -8146,6 +8146,9 @@ main aside.bc-placement[data-layout="article"] {
   max-width: 640px;
   min-height: 305px;
 }
+main aside.bc-placement[data-placement="after-tools"] {
+  min-height: 288px;
+}
 @media (max-width: 727px) {
   main aside.bc-placement[data-layout="display"] {
     min-height: 288px;
@@ -8154,9 +8157,12 @@ main aside.bc-placement[data-layout="article"] {
 @media screen {
   html[data-ad-mode="preview"] main aside.bc-placement[hidden] {display:block!important;pointer-events:none;}
   html[data-ad-mode="preview"] main aside.bc-placement::after {
-    content:"Ad preview · 728 × 90";display:grid;place-items:center;height:90px;
+    content:"Ad preview · Responsive Auto";display:grid;place-items:center;height:90px;
     color:#614e42;background:#f4ece3;border:1px dashed #d6c6b6;border-radius:6px;
     font:500 13px system-ui,sans-serif;letter-spacing:.04em;
+  }
+  html[data-ad-mode="preview"] main aside.bc-placement[data-placement="after-tools"]::after {
+    content:"Ad preview · Responsive Rectangle (Auto)";height:250px;
   }
   html[data-ad-mode="preview"] main aside.bc-placement[data-layout="article"]::after {
     content:"Ad preview · In-Article";height:268px;
@@ -8373,7 +8379,7 @@ html[data-static-site] .site-engagement-row {grid-template-columns:1fr;}
 }
 
 
-/* ─── maison.css (14206 B) ─── */
+/* ─── maison.css (24646 B) ─── */
 /* ==========================================================================
    maison.css — Warm Parisian Atelier refinements & engineering fixes
    Preserves the site's original warm cream / linen / rose-taupe / champagne
@@ -8911,6 +8917,468 @@ html body [class*="toast"][class*="success"] {
   .bc-journey-links {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── Precision 6-Step Mode, Depth Ratio Gauge & Diagnostic Tables ───────── */
+.bc-precision {
+  max-width: 720px;
+  margin: 1rem auto 0;
+  background: #fffdf9;
+  border: 1px solid #e2c6ca;
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(50, 36, 30, 0.04);
+}
+.home-calc .bc-precision {
+  margin: 0.9rem 0 0;
+}
+.bc-precision > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, #fffdf9 0%, #f8ecee 100%);
+  color: #32241e;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.bc-precision > summary::-webkit-details-marker { display: none; }
+.bc-precision > summary::after {
+  content: '+';
+  font-size: 1.15rem;
+  line-height: 1;
+  color: #8f4a53;
+  font-weight: 400;
+}
+.bc-precision[open] > summary::after { content: '−'; }
+.bc-pm-sub {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: #6b564c;
+  margin-top: 0.12rem;
+}
+.bc-pm-body {
+  padding: 1rem 1.1rem 1.2rem;
+  border-top: 1px solid #ede0d6;
+}
+.bc-pm-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+.bc-pm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+.bc-pm-group-label {
+  grid-column: 1 / -1;
+  margin: 0.25rem 0 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8f4a53;
+}
+.bc-pm-field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4b3933;
+  margin-bottom: 0.2rem;
+}
+.bc-pm-field input,
+.bc-pm-field select {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 6px 8px;
+  font-size: 0.9rem;
+  border: 1px solid #d4bfb0;
+  border-radius: 7px;
+  background: #fff;
+  color: #32241e;
+}
+.bc-pm-result {
+  padding: 0.9rem 1rem;
+  background: #fdf8f4;
+  border: 1px solid #e6d4c6;
+  border-radius: 10px;
+}
+.bc-pm-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.bc-pm-eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8f4a53;
+}
+.bc-pm-size {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #32241e;
+}
+.bc-pm-intl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: #5c473e;
+}
+.bc-pm-compare {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #4b3933;
+}
+.bc-pm-formula {
+  padding: 0.7rem 0.85rem;
+  background: #fff;
+  border: 1px solid #e9dcd1;
+  border-radius: 8px;
+  font-size: 0.81rem;
+  line-height: 1.55;
+  color: #4b3933;
+}
+.bc-pm-formula-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #725347;
+}
+.bc-pm-formula ol {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+.bc-pm-formula li { margin-bottom: 0.3rem; }
+.bc-pm-formula code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  background: #f8ecee;
+  color: #6b2e37;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.bc-pm-rule {
+  display: block;
+  color: #6b564c;
+  font-size: 0.77rem;
+}
+.bc-pm-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.84rem;
+}
+.bc-pm-links a {
+  color: #8f4a53;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bc-pm-disclaimer {
+  margin: 0.65rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: #6b564c;
+}
+.bc-pm-error {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #8f2d38;
+}
+
+/* Cup Depth Ratio gauge */
+.bc-ratio-gauge {
+  position: relative;
+  height: 12px;
+  margin: 1rem 0 0.45rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f3e4da 0%, #e6c6ca 40%, #c98891 72%, #8f4a53 100%);
+}
+.bc-ratio-marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fffdf9;
+  border: 3px solid #32241e;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 6px rgba(50, 36, 30, 0.25);
+  transition: left 0.25s ease;
+}
+.bc-ratio-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #6b564c;
+  margin-bottom: 0.85rem;
+}
+.bc-formula-display {
+  margin: 0.8rem 0;
+  padding: 0.85rem 1rem;
+  background: #fdf8f4;
+  border: 1px solid #e2c6ca;
+  border-radius: 10px;
+  text-align: center;
+}
+.bc-formula-display .bc-eq {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: #32241e;
+  margin-bottom: 0.2rem;
+}
+.bc-formula-display code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  color: #743942;
+}
+
+/* Zero-upload Privacy Vault callout for sensitive measurement tools */
+.bc-privacy-vault {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.15rem;
+  background: linear-gradient(135deg, #fcf6f2 0%, #f8ecee 100%);
+  border: 1px solid #e0c3c8;
+  border-left: 4px solid #8f4a53;
+  border-radius: 12px;
+  text-align: left;
+}
+.bc-privacy-vault-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #32241e;
+  margin: 0 0 0.35rem;
+}
+.bc-privacy-vault-head svg {
+  width: 18px;
+  height: 18px;
+  color: #8f4a53;
+  flex: none;
+}
+.bc-privacy-vault p {
+  margin: 0 0 0.6rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #5c463c;
+}
+.bc-privacy-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bc-privacy-pills span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: #fffdf9;
+  border: 1px solid #dfbfc4;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #743942;
+}
+.bc-sci-section {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.35rem;
+  background: #fffdf9;
+  border: 1px solid #e5d2c4;
+  border-radius: 14px;
+}
+.bc-sci-section h2 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: #32241e;
+  margin: 0 0 0.65rem;
+}
+.bc-sci-section p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #4f3d34;
+}
+
+/* ── Global Form Control, Numeric Input & Button Alignment Contract ─────── */
+.tool-calculator-shell .form-group,
+.inputs-panel .form-group,
+.form-row > *,
+.bc-pm-grid > *,
+.ft-fit > *,
+.ft-convert > *,
+.ft-sisters > * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.tool-calculator-shell input[type="number"],
+.tool-calculator-shell input[type="text"],
+.tool-calculator-shell select,
+.inputs-panel input[type="number"],
+.inputs-panel input[type="text"],
+.inputs-panel select,
+.bc-pm-panel input[type="number"],
+.bc-pm-panel select,
+.calc-field input[type="number"],
+.calc-field select,
+#bra-calc-form input[type="number"],
+#bra-calc-form select,
+.input-group input[type="number"],
+.input-group input[type="text"] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 0.85rem !important;
+  font-size: 16px !important;
+  line-height: 1.25 !important;
+  font-variant-numeric: tabular-nums;
+  color: #32241e !important;
+  background-color: #ffffff !important;
+  border: 1px solid #cbb4a4 !important;
+  border-radius: 9px !important;
+  vertical-align: middle;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.input-group input[type="number"],
+.input-group input[type="text"] {
+  padding-right: 3.1rem !important;
+}
+
+.tool-calculator-shell select,
+.inputs-panel select,
+.bc-pm-panel select,
+.calc-field select,
+#bra-calc-form select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  padding-right: 2.35rem !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23573d33' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.75rem center !important;
+  background-size: 15px 15px !important;
+}
+
+.tool-calculator-shell input::placeholder,
+.inputs-panel input::placeholder,
+.bc-pm-panel input::placeholder,
+.input-group input::placeholder,
+#bra-calc-form input::placeholder {
+  color: #8b6f5f;
+  opacity: 0.78;
+}
+
+.tool-calculator-shell input:focus,
+.tool-calculator-shell select:focus,
+.inputs-panel input:focus,
+.inputs-panel select:focus,
+.bc-pm-panel input:focus,
+.bc-pm-panel select:focus,
+.input-group input:focus,
+#bra-calc-form input:focus,
+#bra-calc-form select:focus {
+  outline: none;
+  border-color: #8f4a53 !important;
+  box-shadow: 0 0 0 3px rgba(143, 74, 83, 0.16) !important;
+}
+
+/* Uniform dead-center text alignment across all CTA & interactive buttons */
+.calc-cta,
+.tool-cta-btn,
+#calculate-btn,
+button.btn-primary,
+.quiz-btn,
+.bc-pm-toggle,
+.bc-symptom-chip,
+.calc-secondary button,
+.site-engagement button,
+.site-share-options button,
+.site-share-options a,
+.bc-quick-btn,
+.bc-diag-vote button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+  gap: 0.45rem;
+  box-sizing: border-box !important;
+  vertical-align: middle;
+}
+
+.calc-cta,
+#calculate-btn {
+  display: flex !important;
+  width: 100%;
+  min-height: 48px !important;
+  padding: 0.7rem 1.25rem !important;
+}
+
+.quiz-btn,
+.tool-cta-btn,
+.calc-secondary button {
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+}
+
+.bc-symptom-chip {
+  min-height: 38px;
+  padding: 0.42rem 0.9rem;
+}
+
+/* Diagnostic reference table filters & anonymous feedback buttons */
+.bc-diag-vote {
+  display: inline-flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.bc-diag-vote button {
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  border-radius: 999px;
+  border: 1px solid #d9bfc3;
+  background: #fffdf9;
+  color: #5c3d42;
+  cursor: pointer;
+}
+.bc-diag-vote button:hover,
+.bc-diag-vote button.is-voted {
+  background: #8f4a53;
+  border-color: #8f4a53;
+  color: #fff;
+}
+@media (max-width: 560px) {
+  .bc-pm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bc-pm-controls { grid-template-columns: 1fr; }
 }
 
 /* ── Mobile polish ──────────────────────────────────────────────────────── */

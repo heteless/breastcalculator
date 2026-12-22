@@ -29,7 +29,7 @@ const pages = new Set();
 for (const file of files) {
   if (!file.endsWith('/index.html')) continue;
   const route = file.slice(0, -'index.html'.length);
-  if (!redirects.has(route) && !/^\/(404|bra-size-card)\//.test(route)) pages.add(route);
+  if (!redirects.has(route) && !/^\/(404|bra-size-card|embed)\//.test(route)) pages.add(route);
 }
 
 // Only unprefixed loc elements describe pages; image:loc describes assets.

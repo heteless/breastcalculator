@@ -53,6 +53,9 @@ main aside.bc-placement[data-layout="article"] {
   max-width: 640px;
   min-height: 305px;
 }
+main aside.bc-placement[data-placement="after-tools"] {
+  min-height: 288px;
+}
 @media (max-width: 727px) {
   main aside.bc-placement[data-layout="display"] {
     min-height: 288px;
@@ -61,9 +64,12 @@ main aside.bc-placement[data-layout="article"] {
 @media screen {
   html[data-ad-mode="preview"] main aside.bc-placement[hidden] {display:block!important;pointer-events:none;}
   html[data-ad-mode="preview"] main aside.bc-placement::after {
-    content:"Ad preview · 728 × 90";display:grid;place-items:center;height:90px;
+    content:"Ad preview · Responsive Auto";display:grid;place-items:center;height:90px;
     color:#614e42;background:#f4ece3;border:1px dashed #d6c6b6;border-radius:6px;
     font:500 13px system-ui,sans-serif;letter-spacing:.04em;
+  }
+  html[data-ad-mode="preview"] main aside.bc-placement[data-placement="after-tools"]::after {
+    content:"Ad preview · Responsive Rectangle (Auto)";height:250px;
   }
   html[data-ad-mode="preview"] main aside.bc-placement[data-layout="article"]::after {
     content:"Ad preview · In-Article";height:268px;

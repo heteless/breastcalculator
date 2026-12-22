@@ -1,9 +1,8 @@
-/* Export a size label from either calculator or from the opt-in URL fragment. */
+/* Export a private Parisian size or shape card (PNG + QR + #hash link). */
 (() => {
   'use strict';
   const card = document.querySelector('[data-size-card]');
-  const calculator = window.BraCalculator;
-  if (!card || !calculator) return;
+  if (!card) return;
   const isViewer = card.tagName !== 'DIALOG';
   const preview = card.querySelector('[data-card-image]');
   const canvas = document.createElement('canvas');
@@ -19,20 +18,92 @@
   let revision = 0;
   let opener;
 
+  const SHAPE_PROFILES = {
+    disc: {
+      key: 'disc',
+      title: 'Shallower Projection',
+      eyebrow: 'SILHOUETTE PROFILE',
+      traits: 'Broad base · Gentle contour',
+      cuts: 'Demi cup · Half-cup balconette · Open plunge',
+      note: 'Look for wider wires and open upper edges that follow a broad root without gapping.'
+    },
+    hemisphere: {
+      key: 'hemisphere',
+      title: 'Balanced Contour',
+      eyebrow: 'SILHOUETTE PROFILE',
+      traits: 'Even fullness · Moderate root',
+      cuts: 'Classic balconette · Full-cup · Smooth contour',
+      note: 'Evenly distributed volume fits most classic balconette and lightly lined silhouettes.'
+    },
+    cone: {
+      key: 'cone',
+      title: 'Forward Projection',
+      eyebrow: 'SILHOUETTE PROFILE',
+      traits: 'Deep apex · Narrower wire base',
+      cuts: 'Seamed balconette · Deep plunge · Unlined cup',
+      note: 'Prioritize deeper multi-part seamed cups so the underwire stays seated in the fold.'
+    },
+    teardrop: {
+      key: 'teardrop',
+      title: 'Fuller Below',
+      eyebrow: 'SILHOUETTE PROFILE',
+      traits: 'Lower-pole fullness · Soft top',
+      cuts: 'Shorter balconette · Stretch-lace top panel',
+      note: 'Choose generous lower-cup depth with a shorter or stretch-lace upper edge.'
+    },
+    wideSet: {
+      key: 'wideSet',
+      title: 'Wider Spacing',
+      eyebrow: 'SILHOUETTE PROFILE',
+      traits: 'Open sternum · Side volume',
+      cuts: 'Side-support sling · Wider center gore',
+      note: 'Side-support panels guide tissue gently forward while a wider gore rests comfortably.'
+    },
+    ptotic: {
+      key: 'ptotic',
+      title: 'Lower-Hanging Tissue',
+      eyebrow: 'SILHOUETTE PROFILE',
+      traits: 'Soft lower contour · Deep cup',
+      cuts: 'Seamed full cup · Firm level underband',
+      note: 'A stable, level underband and seamed lower-cup architecture provide smooth lift.'
+    }
+  };
+
+  const SHAPE_ALIASES = {
+    shallow: 'disc',
+    balanced: 'hemisphere',
+    projected: 'cone',
+    'full-below': 'teardrop',
+    'wide-set': 'wideSet',
+    wideset: 'wideSet',
+    'lower-tissue': 'ptotic'
+  };
+
   function sizesFor(value) {
-    const match = /^(\d{2})([A-Z]{1,3})$/.exec(value);
+    const calculator = window.BraCalculator;
+    if (!calculator || !value) return null;
+    const match = /^(\d{2})([A-Z]{1,3})$/.exec(value.trim().toUpperCase());
     if (!match) return null;
     const band = Number(match[1]);
     if (band < 28 || band > 72 || band % 2 || !calculator.CUP_SIZES.includes(match[2])) return null;
     return {
       ...calculator.getSisterSizeConversion(band, match[2]),
-      band, cup:match[2], cupStep:calculator.CUP_SIZES.indexOf(match[2])
+      band,
+      cup: match[2],
+      cupStep: calculator.CUP_SIZES.indexOf(match[2])
     };
   }
 
+  function shapeFor(value) {
+    if (!value) return null;
+    const raw = value.trim();
+    const mapped = SHAPE_PROFILES[raw] || SHAPE_PROFILES[SHAPE_ALIASES[raw.toLowerCase()]];
+    return mapped || null;
+  }
 
   let qrEncoder;
   let logoImage;
+  const photoCache = new Map();
 
   function loadQrEncoder() {
     if (!qrEncoder) qrEncoder = new Promise((resolve, reject) => {
@@ -62,66 +133,83 @@
     return logoImage;
   }
 
-  function drawBra(ctx, band, cupStep) {
-    // Numbered bands move in two-inch label steps. The combined ordinal
-    // keeps adjacent sister sizes on the same *illustrative* cup shape.
-    const bandStep = (band - 28) / 2;
-    const cupScale = .86 + (bandStep + cupStep) * .0075;
-    const bandEnd = 310 + bandStep * 3.4;
-    ctx.save();
-    ctx.translate(540,731);
-    ctx.scale(1.16,1);
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
+  function loadPhoto(src) {
+    if (!photoCache.has(src)) {
+      photoCache.set(src, new Promise((resolve) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => resolve(null);
+        image.src = src;
+      }));
+    }
+    return photoCache.get(src);
+  }
 
-    function draw(path, fill, stroke, width = 3, dash = []) {
-      const outline = new Path2D(path);
-      if (fill) {
-        ctx.fillStyle = fill;
-        ctx.fill(outline);
-      }
-      if (stroke) {
-        ctx.strokeStyle = stroke;
-        ctx.lineWidth = width;
-        ctx.setLineDash(dash);
-        ctx.stroke(outline);
-        ctx.setLineDash([]);
-      }
-    }
-    function half() {
-      draw(`M-190 13 Q-${bandEnd - 46} 12 -${bandEnd} 27 L-${bandEnd} 65
-        Q-272 64 -196 99 Z`, '#dce7dd', '#655145');
-      draw(`M-${bandEnd - 12} 38 Q-266 35 -199 78`, null, '#7d897d', 1.6, [5,5]);
-      draw(`M-${bandEnd - 16} 30 v31 M-${bandEnd - 24} 31 v28`, null, '#8a7363', 2);
-      ctx.save();
-      ctx.translate(-15,0);
-      ctx.scale(cupScale,cupScale);
-      draw('M-163-113 L-184-185 Q-181-197-168-191 L-141-111 Z',
-        '#d0dfd4','#60483a');
-      draw('M-175-164 l18-5 4 13-17 5 Z M-172-157 l17-5',
-        '#f8efe3','#765849',2);
-      draw('M0 49 C-31 35-52 20-87-21 C-119-59-137-115-153-113 C-197-107-215-50-217-11 C-222 52-193 100-141 115 C-78 136-14 101 0 49 Z',
-        '#f1dec9','#654b3d',3);
-      draw('M0 49 C-31 35-52 20-87-21 C-119-59-137-115-153-113 C-185-108-202-78-211-44 C-164-53-115-15-86 1 C-57 18-35 30-2 54 Z',
-        '#e0e9df','#786355',2);
-      draw('M-210-43 C-159-51-117-15-86 2 C-67 14-40 28-3 52',
-        null,'#897264',1.6,[5,5]);
-      draw('M-210-12 C-174-15-147 6-128 33 C-115 51-108 80-111 116 M-208-5 C-177-8-153 9-135 34 C-120 55-116 79-119 115',
-        null,'#8f7461',1.8);
-      draw('M-215-10 C-216 61-190 100-139 115 C-83 132-18 105-2 54',
-        null,'#604739',4.3);
-      draw('M-211 4 C-209 63-186 97-139 110 C-83 127-28 104-9 62',
-        null,'#fff7eb',1.7,[4,4]);
-      ctx.restore();
-    }
+  function roundedRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawCoverPhoto(ctx, img, x, y, w, h, radius, badgeText) {
     ctx.save();
-    ctx.scale(1,cupScale);
-    draw('M-20 48 Q0 59 20 48 L52 98 Q0 78-52 98 Z','#cadccd','#60483a');
-    draw('M-28 85 Q0 76 28 85',null,'#6e8272',2,[3,4]);
+    roundedRectPath(ctx, x, y, w, h, radius);
+    ctx.fillStyle = '#f5ebe2';
+    ctx.fill();
+    ctx.clip();
+
+    if (img && img.naturalWidth && img.naturalHeight) {
+      const targetRatio = w / h;
+      const imgRatio = img.naturalWidth / img.naturalHeight;
+      let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+      if (imgRatio > targetRatio) {
+        sw = img.naturalHeight * targetRatio;
+        sx = (img.naturalWidth - sw) / 2;
+      } else {
+        sh = img.naturalWidth / targetRatio;
+        sy = (img.naturalHeight - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+
+      // Subtle warm editorial bottom scrim for elegance & legibility
+      const grad = ctx.createLinearGradient(x, y + h * 0.58, x, y + h);
+      grad.addColorStop(0, 'rgba(50, 36, 30, 0)');
+      grad.addColorStop(1, 'rgba(50, 36, 30, 0.42)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, w, h);
+    }
+
+    if (badgeText) {
+      ctx.font = '600 22px system-ui, sans-serif';
+      const padX = 22;
+      const tw = ctx.measureText(badgeText).width;
+      const bw = Math.min(tw + padX * 2, w - 48);
+      const bh = 44;
+      const bx = x + 24;
+      const by = y + h - bh - 22;
+      roundedRectPath(ctx, bx, by, bw, bh, 22);
+      ctx.fillStyle = 'rgba(252, 247, 242, 0.92)';
+      ctx.fill();
+      ctx.fillStyle = '#743942';
+      ctx.textAlign = 'left';
+      ctx.fillText(badgeText, bx + padX, by + 29, bw - padX * 2);
+    }
     ctx.restore();
-    half();
-    ctx.scale(-1,1);
-    half();
+
+    // Champagne frame outline
+    ctx.save();
+    roundedRectPath(ctx, x, y, w, h, radius);
+    ctx.strokeStyle = '#d8bfa8';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -131,70 +219,137 @@
     qr.make();
     const count = qr.getModuleCount();
     const border = 4;
-    const unit = Math.floor(360 / (count + border * 2));
+    const unit = Math.floor(310 / (count + border * 2));
     const width = unit * (count + border * 2);
-    const x = 1008 - width;
-    const y = 1310 - width;
+    const x = 1004 - width;
+    const y = 1296 - width;
+
+    ctx.save();
+    roundedRectPath(ctx, x - 10, y - 10, width + 20, width + 20, 18);
     ctx.fillStyle = '#ffffff';
-    ctx.fillRect(x, y, width, width);
-    ctx.fillStyle = '#171713';
+    ctx.fill();
+    ctx.strokeStyle = '#d8bfa8';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#2c1f19';
     for (let row = 0; row < count; row++) {
       for (let col = 0; col < count; col++) {
-        if (qr.isDark(row, col)) ctx.fillRect(x + (border + col)*unit, y + (border + row)*unit, unit, unit);
+        if (qr.isDark(row, col)) {
+          ctx.fillRect(x + (border + col) * unit, y + (border + row) * unit, unit, unit);
+        }
       }
     }
   }
 
-  function paint(sizes, logo, makeQr, url) {
+  function paint(payload, logo, photo, makeQr, url) {
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#fcf7ee';
-    ctx.fillRect(0,0,1080,1350);
-    ctx.strokeStyle = '#c4aa94';
-    ctx.lineWidth = 2.5;
-    ctx.strokeRect(28,28,1024,1294);
+    const isShape = Boolean(payload.shape && !payload.sizes);
 
-    function text(value, x, y, font, color = '#3f2c23', align = 'left', width) {
+    // Warm Parisian cream background
+    ctx.fillStyle = '#fcf7f2';
+    ctx.fillRect(0, 0, 1080, 1350);
+
+    // Subtle blush top wash
+    const topGlow = ctx.createLinearGradient(0, 0, 1080, 420);
+    topGlow.addColorStop(0, 'rgba(248, 236, 238, 0.55)');
+    topGlow.addColorStop(1, 'rgba(252, 247, 242, 0)');
+    ctx.fillStyle = topGlow;
+    ctx.fillRect(28, 28, 1024, 420);
+
+    // Double editorial champagne border
+    ctx.strokeStyle = '#c4a882';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(28, 28, 1024, 1294);
+    ctx.strokeStyle = '#ead9cb';
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(40, 40, 1000, 1270);
+
+    function text(value, x, y, font, color = '#32241e', align = 'left', width) {
       ctx.fillStyle = color;
       ctx.font = font;
       ctx.textAlign = align;
-      ctx.fillText(value,x,y,width || 960);
+      ctx.fillText(value, x, y, width || 940);
     }
+
     function rule(y) {
-      ctx.strokeStyle = '#d8c2b0';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#dfcbb9';
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
-      ctx.moveTo(68,y);
-      ctx.lineTo(1012,y);
+      ctx.moveTo(72, y);
+      ctx.lineTo(1008, y);
       ctx.stroke();
     }
-    ctx.drawImage(logo,73,65,73,73);
-    text('BREAST CALCULATOR',160,113,'bold 35px Georgia, serif');
-    text('FIT CARD',1008,111,'600 29px system-ui, sans-serif','#715747','right');
-    rule(163);
 
-    text('My bra size',74,242,'bold 63px Georgia, serif');
-    ctx.fillStyle = '#e1ebe3';
-    ctx.fillRect(72,276,560,207);
-    text('US ESTIMATE',99,325,'600 31px system-ui, sans-serif','#375747');
-    text(sizes.us,98,443,'bold 123px Georgia, serif','#234539','left',495);
-    for (const [label,size,y] of [['UK',sizes.uk,343],['EU',sizes.eu,444]]) {
-      text(label,686,y,'600 32px system-ui, sans-serif','#725646');
-      text(size,1005,y,'bold 57px Georgia, serif','#402d24','right',237);
+    // Header
+    ctx.drawImage(logo, 74, 66, 68, 68);
+    text('BREAST CALCULATOR', 158, 112, 'bold 32px Georgia, serif', '#32241e');
+    text(isShape ? 'ATELIER SHAPE CARD' : 'ATELIER FIT CARD', 1004, 110, '600 25px system-ui, sans-serif', '#8f4a53', 'right');
+    rule(158);
+
+    if (payload.sizes) {
+      const sizes = payload.sizes;
+      text(payload.shape ? 'My Bra Size & Shape' : 'My Brassiere Size', 74, 236, 'bold 56px Georgia, serif', '#32241e');
+
+      // Whisper Blush Silk primary badge
+      roundedRectPath(ctx, 72, 266, 558, 206, 20);
+      ctx.fillStyle = '#f8ecee';
+      ctx.fill();
+      ctx.strokeStyle = '#e0bec4';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      text('US STARTING SIZE', 104, 314, '600 26px system-ui, sans-serif', '#8f4a53');
+      text(sizes.us, 102, 434, 'bold 120px Georgia, serif', '#743942', 'left', 490);
+
+      // International equivalents
+      for (const [label, size, y] of [['UK', sizes.uk, 336], ['EU', sizes.eu, 436]]) {
+        text(label, 678, y, '600 30px system-ui, sans-serif', '#8b6f5f');
+        text(size, 1004, y, 'bold 54px Georgia, serif', '#32241e', 'right', 250);
+      }
+
+      if (payload.shape) {
+        text('Shape profile: ' + payload.shape.title + ' · ' + payload.shape.cuts, 74, 514, '500 26px system-ui, sans-serif', '#6d5549', 'left', 930);
+      }
+    } else if (payload.shape) {
+      const sh = payload.shape;
+      text('My Breast Shape Profile', 74, 232, 'bold 54px Georgia, serif', '#32241e');
+
+      // Whisper Blush Silk shape plate
+      roundedRectPath(ctx, 72, 262, 936, 214, 20);
+      ctx.fillStyle = '#f8ecee';
+      ctx.fill();
+      ctx.strokeStyle = '#e0bec4';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      text(sh.eyebrow, 106, 308, '600 24px system-ui, sans-serif', '#8f4a53');
+      text(sh.title, 104, 378, 'bold 62px Georgia, serif', '#743942', 'left', 870);
+      text(sh.traits, 106, 426, '500 28px system-ui, sans-serif', '#5c463c', 'left', 870);
+      text('Atelier cuts to try: ' + sh.cuts, 106, 462, '600 24px system-ui, sans-serif', '#8f4a53', 'left', 870);
     }
-    rule(508);
-    drawBra(ctx,sizes.band,sizes.cupStep);
-    text('Size illustration, not to scale',540,919,'37px system-ui, sans-serif','#654f42','center',920);
-    rule(948);
 
-    text('Scan to reopen',76,1061,'bold 49px Georgia, serif');
-    text('your size card',76,1117,'bold 49px Georgia, serif');
-    text('Fit varies by brand and style.',79,1188,'37px system-ui, sans-serif','#614b3e','left',540);
-    text('breastcalculator.com',79,1258,'650 37px system-ui, sans-serif','#2d5043');
+    // Editorial photography plate
+    const photoY = payload.sizes && payload.shape ? 542 : 510;
+    const photoH = payload.sizes && payload.shape ? 364 : 396;
+    const badgeLabel = isShape
+      ? 'MAISON FIT SILHOUETTE · ' + payload.shape.title.toUpperCase()
+      : 'ATELIER REFERENCE · FIT VARIES BY STYLE';
+    drawCoverPhoto(ctx, photo, 72, photoY, 936, photoH, 22, badgeLabel);
+
+    rule(944);
+
+    // Footer + QR block
+    text('Scan to reopen', 76, 1038, 'bold 46px Georgia, serif', '#32241e');
+    text(isShape ? 'your shape card' : 'your personal card', 76, 1094, 'bold 46px Georgia, serif', '#32241e');
+    text('Private link · Zero body measurements stored.', 78, 1158, '30px system-ui, sans-serif', '#6d5549', 'left', 560);
+    text('Fit varies by brand, wire & cup architecture.', 78, 1200, '28px system-ui, sans-serif', '#8b6f5f', 'left', 560);
+    text('breastcalculator.com', 78, 1266, '650 34px system-ui, sans-serif', '#8f4a53');
     drawQr(ctx, makeQr, url);
   }
 
-
-  async function setCard(sizes) {
+  async function setCard(payload) {
     const version = ++revision;
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     objectUrl = '';
@@ -202,46 +357,78 @@
     preview.hidden = true;
     preview.removeAttribute('src');
     field.value = '';
-    card.querySelector('[data-card-summary]').textContent = '';
-    actions.hidden = !sizes;
+    const summaryEl = card.querySelector('[data-card-summary]');
+    if (summaryEl) summaryEl.textContent = '';
+    const hasValid = Boolean(payload && (payload.sizes || payload.shape));
+    actions.hidden = !hasValid;
     fileButton.hidden = true;
     download.removeAttribute('href');
-    if (!sizes) {
-      status.textContent = 'Calculate a bra size to create a card.';
+
+    if (!hasValid) {
+      status.textContent = 'Calculate a bra size or complete the shape profile to create a personal card.';
       return;
     }
-    card.querySelector('[data-card-summary]').textContent =
-      'Your estimated size is US ' + sizes.us + ', UK ' + sizes.uk + ', EU ' + sizes.eu + '.';
-    field.value = 'https://breastcalculator.com/bra-size-card/#size=' + encodeURIComponent(sizes.us);
-    status.textContent = 'Preparing your image…';
+
+    const params = new URLSearchParams();
+    if (payload.sizes) params.set('size', payload.sizes.us);
+    if (payload.shape) params.set('shape', payload.shape.key);
+    const shareUrl = 'https://breastcalculator.com/bra-size-card/#' + params.toString();
+    field.value = shareUrl;
+
+    if (summaryEl) {
+      if (payload.sizes && payload.shape) {
+        summaryEl.textContent = 'US ' + payload.sizes.us + ' (UK ' + payload.sizes.uk + ', EU ' + payload.sizes.eu + ') · Shape profile: ' + payload.shape.title + '.';
+      } else if (payload.sizes) {
+        summaryEl.textContent = 'Your estimated starting size is US ' + payload.sizes.us + ', UK ' + payload.sizes.uk + ', EU ' + payload.sizes.eu + '.';
+      } else {
+        summaryEl.textContent = 'Your shape profile: ' + payload.shape.title + '. Suggested cuts: ' + payload.shape.cuts + '.';
+      }
+    }
+
+    const photoSrc = (payload.shape && !payload.sizes)
+      ? '/assets/images/atelier-shape-cover.jpg'
+      : '/assets/images/home-result-bra.jpg';
+
+    status.textContent = 'Crafting your Parisian fit card…';
     try {
-      const [logo, encoder] = await Promise.all([loadLogo(), loadQrEncoder()]);
+      const [logo, photo, encoder] = await Promise.all([loadLogo(), loadPhoto(photoSrc), loadQrEncoder()]);
       if (version !== revision) return;
-      paint(sizes, logo, encoder, field.value);
+      paint(payload, logo, photo, encoder, shareUrl);
     } catch {
-      if (version === revision) status.textContent = 'Could not create the image. You can still copy the personal link.';
+      if (version === revision) status.textContent = 'Could not render the card image. You can still copy your personal link above.';
       return;
     }
+
+    const filenameSlug = payload.sizes
+      ? payload.sizes.us.toLowerCase()
+      : 'shape-' + payload.shape.key.toLowerCase();
+
     canvas.toBlob(blob => {
       if (version !== revision) return;
       if (!blob) {
-        status.textContent = 'Could not save the image. You can still copy the personal link.';
+        status.textContent = 'Could not save the image. You can still copy your personal link.';
         return;
       }
       status.textContent = '';
-      file = new File([blob], 'breast-calculator-' + sizes.us + '.png', {type:'image/png'});
+      file = new File([blob], 'breast-calculator-' + filenameSlug + '.png', { type: 'image/png' });
       objectUrl = URL.createObjectURL(file);
       preview.src = canvas.toDataURL('image/png');
       preview.hidden = false;
       download.href = objectUrl;
       download.download = file.name;
-      fileButton.hidden = !(navigator.share && navigator.canShare?.({files:[file]}));
+      fileButton.hidden = !(navigator.share && navigator.canShare?.({ files: [file] }));
     }, 'image/png');
   }
 
   function readLink() {
     const values = new URLSearchParams(location.hash.slice(1));
-    setCard(sizesFor(values.get('size') || ''));
+    const sizes = sizesFor(values.get('size') || '');
+    const shape = shapeFor(values.get('shape') || '');
+    const heading = document.querySelector('.site-card-viewer h1');
+    if (heading) {
+      heading.textContent = shape && !sizes ? 'My Breast Shape Card' : 'My Bra Size & Fit Card';
+    }
+    setCard(sizes || shape ? { sizes, shape } : null);
   }
 
   card.querySelector('[data-card-copy]').addEventListener('click', async () => {
@@ -254,23 +441,40 @@
       status.textContent = 'Select and copy the link above.';
     }
   });
+
   fileButton.addEventListener('click', async () => {
     if (!file) return;
     try {
-      await navigator.share({files:[file],title:'My Bra Size Card'});
+      await navigator.share({ files: [file], title: 'My Atelier Fit Card' });
     } catch (error) {
       if (error.name !== 'AbortError') status.textContent = 'Image sharing is unavailable. Use Download PNG instead.';
     }
   });
+
+  window.__bcOpenShapeCard = function (shapeKey, triggerEl) {
+    if (isViewer) return;
+    opener = triggerEl || document.activeElement;
+    const shape = shapeFor(shapeKey);
+    if (!shape) return;
+    const titleEl = card.querySelector('#size-card-title');
+    if (titleEl) titleEl.textContent = 'Your personal shape card';
+    setCard({ sizes: null, shape });
+    card.showModal();
+  };
+
   if (isViewer) {
     window.addEventListener('hashchange', readLink);
     readLink();
   } else {
-    document.querySelector('[data-size-card-open]').addEventListener('click', event => {
-      opener = event.currentTarget;
-      setCard(sizesFor(document.getElementById('size-us').textContent.trim()));
-      card.showModal();
-    });
+    const sizeTrigger = document.querySelector('[data-size-card-open]');
+    if (sizeTrigger) {
+      sizeTrigger.addEventListener('click', event => {
+        opener = event.currentTarget;
+        const sizeEl = document.getElementById('size-us');
+        setCard({ sizes: sizesFor(sizeEl ? sizeEl.textContent.trim() : ''), shape: null });
+        card.showModal();
+      });
+    }
     card.addEventListener('close', () => opener?.focus());
   }
 })();

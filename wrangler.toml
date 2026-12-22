@@ -6,7 +6,7 @@ main = "worker/hearts.mjs"
 directory = "./dist"
 not_found_handling = "404-page"
 binding = "ASSETS"
-run_worker_first = ["/api/hearts", "/api/region", "/bra-size-card", "/bra-size-card/"]
+run_worker_first = ["/api/hearts", "/api/region", "/api/fit-feedback", "/bra-size-card", "/bra-size-card/"]
 
 [[durable_objects.bindings]]
 name = "HEARTS"

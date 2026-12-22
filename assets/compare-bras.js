@@ -36,6 +36,19 @@
         lines.push(name + ' — add the measurement for bra ' + (inches.has(a) ? 'B.' : 'A.'));
       }
     });
+    const wA = inches.get(fields[2]), wB = inches.get(fields[3]);
+    const dA = inches.get(fields[4]), dB = inches.get(fields[5]);
+    const classifyRatio = r => r < 1.30 ? 'Shallow' : r <= 1.50 ? 'Balanced' : r <= 1.75 ? 'Projected' : 'Very Deep';
+    if (wA > 0 && dA > 0 && wB > 0 && dB > 0) {
+      const rA = dA / wA, rB = dB / wB, diff = round(rB - rA);
+      lines.push(`Depth Ratio (Depth ÷ Width) — A: ${rA.toFixed(2)} (${classifyRatio(rA)}), B: ${rB.toFixed(2)} (${classifyRatio(rB)}), Δ = ${diff >= 0 ? '+' : ''}${diff.toFixed(2)} (${diff === 0 ? 'same projection ratio' : diff > 0 ? 'B is deeper per unit of wire width' : 'B is shallower per unit of wire width'}).`);
+    } else if (wA > 0 && dA > 0) {
+      const rA = dA / wA;
+      lines.push(`Depth Ratio — Bra A: ${rA.toFixed(2)} (${classifyRatio(rA)}). Add Bra B width and depth to compare.`);
+    } else if (wB > 0 && dB > 0) {
+      const rB = dB / wB;
+      lines.push(`Depth Ratio — Bra B: ${rB.toFixed(2)} (${classifyRatio(rB)}). Add Bra A width and depth to compare.`);
+    }
     if (!lines.length) lines.push('Fill in both sides of any row to start.');
     result.replaceChildren(...lines.map(text => {
       const item = document.createElement('li');

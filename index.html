@@ -115,6 +115,7 @@
     <script src="/assets/bra-calculator-main.js?v=fit12" defer></script>
     <script src="/assets/bra-calculator-actions.js?v=20260801" defer></script>
     <script src="/assets/bra-calculator-tip.js?v=20260801" defer></script>
+    <script src="/assets/precision-mode.js" defer></script>
     <script src="/common.js?v=91b7f18e" defer></script>
     <link rel="alternate" hreflang="en" href="https://breastcalculator.com/"/>
     <script type="application/ld+json">
@@ -238,8 +239,8 @@
   <link rel="stylesheet" href="/assets/site-engagement.css">
   <script src="/assets/site-engagement.js?v=2" defer></script>
   <link rel="stylesheet" href="/assets/size-card.css?v=qr2" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="/assets/size-card.css?v=qr2">
-  <script src="/assets/size-card.js?v=qr2" defer></script>
+  <link rel="stylesheet" href="/assets/size-card.css?v=qr3">
+  <script src="/assets/size-card.js?v=qr3" defer></script>
 </head>
   <body class="home-page">
 <a class="skip-to-content" href="#main-content">Skip to main content</a>
@@ -642,6 +643,41 @@
               </div>
             </div>
           </form>
+          <details class="bc-precision" data-precision-mode>
+            <summary>
+              <span>Switch to 6-Measurement Precision Mode<span class="bc-pm-sub">Loose, snug &amp; tight underbust + standing, leaning &amp; lying bust</span></span>
+            </summary>
+            <div class="bc-pm-body">
+              <div class="bc-pm-controls">
+                <div class="bc-pm-field">
+                  <label for="home-pm-unit">Unit</label>
+                  <select id="home-pm-unit" data-pm-unit>
+                    <option value="in" selected>Inches (in)</option>
+                    <option value="cm">Centimeters (cm)</option>
+                  </select>
+                </div>
+                <div class="bc-pm-field">
+                  <label for="home-pm-torso">Torso profile</label>
+                  <select id="home-pm-torso" data-pm-torso>
+                    <option value="parallel" selected>Parallel ribcage</option>
+                    <option value="broader">Broader upper torso</option>
+                  </select>
+                </div>
+              </div>
+              <div class="bc-pm-grid">
+                <p class="bc-pm-group-label">Underbust (3 tensions)</p>
+                <div class="bc-pm-field"><label for="home-pm-loose">Loose</label><input id="home-pm-loose" name="pm_loose" type="number" step="0.1" min="20" max="160" value="32.5"></div>
+                <div class="bc-pm-field"><label for="home-pm-snug">Snug</label><input id="home-pm-snug" name="pm_snug" type="number" step="0.1" min="20" max="160" value="31.5"></div>
+                <div class="bc-pm-field"><label for="home-pm-tight">Tight</label><input id="home-pm-tight" name="pm_tight" type="number" step="0.1" min="20" max="160" value="30.0"></div>
+                <p class="bc-pm-group-label">Full bust (3 positions)</p>
+                <div class="bc-pm-field"><label for="home-pm-standing">Standing</label><input id="home-pm-standing" name="pm_standing" type="number" step="0.1" min="20" max="200" value="36.0"></div>
+                <div class="bc-pm-field"><label for="home-pm-leaning">Leaning 90&deg;</label><input id="home-pm-leaning" name="pm_leaning" type="number" step="0.1" min="20" max="200" value="38.8"></div>
+                <div class="bc-pm-field"><label for="home-pm-lying">Lying</label><input id="home-pm-lying" name="pm_lying" type="number" step="0.1" min="20" max="200" value="36.8"></div>
+              </div>
+              <div class="bc-pm-result" data-pm-output aria-live="polite"></div>
+              <p class="bc-pm-disclaimer">Educational starting estimate inspired by the 6-measurement protocol. Formulas are shown verbatim above and run strictly in your browser. Separate from Dr Cryptomeria&rsquo;s review of the original editorial guides; see <a href="/about/#accuracy">Methods &amp; Limits</a>.</p>
+            </div>
+          </details>
           <div id="bc-debug" class="bc-debug" aria-live="polite" hidden></div>
         </div>
           <p class="home-privacy"><strong>Your measurements stay in your browser.</strong> Save a result only if you choose to. <a href="/privacy/">Privacy</a></p>
@@ -1165,6 +1201,22 @@
           <a class="card" href="/tools/plus-size-bra-calculator/">
             <h3>Plus-Size Bra Calculator</h3>
             <p>Extended bands (38&ndash;54) and D&ndash;L cups with US/UK/EU conversions.</p>
+          </a>
+          <a class="card" href="/brands/">
+            <h3>Brand Size Calculators</h3>
+            <p>Find your starting size in Victoria&rsquo;s Secret, Wacoal, Panache, Chantelle, Skims &amp; ThirdLove.</p>
+          </a>
+          <a class="card" href="/tools/cm-to-bra-size-calculator/">
+            <h3>CM to Bra Size Calculator</h3>
+            <p>Direct centimeter-to-EU, FR, UK, US &amp; AU sizing with transparent metric math.</p>
+          </a>
+          <a class="card" href="/tools/maternity-nursing-bra-calculator/">
+            <h3>Maternity &amp; Nursing Calculator</h3>
+            <p>Gentle, stage-aware sizing for pregnancy trimesters and postpartum comfort.</p>
+          </a>
+          <a class="card" href="/tools/bralette-wireless-size-calculator/">
+            <h3>Bralette &amp; Wireless Calculator</h3>
+            <p>Match your measurements to XS&ndash;3XL or Curvy S-DD / M-DD wire-free fits.</p>
           </a>
         </div>
       </section>

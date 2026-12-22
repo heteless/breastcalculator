@@ -95,8 +95,9 @@
         const railHeight = window.innerHeight >= 760 ? 600 : 300;
         unit.style.cssText = 'display:block;width:160px;height:' + railHeight + 'px';
       } else {
-        const displayHeight = window.innerWidth < 728 ? 250 : 90;
-        unit.style.cssText = 'display:block;width:100%;height:' + displayHeight + 'px';
+        unit.style.cssText = 'display:block';
+        unit.dataset.adFormat = 'auto';
+        unit.dataset.fullWidthResponsive = 'true';
       }
       const status = new MutationObserver(() => {
         const value = unit.dataset.adStatus;
