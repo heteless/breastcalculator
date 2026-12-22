@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 
-const STARTING_TOTAL = 1999;
+const STARTING_TOTAL = 1998;
 const COOKIE = 'bc_site_heart';
 const EEA_COUNTRIES = new Set([
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT',

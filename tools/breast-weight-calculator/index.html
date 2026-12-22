@@ -617,6 +617,7 @@
                 <button type="button" class="btn-reset" id="btnReset">
                   Reset
                 </button>
+                <p class="bc-btn-hint" id="weightBtnHint">Enter both R and H above to calculate</p>
               </div>
             </form>
           </div>
@@ -627,7 +628,7 @@
     <button type="button" data-heart aria-label="Add a site heart" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2 7.6 7.6 7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span data-heart-count>—</span></button>
     <button type="button" data-share-open aria-haspopup="dialog" aria-controls="site-share-sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H4v9h16v-9h-2"/></svg><span>Share</span></button>
   </div>
-  <span class="site-heart-note">Site-wide hearts · starts at 1,999</span>
+  <span class="site-heart-note">Site-wide hearts · starts at 1,998</span>
   <span class="site-heart-status" role="status" data-heart-status></span>
 </div>
             <div class="result-actions" id="resultActions" style="display:none">
@@ -926,7 +927,10 @@
     function clearResult(){
       els.resultDiv.classList.remove('show');
       els.resultContent.replaceChildren();
-      button.disabled = !radius.value || !height.value || !radius.validity.valid || !height.validity.valid;
+      const ready = Boolean(radius.value && height.value && radius.validity.valid && height.validity.valid);
+      button.disabled = !ready;
+      const hint = get('weightBtnHint');
+      if (hint) hint.hidden = ready;
     }
     function validate(field, error){
       const invalid = field.validity.badInput || (field.value && !field.validity.valid);
@@ -1005,7 +1009,7 @@
       html += '</div>';
       html += '<div class="text-center mt-3"><span class="method-badge">' + methodLabel + '</span></div>';
       html += '<div class="result-disclaimer"><strong>\u24d8 Reminder:</strong> This illustration assumes a uniform density. Do not use it for medical decisions. <a href="/breast-volume/#weight-example">See the calculation</a>.</div>';
-      html += '<p class="reading-path">Only have bust and underbust measurements? <a href="/tools/breast-volume-calculator/">Estimate volume from circumferences</a> with a different model. The results are not interchangeable.</p>';
+      html += '<p class="reading-path">Only have bust and underbust measurements? Try the <a href="/tools/breast-volume-calculator/">Breast Volume Calculator</a> (also includes a matching Direct Geometry R &amp; H tab).</p>';
       els.resultContent.innerHTML = html;
       window.insertVolumeCube?.(els.resultContent, volume, 'Estimated weight per side · ' + get('resultValue').textContent);
       els.resultDiv.classList.add('show');

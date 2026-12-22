@@ -2,6 +2,7 @@
 <html lang="en-US">
   <head><link rel="stylesheet" href="/main.css"/>
     <link rel="stylesheet" href="/assets/home.css">
+    <link rel="preload" as="image" type="image/webp" href="/assets/images/home-fit-atelier.webp" media="(min-width: 761px)" fetchpriority="high"/>
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5SB8FNFYDV"></script>
@@ -37,14 +38,14 @@
     <meta property="og:url" content="https://breastcalculator.com/"/>
     <meta property="og:site_name" content="Breast Calculator"/>
     <meta property="og:locale" content="en_US"/>
-    <meta property="og:image" content="https://breastcalculator.com/images/og-default.jpg"/>
+    <meta property="og:image" content="https://breastcalculator.com/images/og/home.jpg"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:type" content="website"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="Bra Size Calculator: Band &amp; Cup Size | Breast Calculator"/>
     <meta name="twitter:description" content="Free bra size calculator: enter underbust and bust in inches or cm for US, UK, EU, FR &amp; AU sizes, sister sizes, plus breast volume, weight &amp; shape."/>
-    <meta name="twitter:image" content="https://breastcalculator.com/images/og-default.jpg"/>
+    <meta name="twitter:image" content="https://breastcalculator.com/images/og/home.jpg"/>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -236,10 +237,8 @@
   <template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template>
   <link rel="stylesheet" href="/assets/fit-shapes.css">
   <script src="/assets/fit-shapes.js" defer></script>
-  <link rel="stylesheet" href="/assets/site-engagement.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/assets/site-engagement.css">
   <script src="/assets/site-engagement.js?v=2" defer></script>
-  <link rel="stylesheet" href="/assets/size-card.css?v=qr2" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/assets/size-card.css?v=qr3">
   <script src="/assets/size-card.js?v=qr3" defer></script>
 </head>
@@ -578,7 +577,7 @@
           <h1 id="home-title">Bra Size Calculator: find your <em>cup &amp; band size.</em></h1>
           <p>Use two measurements in inches or centimeters to get a US bra size to try. Then check the fit or compare sister sizes.</p>
           <a class="home-guide-link" href="#measure-tape">See where to place the tape <span aria-hidden="true">↘</span></a>
-          <img class="home-atelier" src="/assets/images/home-fit-atelier.jpg" width="960" height="540" alt="Parisian linen dressmaker form illustrating full bust and ribcage tape placement for a brassiere fitting." fetchpriority="high" decoding="async">
+          <picture><source media="(min-width: 761px)" srcset="/assets/images/home-fit-atelier.webp" type="image/webp"><source media="(max-width: 760px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img class="home-atelier" src="/assets/images/home-fit-atelier.jpg" width="960" height="540" alt="Parisian linen dressmaker form illustrating full bust and ribcage tape placement for a brassiere fitting." fetchpriority="high" decoding="async"></picture>
         </div>
         <div class="home-calc" id="home-calculator">
           <div class="home-calc-heading">
@@ -591,7 +590,7 @@
               <div class="calc-field">
                 <label for="underbust">Underbust</label>
                 <div class="input-with-tip">
-                  <input id="underbust" type="number" inputmode="decimal" step="0.1" min="20" max="60" placeholder="e.g. 32" required="" value=""/>
+                  <input id="underbust" type="number" inputmode="decimal" step="0.1" min="20" max="60" placeholder="32" required="" value=""/>
                   <button type="button" class="measure-tip" title="How to measure underbust">
                     ?
                   </button>
@@ -603,7 +602,7 @@
               <div class="calc-field">
                 <label for="bust">Full bust</label>
                 <div class="input-with-tip">
-                  <input id="bust" type="number" inputmode="decimal" step="0.1" min="20" max="100" placeholder="e.g. 36" required="" value=""/>
+                  <input id="bust" type="number" inputmode="decimal" step="0.1" min="20" max="100" placeholder="36" required="" value=""/>
                   <button type="button" class="measure-tip" title="How to measure bust">
                     ?
                   </button>
@@ -694,7 +693,7 @@
     <button type="button" data-heart aria-label="Add a site heart" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2 7.6 7.6 7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span data-heart-count>—</span></button>
     <button type="button" data-share-open aria-haspopup="dialog" aria-controls="site-share-sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H4v9h16v-9h-2"/></svg><span>Share</span></button>
   </div>
-  <span class="site-heart-note">Site-wide hearts · starts at 1,999</span>
+  <span class="site-heart-note">Site-wide hearts · starts at 1,998</span>
   <span class="site-heart-status" role="status" data-heart-status></span>
 </div>
           <div class="home-result-figure" data-fit-diagram data-shape-picker hidden>
@@ -908,7 +907,7 @@
           <h2 class="section-title">
             How to Calculate Bra Size at Home
           </h2>
-        <div id="measure-tape"><figure class="atelier-plate"><img src="/assets/images/measure-bra-at-home.jpg" width="960" height="540" alt="Soft sunlit photograph showing a cloth measuring tape held level around the ribcage over an ivory cotton camisole for an at-home brassiere fitting." loading="lazy" decoding="async"><figcaption>Keep a soft cloth tape level around your torso: take a <strong>snug underbust</strong> reading directly beneath the bust, then a relaxed <strong>standing bust</strong> reading at the fullest point without compressing tissue.</figcaption></figure></div>
+        <div id="measure-tape"><figure class="atelier-plate"><img src="/assets/images/atelier-home-flatlay.jpg" width="960" height="540" alt="Parisian linen flat-lay with a coiled brass-tipped cloth measuring tape, blush silk ribbon, champagne Chantilly lace swatch, and cream pocket notebook." loading="lazy" decoding="async"><figcaption>Keep a soft cloth tape level around your torso: record a <strong>snug underbust</strong> reading beneath the bust and a relaxed <strong>standing bust</strong> reading at the fullest point in your private notebook.</figcaption></figure></div>
           <p class="section-subtitle">
             Two measurements give you a size to try. For a deeper walkthrough, see our
             <a href="/how-to-measure-bra-size/">

@@ -17,23 +17,23 @@
     <meta name="apple-mobile-web-app-title" content="Bra Calculator"/>
     <meta name="format-detection" content="telephone=no"/>
     <title>Breast Volume Calculator: Estimate Bust Volume in cc and mL</title>
-    <meta name="description" content="Free breast volume calculator: enter bust and underbust to estimate volume per breast in cc and mL, shown as a cube beside a golf ball. Convert to weight next."/>
+    <meta name="description" content="Estimate per-breast volume in cc and mL using our sister-size reference curve or direct half-ellipsoid geometry (R and H), aligned with our weight calculator."/>
     <meta name="robots" content="index,follow">
     <meta name="keywords" content="breast volume calculator, cc, mL, bust measurement, volume comparison">
     <link rel="alternate" hreflang="en" href="https://breastcalculator.com/tools/breast-volume-calculator/">
     <link rel="alternate" hreflang="x-default" href="https://breastcalculator.com/tools/breast-volume-calculator/"/>
     <meta property="og:title" content="Breast Volume Calculator: Estimate Bust Volume in cc and mL">
-    <meta property="og:image" content="https://breastcalculator.com/images/og-volume-calculator.jpg">
+    <meta property="og:image" content="https://breastcalculator.com/images/og/tools-breast-volume-calculator.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="Breast Calculator">
-    <meta property="og:description" content="Free breast volume calculator: enter bust and underbust to estimate volume per breast in cc and mL, shown as a cube beside a golf ball. Convert to weight next.">
+    <meta property="og:description" content="Estimate per-breast volume in cc and mL using our sister-size reference curve or direct half-ellipsoid geometry (R and H), aligned with our weight calculator.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://breastcalculator.com/tools/breast-volume-calculator/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Breast Volume Calculator: Estimate Bust Volume in cc and mL">
-    <meta name="twitter:description" content="Free breast volume calculator: enter bust and underbust to estimate volume per breast in cc and mL, shown as a cube beside a golf ball. Convert to weight next.">
-    <meta name="twitter:image" content="https://breastcalculator.com/images/og-volume-calculator.jpg">
+    <meta name="twitter:description" content="Estimate per-breast volume in cc and mL using our sister-size reference curve or direct half-ellipsoid geometry (R and H), aligned with our weight calculator.">
+    <meta name="twitter:image" content="https://breastcalculator.com/images/og/tools-breast-volume-calculator.jpg">
     <meta name="theme-color" content="#f4e3d7">
     <script type="application/ld+json">
       {
@@ -112,7 +112,7 @@
     <link rel="manifest" href="/site.webmanifest">
     <meta name="msapplication-TileColor" content="#f4e3d7">
     <link rel="canonical" href="https://breastcalculator.com/tools/breast-volume-calculator/">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use the Breast Volume Calculator","step":[{"@type":"HowToStep","text":"Choose centimeters or inches."},{"@type":"HowToStep","text":"Enter snug underbust and standing bust in the same unit."},{"@type":"HowToStep","text":"Select Calculate Volume to view the estimate and equal-volume cube."}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use the Breast Volume Calculator","step":[{"@type":"HowToStep","text":"Choose Band & Bust mode (from two tape circumferences) or Direct Geometry mode (base radius R and projection height H)."},{"@type":"HowToStep","text":"Select centimeters or inches and enter both measurements in the same unit."},{"@type":"HowToStep","text":"Select Calculate Volume to view the estimated cc/mL range, live equation, equal-volume cube, and estimated weight."}]}</script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -123,7 +123,7 @@
       "name": "How is volume estimated?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The model uses the difference d between bust and underbust in centimeters. It sets r = d / (2π) and h = 0.3 × d, then calculates 0.5 × π × r² × h per breast. These are model dimensions. The tape does not measure them directly."
+        "text": "Band & Bust mode calculates a sister-size index s = (band - 28)/2 + (bust - underbust in inches) and linearly interpolates across a published single-cup reference curve (for example, 32D/34C ~390 cc, 32DD/34D ~480 cc, 32DDD/34DD ~590 cc). Direct Geometry mode uses base radius R and projection height H with the half-ellipsoid formula V = (2/3) x pi x R^2 x H, matching our Breast Weight Calculator identically."
       }
     },
     {
@@ -139,7 +139,7 @@
       "name": "Can I convert cc to a cup size?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "There is no single conversion. Band size, cup shape and the brand’s sizing system all affect the fit. Use your band and bust measurements for bra sizing."
+        "text": "Only as an approximate range. Band size, tissue density, and manufacturer grading all shift actual cup capacity; peer-reviewed studies (such as Aesthetic Plastic Surgery brand comparisons) show wide cup-volume variance across labels."
       }
     },
     {
@@ -147,7 +147,7 @@
       "name": "How accurate is this tool?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Two circumferences cannot capture individual breast dimensions. This model cubes their difference, so small changes in tape position can change the result substantially. No clinical accuracy range has been established for this calculator."
+        "text": "Two circumferences cannot capture individual base width, projection, or spacing, so Band & Bust mode returns a midpoint plus an indicative range rather than a single exact figure. For direct dimensional modeling, switch to Direct Geometry mode with base radius R and projection H. No clinical accuracy range has been established for this calculator."
       }
     },
     {
@@ -169,7 +169,7 @@
   "@type": "WebApplication",
   "name": "Breast Volume Calculator",
   "url": "https://breastcalculator.com/tools/breast-volume-calculator/",
-  "description": "Free breast volume calculator: enter bust and underbust to estimate volume per breast in cc and mL, shown as a cube beside a golf ball. Convert to weight next.",
+  "description": "Estimate per-breast volume in cc and mL using our sister-size reference curve or direct half-ellipsoid geometry (R and H), aligned with our weight calculator.",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript",
@@ -180,8 +180,8 @@
     "priceCurrency": "USD"
   },
   "featureList": [
-    "Volume in cc and mL",
-    "Per-breast and paired estimates",
+    "Sister-size reference curve in cc and mL with indicative range",
+    "Direct half-ellipsoid geometry mode (R and H) matching Breast Weight Calculator",
     "Equal-volume cube and golf ball comparison"
   ]
 }
@@ -522,15 +522,24 @@
     <header class="tool-hero-v2">
       <div class="container">
         <h1 class="text-center">Breast Volume Calculator</h1>
-        <p class="subtitle">Free breast volume calculator: enter bust and underbust to estimate volume per breast in cc and mL, shown as a cube beside a golf ball. Convert to weight next.</p>
+        <p class="subtitle">Estimate per-breast volume in cc and mL from band &amp; bust or direct geometry (R &amp; H), visualized beside a golf ball.</p>
 
       </div>
     </header>
     <div class="tool-calculator-shell">
       <form class="calc-form" onsubmit="calcVolume();return false">
             <div class="inputs-panel" style="margin-top:0">
+              <div class="mode-toggle-v2" role="tablist" aria-label="Volume estimation method">
+                <button type="button" role="tab" id="tabCircumference" class="mode-btn active" aria-selected="true" aria-controls="panelCircumference" onclick="setVolMode('circ')">
+                  Band &amp; Bust
+                  <span class="sub-acc">Sister-size curve</span>
+                </button>
+                <button type="button" role="tab" id="tabGeometry" class="mode-btn" aria-selected="false" aria-controls="panelGeometry" onclick="setVolMode('geom')">
+                  Direct Geometry
+                  <span class="sub-acc">Matches Weight Tool</span>
+                </button>
+              </div>
               <h4 class="inputs-title">
-
                 Enter Your Measurements
               </h4>
               <div class="form-row">
@@ -548,43 +557,70 @@
                   </select>
                 </div>
               </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="underbust">
-                    Underbust (Ribcage) *
-                  </label>
-                  <input type="number" id="underbust" min="50" max="152" step="0.1" placeholder="e.g. 81 cm" required>
-                  <span class="hint">
-                    Measure snugly around ribcage, just under bust
-                  </span>
-                  <span class="error-msg">
-                    Please enter a valid underbust measurement
-                  </span>
-                </div>
-                <div class="form-group">
-                  <label for="bust">
-                    Bust (Fullest Part) *
-                  </label>
-                  <input type="number" id="bust" min="55" max="178" step="0.1" placeholder="e.g. 96 cm" required>
-                  <span class="hint">
-                    Measure around fullest part, tape parallel to floor
-                  </span>
-                  <span class="error-msg">
-                    Bust must be larger than underbust
-                  </span>
+              <div id="panelCircumference" role="tabpanel" aria-labelledby="tabCircumference">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="underbust">
+                      Underbust (Ribcage) *
+                    </label>
+                    <input type="number" id="underbust" min="50" max="152" step="0.1" placeholder="e.g. 81 cm" required>
+                    <span class="hint">
+                      Measure snugly around ribcage, just under bust
+                    </span>
+                    <span class="error-msg">
+                      Please enter a valid underbust measurement
+                    </span>
+                  </div>
+                  <div class="form-group">
+                    <label for="bust">
+                      Bust (Fullest Part) *
+                    </label>
+                    <input type="number" id="bust" min="55" max="178" step="0.1" placeholder="e.g. 96 cm" required>
+                    <span class="hint">
+                      Measure around fullest part, tape parallel to floor
+                    </span>
+                    <span class="error-msg">
+                      Bust must be larger than underbust
+                    </span>
+                  </div>
                 </div>
               </div>
-
-
-
-            </div>
-            <button type="submit" class="calc-cta">
-              Calculate Volume →
-            </button>
-            <div class="calc-secondary">
-              <button type="button" onclick="resetForm()">
-                Reset
+              <div id="panelGeometry" role="tabpanel" aria-labelledby="tabGeometry" hidden>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="geomRadius">
+                      Base Radius (R) *
+                    </label>
+                    <input type="number" id="geomRadius" min="3" max="15" step="0.1" placeholder="e.g. 7.0 cm">
+                    <span class="hint">
+                      Half the horizontal width where breast meets chest wall
+                    </span>
+                    <span class="error-msg">
+                      Please enter a valid base radius
+                    </span>
+                  </div>
+                  <div class="form-group">
+                    <label for="geomHeight">
+                      Projection Height (H) *
+                    </label>
+                    <input type="number" id="geomHeight" min="2" max="12" step="0.1" placeholder="e.g. 5.2 cm">
+                    <span class="hint">
+                      Perpendicular distance from chest wall to forward apex
+                    </span>
+                    <span class="error-msg">
+                      Please enter a valid projection height
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="calc-cta">
+                Calculate Volume →
               </button>
+              <div class="calc-secondary">
+                <button type="button" onclick="resetForm()">
+                  Reset
+                </button>
+              </div>
             </div>
         </form>
         <div id="result" class="result-card-v2" aria-live="polite">
@@ -594,7 +630,7 @@
     <button type="button" data-heart aria-label="Add a site heart" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2 7.6 7.6 7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span data-heart-count>—</span></button>
     <button type="button" data-share-open aria-haspopup="dialog" aria-controls="site-share-sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H4v9h16v-9h-2"/></svg><span>Share</span></button>
   </div>
-  <span class="site-heart-note">Site-wide hearts · starts at 1,999</span>
+  <span class="site-heart-note">Site-wide hearts · starts at 1,998</span>
   <span class="site-heart-status" role="status" data-heart-status></span>
 </div>
           <div class="result-actions" id="resultActions" style="display:none">
@@ -742,7 +778,7 @@
         </p>
       </div>
 <section class="tool-faq-v2" aria-labelledby="faqTitle">
-        <figure class="atelier-plate"><img src="/assets/images/atelier-volume-weight.jpg" width="960" height="540" alt="Atelier study of a brass apothecary balance scale, graduated volumetric cylinder, geometric hemisphere, and linen measuring tape." loading="lazy" decoding="async"><figcaption>Volume in cubic centimeters (cc) measures space; weight in grams, ounces, and pounds also reflects tissue density.</figcaption></figure>
+        <figure class="atelier-plate"><img src="/assets/images/atelier-volume-studio.jpg" width="960" height="540" alt="Minimalist clear borosilicate beaker with champagne water beside two frosted-glass architectural spheres, an ivory linen measuring tape, and a small brass calibration weight on cream travertine." loading="lazy" decoding="async"><figcaption>Volume in cubic centimeters (cc / mL) measures 3D capacity; compare Band &amp; Bust reference curves or Direct Geometry (R and H).</figcaption></figure>
       <h2>How to measure for a breast volume estimate</h2>
 <p>Stand relaxed and wear a thin unlined bra or none. Keep the tape level. Measure the underbust snugly against the ribs after a normal exhale, then the bust at the fullest point without compressing the tissue. The bust minus underbust difference drives the result, so remeasure if a number looks off by more than a centimeter or half an inch.</p>
 <h2>What do cc and mL mean for breast size?</h2>
@@ -775,16 +811,16 @@
   <p>Compare popular sizing references in our <a href="/bra-size-guide/compare/breast-size-chart/">visual breast size chart</a>, check <a href="/bra-size-guide/compare/c-cup-vs-d-cup/">C cup vs D cup</a>, or pair with the <a href="/tools/breast-weight-calculator/">breast weight calculator</a>.</p>
 </div>
 <div class="bc-quick-answer" role="note" style="margin:1.25rem 0">
-  <span class="bc-quick-answer-label">Engineering Basis &middot; Circumference Model vs. Direct Geometry</span>
-  <p><strong>How this model works:</strong> Using bust minus underbust difference <code>d</code> (in cm), it sets proxy radius <code>r = d / (2&pi;)</code> and projection <code>h = 0.3d</code>, computing paraboloid capacity <code>V = 0.5 &times; &pi; &times; r&sup2; &times; h</code> per side and pairing it with an illustrative tissue density of <strong>0.94 g/cc</strong> (literature ranges span ~0.90&ndash;0.95 g/cm&sup3; for predominantly adipose tissue up to ~1.02&ndash;1.04 g/cm&sup3; for dense fibroglandular tissue). For direct base-radius and projection modeling, compare with our <a href="/tools/breast-weight-calculator/">half-ellipsoid weight calculator</a>.</p>
+  <span class="bc-quick-answer-label">Engineering Basis &middot; Dual-Mode Alignment with Weight Calculator</span>
+  <p><strong>Band &amp; Bust mode</strong> computes the sister-size index <code>s = (underbust<sub>in</sub> &minus; 28)/2 + (bust<sub>in</sub> &minus; underbust<sub>in</sub>)</code> and interpolates linearly across published single-cup reference averages (e.g., 30C/32B/34A &asymp; 240 cc, 32D/34C &asymp; 390 cc, 32DD/34D &asymp; 480 cc, 32DDD/34DD &asymp; 590 cc, 34DDD/36DD &asymp; 710 cc, 36DDD/38DD &asymp; 850 cc), paired with an indicative range reflecting documented manufacturer variance (<em>Aesthetic Plastic Surgery</em> brand studies). <strong>Direct Geometry mode</strong> uses base radius <code>R</code> and projection <code>H</code> with the exact half-ellipsoid formula <code>V = (2/3) &times; &pi; &times; R&sup2; &times; H</code> used by our <a href="/tools/breast-weight-calculator/">Breast Weight Calculator</a>. Weight conversions use an illustrative tissue density of <strong>0.94 g/cc</strong> (literature spans ~0.90&ndash;0.95 g/cm&sup3; adipose to ~1.02&ndash;1.04 g/cm&sup3; dense fibroglandular tissue).</p>
 </div>
 <h2 id="faqTitle">
           Frequently Asked Questions
         </h2>
-        <details><summary>How is volume estimated?</summary><p>The model uses the difference d between bust and underbust in centimeters. It sets r = d / (2π) and h = 0.3 × d, then calculates 0.5 × π × r² × h per breast. These are model dimensions. The tape does not measure them directly.</p></details>
+        <details><summary>How is volume estimated?</summary><p>Band &amp; Bust mode computes the sister-size index s = (band &minus; 28)/2 + (bust &minus; underbust in inches) and interpolates across published single-cup volume averages (for example, 32D/34C &asymp; 390 cc, 32DD/34D &asymp; 480 cc, 32DDD/34DD &asymp; 590 cc). Direct Geometry mode uses base radius R and projection height H with V = (2/3) &times; &pi; &times; R&sup2; &times; H, matching our Breast Weight Calculator identically.</p></details>
         <details><summary>What does the cube show?</summary><p>A result of 400 cc equals 400 mL. A cube with that volume has edges about 7.37 cm long. The golf ball gives a familiar size reference.</p></details>
-        <details><summary>Can I convert cc to a cup size?</summary><p>There is no single conversion. Band size, cup shape and the brand’s sizing system all affect the fit. Use your band and bust measurements for bra sizing.</p></details>
-        <details><summary>How accurate is this tool?</summary><p>Two circumferences cannot capture individual breast dimensions. This model cubes their difference, so small changes in tape position can change the result substantially. No clinical accuracy range has been established for this calculator.</p></details>
+        <details><summary>Can I convert cc to a cup size?</summary><p>Only as an approximate range. Band size, tissue density, and manufacturer grading all shift actual cup capacity; peer-reviewed studies (such as <em>Aesthetic Plastic Surgery</em> brand comparisons) show wide cup-volume variance across labels.</p></details>
+        <details><summary>How accurate is this tool?</summary><p>Two circumferences cannot capture individual base width, projection, or spacing, so Band &amp; Bust mode returns a midpoint plus an indicative range rather than a single exact figure. For direct dimensional modeling, switch to Direct Geometry mode with base radius R and projection H. No clinical accuracy range has been established for this calculator.</p></details>
         <details><summary>Can I use this to plan breast surgery?</summary><p>No. This illustration is for education only. Discuss clinical measurements and treatment choices with your care team.</p></details>
       </section>
     </div>
@@ -848,50 +884,145 @@
   (function(){
     const get = id => document.getElementById(id);
     const unit = get('unitToggle'), ub = get('underbust'), bt = get('bust');
+    const gr = get('geomRadius'), gh = get('geomHeight');
+    const panelCirc = get('panelCircumference'), panelGeom = get('panelGeometry');
+    const tabCirc = get('tabCircumference'), tabGeom = get('tabGeometry');
     const resultDiv = get('result'), resultContent = get('resultContent');
+    let volMode = 'circ';
+
+    // Sister-size index anchors: s = (band_in - 28)/2 + cup_diff_in -> single-cup cc
+    // Reference progression: 30C/32B ~240, 30D/32C ~310, 32D/34C ~390, 32DD/34D ~480,
+    // 32DDD/34DD ~590, 34DDD/36DD ~710, 36DDD/38DD ~850 cc per breast.
+    const ANCHORS = [
+      [0, 70], [1, 100], [2, 140], [3, 185], [4, 240], [5, 310], [6, 390],
+      [7, 480], [8, 590], [9, 710], [10, 850], [11, 1000], [12, 1170],
+      [13, 1360], [14, 1560]
+    ];
+    const US_CUPS = ['AA','A','B','C','D','DD','DDD','G','H','I','J','K','L','M'];
+    const UK_CUPS = ['AA','A','B','C','D','DD','E','F','FF','G','GG','H','HH','J'];
+
+    function interpCupVolume(s) {
+      if (s <= ANCHORS[0][0]) return Math.max(40, ANCHORS[0][1] + (s - ANCHORS[0][0]) * 30);
+      for (let i = 0; i < ANCHORS.length - 1; i++) {
+        const [x0, y0] = ANCHORS[i], [x1, y1] = ANCHORS[i + 1];
+        if (s <= x1) return y0 + ((s - x0) / (x1 - x0)) * (y1 - y0);
+      }
+      const [xl, yl] = ANCHORS[ANCHORS.length - 1];
+      return yl + (s - xl) * 210;
+    }
+
+    function approxBraLabel(ubIn, diffIn) {
+      let band = Math.round(ubIn);
+      if (band % 2 !== 0) band += 1;
+      band = Math.max(28, Math.min(48, band));
+      const idx = Math.max(0, Math.min(US_CUPS.length - 1, Math.round(diffIn)));
+      return { band, us: band + US_CUPS[idx], uk: band + UK_CUPS[idx] };
+    }
+
     function clearResult(){
       resultDiv.classList.remove('show');
       resultContent.replaceChildren();
     }
-    window.resetForm = function(){
-      ub.value = bt.value = '';
+
+    window.setVolMode = function(mode) {
+      volMode = mode === 'geom' ? 'geom' : 'circ';
+      const isGeom = volMode === 'geom';
+      tabCirc.classList.toggle('active', !isGeom);
+      tabGeom.classList.toggle('active', isGeom);
+      tabCirc.setAttribute('aria-selected', String(!isGeom));
+      tabGeom.setAttribute('aria-selected', String(isGeom));
+      panelCirc.hidden = isGeom;
+      panelGeom.hidden = !isGeom;
+      ub.required = !isGeom;
+      bt.required = !isGeom;
+      gr.required = isGeom;
+      gh.required = isGeom;
       clearResult();
     };
+
+    window.resetForm = function(){
+      ub.value = bt.value = gr.value = gh.value = '';
+      clearResult();
+    };
+
     unit.addEventListener('change', function(){
       const inches = unit.value === 'inches';
       Object.assign(ub, inches ? {min:19.7,max:59.8,placeholder:'e.g. 32 in'} : {min:50,max:152,placeholder:'e.g. 81 cm'});
       Object.assign(bt, inches ? {min:21.7,max:70,placeholder:'e.g. 38 in'} : {min:55,max:178,placeholder:'e.g. 96 cm'});
+      Object.assign(gr, inches ? {min:1.2,max:5.9,placeholder:'e.g. 2.75 in'} : {min:3,max:15,placeholder:'e.g. 7.0 cm'});
+      Object.assign(gh, inches ? {min:0.8,max:4.7,placeholder:'e.g. 2.05 in'} : {min:2,max:12,placeholder:'e.g. 5.2 cm'});
       window.resetForm();
     });
-    [ub,bt].forEach(field => field.addEventListener('input', clearResult));
+
+    [ub,bt,gr,gh].forEach(field => field.addEventListener('input', clearResult));
+
     window.calcVolume = function(){
       clearResult();
+      const inches = unit.value === 'inches';
+      const toCm = inches ? 2.54 : 1;
+      let raw = 0, statsHtml = '', formulaHtml = '', badge = '', advice = '', extraLine = '';
+
+      if (volMode === 'geom') {
+        if(!gr.reportValidity() || !gh.reportValidity()) return;
+        const rCm = gr.valueAsNumber * toCm;
+        const hCm = gh.valueAsNumber * toCm;
+        if(!(rCm > 0 && hCm > 0)) return;
+        raw = (2 / 3) * Math.PI * rCm * rCm * hCm;
+        const volPer = Math.round(raw), volTotal = Math.round(raw * 2);
+        statsHtml =
+          '<div class="result-stat"><div class="stat-label">Base Radius (R)</div><div class="stat-val">'+rCm.toFixed(1)+' cm</div></div>' +
+          '<div class="result-stat"><div class="stat-label">Projection (H)</div><div class="stat-val">'+hCm.toFixed(1)+' cm</div></div>' +
+          '<div class="result-stat"><div class="stat-label">Per breast</div><div class="stat-val">'+volPer+' mL</div></div>';
+        formulaHtml = 'V = (2/3) &times; &pi; &times; '+rCm.toFixed(1)+'&sup2; &times; '+hCm.toFixed(1)+' = <strong>'+raw.toFixed(1)+' mL</strong> &nbsp;&middot;&nbsp; W = '+raw.toFixed(1)+' &times; 0.94 g/cc = <strong>'+Math.round(raw*0.94)+' g</strong>';
+        badge = 'Half-ellipsoid geometry (matches Weight Tool)';
+        advice = 'Uses the exact same half-ellipsoid volume equation as the Breast Weight Calculator so both tools agree identically.';
+        extraLine = '<p class="reading-path">Want a full lb / oz / g / kg conversion table? Open the <a href="/tools/breast-weight-calculator/">breast weight calculator</a> with the same R and H values.</p>';
+        renderVolumeResult(raw, volPer, volTotal, statsHtml, formulaHtml, badge, advice, extraLine);
+        return;
+      }
+
       if(!ub.reportValidity() || !bt.reportValidity()) return;
-      const diff = (bt.valueAsNumber - ub.valueAsNumber) * (unit.value === 'inches' ? 2.54 : 1);
-      if(!(diff>0)) return alert('Bust must be larger than underbust.');
-      const r = diff/(2*Math.PI), h = 0.3*diff;
-      const raw = 0.5*Math.PI*r*r*h;
-      const volPerBreast = Math.round(raw), totalVol = Math.round(raw*2);
-      if(!volPerBreast) return alert('The estimate rounds to zero. Check the units and measurements.');
-      const advice = 'This model uses the difference between two circumferences. Actual volume varies with shape. Totals assume equal sides and are rounded separately.';
-      var html='';
-      html+='<h3 style="text-align:center;font-family:var(--font-serif);margin:0 0 14px">Estimated Breast Volume</h3>';
-      html+='<div class="big-val" id="resultValue">~'+volPerBreast+' cc per breast</div>';
-      html+='<div class="sub-val">~'+totalVol+' cc total (both breasts)</div>';
-      html+='<div class="result-stats">';
-      html+='<div class="result-stat"><div class="stat-label">Bust Diff</div><div class="stat-val">'+diff.toFixed(1)+' cm</div></div>';
-      html+='<div class="result-stat"><div class="stat-label">Per breast</div><div class="stat-val">'+volPerBreast+' mL</div></div>';
-      html+='</div>';
-      html+='<p class="bc-calc-formula-line" style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:0.8rem;background:#fbf4ef;border:1px solid #eadad1;border-radius:10px;padding:10px 12px;margin:12px 0;color:#4a342c;text-align:center">d = '+diff.toFixed(1)+' cm &nbsp;&middot;&nbsp; r = '+r.toFixed(2)+' cm &nbsp;&middot;&nbsp; h = '+h.toFixed(2)+' cm &nbsp;&middot;&nbsp; V = 0.5&pi;r&sup2;h = <strong>'+raw.toFixed(1)+' mL</strong></p>';
-      html+='<p style="font-size:0.85rem;color:var(--text-light);margin:14px 0 6px;text-align:center">'+advice+'</p>';
-      html+='<div style="text-align:center"><span class="method-badge">Geometric estimate</span></div>';
-      const grams = raw * 0.94;
-      html+=`<p class="reading-path">At an assumed 0.94 g/cc, this volume gives about <strong>${Math.round(grams)} g (${(grams/453.59237).toFixed(2)} lb) per side</strong> before rounding the volume. Actual density varies. <a href="/tools/breast-volume-to-weight-calculator/">Compare separate volumes</a>.</p>`;
-      html+='<p class="reading-path">Have a different set of measurements? The <a href="/tools/breast-weight-calculator/">breast weight calculator</a> uses base radius and projection, not bust circumference. The two models can give different volumes.</p>';
-      resultContent.innerHTML=html;
-      window.insertVolumeCube?.(resultContent,volPerBreast);
-      resultDiv.classList.add('show');
+      const ubIn = inches ? ub.valueAsNumber : ub.valueAsNumber / 2.54;
+      const btIn = inches ? bt.valueAsNumber : bt.valueAsNumber / 2.54;
+      const diffIn = btIn - ubIn;
+      const diffCm = diffIn * 2.54;
+      if(!(diffIn > 0)) return alert('Bust must be larger than underbust.');
+
+      const sisterIndex = (ubIn - 28) / 2 + diffIn;
+      raw = interpCupVolume(sisterIndex);
+      const lowCc = Math.max(40, Math.round((raw * 0.84) / 10) * 10);
+      const highCc = Math.round((raw * 1.20) / 10) * 10;
+      const volPer = Math.round(raw), volTotal = Math.round(raw * 2);
+      const lbl = approxBraLabel(ubIn, diffIn);
+
+      statsHtml =
+        '<div class="result-stat"><div class="stat-label">Indicative Range</div><div class="stat-val">'+lowCc+'–'+highCc+' cc</div></div>' +
+        '<div class="result-stat"><div class="stat-label">Ref. Size</div><div class="stat-val">US '+lbl.us+'</div></div>' +
+        '<div class="result-stat"><div class="stat-label">Bust Diff</div><div class="stat-val">'+diffCm.toFixed(1)+' cm</div></div>';
+      formulaHtml = 's = ('+ubIn.toFixed(1)+' &minus; 28)/2 + '+diffIn.toFixed(2)+' = '+sisterIndex.toFixed(2)+' &nbsp;&middot;&nbsp; Midpoint <strong>~'+volPer+' mL</strong> (UK '+lbl.uk+')';
+      badge = 'Sister-size reference curve';
+      advice = 'Interpolated from published single-cup volume benchmarks. Real-world cup volume varies noticeably by brand, ribcage shape, and tissue projection.';
+      extraLine = '<p class="reading-path">For direct dimensional modeling (matching our <a href="/tools/breast-weight-calculator/">Breast Weight Calculator</a>), switch to the <strong>Direct Geometry</strong> tab above.</p>';
+      renderVolumeResult(raw, volPer, volTotal, statsHtml, formulaHtml, badge, advice, extraLine);
     };
+
+    function renderVolumeResult(raw, volPerBreast, totalVol, statsHtml, formulaHtml, badge, advice, extraLine) {
+      if(!volPerBreast) return alert('The estimate rounds to zero. Check the units and measurements.');
+      const grams = raw * 0.94;
+      let html = '';
+      html += '<h3 style="text-align:center;font-family:var(--font-serif);margin:0 0 14px">Estimated Breast Volume</h3>';
+      html += '<div class="big-val" id="resultValue">~'+volPerBreast+' cc per breast</div>';
+      html += '<div class="sub-val">~'+totalVol+' cc total (both breasts)</div>';
+      html += '<div class="result-stats">'+statsHtml+'</div>';
+      html += '<p class="bc-calc-formula-line" style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:0.8rem;background:#fbf4ef;border:1px solid #eadad1;border-radius:10px;padding:10px 12px;margin:12px 0;color:#4a342c;text-align:center">'+formulaHtml+'</p>';
+      html += '<p style="font-size:0.85rem;color:var(--text-light);margin:14px 0 6px;text-align:center">'+advice+'</p>';
+      html += '<div style="text-align:center"><span class="method-badge">'+badge+'</span></div>';
+      html += `<p class="reading-path">At an illustrative tissue density of 0.94 g/cc, this equals roughly <strong>${Math.round(grams)} g (${(grams/453.59237).toFixed(2)} lb) per side</strong>. Actual density varies. <a href="/tools/breast-volume-to-weight-calculator/">Compare separate volumes</a>.</p>`;
+      html += extraLine;
+      resultContent.innerHTML = html;
+      window.insertVolumeCube?.(resultContent, volPerBreast);
+      resultDiv.classList.add('show');
+    }
   })();
 </script>
 <script>

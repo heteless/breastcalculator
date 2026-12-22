@@ -27,12 +27,13 @@
   const label = new Intl.NumberFormat('en-US');
   const shareText = encodeURIComponent(share.title);
   const shareUrl = encodeURIComponent(share.url);
+  const ogMeta = document.querySelector('meta[property="og:image"]')?.content || 'https://breastcalculator.com/images/og/home.jpg';
   const shareTargets = {
     facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + shareUrl,
     x: 'https://twitter.com/intent/tweet?text=' + shareText + '&url=' + shareUrl,
     reddit: 'https://www.reddit.com/submit?url=' + shareUrl + '&title=' + shareText,
     pinterest: 'https://www.pinterest.com/pin/create/button/?url=' + shareUrl +
-      '&media=' + encodeURIComponent('https://breastcalculator.com/images/og-default.jpg') + '&description=' + shareText,
+      '&media=' + encodeURIComponent(ogMeta) + '&description=' + shareText,
     whatsapp: 'https://api.whatsapp.com/send?text=' + encodeURIComponent(share.title + ' ' + share.url),
     email: 'mailto:?subject=' + shareText + '&body=' + shareUrl
   };
@@ -63,7 +64,7 @@
   }
 
   function update(value) {
-    if (!Number.isSafeInteger(value.count) || value.count < 1999 || typeof value.liked !== 'boolean') {
+    if (!Number.isSafeInteger(value.count) || value.count < 1998 || typeof value.liked !== 'boolean') {
       throw new Error('Invalid heart count');
     }
     count = count === null ? value.count : Math.max(count, value.count);
@@ -111,7 +112,7 @@
       }
       update(result.value);
       initialized = true;
-      heartStatus('Heart added. Thank you!');
+      heartStatus('Heart added. Thank you! If this helped, share it with a friend.');
     } catch {
       heartStatus('Could not confirm your heart. Try again.');
     } finally {
@@ -171,6 +172,14 @@
 
   if (!panels.length || document.documentElement.hasAttribute('data-static-site')) return;
   for (const panel of panels) {
+    if (!panel.querySelector('.site-share-invite')) {
+      const invite = document.createElement('p');
+      invite.className = 'site-share-invite';
+      invite.textContent = panel.closest('#size-result, #result, #resultModal')
+        ? 'Found this helpful? Share it with a friend — only the page link is sent.'
+        : 'Enjoyed this guide? Share it with a friend who might find it helpful.';
+      panel.prepend(invite);
+    }
     panel.querySelector('[data-heart]').addEventListener('click', addHeart);
     // Calculator results open during a smooth scroll. Load when the result
     // opens as well as when the panel enters the viewport.

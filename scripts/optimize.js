@@ -40,6 +40,7 @@
 const fs = require('fs');
 const path = require('path');
 
+const acorn = require('acorn');
 const ROOT = path.resolve(__dirname, '..');
 // Only minify files in dist/ — source files stay human-readable.
 // optimize.js now runs AFTER build-dist.js in the build pipeline.
@@ -177,16 +178,52 @@ function minifyJS(js) {
 
 function findLineCommentStart(line) {
   let inString = null;
-  for (let i = 0; i < line.length - 1; i++) {
+  let inRegex = false;
+  let inCharClass = false;
+  let prevNonSpace = '';
+  let prevWord = '';
+  let wordBuf = '';
+  const regexBeforeChars = new Set(['', '(', '[', '{', ',', ';', ':', '=', '!', '&', '|', '?', '+', '-', '*', '%', '~', '^', '<', '>']);
+  const regexBeforeWords = new Set(['return', 'throw', 'case', 'in', 'of', 'typeof', 'void', 'delete', 'new', 'do', 'else', 'yield', 'await']);
+
+  for (let i = 0; i < line.length; i++) {
     const c = line[i];
-    const next = line[i + 1];
+    const next = i + 1 < line.length ? line[i + 1] : '';
     if (inString) {
       if (c === '\\') { i++; continue; }
-      if (c === inString) inString = null;
+      if (c === inString) { inString = null; prevNonSpace = c; prevWord = ''; }
       continue;
     }
-    if (c === '"' || c === "'" || c === '`') { inString = c; continue; }
-    if (c === '/' && next === '/') return i;
+    if (inRegex) {
+      if (c === '\\') { i++; continue; }
+      if (c === '[') { inCharClass = true; continue; }
+      if (c === ']') { inCharClass = false; continue; }
+      if (c === '/' && !inCharClass) { inRegex = false; prevNonSpace = '/'; prevWord = ''; }
+      continue;
+    }
+    if (c === '"' || c === "'" || c === '`') {
+      inString = c;
+      wordBuf = '';
+      continue;
+    }
+    if (c === '/' && next === '/') {
+      return i;
+    }
+    if (c === '/') {
+      if (regexBeforeChars.has(prevNonSpace) || regexBeforeWords.has(prevWord)) {
+        inRegex = true;
+        inCharClass = false;
+        wordBuf = '';
+        continue;
+      }
+    }
+    if (/[a-zA-Z0-9_$]/.test(c)) {
+      wordBuf += c;
+      prevNonSpace = c;
+    } else {
+      if (wordBuf) { prevWord = wordBuf; wordBuf = ''; }
+      if (!/\s/.test(c)) { prevNonSpace = c; prevWord = ''; }
+    }
   }
   return -1;
 }
@@ -232,6 +269,21 @@ const stats = { HTML: { n: 0, before: 0, after: 0 },
 let touched = 0;
 let skipped = 0;
 
+function writeFileSafe(filePath, content, retries = 5) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      fs.writeFileSync(filePath, content, 'utf8');
+      return;
+    } catch (err) {
+      if (attempt >= retries || (err.code !== 'UNKNOWN' && err.code !== 'EBUSY' && err.code !== 'EPERM')) {
+        throw err;
+      }
+      const end = Date.now() + 80 * (attempt + 1);
+      while (Date.now() < end) { /* short synchronous backoff for Windows file locks */ }
+    }
+  }
+}
+
 for (const file of allFiles) {
   const ext = path.extname(file).toLowerCase();
   const m = minifiers.find((x) => x.ext === ext);
@@ -240,7 +292,19 @@ for (const file of allFiles) {
   if (before.length === 0) { skipped++; continue; }
   const after = m.fn(before);
   if (after === before) { skipped++; continue; }
-  fs.writeFileSync(file, after, 'utf8');
+  if (ext === '.js') {
+    try {
+      acorn.parse(after, { ecmaVersion: 'latest', sourceType: 'script' });
+    } catch {
+      try {
+        acorn.parse(after, { ecmaVersion: 'latest', sourceType: 'module' });
+      } catch (err) {
+        console.error(`[optimize] Refusing to emit broken JS for ${path.relative(ROOT, file)}: ${err.message}`);
+        process.exit(1);
+      }
+    }
+  }
+  writeFileSafe(file, after);
   stats[m.label].n++;
   stats[m.label].before += before.length;
   stats[m.label].after  += after.length;

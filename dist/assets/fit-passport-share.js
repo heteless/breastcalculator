@@ -219,7 +219,7 @@ ctx.font = '500 20px system-ui, -apple-system, sans-serif';
 ctx.fillText('Computed locally in browser · Zero raw body data included', 92, footerY + 72);
 ctx.fillStyle = '#8f4a53';
 ctx.font = '600 20px ui-monospace, SFMono-Regular, Consolas, monospace';
-const shortUrl = payload.url.replace(/^https?:\/\
+const shortUrl = payload.url.replace(new RegExp('^https?://'), '');
 ctx.fillText(shortUrl.length > 52 ? shortUrl.slice(0, 51) + '…' : shortUrl, 92, footerY + 112);
 ctx.fillStyle = '#7c6256';
 ctx.font = '500 18px system-ui, -apple-system, sans-serif';
@@ -238,6 +238,18 @@ if (d && d.value) lines.push(`${d.label}: ${d.value}`);
 lines.push(`Calculate privately (zero data uploaded): ${p.url}`);
 return lines.join('\n');
 }
+function buildRedditMarkdown(p) {
+const lines = [
+`**${p.toolTitle} — Fit Check Summary**`,
+`- **${p.primaryLabel}:** ${p.primaryValue}`
+];
+if (p.secondaryLine) lines.push(`- ${p.secondaryLine}`);
+(p.details || []).forEach((d) => {
+if (d && d.value) lines.push(`- **${d.label}:** ${d.value}`);
+});
+lines.push('', `*Calculated locally (zero measurements uploaded): [${p.toolTitle}](${p.url})*`);
+return lines.join('\n');
+}
 function createPassportBar(getPayload) {
 const bar = document.createElement('div');
 bar.className = 'bc-passport-bar';
@@ -245,16 +257,18 @@ bar.setAttribute('data-fit-passport', '1');
 bar.innerHTML =
 '<div class="bc-passport-head">' +
 '<span class="bc-passport-kicker">Atelier Fit Passport &middot; Zero-Upload Privacy</span>' +
-'<span class="bc-passport-sub">Save a clean card or share your engineering summary without raw body measurements.</span>' +
+'<span class="bc-passport-sub">Save a clean card, copy a summary, or paste a formatted fit check into r/ABraThatFits—zero raw body data included.</span>' +
 '</div>' +
 '<div class="bc-passport-actions">' +
 '<button type="button" class="bc-passport-btn bc-passport-btn-primary" data-fp-png>Save Fit Card (PNG + QR)</button>' +
 '<button type="button" class="bc-passport-btn" data-fp-copy>Copy Engineering Summary</button>' +
+'<button type="button" class="bc-passport-btn" data-fp-reddit>Copy Reddit / ABTF Check</button>' +
 '</div>' +
 '<p class="bc-passport-status" role="status" aria-live="polite" data-fp-status></p>';
 const statusEl = bar.querySelector('[data-fp-status]');
 const pngBtn = bar.querySelector('[data-fp-png]');
 const copyBtn = bar.querySelector('[data-fp-copy]');
+const redditBtn = bar.querySelector('[data-fp-reddit]');
 function flashStatus(msg) {
 if (!statusEl) return;
 statusEl.textContent = msg;
@@ -329,6 +343,26 @@ flashStatus('Engineering summary copied — ready for Reddit, WhatsApp, or bouti
 flashStatus('Clipboard permission blocked in this browser.');
 }
 });
+if (redditBtn) {
+redditBtn.addEventListener('click', async () => {
+const payload = getPayload();
+if (!payload || !payload.primaryValue || payload.primaryValue === '—') {
+flashStatus('Enter your measurements first to copy a fit check.');
+return;
+}
+const md = buildRedditMarkdown(payload);
+try {
+await navigator.clipboard.writeText(md);
+flashStatus('Reddit / ABTF Markdown copied · Zero raw body data included.');
+} catch {
+const ta = document.createElement('textarea');
+ta.value = md; ta.style.position = 'fixed'; ta.style.opacity = '0';
+document.body.appendChild(ta); ta.select();
+try { document.execCommand('copy'); flashStatus('Reddit / ABTF Markdown copied.'); } catch { flashStatus('Clipboard unavailable.'); }
+ta.remove();
+}
+});
+}
 return bar;
 }
 function insertBeforeEngagement(root, bar) {

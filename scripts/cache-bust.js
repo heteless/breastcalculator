@@ -80,6 +80,18 @@ const mainCssRe = /(<link\b[^>]*?href=)(["'])\/main\.css(?:\?v=[a-z0-9]+)?\2([^>
 const commonJsRe = /(<script\b[^>]*?src=)(["'])\/common\.js(?:\?v=[a-z0-9]+)?\2([^>]*><\/script>)/gi;
 const calcJsRe = /(<script\b[^>]*?src=)(["'])\/calculator\.js(?:\?v=[a-z0-9]+)?\2([^>]*><\/script>)/gi;
 
+const assetHashes = new Map();
+function getAssetHash(relPath) {
+  if (assetHashes.has(relPath)) return assetHashes.get(relPath);
+  const full = path.join(DIST, relPath.replace(/^\/+/, ''));
+  if (!fs.existsSync(full) || !fs.statSync(full).isFile()) return null;
+  const h = shortHash(full);
+  assetHashes.set(relPath, h);
+  return h;
+}
+const assetsRefRe = /((?:href|src)=)(["'])(\/assets\/[^"'?#]+\.(?:css|js))(?:\?v=[a-z0-9._-]+)?\2/gi;
+const PINNED_ASSETS = new Set(['/assets/consent-banner.js']);
+
 for (const file of htmlFiles) {
   const before = fs.readFileSync(file, 'utf8');
   let after = before;
@@ -99,14 +111,25 @@ for (const file of htmlFiles) {
     return `${pre}${quote}/calculator.js${calcV}${quote}${post}`;
   });
 
-  // Insert the meta cache-control tag right after <head> if missing.
-  if (!after.includes('http-equiv="Cache-Control"')) {
-    after = after.replace(/<head\b[^>]*>/i, (m) => `${m}${META_TAG}`);
-    metaInserted++;
-  }
+  after = after.replace(assetsRefRe, (match, pre, quote, relPath) => {
+    if (PINNED_ASSETS.has(relPath)) return match;
+    const h = getAssetHash(relPath);
+    if (!h) return match;
+    assetLinksUpdated++;
+    return `${pre}${quote}${relPath}?v=${h}${quote}`;
+  });
+
+  // Skip legacy meta no-store injection: HTTP _headers handles revalidation, and meta no-store disables mobile bfcache.
+
 
   if (after !== before) {
-    fs.writeFileSync(file, after, 'utf8');
+    for (let attempt = 0; ; attempt++) {
+      try { fs.writeFileSync(file, after, 'utf8'); break; }
+      catch (err) {
+        if (attempt >= 5 || !['UNKNOWN','EBUSY','EPERM'].includes(err.code)) throw err;
+        const end = Date.now() + 80 * (attempt + 1); while (Date.now() < end) {}
+      }
+    }
     touched++;
   }
 }

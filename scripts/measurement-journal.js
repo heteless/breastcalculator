@@ -20,6 +20,14 @@ const articles = [
     <h2>Can I look up weight by cup size?</h2>
     <p>Consider two bras marked 34D. A different wire curve or seam can change the space inside the cup. Researchers comparing manufactured bras also found variation across brands. They measured garments, so their data cannot give the weight of the person wearing one.</p>
     <p>For a rough shape-based estimate, use the <a href="/tools/breast-weight-calculator/">weight calculator with radius and projection</a>. For shopping, a more useful first question is whether the band stays level when you move. <a href="/tools/bra-fit-checker/">Check the fit of a bra you own</a>.</p>
+    <h2>Quick conversion chart (at 0.94 g/cc illustrative density)</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Per-Side Volume</th><th scope="col">Grams (1 Side)</th><th scope="col">Pounds (1 Side)</th><th scope="col">Combined (Both Sides)</th></tr></thead><tbody>
+      <tr><th scope="row">250 cc</th><td>235 g</td><td>0.52 lb</td><td>1.04 lb (470 g)</td></tr>
+      <tr><th scope="row">350 cc</th><td>329 g</td><td>0.73 lb</td><td>1.45 lb (658 g)</td></tr>
+      <tr><th scope="row">500 cc</th><td>470 g</td><td>1.04 lb</td><td>2.07 lb (940 g)</td></tr>
+      <tr><th scope="row">650 cc</th><td>611 g</td><td>1.35 lb</td><td>2.69 lb (1,222 g)</td></tr>
+      <tr><th scope="row">850 cc</th><td>799 g</td><td>1.76 lb</td><td>3.52 lb (1,598 g)</td></tr>
+    </tbody></table></div>
     <h2>Sources and scope</h2><p>${nist}. ${cups}. The density is a site modeling choice. These examples are for understanding units and cannot guide a medical procedure.</p>`
   },
   {
@@ -39,6 +47,8 @@ const articles = [
     <p>That trade-off helps explain why a wider, shallower cup and a narrower, deeper one can look different in profile. The cube edge gives no prediction of chest projection. For a visual experiment, set both sides of the <a href="/bra-size-guide/compare/32d-vs-34c/">32D and 34C chart</a> to 500 cc and compare the two views.</p>
     <h2>Is your number per side or combined?</h2>
     <p>Check the label on the result before comparing it with this drawing. A combined 500 cc split evenly would mean 250 cc per side. If you have tape measurements, <a href="/tools/breast-volume-calculator/">estimate volume per side</a> and read the limits of the model. If you already know the volume, ${converter}.</p>
+    <h2>Everyday reference comparisons for 500 mL</h2>
+    <p>When visualizing 500 cc per side, compare it with familiar household volumes: one standard 16.9 fl oz (500 mL) water bottle, roughly two US measuring cups (16.9 fl oz = 2.11 cups), or just over twelve golf balls stacked without air gaps. In bra patternmaking, however, how that volume distributes across root width, upper fullness, and forward projection matters far more to cup fit than the volume figure alone. Check your own bra&rsquo;s inside curve with our <a href="/tools/cup-depth-ratio-calculator/">Cup Depth Ratio Calculator</a>.</p>
     <h2>Unit reference</h2><p>${nist}. Cube edges are calculated from the volume in cubic centimeters and rounded to two decimals.</p>`
   },
   {
@@ -58,6 +68,8 @@ const articles = [
     <p>Now try the 34D. If the larger cup resolves overflow but the back still rides up, try <a href="/bra-size-guide/32dd/">32DD</a>. It brings you back to the original band with one extra cup step. If only the top edge gaps while the base feels crowded, <a href="/guide/bra-fit-by-shape/">compare neckline and cup depth</a> before going down a size.</p>
     <h2>Shopping online with one return allowed</h2>
     <p>Use the size from your best-fitting bra in the same brand as a starting point. Write down one thing you want to change. Compare the <a href="/bra-size-guide/compare/32d-vs-34c/">band change</a> or the <a href="/bra-size-pairs/34c-vs-34d/">cup change</a> separately. Keep the tags on until you have checked the store’s return terms.</p>
+    <h2>How band shift affects wire width and strap spacing</h2>
+    <p>Even when 32D and 34C hold comparable nominal cup volume, grading the band up by two inches shifts the elastic wings outward, lengthens the frame horizontally, and often widens strap placement on the shoulders. If a 32D feels slightly snug in the band during week one yet stays centered on your shoulders, pairing 32D with a brief non-stretch hook extender often gives cleaner support than switching straight to 34C. Read our illustrated breakdown of <a href="/article/sister-size-band-shift-wire-width/">sister-size band shift and wire width</a>.</p>
     <h2>Chart and evidence</h2><p>Examples follow our <a href="/tools/sister-size-calculator/">US sister size chart</a>. For measured differences across brands, see ${cups}.</p>`
   }
 ];

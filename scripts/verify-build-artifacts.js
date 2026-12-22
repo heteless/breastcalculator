@@ -30,6 +30,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -129,6 +130,19 @@ function main() {
     reports++;
   }
   console.log('[PVUV] '+reports+' page headers and both CSP origins verified.');
+  const jsFiles = files.filter((f) => f.rel.endsWith('.js'));
+  const jsErrors = [];
+  for (const jf of jsFiles) {
+    try {
+      execFileSync(process.execPath, ['--check', jf.full], { stdio: 'pipe' });
+    } catch (err) {
+      jsErrors.push(`${jf.rel}: ${err.stderr.toString().trim().split('\n').slice(0, 2).join(' ')}`);
+    }
+  }
+  if (jsErrors.length > 0) {
+    throw Error(`Broken JS artifact(s) in dist/:\n  ${jsErrors.join('\n  ')}`);
+  }
+  console.log('[JS] ' + jsFiles.length + ' built JS files passed node --check.');
   const seenDirs = new Set();
 
   for (const f of files) {

@@ -1,10 +1,16 @@
 /* Only the calculator action controls and share sheet use these styles. */
 .site-engagement {
-  max-width: 24rem;
+  max-width: 26rem;
   margin: 1rem auto;
   color: #402f27;
   font: 500 .94rem/1.4 system-ui, sans-serif;
   text-align: center;
+}
+.site-share-invite {
+  margin: 0 0 .52rem;
+  color: #684e41;
+  font: italic 500 .89rem/1.42 var(--font-serif, Georgia);
+  text-wrap: balance;
 }
 #size-result[hidden] .site-engagement {display:none!important;}
 .site-engagement-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;}

@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="228" viewBox="0 0 640 228" role="img" font-family="Arial, sans-serif" font-size="23" fill="#382b26">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="228" viewBox="0 0 640 228" role="img" font-family="Arial, sans-serif" font-size="23" fill="#32241e">
       <title>40C vs 42C bra size chart in inches</title>
       <desc>US 40C has a 40 band and 43-inch reference bust. US 42C has a 42 band and 45-inch reference bust.</desc>
-      <rect x="12" y="13" width="22" height="22" fill="#24584a"/><text x="44" y="32">Band label</text>
-      <rect x="250" y="13" width="22" height="22" fill="#b97553"/><text x="282" y="32">Reference bust</text>
+      <rect x="12" y="13" width="22" height="22" fill="#8f4a53" rx="3"/><text x="44" y="32">Band label</text>
+      <rect x="250" y="13" width="22" height="22" fill="#c49a73" rx="3"/><text x="282" y="32">Reference bust</text>
       <g transform="translate(0 61)">
       <text x="12" y="41" font-size="28" font-weight="bold">40C</text>
-      <rect x="121" width="320" height="24" fill="#24584a" rx="3"/>
-      <rect x="121" y="32" width="344" height="24" fill="#b97553" rx="3"/>
+      <rect x="121" width="320" height="24" fill="#8f4a53" rx="3"/>
+      <rect x="121" y="32" width="344" height="24" fill="#c49a73" rx="3"/>
       <text x="451" y="20">40 in</text>
       <text x="475" y="52">43 in</text>
     </g><g transform="translate(0 151)">
       <text x="12" y="41" font-size="28" font-weight="bold">42C</text>
-      <rect x="121" width="336" height="24" fill="#24584a" rx="3"/>
-      <rect x="121" y="32" width="360" height="24" fill="#b97553" rx="3"/>
+      <rect x="121" width="336" height="24" fill="#8f4a53" rx="3"/>
+      <rect x="121" y="32" width="360" height="24" fill="#c49a73" rx="3"/>
       <text x="467" y="20">42 in</text>
       <text x="491" y="52">45 in</text>
     </g>

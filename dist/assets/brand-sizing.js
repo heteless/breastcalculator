@@ -26,19 +26,19 @@ maxCupIndex: 12
 'chantelle': {
 name: 'Chantelle',
 system: 'FR',
-fitCue: 'Chantelle is graded in French sizing, where band numbers equal EU + 15 (for example, US 34 = EU 75 = FR 90) and cup letters run single-letter (D, E, F, G, H) with no double letters.',
+fitCue: 'Chantelle grades in French/European sizing (FR = EU + 15; US 30–44 ≈ FR 80–115, single-letter cups A–J). Note that US retail tags often print converted US cup letters (DD/DDD/G/H) alongside the FR label—always verify which column you are reading.',
 maxCupIndex: 9
 },
 'skims': {
 name: 'Skims',
 system: 'US',
-fitCue: 'Skims Fits Everybody spans US 30A–46J with soft second-skin recovery, while Seamless Sculpt and compression styles feel noticeably snugger around the ribcage. Verify whether a style uses numbered bands (30–46) or alpha tiers (XXS–4X).',
-maxCupIndex: 10
+fitCue: 'Skims structured bras span US 30–46 (select extended lines up to 48) and cups AA–H with soft second-skin recovery, while Seamless Sculpt and compression styles feel noticeably snugger around the ribcage. Verify whether a style uses numbered bands or alpha tiers (XXS–4X/5X).',
+maxCupIndex: 8
 },
 'thirdlove': {
 name: 'ThirdLove',
 system: 'THIRDLOVE',
-fitCue: 'ThirdLove uses US band numbers with native single-letter cups after D (E = US DD, F = US DDD, G, H, I) plus half-cup increments (A½–E½). If your bust-minus-underbust difference sits near a half-inch (such as 3.5" or 4.5"), a half-cup often softens minor top-edge gaping.',
+fitCue: 'ThirdLove spans US bands 30–48 (core 24/7 Classic 32–48) with native single-letter cups after D (E = US DD, F = US DDD, G, H, I) plus half-cup increments (A½–E½). If your bust-minus-underbust difference sits near a half-inch (such as 3.5" or 4.5"), a half-cup often softens minor top-edge gaping.',
 supportsHalfCup: true,
 maxCupIndex: 9
 },
@@ -57,8 +57,8 @@ maxCupIndex: 12
 'natori': {
 name: 'Natori',
 system: 'US',
-fitCue: 'Natori (famous for the Feathers plunge) runs firm and snug in the band out of the box with wider, shallower cups. If you sit at the top of a band number, compare one roomier sister size or try a hook extender during week one.',
-maxCupIndex: 9
+fitCue: 'Natori core collections span US bands 30–40 (select styles 28–44) and cups A–DDD with select styles up to G. Signature molded plunges like Feathers run shallow and firm out of the box—if you sit at the top of a band number, compare one roomier sister size or cup step up.',
+maxCupIndex: 7
 },
 'aerie': {
 name: 'Aerie',
@@ -69,7 +69,7 @@ maxCupIndex: 6
 'savage-x-fenty': {
 name: 'Savage X Fenty',
 system: 'US',
-fitCue: 'Many wearers report Savage X Fenty bands—especially unlined lace and mesh styles—running snug and less forgiving across its 30A–46I range. Start from your true +0 measurement rather than a +4 chart, and compare your roomier sister size if between bands.',
+fitCue: 'Savage X Fenty spans US bands 30–46 and cups A–I across extended collections (many core fashion styles stop at DD/DDD/G). Many wearers report unlined lace and mesh bands running snug—start from your true +0 measurement and compare your roomier sister size if between bands.',
 maxCupIndex: 9
 },
 'lululemon': {
@@ -114,7 +114,7 @@ box.setAttribute('data-ugc-verdict', styleSlug);
 box.innerHTML =
 '<div class="bc-ugc-verdict-head">' +
 '<strong>Community Band Fit Verdict &middot; ' + brandName + '</strong>' +
-'<span data-ugc-total>Anonymous reader feedback</span>' +
+'<span data-ugc-total>Anonymous reader feedback · Verified public sizing tables (2026)</span>' +
 '</div>' +
 '<div class="bc-ugc-bars">' +
 '<div class="bc-ugc-bar-item"><span>Runs Tight: <strong data-ugc-pct="tight">&mdash;</strong></span><div class="bc-ugc-bar-track"><div class="bc-ugc-bar-fill" data-ugc-bar="tight" style="width:0%"></div></div></div>' +

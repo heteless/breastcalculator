@@ -1575,12 +1575,12 @@ function wireAll(){
    ────────────────────────────────────────────────────────── */
 var UNIT_PROFILES = {
   inches: {
-    ub: { placeholder: 'e.g. 32', min: 20, max: 90, step: 0.1 },
-    bust: { placeholder: 'e.g. 36', min: 22, max: 110, step: 0.1 }
+    ub: { placeholder: '32', min: 20, max: 90, step: 0.1 },
+    bust: { placeholder: '36', min: 22, max: 110, step: 0.1 }
   },
   cm: {
-    ub: { placeholder: 'e.g. 81', min: 50, max: 230, step: 0.1 },
-    bust: { placeholder: 'e.g. 91', min: 56, max: 280, step: 0.1 }
+    ub: { placeholder: '81', min: 50, max: 230, step: 0.1 },
+    bust: { placeholder: '91', min: 56, max: 280, step: 0.1 }
   }
 };
 

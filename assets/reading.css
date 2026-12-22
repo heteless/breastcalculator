@@ -62,7 +62,7 @@ main aside.bc-placement[data-placement="after-tools"] {
   }
 }
 @media screen {
-  html[data-ad-mode="preview"] main aside.bc-placement[hidden] {display:block!important;pointer-events:none;}
+  html[data-ad-mode="preview"] main aside.bc-placement:not(.bc-rail)[hidden] {display:block!important;pointer-events:none;}
   html[data-ad-mode="preview"] main aside.bc-placement::after {
     content:"Ad preview · Responsive Auto";display:grid;place-items:center;height:90px;
     color:#614e42;background:#f4ece3;border:1px dashed #d6c6b6;border-radius:6px;
@@ -150,7 +150,7 @@ main aside.bc-placement.bc-rail .bc-rail-close:hover {
     pointer-events: none;
   }
 }
-@media (min-width: 1520px) {
+@media (min-width: 1600px) {
   body.home-page main aside.bc-placement.bc-rail:not([hidden]),
   body.library-page main aside.bc-placement.bc-rail:not([hidden]) {
     display: block !important;

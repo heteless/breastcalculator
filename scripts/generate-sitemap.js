@@ -151,9 +151,18 @@ for (const p of unique) {
   lines.push(`    <changefreq>${rule.changefreq}</changefreq>`);
   lines.push(`    <priority>${rule.priority}</priority>`);
   const html = comparisons.get(p) || fs.readFileSync(path.join(ROOT, p, 'index.html'), 'utf8');
-  const images = new Set(Array.from(html.matchAll(/<img\b[^>]*\ssrc=["'](\/assets\/images\/editorial\/[\w.-]+\.svg)["']/gi), m => m[1]));
-  for (const image of images) {
-    if (!fs.existsSync(path.join(ROOT, image))) throw new Error(`图解文件缺失: ${p} ${image}`);
+  const seenImgs = new Set();
+  const ogMatch = html.match(/<meta[^>]*property=["']og:image["'][^>]*content=["'](https:\/\/breastcalculator\.com\/images\/[^"']+)["']/i);
+  if (ogMatch) {
+    const ogUrl = ogMatch[1];
+    const ogRel = ogUrl.replace(BASE_URL, '');
+    if (fs.existsSync(path.join(ROOT, ogRel))) seenImgs.add(ogRel);
+  }
+  for (const m of html.matchAll(/<img\b[^>]*\ssrc=["'](\/assets\/images\/(?:editorial\/)?[\w.-]+\.(?:jpg|webp|svg))["']/gi)) {
+    const imgRel = m[1];
+    if (fs.existsSync(path.join(ROOT, imgRel))) seenImgs.add(imgRel);
+  }
+  for (const image of seenImgs) {
     lines.push(`    <image:image><image:loc>${BASE_URL}${image}</image:loc></image:image>`);
   }
   lines.push('  </url>');

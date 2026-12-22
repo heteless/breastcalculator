@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="228" viewBox="0 0 640 228" role="img" font-family="Arial, sans-serif" font-size="23" fill="#382b26">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="228" viewBox="0 0 640 228" role="img" font-family="Arial, sans-serif" font-size="23" fill="#32241e">
       <title>36DD vs 38DD bra size chart in inches</title>
       <desc>US 36DD has a 36 band and 41-inch reference bust. US 38DD has a 38 band and 43-inch reference bust.</desc>
-      <rect x="12" y="13" width="22" height="22" fill="#24584a"/><text x="44" y="32">Band label</text>
-      <rect x="250" y="13" width="22" height="22" fill="#b97553"/><text x="282" y="32">Reference bust</text>
+      <rect x="12" y="13" width="22" height="22" fill="#8f4a53" rx="3"/><text x="44" y="32">Band label</text>
+      <rect x="250" y="13" width="22" height="22" fill="#c49a73" rx="3"/><text x="282" y="32">Reference bust</text>
       <g transform="translate(0 61)">
       <text x="12" y="41" font-size="28" font-weight="bold">36DD</text>
-      <rect x="121" width="288" height="24" fill="#24584a" rx="3"/>
-      <rect x="121" y="32" width="328" height="24" fill="#b97553" rx="3"/>
+      <rect x="121" width="288" height="24" fill="#8f4a53" rx="3"/>
+      <rect x="121" y="32" width="328" height="24" fill="#c49a73" rx="3"/>
       <text x="419" y="20">36 in</text>
       <text x="459" y="52">41 in</text>
     </g><g transform="translate(0 151)">
       <text x="12" y="41" font-size="28" font-weight="bold">38DD</text>
-      <rect x="121" width="304" height="24" fill="#24584a" rx="3"/>
-      <rect x="121" y="32" width="344" height="24" fill="#b97553" rx="3"/>
+      <rect x="121" width="304" height="24" fill="#8f4a53" rx="3"/>
+      <rect x="121" y="32" width="344" height="24" fill="#c49a73" rx="3"/>
       <text x="435" y="20">38 in</text>
       <text x="475" y="52">43 in</text>
     </g>

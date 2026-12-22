@@ -50,7 +50,7 @@
   }
   function railFits() {
     const wide = document.body.classList.contains('home-page') || document.body.classList.contains('library-page');
-    return window.innerWidth >= (wide ? 1520 : 1140);
+    return window.innerWidth >= (wide ? 1600 : 1140);
   }
   function minWidthFor(space) {
     return space.dataset.layout === 'rail' ? 150 : 250;
@@ -115,7 +115,7 @@
   }
   const near = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) request(entry.target);
-  }, {rootMargin:'450px 0px'}) : null;
+  }, {rootMargin:'750px 0px'}) : null;
 
   function setEnabled(allowed) {
     if (allowed === enabled) return;

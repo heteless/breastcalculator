@@ -20,6 +20,10 @@ const EXCLUDE_FILES = new Set([
   'bing_index_status.json', 'skills-lock.json', 'footer.html', 'header-wellness-popup.html',
   'assets/bra-calculator-enhance.js', 'assets/section27.css', 'diagram-demo.svg',
   'assets/fit-figures.css', 'assets/reading.css', 'assets/comparisons.css', 'tools/breast-volume-calculator/breast-volume-enhance.js',
+  // Legacy duplicate routes already 301-redirected in _redirects (old HTML bypassed placements.js)
+  'article/how-to-measure-bra-size-at-home/index.html',
+  'specials/buying-guide/index.html',
+  'specials/sports-bra-science/index.html',
 ]);
 const LOCAL_FILE_PATTERNS = [
   /\.(bak|log|tmp|temp)$/i, /~$/, /^test-output\./i,
@@ -64,6 +68,8 @@ const readingPaths = require('./reading-paths');
 // Reserve the navigation row in the initial HTML. common.js updates its
 // destination when there is a same-site referrer.
 function prepareHtml(html, rel) {
+  // Strip legacy meta no-store so mobile browsers can use bfcache; _headers controls CDN/browser revalidation.
+  html = html.replace(/<meta[^>]*http-equiv=["']Cache-Control["'][^>]*>\s*/gi, '');
   if (/data-cup-chart=|data-export=|volume-cube\.js|id="cc-form"/.test(html)) {
     html = html.replace('</head>', '<link rel="stylesheet" href="/assets/chart-tools.css"></head>');
   }
@@ -71,8 +77,38 @@ function prepareHtml(html, rel) {
     html = html.replace('</head>', '<script src="/assets/chart-save.js" defer></script></head>');
   }
   html = html.replace('/assets/volume-cube.js"', '/assets/volume-cube.js?v=save1"');
-  if (html.includes('id="fit-images"') && !/noindex|noimageindex|nosnippet/i.test(html.split('</head>')[0])) {
-    html = html.replace('</head>', '<meta name="robots" content="max-image-preview:large"></head>');
+  if (!/noindex|noimageindex|nosnippet/i.test(html.split('</head>')[0])) {
+    if (!/max-image-preview:/i.test(html.split('</head>')[0])) {
+      html = html.replace('</head>', '<meta name="robots" content="max-image-preview:large"></head>');
+    }
+    const ogM = html.match(/<meta[^>]*property=["']og:image["'][^>]*content=["'](https:\/\/breastcalculator\.com\/images\/[^"']+)["']/i);
+    const titleM = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || html.match(/<title>([\s\S]*?)<\/title>/i);
+    const cleanTitle = titleM ? titleM[1].replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) : 'Breast Calculator';
+    if (ogM) {
+      const ogUrl = ogM[1];
+      if (!/property=["']og:image:alt["']/i.test(html)) {
+        const safeAlt = cleanTitle.replace(/"/g, '&quot;');
+        html = html.replace('</head>', `<meta property="og:image:alt" content="${safeAlt} — Breast Calculator"></head>`);
+      }
+      if (!/primaryImageOfPage/i.test(html) && !html.includes('id="bc-primary-image"')) {
+        const pageUrlM = html.match(/<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
+        const pageUrl = pageUrlM ? pageUrlM[1] : 'https://breastcalculator.com/';
+        const pImgLd = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          url: pageUrl,
+          thumbnailUrl: ogUrl,
+          primaryImageOfPage: {
+            '@type': 'ImageObject',
+            url: ogUrl,
+            width: 1200,
+            height: 630,
+            caption: cleanTitle
+          }
+        });
+        html = html.replace('</head>', `<script type="application/ld+json" id="bc-primary-image">${pImgLd}</script></head>`);
+      }
+    }
   }
   html = readingPaths(html,rel);
   if (html.includes('/assets/placements.js')) {
@@ -91,7 +127,7 @@ function prepareHtml(html, rel) {
   html = html.replace(/(<img\b[^>]*\bsrc=")\/favicon\.ico"/gi, '$1/favicon-96x96.png"');
   // Upgrade editorial JPG images to <picture> with WebP <source> automatically when a sibling .webp exists.
   html = html.replace(/<img\b([^>]*\bsrc="\/assets\/images\/([a-z0-9-]+)\.jpg"[^>]*)>/gi, (full, attrs, stem, offset, str) => {
-    const before = str.slice(Math.max(0, offset - 120), offset);
+    const before = str.slice(Math.max(0, offset - 500), offset);
     if (/<picture\b[^>]*>(?:(?!(?:<\/picture>)).)*$/i.test(before)) return full;
     if (!fs.existsSync(path.join(ROOT, 'assets', 'images', stem + '.webp'))) return full;
     return `<picture><source srcset="/assets/images/${stem}.webp" type="image/webp">${full}</picture>`;
@@ -106,7 +142,7 @@ function prepareHtml(html, rel) {
 }
 
 console.log('[build-dist] Cleaning dist/ …');
-fs.rmSync(DIST, { recursive: true, force: true });
+fs.rmSync(DIST, { recursive: true, force: true, maxRetries: 6, retryDelay: 150 });
 fs.mkdirSync(DIST, { recursive: true });
 const {pages, integrate} = require('./comparisons');
 const files = walk(ROOT);

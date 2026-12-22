@@ -55,8 +55,13 @@ for (const pair of existing.values()) {
 }
 groups.push('Both band and cup change');
 const pairLink = p => link(p.route,`${p.a} vs ${p.b}`);
+function ogSlugForRoute(route) {
+  const clean = route.replace(/^\/+|\/+$/g, '').replace(/\//g, '-');
+  return clean || 'home';
+}
 function page(route,title,heading,description,content) {
   const url = origin+route;
+  const ogImg = `${origin}/images/og/${ogSlugForRoute(route)}.jpg`;
   const crumbs = [['/','Home'],[directory,'Bra size comparisons']];
   if (route!==directory) crumbs.push([route,heading]);
   const schema = {'@context':'https://schema.org','@graph':[
@@ -65,9 +70,11 @@ function page(route,title,heading,description,content) {
   ]};
   pages.set(route,`${prefix}<title>${title}</title>
     <meta name="description" content="${description}"><link rel="canonical" href="${url}">
+    <link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
     <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
     <meta property="og:type" content="website"><meta property="og:url" content="${url}">
-    <meta property="og:image" content="${origin}/images/og-default.jpg"><meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="${ogImg}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogImg}">
     <script type="application/ld+json">${JSON.stringify(schema)}</script>
     <script src="/common.js" defer></script>${placements}</head>${navbar}
     <main id="main-content" class="fit-reference"><article>
@@ -84,18 +91,18 @@ function bandDrawing(a, b) {
     const bust = band + CUP_SIZES.indexOf(size.slice(2));
     return `<g transform="translate(0 ${y})">
       <text x="12" y="41" font-size="28" font-weight="bold">${size}</text>
-      <rect x="121" width="${band*8}" height="24" fill="#24584a" rx="3"/>
-      <rect x="121" y="32" width="${bust*8}" height="24" fill="#b97553" rx="3"/>
+      <rect x="121" width="${band*8}" height="24" fill="#8f4a53" rx="3"/>
+      <rect x="121" y="32" width="${bust*8}" height="24" fill="#c49a73" rx="3"/>
       <text x="${131+band*8}" y="20">${band} in</text>
       <text x="${131+bust*8}" y="52">${bust} in</text>
     </g>`;
   };
   const reference = size => Number(size.slice(0,2)) + CUP_SIZES.indexOf(size.slice(2));
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="228" viewBox="0 0 640 228" role="img" font-family="Arial, sans-serif" font-size="23" fill="#382b26">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="228" viewBox="0 0 640 228" role="img" font-family="Arial, sans-serif" font-size="23" fill="#32241e">
       <title>${a} vs ${b} bra size chart in inches</title>
       <desc>US ${a} has a ${a.slice(0,2)} band and ${reference(a)}-inch reference bust. US ${b} has a ${b.slice(0,2)} band and ${reference(b)}-inch reference bust.</desc>
-      <rect x="12" y="13" width="22" height="22" fill="#24584a"/><text x="44" y="32">Band label</text>
-      <rect x="250" y="13" width="22" height="22" fill="#b97553"/><text x="282" y="32">Reference bust</text>
+      <rect x="12" y="13" width="22" height="22" fill="#8f4a53" rx="3"/><text x="44" y="32">Band label</text>
+      <rect x="250" y="13" width="22" height="22" fill="#c49a73" rx="3"/><text x="282" y="32">Reference bust</text>
       ${row(a,61)}${row(b,151)}
     </svg>`;
   const slug = (a+'-vs-'+b+'-band-and-bust').toLowerCase();
@@ -124,12 +131,20 @@ for (const {a,b,i,topic,note,route,other} of pairs) {
   const related = pairs.filter(p=>p.route!==route && p.a===a && p.i<3);
   const choices = ['Keep the band and add cup room','Loosen the band, keep similar cup room','Try more room in both'];
   const help = [['cups-bra-fit-problems','Check cup fit'],['bra-sister-sizes-explained','How sister sizing works'],['band-bra-fit-problems','Check band tension']][i];
+  const bBand = b.slice(0,2), bCup = b.slice(2);
+  const engineeringNote = [
+    `From an apparel-construction standpoint, stepping from ${a} to ${b} keeps the underband length pattern fixed on ${band} inches while grading the cup arc outward by one inch of nominal bust circumference. Check that the center gore still tacks lightly against the sternum and that the underwire follows the outer root without pinching under the arm.`,
+    `Even though ${a} and ${b} hold approximately comparable cup volume, grading the band up from ${band} to ${bBand} inches shifts strap placement slightly wider, lengthens the elastic wings, and often alters underwire width and depth ratio. If your shoulders are narrower or you need firmer everyday lift, test ${a} on the loosest hook with a brief extender before accepting ${b}.`,
+    `Because US cup letters scale with band circumference rather than a fixed volume, ${b} carries both a longer ${bBand}-inch ribcage span and noticeably deeper cup capacity than ${a}. Notice whether your current ${a} shows band tension across the back hooks, top-edge spilling, or floating at the sternum before deciding whether to change one variable or both.`
+  ][i];
+  const tryOnChecklist = `<h2>Quick fitting-room checklist: ${a} vs ${b}</h2><ul><li><strong>Band level test:</strong> Fasten on the loosest hook, lift your arms, and confirm the back wing stays parallel rather than riding up.</li><li><strong>Cup perimeter check:</strong> Scoop tissue forward from under the arms and verify there is neither upper-edge spillover nor hollow air pockets along the seam.</li><li><strong>Shape vs. volume:</strong> If one cup cuts in at the top while the next size gaps, try a different cup cut (such as a seamed balconette or stretch-lace top) in your closer measurement band.</li></ul>`;
   page(route,`${title} bra size: ${['Which cup is bigger?','Are they sister sizes?','Does the cup change?'][i]}`,`${title} bra size`,`${answer.split('. ')[0]}. Compare UK and EU labels and see when to try ${other}.`,
     `<p>${answer}</p>${bandDrawing(a,b)}${chart(a,b,other)}<p>These are chart matches, not garment measurements. Check the brand’s ${link('/article/us-vs-uk-bra-sizes/','cup sequence')} before ordering.</p>
-    <h2>${topic}</h2><p>${note}</p><h2>When to try ${other}</h2><p>${alternative}</p>
+    <h2>${topic}</h2><p>${note}</p><p>${engineeringNote}</p><h2>When to try ${other}</h2><p>${alternative}</p>
     <p>Compare the same style, fabric and hook setting. ${link('/article/'+help[0]+'/',help[1])} before changing another variable.</p>
+    ${tryOnChecklist}
     ${ad}<h2>What else could work instead of ${a}?</h2><ul class="fit-choices">${related.map(p=>`<li>${choices[p.i]}: ${pairLink(p)}</li>`).join('')}</ul>
-    <p>${link('/bra-size-calculator/','Calculate from your measurements')} or ${link('/tools/bra-comparison/','record a side-by-side try-on')}.</p>`);
+    <p>${link('/bra-size-calculator/','Calculate from your measurements')}, explore ${link('/tools/cup-depth-ratio-calculator/','Cup Depth Ratio')}, or ${link('/tools/bra-comparison/','record a side-by-side try-on')}.</p>`);
 }
 page(directory,'Bra size comparisons by band and cup | Breast Calculator','Compare two bra sizes','Browse US bra size pairs by fit problem. Compare adjacent cups, sister sizes and the same cup letter across bands, with UK and EU labels.',
   `<p>Start with the part that fits. If the band stays level, change the cup. If the cups fit but the band pinches, check a sister size first.</p>
