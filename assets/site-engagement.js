@@ -280,9 +280,14 @@
     button.addEventListener('click', () => openShare(button));
   });
 
-  const deferIdle = window.requestIdleCallback
-    ? fn => window.requestIdleCallback(fn, { timeout: 1500 })
-    : fn => setTimeout(fn, 150);
+  const deferIdle = fn => {
+    let ran = false;
+    const go = () => { if (ran) return; ran = true; fn(); };
+    ['pointerdown', 'touchstart', 'keydown', 'scroll', 'mousemove'].forEach(ev => {
+      window.addEventListener(ev, go, { once: true, passive: true });
+    });
+    window.addEventListener('load', () => setTimeout(go, 4500), { once: true });
+  };
 
   deferIdle(() => {
     // Lazy-load Atelier Fit Passport (PNG + QR + Engineering Summary) on calculator pages only

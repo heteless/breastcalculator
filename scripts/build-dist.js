@@ -183,8 +183,9 @@ function prepareHtml(html, rel) {
     const criticalCss = [
       '@font-face{font-family:"Cormorant Fallback";src:local("Georgia"),local("Times New Roman");size-adjust:95%;ascent-override:96%;descent-override:24%}',
       '@font-face{font-family:"DM Sans Fallback";src:local("Arial"),local("Helvetica Neue"),local("Segoe UI");size-adjust:100%;ascent-override:94%;descent-override:24%}',
-      '@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500 700;font-display:swap;src:url("/assets/fonts/cormorant-garamond-latin.woff2") format("woff2")}',
-      '@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/dm-sans-latin.woff2") format("woff2")}',
+      '@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500 700;font-display:optional;src:url("/assets/fonts/cormorant-garamond-latin.woff2") format("woff2")}',
+      '@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500 600;font-display:optional;src:url("/assets/fonts/cormorant-garamond-italic-latin.woff2") format("woff2")}',
+      '@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:optional;src:url("/assets/fonts/dm-sans-latin.woff2") format("woff2")}',
       ':root{--font-serif:"Cormorant Garamond","Cormorant Fallback",Georgia,serif;--font-sans:"DM Sans","DM Sans Fallback",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}',
       '*,*::before,*::after{box-sizing:border-box}',
       'html,body{margin:0;padding:0;background:#fff9f5;color:#32241e;font-family:var(--font-sans);-webkit-text-size-adjust:100%;overflow-x:clip}',
@@ -237,10 +238,11 @@ function prepareHtml(html, rel) {
       /<link\s+rel="stylesheet"\s+href="(\/assets\/home\.css(?:\?[^"]*)?)"\s*\/?>/i,
       '<link rel="stylesheet" href="$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="$1"></noscript>'
     );
-    // Ensure every below-the-fold image on homepage is lazy-loaded so 40-75 KB images never steal 4G bandwidth from hero H1 font.
+    // Ensure every below-the-fold image on homepage is lazy-loaded (even if marked loading="eager") so 40-75 KB images never steal 4G bandwidth from hero paint.
     html = html.replace(/<img\b([^>]*)>/gi, (tag, attrs) => {
-      if (/nav-logo-img|home-atelier|loading=/i.test(attrs)) return tag;
-      return `<img${attrs} loading="lazy"${/decoding=/i.test(attrs) ? '' : ' decoding="async"'}>`;
+      if (/nav-logo-img|home-atelier/i.test(attrs)) return tag;
+      let next = attrs.replace(/\s*loading=["'][^"']*["']/i, '').replace(/\s*fetchpriority=["'][^"']*["']/i, '');
+      return `<img${next} loading="lazy"${/decoding=/i.test(next) ? '' : ' decoding="async"'}>`;
     });
     // Defer 8 secondary non-hero scripts on homepage until first interaction or 4s idle so 86 KB of JS doesn't block LCP or spike TBT.
     const deferredScripts = [];

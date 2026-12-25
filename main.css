@@ -5152,7 +5152,7 @@ html[data-static-site] .site-engagement-row {grid-template-columns:1fr;}
 }
 
 
-/* ─── maison.css (69046 B) ─── */
+/* ─── maison.css (69058 B) ─── */
 /* ==========================================================================
    maison.css — Warm Parisian Atelier refinements & engineering fixes
    Preserves the site's original warm cream / linen / rose-taupe / champagne
@@ -5179,21 +5179,21 @@ html[data-static-site] .site-engagement-row {grid-template-columns:1fr;}
   font-family: "Cormorant Garamond";
   font-style: normal;
   font-weight: 500 700;
-  font-display: swap;
+  font-display: optional;
   src: url("/assets/fonts/cormorant-garamond-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Cormorant Garamond";
   font-style: italic;
   font-weight: 500 600;
-  font-display: swap;
+  font-display: optional;
   src: url("/assets/fonts/cormorant-garamond-italic-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "DM Sans";
   font-style: normal;
   font-weight: 400 700;
-  font-display: swap;
+  font-display: optional;
   src: url("/assets/fonts/dm-sans-latin.woff2") format("woff2");
 }
 

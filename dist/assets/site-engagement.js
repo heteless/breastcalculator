@@ -264,9 +264,14 @@ if (event.target === dialog) dialog.close();
 document.querySelectorAll('[data-share-open]').forEach(button => {
 button.addEventListener('click', () => openShare(button));
 });
-const deferIdle = window.requestIdleCallback
-? fn => window.requestIdleCallback(fn, { timeout: 1500 })
-: fn => setTimeout(fn, 150);
+const deferIdle = fn => {
+let ran = false;
+const go = () => { if (ran) return; ran = true; fn(); };
+['pointerdown', 'touchstart', 'keydown', 'scroll', 'mousemove'].forEach(ev => {
+window.addEventListener(ev, go, { once: true, passive: true });
+});
+window.addEventListener('load', () => setTimeout(go, 4500), { once: true });
+};
 deferIdle(() => {
 if (document.querySelector('[data-brand-calc],[data-depth-ratio-tool],[data-precision-mode],[data-cm-tool],[data-maternity-tool],[data-bralette-tool],[data-region-conv],[data-teen-tool],[data-swim-tool],[data-strapless-tool],[data-specialty-tool],[data-fit-tool],#weightForm,#unitToggle') &&
 !document.querySelector('script[src*="/assets/fit-passport-share.js"]')) {
