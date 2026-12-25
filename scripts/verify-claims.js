@@ -30,7 +30,9 @@ for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
     assert(/src="\/assets\/site-engagement\.js(?:\?[^"]*)?"/.test(html),route+' share script');
   }
   assert(html.includes('href="/about/#accuracy"'),route);
-  assert(!/adsbygoogle\.js|window\.adsbygoogle|analytics_storage['"]?\s*:\s*['"]granted/.test(html),route+' bypasses consent');
+  assert(!/window\.adsbygoogle|analytics_storage['"]?\s*:\s*['"]granted/.test(html),route+' bypasses consent');
+  const adScriptCount = [...html.matchAll(/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/g)].length;
+  assert(adScriptCount <= 1, route + ' duplicate adsbygoogle.js');
   const ads = [...html.matchAll(/<aside\b[^>]*data-ad-slot="(\d+)"[^>]*>/g)];
   const contentAds = ads.filter(([tag]) => !tag.includes('data-placement="side-rail"'));
   const railAds = ads.filter(([tag]) => tag.includes('data-placement="side-rail"'));

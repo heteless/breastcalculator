@@ -149,6 +149,12 @@ function prepareHtml(html, rel) {
   if (html.includes('/assets/placements.js')) {
     html = html.replace(/<html\b/i, `<html data-ad-mode="${adMode}"`)
       .replace(/\/assets\/placements\.js(?:\?v=[\w-]+)?/g,'/assets/placements.js?v=static6');
+    // Production mode: load Google's async adsbygoogle.js straight in <head> (Nov 17 setup)
+    // so Auto Ads (Anchor) & Google's certified EEA GDPR CMP can initialize immediately
+    // without blocking rendering or duplicating the script tag.
+    if (adMode === 'production' && !/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i.test(html)) {
+      html = html.replace('</head>', '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7388117485013143" crossorigin="anonymous"></script></head>');
+    }
     if (html.includes('</main>') && !html.includes('data-placement="side-rail"')) {
       const rail = '<aside class="bc-placement bc-rail" aria-label="Advertisement" data-ad-slot="2864677225" data-layout="rail" data-placement="side-rail" hidden><div class="bc-rail-head"><span aria-hidden="true">Ad</span><button type="button" class="bc-rail-close" data-ad-close aria-label="Dismiss advertisement">&times;</button></div></aside>';
       html = html.replace(/<\/main>/i, rail + '\n</main>');

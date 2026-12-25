@@ -34,6 +34,11 @@ vacancy?.observe(space);
 }
 function provider() {
 syncPrivacyFlag();
+const existing = document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]');
+if (existing) {
+if (!library) library = Promise.resolve();
+return library;
+}
 if (!library) library = new Promise((resolve, reject) => {
 const script = document.createElement('script');
 script.async = true;
