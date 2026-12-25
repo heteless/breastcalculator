@@ -119,6 +119,23 @@ for (const file of htmlFiles) {
     return `${pre}${quote}${relPath}?v=${h}${quote}`;
   });
 
+  // Also cache-bust URLs inside the homepage deferred asset loader arrays c=[...],q=[...]
+  if (file === path.join(DIST, 'index.html')) {
+    after = after.replace(/(,c=\[[^\]]+\],q=\[[^\]]+\])/g, (block) =>
+      block
+        .replace(/"\/main\.css(?:\?v=[a-z0-9._-]+)?"/gi, () => { assetLinksUpdated++; return `"/main.css${mainV}"`; })
+        .replace(/"\/common\.js(?:\?v=[a-z0-9._-]+)?"/gi, () => { assetLinksUpdated++; return `"/common.js${commonV}"`; })
+        .replace(/"\/calculator\.js(?:\?v=[a-z0-9._-]+)?"/gi, () => { assetLinksUpdated++; return `"/calculator.js${calcV}"`; })
+        .replace(/"(\/assets\/[^"'?#]+\.(?:css|js))(?:\?v=[a-z0-9._-]+)?"/gi, (m, relPath) => {
+          if (PINNED_ASSETS.has(relPath)) return m;
+          const h = getAssetHash(relPath);
+          if (!h) return m;
+          assetLinksUpdated++;
+          return `"${relPath}?v=${h}"`;
+        })
+    );
+  }
+
   // Skip legacy meta no-store injection: HTTP _headers handles revalidation, and meta no-store disables mobile bfcache.
 
 
