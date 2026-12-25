@@ -15,9 +15,10 @@ let pages = 0, schemas = 0, credits = 0, slots = 0;
 const calculatorSharePages = new Set([
   '/', '/bra-size-calculator/',
   ...['breast-volume-calculator','breast-weight-calculator','breast-shape-calculator',
-    'breast-ptosis-calculator','breast-expansion-calculator','bra-fit-checker','bra-comparison',
+    'breast-ptosis-calculator','east-west-splayed-breast-calculator','bra-fit-checker','bra-comparison',
     'sister-size-calculator','bra-size-converter'].map(slug => '/tools/'+slug+'/')
 ]);
+const ADSENSE_ENABLED = process.env.ENABLE_ADSENSE === 'true';
 // New shopping comparisons do not inherit review credits from the size guides.
 const newComparisons = new Set(['32dd-vs-34d','32dd-vs-32ddd','32dd-vs-34dd','30ddd-vs-32dd']
   .map(slug => '/bra-size-guide/compare/' + slug + '/'));
@@ -32,15 +33,15 @@ for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
   assert(html.includes('href="/about/#accuracy"'),route);
   assert(!/window\.adsbygoogle|analytics_storage['"]?\s*:\s*['"]granted/.test(html),route+' bypasses consent');
   const adScriptCount = [...html.matchAll(/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/g)].length;
-  assert(adScriptCount <= 1, route + ' duplicate adsbygoogle.js');
+  assert(adScriptCount <= (ADSENSE_ENABLED ? 1 : 0), route + ' unexpected adsbygoogle.js');
   const ads = [...html.matchAll(/<aside\b[^>]*data-ad-slot="(\d+)"[^>]*>/g)];
   const contentAds = ads.filter(([tag]) => !tag.includes('data-placement="side-rail"'));
   const railAds = ads.filter(([tag]) => tag.includes('data-placement="side-rail"'));
   const limitedPage = route === '/articles/' || route.startsWith('/tools/') ||
     route.startsWith('/wellness/') || route === '/bra-size-calculator/';
-  assert(contentAds.length <= (limitedPage ? 1 : 2) && contentAds.length === new Set(contentAds.map(m=>m[1])).size,route+' ad count');
-  assert(railAds.length <= 1, route + ' rail ad count');
-  if (['/about/','/contact/','/privacy/','/terms/','/support/','/wellness/breast-self-exam/','/wellness/swelling-after-surgery-bras/'].includes(route)) assert.equal(ads.length,0,route);
+  assert(contentAds.length <= (ADSENSE_ENABLED ? (limitedPage ? 1 : 2) : 0) && contentAds.length === new Set(contentAds.map(m=>m[1])).size,route+' ad count');
+  assert(railAds.length <= (ADSENSE_ENABLED ? 1 : 0), route + ' rail ad count');
+  if (['/about/','/contact/','/privacy/','/terms/','/support/','/tools/embed-widget/','/wellness/breast-self-exam/','/wellness/swelling-after-surgery-bras/'].includes(route)) assert.equal(ads.length,0,route);
   assert.equal(html.split('/assets/placements.js').length-1,ads.length ? 1 : 0,route);
   for (const [tag,unit] of ads) {
     assert(['3789259624','4196453734','7091114344','2864677225'].includes(unit), route);
@@ -157,6 +158,6 @@ for (const slug of ['sister-size-calculator','bra-size-converter','bra-fit-check
   assert(page.includes('href="https://breastcalculator.com'+route+'"'));
   assert(page.includes('/assets/fit-tools.js') && page.includes('data-fit-tool='));
   assert(!page.includes('id="editorial-review"'),route+' needs its own review before attribution');
-  assert(page.indexOf('data-ad-slot=') > page.indexOf('</fieldset>'));
+  if (ADSENSE_ENABLED) assert(page.indexOf('data-ad-slot=') > page.indexOf('</fieldset>'));
 }
 console.log(`[claims] ${pages} pages, ${schemas} structured data blocks, and sizing regressions checked.`);

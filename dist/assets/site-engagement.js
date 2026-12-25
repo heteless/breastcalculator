@@ -1,5 +1,9 @@
 (() => {
 'use strict';
+let booted = false;
+function boot() {
+if (booted) return;
+booted = true;
 const panels = Array.from(document.querySelectorAll('[data-site-engagement]'));
 const dialog = document.querySelector('[data-share-dialog]');
 if (!dialog) return;
@@ -23,7 +27,7 @@ const I18N = {
 en: {
 locale: 'en-US',
 shareBtn: 'Share',
-heartNote: 'Site-wide hearts · starts at 1,998',
+heartNote: 'Was this helpful?',
 addHeart: 'Add a site heart',
 heartAddedLabel: 'Site heart added',
 unavailable: 'Heart count temporarily unavailable.',
@@ -42,7 +46,7 @@ copyBtn: null
 es: {
 locale: 'es-ES',
 shareBtn: 'Compartir',
-heartNote: 'Corazones del sitio · base 1.998',
+heartNote: '¿Te resultó útil?',
 addHeart: 'Añadir un corazón al sitio',
 heartAddedLabel: 'Corazón añadido',
 unavailable: 'Contador temporalmente no disponible.',
@@ -61,7 +65,7 @@ copyBtn: 'Copiar enlace'
 fr: {
 locale: 'fr-FR',
 shareBtn: 'Partager',
-heartNote: 'Cœurs du site · base 1 998',
+heartNote: 'Cet outil vous a aidée ?',
 addHeart: 'Ajouter un cœur au site',
 heartAddedLabel: 'Cœur ajouté',
 unavailable: 'Compteur temporairement indisponible.',
@@ -80,7 +84,7 @@ copyBtn: 'Copier le lien'
 de: {
 locale: 'de-DE',
 shareBtn: 'Teilen',
-heartNote: 'Herzen der Seite · Start bei 1.998',
+heartNote: 'War das hilfreich?',
 addHeart: 'Ein Herz hinzufügen',
 heartAddedLabel: 'Herz hinzugefügt',
 unavailable: 'Zähler vorübergehend nicht verfügbar.',
@@ -99,7 +103,7 @@ copyBtn: 'Link kopieren'
 pt: {
 locale: 'pt-BR',
 shareBtn: 'Compartilhar',
-heartNote: 'Corações do site · início em 1.998',
+heartNote: 'Isso foi útil?',
 addHeart: 'Adicionar um coração',
 heartAddedLabel: 'Coração adicionado',
 unavailable: 'Contador temporariamente indisponível.',
@@ -118,7 +122,7 @@ copyBtn: 'Copiar link'
 ja: {
 locale: 'ja-JP',
 shareBtn: '共有',
-heartNote: 'サイトの応援ハート・1,998から加算',
+heartNote: 'お役に立ちましたか？',
 addHeart: 'サイトにハートを送る',
 heartAddedLabel: 'ハートを送信済み',
 unavailable: '現在ハート数を取得できません。',
@@ -176,7 +180,7 @@ function heartStatus(message) {
 for (const panel of panels) panel.querySelector('[data-heart-status]').textContent = message;
 }
 function update(value) {
-if (!Number.isSafeInteger(value.count) || value.count < 1998 || typeof value.liked !== 'boolean') {
+if (!Number.isSafeInteger(value.count) || value.count < 0 || typeof value.liked !== 'boolean') {
 throw new Error('Invalid heart count');
 }
 count = count === null ? value.count : Math.max(count, value.count);
@@ -264,15 +268,6 @@ if (event.target === dialog) dialog.close();
 document.querySelectorAll('[data-share-open]').forEach(button => {
 button.addEventListener('click', () => openShare(button));
 });
-const deferIdle = fn => {
-let ran = false;
-const go = () => { if (ran) return; ran = true; fn(); };
-['pointerdown', 'touchstart', 'keydown', 'scroll', 'mousemove'].forEach(ev => {
-window.addEventListener(ev, go, { once: true, passive: true });
-});
-window.addEventListener('load', () => setTimeout(go, 4500), { once: true });
-};
-deferIdle(() => {
 if (document.querySelector('[data-brand-calc],[data-depth-ratio-tool],[data-precision-mode],[data-cm-tool],[data-maternity-tool],[data-bralette-tool],[data-region-conv],[data-teen-tool],[data-swim-tool],[data-strapless-tool],[data-specialty-tool],[data-fit-tool],#weightForm,#unitToggle') &&
 !document.querySelector('script[src*="/assets/fit-passport-share.js"]')) {
 const fp = document.createElement('script');
@@ -329,5 +324,9 @@ observer.disconnect();
 }, { rootMargin: '80px' });
 panels.forEach(panel => observer.observe(panel));
 } else loadCount();
+}
+['pointerdown', 'touchstart', 'keydown', 'focusin', 'scroll', 'mousemove'].forEach(ev => {
+window.addEventListener(ev, boot, { once: true, passive: true });
 });
+window.addEventListener('load', () => setTimeout(boot, 4500), { once: true });
 })();

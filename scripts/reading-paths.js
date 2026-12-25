@@ -208,7 +208,7 @@ function getClusterJourney(slug) {
       shareLine: 'Ordering from abroad? Send this converter to a friend.'
     };
   }
-  if (/^tools\/(maternity|teen|bralette|plus-size|sports|strapless|swimwear|breast-ptosis|breast-expansion)/.test(slug)) {
+  if (/^tools\/(maternity|teen|bralette|plus-size|sports|strapless|swimwear|breast-ptosis|east-west-splayed-breast)/.test(slug)) {
     const isActive = /sports|swimwear/.test(slug);
     const isLifeStage = /maternity|teen|bralette/.test(slug);
     return {
@@ -221,7 +221,7 @@ function getClusterJourney(slug) {
           : isLifeStage
             ? ['Aerie & Wireless', '/brands/aerie-bra-size-calculator/', 'Aerie & Soft Wireless Sizing', 'Gentle everyday sizing plus maternity & teen comfort notes']
             : ['D+ Solutions', '/article/d-plus-solutions/', 'D+ Cup Support Solutions', 'Why band tension carries full-bust weight—plus cut fixes'],
-        ['Evidence', '/specials/expansion-evidence/', 'Spacing & Expansion Evidence', 'Apparel engineering review of side-support & gore placement']
+        ['Research', '/research/lateral-breast-displacement-biomechanics/', 'Lateral Displacement Biomechanics', 'Apparel engineering review of side-support & gore placement']
       ],
       shareLine: 'Know someone shopping for this fit? Share this privacy-first tool.'
     };

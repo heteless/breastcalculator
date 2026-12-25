@@ -4,8 +4,21 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const adMode = process.env.AD_MODE || 'production';
+// Reversible AdSense master switch (defaults OFF to protect mobile CrUX & eliminate ad-induced CLS).
+// Re-enable cleanly anytime via ENABLE_ADSENSE=true.
+const ENABLE_ADSENSE = process.env.ENABLE_ADSENSE === 'true';
+const adMode = ENABLE_ADSENSE ? (process.env.AD_MODE || 'production') : 'off';
 if (!['production','preview','off'].includes(adMode)) throw Error('Invalid AD_MODE');
+const PERMANENT_AD_FREE = new Set([
+  'tools/embed-widget/index.html',
+  'embed/bra-size-widget/index.html',
+  'bra-size-card/index.html',
+  'support/index.html',
+]);
+const GONE_ROUTES = new Set([
+  'tools/breast-expansion-calculator',
+  'specials/expansion-evidence',
+]);
 const EXCLUDE_DIRS = new Set([
   'node_modules', '.git', '.github', '.vscode', '.idea', 'dist',
   'dist-dryrun', 'scripts', 'test', 'tests', '__tests__', '.wrangler',
@@ -48,7 +61,7 @@ function walk(srcDir, relBase = '') {
     // The local-only discovery helpers include DNS exports and deployment scripts.
     if (rel === '.well-known/agent-skills') continue;
     if (entry.isDirectory()) {
-      if (EXCLUDE_DIRS.has(entry.name)) continue;
+      if (EXCLUDE_DIRS.has(entry.name) || GONE_ROUTES.has(rel)) continue;
       out.push(...walk(path.join(srcDir, entry.name), rel));
     } else if (entry.isFile() && !shouldSkipFile(entry.name, rel)) {
       out.push({ src: path.join(srcDir, entry.name), rel });
@@ -156,7 +169,13 @@ function prepareHtml(html, rel) {
       /bc-journey-strip|data-journey-share/.test(html) && !html.includes('/assets/atelier-controls.js')) {
     html = html.replace('</head>', '<script src="/assets/atelier-controls.js" defer></script></head>');
   }
-  if (html.includes('/assets/placements.js')) {
+  const stripAds = !ENABLE_ADSENSE || PERMANENT_AD_FREE.has(rel);
+  if (stripAds) {
+    html = html
+      .replace(/<script\b[^>]*\bsrc="\/assets\/placements\.js[^"]*"[^>]*><\/script>\s*/gi, '')
+      .replace(/<script\b[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^>]*><\/script>\s*/gi, '')
+      .replace(/<aside\b[^>]*\bdata-ad-slot="\d+"[^>]*>[\s\S]*?<\/aside>\s*/gi, '');
+  } else if (html.includes('/assets/placements.js')) {
     html = html.replace(/<html\b/i, `<html data-ad-mode="${adMode}"`)
       .replace(/\/assets\/placements\.js(?:\?v=[\w-]+)?/g,'/assets/placements.js?v=static6');
     // Production mode: define Google Funding Choices controlledMessagingFunction BEFORE
@@ -348,7 +367,17 @@ function prepareHtml(html, rel) {
 }
 
 console.log('[build-dist] Cleaning dist/ …');
-fs.rmSync(DIST, { recursive: true, force: true, maxRetries: 6, retryDelay: 150 });
+try {
+  fs.rmSync(DIST, { recursive: true, force: true, maxRetries: 6, retryDelay: 150 });
+} catch (err) {
+  if (fs.existsSync(DIST)) {
+    for (const entry of fs.readdirSync(DIST)) {
+      fs.rmSync(path.join(DIST, entry), { recursive: true, force: true, maxRetries: 6, retryDelay: 150 });
+    }
+  } else {
+    throw err;
+  }
+}
 fs.mkdirSync(DIST, { recursive: true });
 const {pages, integrate} = require('./comparisons');
 const files = walk(ROOT);

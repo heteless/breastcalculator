@@ -41,7 +41,7 @@ const CALC_PAGES = new Set([
   '/breast-volume/',
   '/tools/breast-volume-calculator/',
   '/tools/breast-ptosis-calculator/',
-  '/tools/breast-expansion-calculator/',
+  '/tools/east-west-splayed-breast-calculator/',
   '/tools/breast-weight-calculator/',
   '/tools/breast-shape-calculator/',
 ]);

@@ -78,6 +78,7 @@ const RULES = [
   { test: /\/articles\/?$/, priority: '0.7', changefreq: 'weekly' },
   { test: /\/specials\/?$/, priority: '0.7', changefreq: 'monthly' },
   { test: /\/specials\/.+\/?$/, priority: '0.7', changefreq: 'monthly' },
+  { test: /\/research\/.+\/?$/, priority: '0.8', changefreq: 'monthly' },
   { test: /\/wellness\/?$/, priority: '0.6', changefreq: 'monthly' },
   { test: /\/wellness\/.+\/?$/, priority: '0.6', changefreq: 'monthly' },
   { test: /\/christmas-bra-recommendations\/?$/, priority: '0.8', changefreq: 'monthly' },

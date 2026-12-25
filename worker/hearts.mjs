@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 
-const STARTING_TOTAL = 1998;
+const STARTING_TOTAL = 0;
 const COOKIE = 'bc_site_heart';
 const EEA_COUNTRIES = new Set([
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT',
@@ -129,6 +129,16 @@ export class SiteHearts extends DurableObject {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (/^\/(?:tools\/breast-expansion-calculator|specials\/expansion-evidence)(?:\/.*|\.html)?$/i.test(url.pathname)) {
+      return new Response('410 Gone — This legacy URL has been permanently retired.', {
+        status: 410,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'Cache-Control': 'public, max-age=86400'
+        }
+      });
+    }
     if (url.pathname === '/embed/bra-size-widget/' || url.pathname === '/embed/bra-size-widget') {
       const widget = await env.ASSETS.fetch(request);
       if (!widget.ok) return widget;

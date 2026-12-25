@@ -6,7 +6,22 @@ main = "worker/hearts.mjs"
 directory = "./dist"
 not_found_handling = "404-page"
 binding = "ASSETS"
-run_worker_first = ["/api/hearts", "/api/region", "/api/fit-feedback", "/bra-size-card", "/bra-size-card/", "/embed/bra-size-widget", "/embed/bra-size-widget/"]
+run_worker_first = [
+  "/api/hearts",
+  "/api/region",
+  "/api/fit-feedback",
+  "/bra-size-card",
+  "/bra-size-card/",
+  "/embed/bra-size-widget",
+  "/embed/bra-size-widget/",
+  "/tools/breast-expansion-calculator",
+  "/tools/breast-expansion-calculator/",
+  "/tools/breast-expansion-calculator/*",
+  "/specials/expansion-evidence",
+  "/specials/expansion-evidence/",
+  "/specials/expansion-evidence/*",
+  "/specials/expansion-evidence.html"
+]
 
 [[durable_objects.bindings]]
 name = "HEARTS"

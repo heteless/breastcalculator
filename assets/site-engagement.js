@@ -29,7 +29,7 @@
     en: {
       locale: 'en-US',
       shareBtn: 'Share',
-      heartNote: 'Site-wide hearts · starts at 1,998',
+      heartNote: 'Was this helpful?',
       addHeart: 'Add a site heart',
       heartAddedLabel: 'Site heart added',
       unavailable: 'Heart count temporarily unavailable.',
@@ -48,7 +48,7 @@
     es: {
       locale: 'es-ES',
       shareBtn: 'Compartir',
-      heartNote: 'Corazones del sitio · base 1.998',
+      heartNote: '¿Te resultó útil?',
       addHeart: 'Añadir un corazón al sitio',
       heartAddedLabel: 'Corazón añadido',
       unavailable: 'Contador temporalmente no disponible.',
@@ -67,7 +67,7 @@
     fr: {
       locale: 'fr-FR',
       shareBtn: 'Partager',
-      heartNote: 'Cœurs du site · base 1 998',
+      heartNote: 'Cet outil vous a aidée ?',
       addHeart: 'Ajouter un cœur au site',
       heartAddedLabel: 'Cœur ajouté',
       unavailable: 'Compteur temporairement indisponible.',
@@ -86,7 +86,7 @@
     de: {
       locale: 'de-DE',
       shareBtn: 'Teilen',
-      heartNote: 'Herzen der Seite · Start bei 1.998',
+      heartNote: 'War das hilfreich?',
       addHeart: 'Ein Herz hinzufügen',
       heartAddedLabel: 'Herz hinzugefügt',
       unavailable: 'Zähler vorübergehend nicht verfügbar.',
@@ -105,7 +105,7 @@
     pt: {
       locale: 'pt-BR',
       shareBtn: 'Compartilhar',
-      heartNote: 'Corações do site · início em 1.998',
+      heartNote: 'Isso foi útil?',
       addHeart: 'Adicionar um coração',
       heartAddedLabel: 'Coração adicionado',
       unavailable: 'Contador temporariamente indisponível.',
@@ -124,7 +124,7 @@
     ja: {
       locale: 'ja-JP',
       shareBtn: '共有',
-      heartNote: 'サイトの応援ハート・1,998から加算',
+      heartNote: 'お役に立ちましたか？',
       addHeart: 'サイトにハートを送る',
       heartAddedLabel: 'ハートを送信済み',
       unavailable: '現在ハート数を取得できません。',
@@ -187,7 +187,7 @@
   }
 
   function update(value) {
-    if (!Number.isSafeInteger(value.count) || value.count < 1998 || typeof value.liked !== 'boolean') {
+    if (!Number.isSafeInteger(value.count) || value.count < 0 || typeof value.liked !== 'boolean') {
       throw new Error('Invalid heart count');
     }
     count = count === null ? value.count : Math.max(count, value.count);
