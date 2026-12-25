@@ -280,65 +280,69 @@
     button.addEventListener('click', () => openShare(button));
   });
 
-  // Lazy-load Atelier Fit Passport (PNG + QR + Engineering Summary) on calculator pages only
-  if (document.querySelector('[data-brand-calc],[data-depth-ratio-tool],[data-precision-mode],[data-cm-tool],[data-maternity-tool],[data-bralette-tool],[data-region-conv],[data-teen-tool],[data-swim-tool],[data-strapless-tool],[data-specialty-tool],[data-fit-tool],#weightForm,#unitToggle') &&
-      !document.querySelector('script[src*="/assets/fit-passport-share.js"]')) {
-    const fp = document.createElement('script');
-    fp.src = '/assets/fit-passport-share.js';
-    fp.defer = true;
-    document.head.appendChild(fp);
-  }
+  const deferIdle = window.requestIdleCallback
+    ? fn => window.requestIdleCallback(fn, { timeout: 1500 })
+    : fn => setTimeout(fn, 150);
 
-  if (tr.dialogTitle) {
-    const dlgH = dialog.querySelector('h2');
-    if (dlgH) dlgH.textContent = tr.dialogTitle;
-  }
-  if (tr.dialogLead) {
-    const dlgP = dialog.querySelector('p');
-    if (dlgP) dlgP.textContent = tr.dialogLead;
-  }
-  if (tr.copyBtn) {
-    const cBtn = dialog.querySelector('[data-share-copy]');
-    if (cBtn) cBtn.textContent = tr.copyBtn;
-  }
+  deferIdle(() => {
+    // Lazy-load Atelier Fit Passport (PNG + QR + Engineering Summary) on calculator pages only
+    if (document.querySelector('[data-brand-calc],[data-depth-ratio-tool],[data-precision-mode],[data-cm-tool],[data-maternity-tool],[data-bralette-tool],[data-region-conv],[data-teen-tool],[data-swim-tool],[data-strapless-tool],[data-specialty-tool],[data-fit-tool],#weightForm,#unitToggle') &&
+        !document.querySelector('script[src*="/assets/fit-passport-share.js"]')) {
+      const fp = document.createElement('script');
+      fp.src = '/assets/fit-passport-share.js';
+      fp.defer = true;
+      document.head.appendChild(fp);
+    }
 
-  if (!panels.length || document.documentElement.hasAttribute('data-static-site')) return;
-  for (const panel of panels) {
-    const shareSpan = panel.querySelector('[data-share-open] span');
-    if (shareSpan && langKey !== 'en') shareSpan.textContent = tr.shareBtn;
-    const noteEl = panel.querySelector('.site-heart-note');
-    if (noteEl && langKey !== 'en') noteEl.textContent = tr.heartNote;
-    if (!panel.querySelector('.site-share-invite')) {
-      const invite = document.createElement('p');
-      invite.className = 'site-share-invite';
-      invite.textContent = panel.closest('#size-result, #result, #resultModal')
-        ? tr.inviteTool
-        : tr.inviteGuide;
-      panel.prepend(invite);
+    if (tr.dialogTitle) {
+      const dlgH = dialog.querySelector('h2');
+      if (dlgH) dlgH.textContent = tr.dialogTitle;
     }
-    panel.querySelector('[data-heart]').addEventListener('click', addHeart);
-    // Calculator results open during a smooth scroll. Load when the result
-    // opens as well as when the panel enters the viewport.
-    const result = panel.closest('#size-result, #result, #resultModal');
-    if (result) {
-      const revealed = () => result.id === 'size-result' ? !result.hidden : result.classList.contains('show');
-      const watcher = new MutationObserver(() => {
-        if (revealed()) {
-          loadCount();
-          watcher.disconnect();
-        }
-      });
-      if (revealed()) loadCount();
-      else watcher.observe(result, { attributes:true, attributeFilter:['hidden', 'class'] });
+    if (tr.dialogLead) {
+      const dlgP = dialog.querySelector('p');
+      if (dlgP) dlgP.textContent = tr.dialogLead;
     }
-  }
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        loadCount();
-        observer.disconnect();
+    if (tr.copyBtn) {
+      const cBtn = dialog.querySelector('[data-share-copy]');
+      if (cBtn) cBtn.textContent = tr.copyBtn;
+    }
+
+    if (!panels.length || document.documentElement.hasAttribute('data-static-site')) return;
+    for (const panel of panels) {
+      const shareSpan = panel.querySelector('[data-share-open] span');
+      if (shareSpan && langKey !== 'en') shareSpan.textContent = tr.shareBtn;
+      const noteEl = panel.querySelector('.site-heart-note');
+      if (noteEl && langKey !== 'en') noteEl.textContent = tr.heartNote;
+      if (!panel.querySelector('.site-share-invite')) {
+        const invite = document.createElement('p');
+        invite.className = 'site-share-invite';
+        invite.textContent = panel.closest('#size-result, #result, #resultModal')
+          ? tr.inviteTool
+          : tr.inviteGuide;
+        panel.prepend(invite);
       }
-    }, { rootMargin: '80px' });
-    panels.forEach(panel => observer.observe(panel));
-  } else loadCount();
+      panel.querySelector('[data-heart]').addEventListener('click', addHeart);
+      const result = panel.closest('#size-result, #result, #resultModal');
+      if (result) {
+        const revealed = () => result.id === 'size-result' ? !result.hidden : result.classList.contains('show');
+        const watcher = new MutationObserver(() => {
+          if (revealed()) {
+            loadCount();
+            watcher.disconnect();
+          }
+        });
+        if (revealed()) loadCount();
+        else watcher.observe(result, { attributes:true, attributeFilter:['hidden', 'class'] });
+      }
+    }
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          loadCount();
+          observer.disconnect();
+        }
+      }, { rootMargin: '80px' });
+      panels.forEach(panel => observer.observe(panel));
+    } else loadCount();
+  });
 })();

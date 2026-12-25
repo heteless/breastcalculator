@@ -264,6 +264,10 @@ if (event.target === dialog) dialog.close();
 document.querySelectorAll('[data-share-open]').forEach(button => {
 button.addEventListener('click', () => openShare(button));
 });
+const deferIdle = window.requestIdleCallback
+? fn => window.requestIdleCallback(fn, { timeout: 1500 })
+: fn => setTimeout(fn, 150);
+deferIdle(() => {
 if (document.querySelector('[data-brand-calc],[data-depth-ratio-tool],[data-precision-mode],[data-cm-tool],[data-maternity-tool],[data-bralette-tool],[data-region-conv],[data-teen-tool],[data-swim-tool],[data-strapless-tool],[data-specialty-tool],[data-fit-tool],#weightForm,#unitToggle') &&
 !document.querySelector('script[src*="/assets/fit-passport-share.js"]')) {
 const fp = document.createElement('script');
@@ -320,4 +324,5 @@ observer.disconnect();
 }, { rootMargin: '80px' });
 panels.forEach(panel => observer.observe(panel));
 } else loadCount();
+});
 })();

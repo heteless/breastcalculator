@@ -162,18 +162,21 @@
     });
   }
 
-  // ── 初始化 ─────────────────────────────────────────────────────────
+  // Initialization deferred to idle callback to keep initial load TBT near zero
   function init() {
     initHeaderScroll();
     initDrawerLock();
-
     initNavDropdowns();
     initNavHighlight();
     initBackToTop();
   }
+  function scheduleInit() {
+    if (window.requestIdleCallback) window.requestIdleCallback(init, { timeout: 1200 });
+    else setTimeout(init, 120);
+  }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', scheduleInit);
   } else {
-    init();
+    scheduleInit();
   }
 })();
