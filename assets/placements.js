@@ -1,12 +1,17 @@
 /* Manual units only. Never request, refresh or retry a slot on resize. */
 (() => {
   'use strict';
+  if (window.__bcPlacements) return;
+  const mode = document.documentElement.dataset.adMode;
+  if (mode !== 'production' || !['breastcalculator.com','www.breastcalculator.com'].includes(location.hostname)) return;
+  const client = document.currentScript?.dataset?.client || 'ca-pub-7388117485013143';
+  const schedule = window.requestIdleCallback
+    ? fn => window.requestIdleCallback(fn, { timeout: 1500 })
+    : fn => setTimeout(fn, 150);
+  schedule(() => {
   const spaces = [...document.querySelectorAll('aside[data-ad-slot]')];
   if (!spaces.length || window.__bcPlacements) return;
   window.__bcPlacements = true;
-  const mode = document.documentElement.dataset.adMode;
-  if (mode !== 'production' || !['breastcalculator.com','www.breastcalculator.com'].includes(location.hostname)) return;
-  const client = document.currentScript.dataset.client;
   let enabled = false;
   let personalized = window.__bcAdsMode === 'personalized';
   let library;
@@ -182,4 +187,5 @@
     if (typeof e.detail?.accepted === 'boolean') setEnabled(e.detail.accepted);
   });
   setEnabled(window.__bcAdsAllowed === true);
+  });
 })();

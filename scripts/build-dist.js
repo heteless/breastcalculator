@@ -208,7 +208,8 @@ function prepareHtml(html, rel) {
       '.home-page .home-lead h1 em{color:var(--home-green);font-weight:500;font-style:italic}',
       '.home-page #main-content .home-lead p{font-size:1.05rem;line-height:1.53;margin:0 0 12px;max-width:34ch;color:var(--home-muted);text-align:left}',
       '.home-page #main-content .home-guide-link{font-weight:650;color:#8f4a53;text-decoration:underline;text-underline-offset:4px;font-size:.94rem}',
-      '.home-page img.home-atelier{display:block;width:100%;height:auto;max-width:440px;margin:6px 0 -11px}',
+      '.home-page img.home-atelier{display:block;width:100%;height:auto;aspect-ratio:16/9;max-width:440px;margin:6px 0 -11px}',
+      '.home-page .home-journeys,.home-page .home-feature,.home-page .home-estimates,.home-page .section,.classic-footer{content-visibility:auto;contain-intrinsic-size:auto 480px}',
       '.home-page #main-content .home-calc{background:#fffdf9;color:var(--home-ink);min-width:0;width:100%;padding:clamp(19px,3vw,32px);border:1px solid var(--home-line);border-radius:15px;box-shadow:0 8px 28px #4b2a1a0d}',
       '.home-page .home-calc-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}',
       '.home-page .home-calc-heading-copy>span{display:block;text-transform:uppercase;font:650 .71rem/1.4 var(--font-sans);letter-spacing:.105em;color:var(--home-muted);margin-bottom:3px}',
@@ -236,6 +237,22 @@ function prepareHtml(html, rel) {
       /<link\s+rel="stylesheet"\s+href="(\/assets\/home\.css(?:\?[^"]*)?)"\s*\/?>/i,
       '<link rel="stylesheet" href="$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="$1"></noscript>'
     );
+    // Ensure every below-the-fold image on homepage is lazy-loaded so 40-75 KB images never steal 4G bandwidth from hero H1 font.
+    html = html.replace(/<img\b([^>]*)>/gi, (tag, attrs) => {
+      if (/nav-logo-img|home-atelier|loading=/i.test(attrs)) return tag;
+      return `<img${attrs} loading="lazy"${/decoding=/i.test(attrs) ? '' : ' decoding="async"'}>`;
+    });
+    // Defer 8 secondary non-hero scripts on homepage until first interaction or 4s idle so 86 KB of JS doesn't block LCP or spike TBT.
+    const deferredScripts = [];
+    const deferRe = /<script\s+src="(\/assets\/(?:bra-calculator-actions|bra-calculator-tip|precision-mode|fit-shapes|size-card|atelier-controls|consent-banner|classic-ui)\.js(?:\?[^"]*)?)"\s+defer><\/script>\s*/gi;
+    html = html.replace(deferRe, (_, src) => {
+      deferredScripts.push(src);
+      return '';
+    });
+    if (deferredScripts.length) {
+      const loader = `<script>(function(){var d=false,q=${JSON.stringify(deferredScripts)};function l(){if(d)return;d=true;q.forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}["pointerdown","focusin","keydown","touchstart","scroll","mousemove"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,4000);},{once:true});})();</script>`;
+      html = html.replace('</body>', loader + '\n</body>');
+    }
   }
   // Load below-the-fold secondary stylesheets non-blocking so they never delay FCP/LCP on slow 4G.
   html = html.replace(
