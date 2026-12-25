@@ -72,7 +72,7 @@ function prepareHtml(html, rel) {
   // while keeping window.dataLayer & Consent Mode v2 defaults 100% synchronous in <head>.
   html = html.replace(
     /<script\s+async\s+src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-5SB8FNFYDV"><\/script>/gi,
-    '<script>(function(){var d=false;function l(){if(d)return;d=true;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-5SB8FNFYDV";document.head.appendChild(s);}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,2600);},{once:true});})();</script>'
+    '<script>(function(){var d=false;function l(){if(d)return;d=true;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-5SB8FNFYDV";document.head.appendChild(s);}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,5500);},{once:true});})();</script>'
   );
   // Strip legacy meta no-store so mobile browsers can use bfcache; _headers controls CDN/browser revalidation.
   html = html.replace(/<meta[^>]*http-equiv=["']Cache-Control["'][^>]*>\s*/gi, '');

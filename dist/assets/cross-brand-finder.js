@@ -176,9 +176,21 @@ wrap.append(tbl);
 matrixEl.append(wrap);
 }
 }
+let isRestoring = false;
+function syncAtelierTriggers() {
+isRestoring = true;
+for (const el of [fromBrandEl, fromBandEl, fromCupEl, toBrandEl]) {
+el.dispatchEvent(new Event('change', { bubbles: true }));
+}
+isRestoring = false;
+}
 applyHash();
 for (const el of [fromBrandEl, fromBandEl, fromCupEl, toBrandEl]) {
-el.addEventListener('change', () => update(true));
+el.addEventListener('change', () => {
+if (!isRestoring) update(true);
+});
 }
 update(false);
+syncAtelierTriggers();
+requestAnimationFrame(syncAtelierTriggers);
 })();

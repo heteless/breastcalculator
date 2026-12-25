@@ -94,11 +94,11 @@ const svg = els.svg;
 svg.replaceChildren();
 const W = 680, H = 290;
 const pxPerCm = 11.2;
-svg.append(elSvg('rect', { x: 0, y: 0, width: W, height: H, rx: 14, fill: '#fffaf5', stroke: '#eadad0' }));
+svg.appendChild(elSvg('rect', { x: 0, y: 0, width: W, height: H, rx: 14, fill: '#fffaf5', stroke: '#eadad0' }));
 const baseLineX = 95, midY = 148;
-svg.append(elSvg('text', { x: 34, y: 30, fill: '#8f4a53', 'font-size': 11, 'font-weight': 700, 'letter-spacing': '0.1em' })).textContent = 'SIDE PROJECTION OVERLAY (SAME SCALE)';
-svg.append(elSvg('line', { x1: baseLineX, y1: 52, x2: baseLineX, y2: 245, stroke: '#b99f90', 'stroke-width': 2 }));
-svg.append(elSvg('text', { x: baseLineX - 8, y: 262, fill: '#755b4d', 'font-size': 10, 'text-anchor': 'end' })).textContent = 'Chest wall';
+svg.appendChild(elSvg('text', { x: 34, y: 30, fill: '#8f4a53', 'font-size': 11, 'font-weight': 700, 'letter-spacing': '0.1em' })).textContent = 'SIDE PROJECTION OVERLAY (SAME SCALE)';
+svg.appendChild(elSvg('line', { x1: baseLineX, y1: 52, x2: baseLineX, y2: 245, stroke: '#b99f90', 'stroke-width': 2 }));
+svg.appendChild(elSvg('text', { x: baseLineX - 8, y: 262, fill: '#755b4d', 'font-size': 10, 'text-anchor': 'end' })).textContent = 'Chest wall';
 function drawSideArc(dims, stroke, fill, dash) {
 const rx = Math.min(200, dims.depthCm * pxPerCm);
 const ry = Math.min(92, (dims.widthCm * pxPerCm) * 0.52);
@@ -107,16 +107,16 @@ d: `M ${baseLineX} ${midY - ry} C ${baseLineX + rx * 0.92} ${midY - ry * 0.65}, 
 fill, stroke, 'stroke-width': 2.6,
 ...(dash ? { 'stroke-dasharray': dash } : {})
 });
-svg.append(p);
+svg.appendChild(p);
 }
 drawSideArc(dB, '#c49a73', 'rgba(196,154,115,0.20)', '6 4');
 drawSideArc(dA, '#8f4a53', 'rgba(143,74,83,0.18)', '');
-svg.append(elSvg('rect', { x: 34, y: 266, width: 12, height: 10, rx: 2, fill: 'rgba(143,74,83,0.45)', stroke: '#8f4a53' }));
-svg.append(elSvg('text', { x: 52, y: 275, fill: '#32241e', 'font-size': 11, 'font-weight': 600 })).textContent = `A: ${lA.us} (~${ccA} cc)`;
-svg.append(elSvg('rect', { x: 185, y: 266, width: 12, height: 10, rx: 2, fill: 'rgba(196,154,115,0.45)', stroke: '#c49a73' }));
-svg.append(elSvg('text', { x: 203, y: 275, fill: '#5d463a', 'font-size': 11, 'font-weight': 600 })).textContent = `B: ${lB.us} (~${ccB} cc)`;
-svg.append(elSvg('line', { x1: 350, y1: 24, x2: 350, y2: 266, stroke: '#eadad0', 'stroke-dasharray': '4 4' }));
-svg.append(elSvg('text', { x: 374, y: 30, fill: '#8f4a53', 'font-size': 11, 'font-weight': 700, 'letter-spacing': '0.1em' })).textContent = 'BAND & NOMINAL BUST (INCHES)';
+svg.appendChild(elSvg('rect', { x: 34, y: 266, width: 12, height: 10, rx: 2, fill: 'rgba(143,74,83,0.45)', stroke: '#8f4a53' }));
+svg.appendChild(elSvg('text', { x: 52, y: 275, fill: '#32241e', 'font-size': 11, 'font-weight': 600 })).textContent = `A: ${lA.us} (~${ccA} cc)`;
+svg.appendChild(elSvg('rect', { x: 185, y: 266, width: 12, height: 10, rx: 2, fill: 'rgba(196,154,115,0.45)', stroke: '#c49a73' }));
+svg.appendChild(elSvg('text', { x: 203, y: 275, fill: '#5d463a', 'font-size': 11, 'font-weight': 600 })).textContent = `B: ${lB.us} (~${ccB} cc)`;
+svg.appendChild(elSvg('line', { x1: 350, y1: 24, x2: 350, y2: 266, stroke: '#eadad0', 'stroke-dasharray': '4 4' }));
+svg.appendChild(elSvg('text', { x: 374, y: 30, fill: '#8f4a53', 'font-size': 11, 'font-weight': 700, 'letter-spacing': '0.1em' })).textContent = 'BAND & NOMINAL BUST (INCHES)';
 const bustA = bA + cA;
 const bustB = bB + cB;
 const barMaxW = 240;
@@ -128,12 +128,12 @@ const rows = [
 { y: 200, lbl: `${lB.us} Bust`, val: bustB, color: '#d8b796' }
 ];
 for (const r of rows) {
-svg.append(elSvg('text', { x: 374, y: r.y + 15, fill: '#4f3a31', 'font-size': 11, 'font-weight': 600 })).textContent = r.lbl;
-svg.append(elSvg('rect', { x: 452, y: r.y, width: barMaxW, height: 22, rx: 6, fill: '#f3e7de' }));
-svg.append(elSvg('rect', { x: 452, y: r.y, width: Math.min(barMaxW, r.val * scaleIn), height: 22, rx: 6, fill: r.color }));
-svg.append(elSvg('text', { x: 458 + Math.min(barMaxW - 36, r.val * scaleIn), y: r.y + 15, fill: '#32241e', 'font-size': 11, 'font-weight': 700 })).textContent = `${r.val}"`;
+svg.appendChild(elSvg('text', { x: 374, y: r.y + 15, fill: '#4f3a31', 'font-size': 11, 'font-weight': 600 })).textContent = r.lbl;
+svg.appendChild(elSvg('rect', { x: 452, y: r.y, width: barMaxW, height: 22, rx: 6, fill: '#f3e7de' }));
+svg.appendChild(elSvg('rect', { x: 452, y: r.y, width: Math.min(barMaxW, r.val * scaleIn), height: 22, rx: 6, fill: r.color }));
+svg.appendChild(elSvg('text', { x: 458 + Math.min(barMaxW - 36, r.val * scaleIn), y: r.y + 15, fill: '#32241e', 'font-size': 11, 'font-weight': 700 })).textContent = `${r.val}"`;
 }
-svg.append(elSvg('text', { x: 374, y: 256, fill: '#6b564c', 'font-size': 10.5 })).textContent = `Illustrative volume: 0.94 g/cc density · Depth ratio: ${ratio.toFixed(2)}`;
+svg.appendChild(elSvg('text', { x: 374, y: 256, fill: '#6b564c', 'font-size': 10.5 })).textContent = `Illustrative volume: 0.94 g/cc density · Depth ratio: ${ratio.toFixed(2)}`;
 const dCc = ccB - ccA;
 const dOz = wBoz - wAoz;
 const dBand = bB - bA;

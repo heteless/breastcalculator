@@ -8398,7 +8398,7 @@ html[data-static-site] .site-engagement-row {grid-template-columns:1fr;}
 }
 
 
-/* ─── maison.css (65677 B) ─── */
+/* ─── maison.css (66065 B) ─── */
 /* ==========================================================================
    maison.css — Warm Parisian Atelier refinements & engineering fixes
    Preserves the site's original warm cream / linen / rose-taupe / champagne
@@ -10933,5 +10933,21 @@ html body main h2.inputs-title {
   .bc-journey-share-btn:hover {
     transform: none !important;
   }
+}
+/* Contain Google Auto-Ads inside cards and figures on narrow viewports */
+.google-auto-placed,
+.google-auto-placed ins,
+.google-auto-placed iframe {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.google-auto-placed {
+  overflow: hidden !important;
+  position: relative !important;
+  z-index: 1;
+}
+figure.atelier-plate {
+  overflow: hidden;
+  position: relative;
 }
 

@@ -2533,3 +2533,19 @@ html body main h2.inputs-title {
     transform: none !important;
   }
 }
+/* Contain Google Auto-Ads inside cards and figures on narrow viewports */
+.google-auto-placed,
+.google-auto-placed ins,
+.google-auto-placed iframe {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.google-auto-placed {
+  overflow: hidden !important;
+  position: relative !important;
+  z-index: 1;
+}
+figure.atelier-plate {
+  overflow: hidden;
+  position: relative;
+}
