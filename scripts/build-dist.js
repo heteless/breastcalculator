@@ -68,11 +68,15 @@ const readingPaths = require('./reading-paths');
 // Reserve the navigation row in the initial HTML. common.js updates its
 // destination when there is a same-site referrer.
 function prepareHtml(html, rel) {
-  // Defer heavy gtag/js execution until first interaction or idle after load (cuts ~823ms Mobile TBT)
-  // while keeping window.dataLayer & Consent Mode v2 defaults 100% synchronous in <head>.
+  // Defer heavy third-party analytics (gtag/js & ahrefs) until first user interaction
+  // or idle fallback while keeping window.dataLayer & Consent Mode v2 synchronous in <head>.
   html = html.replace(
     /<script\s+async\s+src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-5SB8FNFYDV"><\/script>/gi,
-    '<script>(function(){var d=false;function l(){if(d)return;d=true;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-5SB8FNFYDV";document.head.appendChild(s);}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,5500);},{once:true});})();</script>'
+    '<script>(function(){var d=false;function l(){if(d)return;d=true;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-5SB8FNFYDV";document.head.appendChild(s);}["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,7500);},{once:true});})();</script>'
+  );
+  html = html.replace(
+    /<script\s+src="https:\/\/analytics\.ahrefs\.com\/analytics\.js"\s+data-key="([^"]+)"\s+async><\/script>/gi,
+    '<script>(function(){var d=false;function l(){if(d)return;d=true;var s=document.createElement("script");s.async=true;s.src="https://analytics.ahrefs.com/analytics.js";s.setAttribute("data-key","$1");document.head.appendChild(s);}["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,7500);},{once:true});})();</script>'
   );
   // Strip legacy meta no-store so mobile browsers can use bfcache; _headers controls CDN/browser revalidation.
   html = html.replace(/<meta[^>]*http-equiv=["']Cache-Control["'][^>]*>\s*/gi, '');
@@ -162,7 +166,7 @@ function prepareHtml(html, rel) {
       html = html.replace('</head>', '<script>window.googlefc=window.googlefc||{};window.googlefc.controlledMessagingFunction=function(m){try{var u=Number(localStorage.getItem("bc_supporter_pass_until")||0);if(u>Date.now()||location.pathname.indexOf("/support/")===0){m.proceed(false);return;}}catch(e){}m.proceed(true);};</script></head>');
     }
     if (adMode === 'production' && !/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i.test(html)) {
-      html = html.replace('</head>', '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7388117485013143" crossorigin="anonymous"></script></head>');
+      html = html.replace('</head>', '<script>(function(){var d=false;function l(){if(d)return;d=true;if(document.querySelector(\'script[src*="adsbygoogle.js"]\'))return;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7388117485013143";document.head.appendChild(s);}window.__bcLoadAdLib=l;["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,7500);},{once:true});})();</script></head>');
     }
     if (html.includes('</main>') && !html.includes('data-placement="side-rail"')) {
       const rail = '<aside class="bc-placement bc-rail" aria-label="Advertisement" data-ad-slot="2864677225" data-layout="rail" data-placement="side-rail" hidden><div class="bc-rail-head"><span aria-hidden="true">Ad</span><button type="button" class="bc-rail-close" data-ad-close aria-label="Dismiss advertisement">&times;</button></div></aside>';
@@ -172,9 +176,14 @@ function prepareHtml(html, rel) {
   if (process.env.CF_PAGES === '1' && html.includes('data-site-engagement')) {
     html = html.replace(/<html\b/i, '<html data-static-site');
   }
-  // Defer post-click calculator result/compass CSS on / and /bra-size-calculator/ only (saves ~125 KB raw CSS on all 246 pages' critical path).
+  // Load below-the-fold secondary stylesheets non-blocking so they never delay FCP/LCP on slow 4G.
+  html = html.replace(
+    /<link\s+rel="stylesheet"\s+href="(\/assets\/(?:fit-shapes|site-engagement|size-card|chart-tools)\.css(?:\?[^"]*)?)"\s*\/?>/gi,
+    '<link rel="stylesheet" href="$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="$1"></noscript>'
+  );
+  // Load post-click calculator result/compass CSS on first interaction or idle after load (never competes with FCP/LCP).
   if ((rel === 'index.html' || rel === 'bra-size-calculator/index.html') && !html.includes('/assets/calculator-results.css')) {
-    html = html.replace('</head>', '<link rel="preload" href="/assets/calculator-results.css?v=1" as="style" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="/assets/calculator-results.css?v=1"></noscript></head>');
+    html = html.replace('</head>', '<script>(function(){var d=false;function l(){if(d)return;d=true;var k=document.createElement("link");k.rel="stylesheet";k.href="/assets/calculator-results.css?v=1";document.head.appendChild(k);}["pointerdown","focusin","keydown","touchstart","scroll"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,2500);},{once:true});})();</script></head>');
   }
   html = html.replace('<a href="/about/">About</a>',
     '$&\n            <a href="/about/#accuracy">Methods and limits</a>\n            <a href="/support/">Support</a>');

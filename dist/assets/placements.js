@@ -118,10 +118,36 @@ release(space);
 const near = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
 for (const entry of entries) if (entry.isIntersecting) request(entry.target);
 }, {rootMargin:'1400px 0px'}) : null;
+let engaged = false;
+let pendingEnable = false;
+function markEngaged() {
+if (engaged) return;
+engaged = true;
+if (pendingEnable) {
+pendingEnable = false;
+activateSlots();
+}
+}
+['pointerdown', 'touchstart', 'keydown', 'scroll', 'mousemove'].forEach(ev => {
+window.addEventListener(ev, markEngaged, { once: true, passive: true });
+});
+window.addEventListener('load', () => { setTimeout(markEngaged, 7500); }, { once: true });
+function activateSlots() {
+if (!enabled) return;
+provider().catch(() => {});
+for (const space of spaces) {
+if (retired.has(space) || space.querySelector('ins') || !eligible(space)) continue;
+space.hidden = false;
+if (space.dataset.layout === 'rail') request(space);
+else if (near) near.observe(space);
+else request(space);
+}
+}
 function setEnabled(allowed) {
 if (allowed === enabled) return;
 enabled = allowed;
 if (!enabled) {
+pendingEnable = false;
 near?.disconnect();
 for (const space of spaces) {
 const unit = space.querySelector('ins');
@@ -134,14 +160,8 @@ space.hidden = true;
 }
 return;
 }
-provider().catch(() => {});
-for (const space of spaces) {
-if (retired.has(space) || space.querySelector('ins') || !eligible(space)) continue;
-space.hidden = false;
-if (space.dataset.layout === 'rail') request(space);
-else if (near) near.observe(space);
-else request(space);
-}
+if (engaged) activateSlots();
+else pendingEnable = true;
 }
 window.addEventListener('bc:consent', e => {
 if (typeof e.detail?.personalized === 'boolean') {
