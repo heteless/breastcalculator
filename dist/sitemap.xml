@@ -1719,6 +1719,12 @@
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-side.svg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://breastcalculator.com/support/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/home.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://breastcalculator.com/terms/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>

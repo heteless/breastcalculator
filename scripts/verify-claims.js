@@ -40,7 +40,7 @@ for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
     route.startsWith('/wellness/') || route === '/bra-size-calculator/';
   assert(contentAds.length <= (limitedPage ? 1 : 2) && contentAds.length === new Set(contentAds.map(m=>m[1])).size,route+' ad count');
   assert(railAds.length <= 1, route + ' rail ad count');
-  if (['/about/','/contact/','/privacy/','/terms/','/wellness/breast-self-exam/','/wellness/swelling-after-surgery-bras/'].includes(route)) assert.equal(ads.length,0,route);
+  if (['/about/','/contact/','/privacy/','/terms/','/support/','/wellness/breast-self-exam/','/wellness/swelling-after-surgery-bras/'].includes(route)) assert.equal(ads.length,0,route);
   assert.equal(html.split('/assets/placements.js').length-1,ads.length ? 1 : 0,route);
   for (const [tag,unit] of ads) {
     assert(['3789259624','4196453734','7091114344','2864677225'].includes(unit), route);

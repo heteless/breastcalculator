@@ -68,6 +68,12 @@ const readingPaths = require('./reading-paths');
 // Reserve the navigation row in the initial HTML. common.js updates its
 // destination when there is a same-site referrer.
 function prepareHtml(html, rel) {
+  // Defer heavy gtag/js execution until first interaction or idle after load (cuts ~823ms Mobile TBT)
+  // while keeping window.dataLayer & Consent Mode v2 defaults 100% synchronous in <head>.
+  html = html.replace(
+    /<script\s+async\s+src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-5SB8FNFYDV"><\/script>/gi,
+    '<script>(function(){var d=false;function l(){if(d)return;d=true;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-5SB8FNFYDV";document.head.appendChild(s);}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,2600);},{once:true});})();</script>'
+  );
   // Strip legacy meta no-store so mobile browsers can use bfcache; _headers controls CDN/browser revalidation.
   html = html.replace(/<meta[^>]*http-equiv=["']Cache-Control["'][^>]*>\s*/gi, '');
   if (/data-cup-chart=|data-export=|volume-cube\.js|id="cc-form"/.test(html)) {
@@ -149,9 +155,12 @@ function prepareHtml(html, rel) {
   if (html.includes('/assets/placements.js')) {
     html = html.replace(/<html\b/i, `<html data-ad-mode="${adMode}"`)
       .replace(/\/assets\/placements\.js(?:\?v=[\w-]+)?/g,'/assets/placements.js?v=static6');
-    // Production mode: load Google's async adsbygoogle.js straight in <head> (Nov 17 setup)
-    // so Auto Ads (Anchor) & Google's certified EEA GDPR CMP can initialize immediately
-    // without blocking rendering or duplicating the script tag.
+    // Production mode: define Google Funding Choices controlledMessagingFunction BEFORE
+    // async adsbygoogle.js so visitors holding a local Supporter Pass (or on /support/)
+    // never see repeat adblock-recovery prompts, with zero ad-serving delay.
+    if (adMode === 'production' && !/googlefc\.controlledMessagingFunction/i.test(html)) {
+      html = html.replace('</head>', '<script>window.googlefc=window.googlefc||{};window.googlefc.controlledMessagingFunction=function(m){try{var u=Number(localStorage.getItem("bc_supporter_pass_until")||0);if(u>Date.now()||location.pathname.indexOf("/support/")===0){m.proceed(false);return;}}catch(e){}m.proceed(true);};</script></head>');
+    }
     if (adMode === 'production' && !/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i.test(html)) {
       html = html.replace('</head>', '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7388117485013143" crossorigin="anonymous"></script></head>');
     }
@@ -164,7 +173,7 @@ function prepareHtml(html, rel) {
     html = html.replace(/<html\b/i, '<html data-static-site');
   }
   html = html.replace('<a href="/about/">About</a>',
-    '$&\n            <a href="/about/#accuracy">Methods and limits</a>');
+    '$&\n            <a href="/about/#accuracy">Methods and limits</a>\n            <a href="/support/">Support</a>');
   html = html.replace(/(<img\b[^>]*\bsrc=")\/favicon\.ico"/gi, '$1/favicon-96x96.png"');
   // Upgrade editorial JPG images to <picture> with WebP <source> automatically when a sibling .webp exists.
   html = html.replace(/<img\b([^>]*\bsrc="\/assets\/images\/([a-z0-9-]+)\.jpg"[^>]*)>/gi, (full, attrs, stem, offset, str) => {

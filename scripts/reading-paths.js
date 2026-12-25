@@ -217,11 +217,11 @@ function getClusterJourney(slug) {
       cards: [
         ['Everyday Base', '/bra-size-calculator/', 'Main Bra Size Calculator', 'Verify your core band & cup with Precision 6-Step mode'],
         isActive
-          ? ['Science', '/sports-bra-guide/', 'Sports Bra Support Guide', 'Compare encapsulation vs. compression support for movement']
+          ? ['Lululemon Fit', '/brands/lululemon-sports-bra-size-calculator/', 'Lululemon Sports Bra Chart', 'Convert numeric 0–20 sizing for medium & high-impact cuts']
           : isLifeStage
-            ? ['Comfort', '/best-wireless-bras/', 'Soft Wireless Bra Guide', 'Gentle silhouettes for changing bodies & all-day wear']
-            : ['Support', '/specials/why-d-cup-support/', 'D+ Support Engineering', 'Why the band carries the load — not your shoulders'],
-        ['Shape Match', '/guide/bra-fit-by-shape/', 'Best Cup Cuts by Shape', 'Choose breathable fabrics & wire profiles that stay level']
+            ? ['Aerie & Wireless', '/brands/aerie-bra-size-calculator/', 'Aerie & Soft Wireless Sizing', 'Gentle everyday sizing plus maternity & teen comfort notes']
+            : ['D+ Solutions', '/article/d-plus-solutions/', 'D+ Cup Support Solutions', 'Why band tension carries full-bust weight—plus cut fixes'],
+        ['Evidence', '/specials/expansion-evidence/', 'Spacing & Expansion Evidence', 'Apparel engineering review of side-support & gore placement']
       ],
       shareLine: 'Know someone shopping for this fit? Share this privacy-first tool.'
     };
@@ -279,9 +279,9 @@ function getClusterJourney(slug) {
       kicker: 'Put Apparel Engineering Into Practice',
       sub: 'Pair our in-depth research guides with instant private calculators.',
       cards: [
-        ['Full-Bust Fit', '/tools/plus-size-bra-calculator/', 'Plus-Size & Full-Bust Tool', 'Band-anchored sizing for D+ through HH cups'],
-        ['Active Support', '/tools/sports-bra-size-calculator/', 'Sports Bra Calculator', 'Compare encapsulation & compression sizing for movement'],
-        ['15 Classics', '/guide/diagnostic-bra-reference/', '15 Classic Diagnostic Bras', 'Benchmark styles for narrowing down projection & wire width']
+        ['Sports Support', '/brands/lululemon-sports-bra-size-calculator/', 'Lululemon Sports Bra Sizing', 'Compare high-impact numeric sizing (0–20) & compression fit'],
+        ['Full-Bust Guide', '/article/d-plus-solutions/', 'D+ Cup Support Solutions', 'Practical fit fixes for deeper cups, straps & firm bands'],
+        ['Active Support', '/tools/sports-bra-size-calculator/', 'Sports Bra Calculator', 'Compare encapsulation & compression sizing for movement']
       ],
       shareLine: 'Found these engineering deep dives helpful? Pass them along.'
     };
@@ -291,9 +291,9 @@ function getClusterJourney(slug) {
       kicker: 'Gentle Comfort & Daily Support Tools',
       sub: 'Thoughtful fitting checks designed around softness and ease.',
       cards: [
-        ['Soft Picks', '/best-comfort-bras/', 'Best Comfort Bras Guide', 'Breathable silhouettes that minimize pressure points'],
-        ['Wire-Free', '/tools/bralette-wireless-size-calculator/', 'Wireless & Bralette Sizing', 'Easy XS–3XL starting fit with soft elastic support'],
-        ['Recovery', '/wellness/post-surgery-bra-recovery-timeline/', 'Post-Surgery Fit Timeline', 'Gentle guidance on changing fit stages and soft fabrics']
+        ['Maternity Fit', '/tools/maternity-nursing-bra-calculator/', 'Maternity & Nursing Calculator', 'By-trimester sizing for pregnancy & nursing comfort'],
+        ['Avoid Mistakes', '/wellness/post-surgery-bra-mistakes/', 'Post-Surgery Bra Mistakes', 'Common compression, seam & closure pitfalls to avoid'],
+        ['Self-Check', '/wellness/breast-self-exam/', 'Breast Self-Awareness Guide', 'Calm educational overview of normal tissue awareness']
       ],
       shareLine: 'Share this gentle comfort hub with someone who might appreciate it.'
     };
@@ -351,8 +351,8 @@ function getClusterJourney(slug) {
       kicker: 'Apply This to Your Own Fit',
       sub: 'Pair reading with our private, on-device garment-engineering tools.',
       cards: [
-        ['Diagnose', '/tools/bra-fit-checker/', 'Interactive Fit Checker', 'Pinpoint band ride-up, gaping cups, or digging wires'],
-        ['Cup Geometry', '/tools/cup-depth-ratio-calculator/', 'Cup Depth Ratio Tool', 'Measure shallow vs. deep construction on a favorite bra'],
+        ['Side Tissue', '/specials/accessory-breast-guide/', 'Side-Wing & Accessory Tissue', 'How taller wings & wider underwires smooth underarm fit'],
+        ['Lingerie Fit', '/brands/savage-x-fenty-bra-size-calculator/', 'Savage X Fenty Size Guide', 'Unlined lace & mesh band tension notes (30–46, A–I)'],
         ['Compare Cups', '/bra-size-guide/compare/c-cup-vs-d-cup/', 'C Cup vs. D Cup Visual Guide', 'See what a 1-inch bust step actually looks like']
       ],
       shareLine: 'Found this guide helpful? Share it with a friend who loves smart fit tips.'
@@ -464,7 +464,7 @@ function injectGeneralClusterJourney(html, slug) {
       html = html.replace('</main>', strip + '</main>');
     }
   }
-  if (SHARE_SNIPPET && /^(tools|specials|wellness|brands|articles|bra-size-guide|bra-size-guide\/compare|bra-size-pairs|bra-size-guide\/h-cup|a-bra-that-fits-calculator|bra-size-chart-with-pictures)$/.test(slug) && !html.includes('data-site-engagement')) {
+  if (SHARE_SNIPPET && /^(tools|specials|wellness|brands|articles|bra-size-guide|bra-size-guide\/compare|bra-size-pairs|bra-size-guide\/h-cup|a-bra-that-fits-calculator|bra-size-chart-with-pictures|tools\/bra-size-visualizer|es|fr|de|pt|ja)$/.test(slug) && !html.includes('data-site-engagement')) {
     if (!html.includes('site-engagement.css')) {
       html = html.replace('</head>', '<link rel="stylesheet" href="/assets/site-engagement.css"><script src="/assets/site-engagement.js?v=3" defer></script></head>');
     }

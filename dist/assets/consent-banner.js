@@ -131,8 +131,13 @@ return region;
 }).catch(() => ({ eea: true, country: 'XX', fallback: true }))
 .finally(() => { if (timer) clearTimeout(timer); });
 }
+let tcfBound = false;
 function bindTcfCmp() {
+if (tcfBound) return true;
 if (typeof window.__tcfapi !== 'function') return false;
+tcfBound = true;
+removeBanner();
+document.body.classList.remove('bc-cb-shown');
 try {
 window.__tcfapi('addEventListener', 2, function (tcData, ok) {
 if (!ok || !tcData || readExisting()) return;
@@ -151,6 +156,20 @@ return true;
 } catch {
 return false;
 }
+}
+function watchGoogleCmp() {
+if (bindTcfCmp()) return;
+if (typeof MutationObserver !== 'function' || !document.body) return;
+const obs = new MutationObserver(() => {
+if (typeof window.__tcfapi === 'function' || document.querySelector('.fc-consent-root')) {
+bindTcfCmp();
+removeBanner();
+document.body.classList.remove('bc-cb-shown');
+obs.disconnect();
+}
+});
+obs.observe(document.body, { childList: true });
+setTimeout(() => obs.disconnect(), 8000);
 }
 function persist(value) {
 try { setCookie(CONSENT_COOKIE, value, COOKIE_MAX_AGE); } catch {}
@@ -255,12 +274,16 @@ const existing = readExisting();
 if (existing) {
 apply(existing);
 } else if (!bindTcfCmp()) {
+watchGoogleCmp();
 detectRegion().then(region => {
-if (readExisting()) return;
+if (readExisting() || bindTcfCmp() || document.querySelector('.fc-consent-root')) return;
 if (region && region.eea === false) {
 applyState({ ads: true, personalized: !hasGpc(), analytics: false });
 } else {
+setTimeout(() => {
+if (readExisting() || bindTcfCmp() || document.querySelector('.fc-consent-root')) return;
 showBanner();
+}, 550);
 }
 });
 }

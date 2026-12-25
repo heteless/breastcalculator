@@ -43,12 +43,42 @@ const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
 for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
 return node;
 }
-function render() {
+function parseSizeToken(tok) {
+const m = String(tok || '').trim().toUpperCase().match(/^(28|3[02468]|4[024])(AA|A|B|C|D|DD|DDD|G|H|I|J)$/);
+if (!m) return null;
+return { bandIdx: BANDS.indexOf(Number(m[1])), cupIdx: CUPS.indexOf(m[2]) };
+}
+function applyHash() {
+const h = (location.hash || '').replace(/^#/, '');
+if (!h.includes('=')) return;
+const p = new URLSearchParams(h);
+const a = parseSizeToken(p.get('a'));
+const b = parseSizeToken(p.get('b'));
+const pr = Number(p.get('p'));
+if (a && a.bandIdx >= 0 && a.cupIdx >= 0) {
+els.aBand.value = String(a.bandIdx);
+els.aCup.value = String(a.cupIdx);
+}
+if (b && b.bandIdx >= 0 && b.cupIdx >= 0) {
+els.bBand.value = String(b.bandIdx);
+els.bCup.value = String(b.cupIdx);
+}
+if (Number.isFinite(pr) && pr >= 0.35 && pr <= 0.65) {
+els.proj.value = pr.toFixed(2);
+}
+}
+function buildShareUrl(bA, cA, bB, cB, ratio) {
+return `${location.origin}${location.pathname}#a=${bA}${CUPS[cA]}&b=${bB}${CUPS[cB]}&p=${ratio.toFixed(2)}`;
+}
+function render(syncHash) {
 const bA = BANDS[Number(els.aBand.value)] || 32;
 const cA = Number(els.aCup.value) || 0;
 const bB = BANDS[Number(els.bBand.value)] || 34;
 const cB = Number(els.bCup.value) || 0;
 const ratio = Number(els.proj.value) || 0.5;
+if (syncHash && typeof history.replaceState === 'function') {
+try { history.replaceState(null, '', `#a=${bA}${CUPS[cA]}&b=${bB}${CUPS[cB]}&p=${ratio.toFixed(2)}`); } catch {}
+}
 const ccA = estimateCc(bA, cA);
 const ccB = estimateCc(bB, cB);
 const dA = cupDims(ccA, ratio);
@@ -122,20 +152,23 @@ table.innerHTML =
 `</tbody>`;
 els.summary.append(table);
 }
+applyHash();
 for (const el of [els.aBand, els.aCup, els.bBand, els.bCup, els.proj]) {
-el.addEventListener('input', render);
+el.addEventListener('input', () => render(true));
 }
 els.copyBtn?.addEventListener('click', async () => {
 const bA = BANDS[Number(els.aBand.value)], cA = Number(els.aCup.value);
 const bB = BANDS[Number(els.bBand.value)], cB = Number(els.bCup.value);
-const text = `Bra Size Comparison (${bA}${CUPS[cA]} ~${estimateCc(bA, cA)}cc vs ${bB}${CUPS[cB]} ~${estimateCc(bB, cB)}cc) — https://breastcalculator.com/tools/bra-size-visualizer/`;
+const ratio = Number(els.proj.value) || 0.5;
+const url = buildShareUrl(bA, cA, bB, cB, ratio);
+const text = `Bra Size Comparison (${bA}${CUPS[cA]} ~${estimateCc(bA, cA)}cc vs ${bB}${CUPS[cB]} ~${estimateCc(bB, cB)}cc): ${url}`;
 try {
 await navigator.clipboard.writeText(text);
-els.copyMsg.textContent = 'Copied!';
-setTimeout(() => { els.copyMsg.textContent = ''; }, 2000);
+els.copyMsg.textContent = 'Comparison link copied ✓';
+setTimeout(() => { els.copyMsg.textContent = ''; }, 2200);
 } catch {
-els.copyMsg.textContent = text;
+els.copyMsg.textContent = url;
 }
 });
-render();
+render(false);
 })();
