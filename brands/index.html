@@ -81,6 +81,58 @@
 
         <figure class="atelier-plate"><img src="/assets/images/atelier-brands-hub.jpg" width="960" height="540" alt="Folded blush silk, ivory satin, champagne tulle, and dusty-rose lace swatches beside brushed-brass hanger hooks and satin ribbons on pale travertine." loading="lazy" decoding="async"><figcaption><strong>Same ribcage, different tailoring:</strong> a brand&rsquo;s native grading system (US, UK, or French), wing elastic strength, and wire depth matter just as much as the number printed on the tag.</figcaption></figure>
 
+        <section id="cross-brand-finder" data-cross-brand-finder style="max-width:780px;margin:1.5rem auto 2rem;padding:1.35rem 1.4rem;border-radius:16px;background:linear-gradient(135deg,#fffdf9 0%,#f8ecee 100%);border:1px solid #e2c6ca">
+          <h2 style="font-family:var(--font-serif);color:#32241e;margin:0 0 0.35rem">Cross-Brand Size Finder (Brand A &rarr; Brand B)</h2>
+          <p style="margin:0 0 1rem;font-size:0.9rem;color:#5a453b">Pick a bra you already own that fits comfortably, then translate your starting size into another brand&rsquo;s native tag and band tension.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.75rem">
+            <label style="font-size:0.84rem;font-weight:600;color:#4f3a31">Your best-fitting brand
+              <select data-cb-from-brand>
+                <option value="victorias-secret" selected>Victoria&rsquo;s Secret</option>
+                <option value="wacoal">Wacoal</option>
+                <option value="panache">Panache (UK)</option>
+                <option value="freya">Freya (UK)</option>
+                <option value="elomi">Elomi (UK)</option>
+                <option value="chantelle">Chantelle (FR)</option>
+                <option value="thirdlove">ThirdLove</option>
+                <option value="skims">Skims</option>
+                <option value="natori">Natori</option>
+                <option value="aerie">Aerie</option>
+                <option value="savage-x-fenty">Savage X Fenty</option>
+                <option value="lululemon">Lululemon</option>
+              </select>
+            </label>
+            <label style="font-size:0.84rem;font-weight:600;color:#4f3a31">Band
+              <select data-cb-from-band>
+                <option value="28">28</option><option value="30">30</option><option value="32" selected>32</option><option value="34">34</option><option value="36">36</option><option value="38">38</option><option value="40">40</option><option value="42">42</option><option value="44">44</option>
+              </select>
+            </label>
+            <label style="font-size:0.84rem;font-weight:600;color:#4f3a31">Cup
+              <select data-cb-from-cup>
+                <option value="0">AA</option><option value="1">A</option><option value="2">B</option><option value="3">C</option><option value="4">D</option><option value="5" selected>DD</option><option value="6">DDD</option><option value="7">G</option><option value="8">H</option><option value="9">I</option><option value="10">J</option>
+              </select>
+            </label>
+            <label style="font-size:0.84rem;font-weight:600;color:#4f3a31">Target brand
+              <select data-cb-to-brand>
+                <option value="victorias-secret">Victoria&rsquo;s Secret</option>
+                <option value="wacoal">Wacoal</option>
+                <option value="panache" selected>Panache (UK)</option>
+                <option value="freya">Freya (UK)</option>
+                <option value="elomi">Elomi (UK)</option>
+                <option value="chantelle">Chantelle (FR)</option>
+                <option value="thirdlove">ThirdLove</option>
+                <option value="skims">Skims</option>
+                <option value="natori">Natori</option>
+                <option value="aerie">Aerie</option>
+                <option value="savage-x-fenty">Savage X Fenty</option>
+                <option value="lululemon">Lululemon</option>
+              </select>
+            </label>
+          </div>
+          <div data-cb-output aria-live="polite"></div>
+          <details style="margin-top:0.9rem"><summary style="cursor:pointer;font-weight:600;color:#743942;font-size:0.9rem">Compare across all 12 brands at once</summary><div data-cb-matrix style="margin-top:0.75rem"></div></details>
+        </section>
+        <script src="/assets/bra-calculator.js" defer></script>
+        <script src="/assets/cross-brand-finder.js" defer></script>
         <h2 style="text-align:center;font-family:var(--font-serif);font-size:1.5rem;color:#32241e;margin:1.75rem 0 0.5rem">Choose a Brand Size Calculator</h2>
         <div class="card-grid" style="margin:1rem 0 1.75rem">
           <a class="card" href="/brands/victorias-secret-bra-size-calculator/">

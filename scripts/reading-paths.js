@@ -250,6 +250,18 @@ function getClusterJourney(slug) {
       shareLine: 'Love visual sizing charts? Send this gallery to a friend.'
     };
   }
+  if (slug === 'tools/bra-size-visualizer') {
+    return {
+      kicker: 'Turn Visual Comparisons Into Your Exact Fit',
+      sub: 'Pair silhouette curves with your own tape readings or brand quirks.',
+      cards: [
+        ['6-Step Tool', '/a-bra-that-fits-calculator/', '6-Measurement Calculator', 'Enter 3 underbust + 3 bust readings across 6 sizing systems'],
+        ['Cross-Brand', '/brands/', 'Cross-Brand Size Finder', 'Translate your best-fitting brand into 11 other houses'],
+        ['All 72 SVGs', '/bra-size-chart-with-pictures/', 'Bra Size Chart With Pictures', 'Browse every illustrated band-and-cup diagram (28AA–44G)']
+      ],
+      shareLine: 'Found the interactive sliders helpful? Share this visualizer with a friend.'
+    };
+  }
   if (slug === 'tools') {
     return {
       kicker: 'Start With Our Most Popular Checks',
