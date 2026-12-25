@@ -270,6 +270,22 @@ function prepareHtml(html, rel) {
       const loader = `<script>(function(){var d=false,c=${JSON.stringify(deferredCss)},q=${JSON.stringify(deferredScripts)};function l(){if(d)return;d=true;c.forEach(function(u){var k=document.createElement("link");k.rel="stylesheet";k.href=u;document.head.appendChild(k);});q.forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}["pointerdown","focusin","keydown","touchstart","scroll","mousemove"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,4500);},{once:true});})();</script>`;
       html = html.replace('</body>', loader + '\n</body>');
     }
+    // Stream optimization: move JSON-LD blocks (fully supported in <body> by Google) and
+    // position:fixed mobile drawer markup after </main> so <h1 id="home-title"> arrives
+    // inside TCP initcwnd (~14 KB) in 1 RTT on Slow 4G.
+    const ldBlocks = [];
+    html = html.replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, (m) => {
+      ldBlocks.push(m.trim());
+      return '';
+    });
+    if (ldBlocks.length) {
+      html = html.replace('</body>', ldBlocks.join('\n') + '\n</body>');
+    }
+    const drawerM = html.match(/<div\s+class="drawer-overlay"[^>]*><\/div>\s*<div\s+class="drawer"\s+id="drawer"[\s\S]*?<\/div>\s*(?=<main\b)/i);
+    if (drawerM) {
+      html = html.replace(drawerM[0], '');
+      html = html.replace('</body>', drawerM[0] + '\n</body>');
+    }
   }
   // Load below-the-fold secondary stylesheets non-blocking so they never delay FCP/LCP on slow 4G.
   html = html.replace(
