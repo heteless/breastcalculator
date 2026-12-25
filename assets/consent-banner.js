@@ -157,7 +157,7 @@
       window.__tcfapi('addEventListener', 2, function (tcData, ok) {
         if (!ok || !tcData || readExisting()) return;
         if (tcData.gdprApplies === false) {
-          applyState({ ads: true, personalized: false, analytics: false });
+          applyState({ ads: true, personalized: !hasGpc(), analytics: false });
           return;
         }
         if (tcData.eventStatus === 'tcloaded' || tcData.eventStatus === 'useractioncomplete') {
@@ -288,7 +288,7 @@
       detectRegion().then(region => {
         if (readExisting()) return;
         if (region && region.eea === false) {
-          applyState({ ads: true, personalized: false, analytics: false });
+          applyState({ ads: true, personalized: !hasGpc(), analytics: false });
         } else {
           showBanner();
         }

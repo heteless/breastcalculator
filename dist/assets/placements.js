@@ -47,7 +47,7 @@ return library;
 }
 function railFits() {
 const wide = document.body.classList.contains('home-page') || document.body.classList.contains('library-page');
-return window.innerWidth >= (wide ? 1600 : 1140);
+return window.innerWidth >= (wide ? 1360 : 1140);
 }
 function minWidthFor(space) {
 return space.dataset.layout === 'rail' ? 150 : 250;
@@ -129,6 +129,7 @@ space.hidden = true;
 }
 return;
 }
+provider().catch(() => {});
 for (const space of spaces) {
 if (retired.has(space) || space.querySelector('ins') || !eligible(space)) continue;
 space.hidden = false;
