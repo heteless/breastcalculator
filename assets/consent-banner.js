@@ -134,7 +134,7 @@
     } catch {}
     if (typeof fetch !== 'function') return Promise.resolve({ eea: true, country: 'XX', fallback: true });
     const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-    const timer = ctrl ? setTimeout(() => ctrl.abort(), 2500) : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
     return fetch('/api/region', {
       credentials: 'same-origin',
       cache: 'no-store',

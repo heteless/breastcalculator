@@ -115,7 +115,7 @@
   }
   const near = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) request(entry.target);
-  }, {rootMargin:'750px 0px'}) : null;
+  }, {rootMargin:'1400px 0px'}) : null;
 
   function setEnabled(allowed) {
     if (allowed === enabled) return;
