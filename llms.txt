@@ -5,8 +5,13 @@
 ## Primary Tools & Reference Hubs
 
 - Main Bra Size Calculator (2-Step & 6-Step Precision): https://breastcalculator.com/bra-size-calculator/
-- All 24+ Fitting & Conversion Calculators: https://breastcalculator.com/tools/
-- 12 Global Brand Size Calculators: https://breastcalculator.com/brands/
+- 6-Measurement Precision Calculator (US/UK/EU/FR/AU/JP): https://breastcalculator.com/a-bra-that-fits-calculator/
+- Interactive Bra Size Visualizer (Slider Comparison): https://breastcalculator.com/tools/bra-size-visualizer/
+- Bra Size Chart With Pictures (72 Visual Diagrams): https://breastcalculator.com/bra-size-chart-with-pictures/
+- Christmas Bra Recommendations (Holiday Party & Gift Guide): https://breastcalculator.com/christmas-bra-recommendations/
+- All 25+ Fitting & Conversion Calculators: https://breastcalculator.com/tools/
+- 12 Global Brand Size Calculators & Cross-Brand Finder: https://breastcalculator.com/brands/
+- Multilingual Calculators (ES/FR/DE/PT/JA): https://breastcalculator.com/es/ | https://breastcalculator.com/fr/ | https://breastcalculator.com/de/ | https://breastcalculator.com/pt/ | https://breastcalculator.com/ja/
 - International Bra Size Converter (US/UK/EU/FR/AU/JP): https://breastcalculator.com/tools/bra-size-converter/
 - Cup Depth Ratio Calculator (Depth / Width): https://breastcalculator.com/tools/cup-depth-ratio-calculator/
 - Sister Size Calculator & Linked Matrix: https://breastcalculator.com/tools/sister-size-calculator/

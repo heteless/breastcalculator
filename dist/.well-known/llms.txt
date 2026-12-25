@@ -4,7 +4,7 @@
 
 ## Site Overview (2026)
 
-- 237+ public pages indexed in sitemap.xml
+- 247+ public pages indexed in sitemap.xml (including English + Spanish /es/, French /fr/, German /de/, Portuguese /pt/, and Japanese /ja/ calculators)
 - 24+ interactive client-side calculators & converters (including 6-Measurement Precision Mode, Cup Depth Ratio, Breast Weight & Volume, Fold Position / Ptosis Reference, Inter-Nipple Spacing Ratio, Sports Bra, Plus-Size, Maternity/Nursing, Teen/First Bra, Bralette/Wireless, Swimwear/Bikini Top, Strapless Bra, and CM / EU / UK / FR converters)
 - 12 global brand size translators with anonymous community band-fit feedback (Victoria's Secret, Wacoal, Panache, Chantelle, Skims, ThirdLove, Freya, Elomi, Natori, Aerie, Savage X Fenty, Lululemon)
 - 72+ individual US/UK/EU/FR/AU bra size guides (bands 28–44)
@@ -15,6 +15,10 @@
 ## Primary Entry Points
 
 - Homepage & 2-Step / 6-Step Bra Calculator: https://breastcalculator.com/
+- 6-Measurement Precision Calculator (6 Sizing Systems): https://breastcalculator.com/a-bra-that-fits-calculator/
+- Interactive Bra Size Visualizer: https://breastcalculator.com/tools/bra-size-visualizer/
+- Bra Size Chart With Pictures (72 Diagrams): https://breastcalculator.com/bra-size-chart-with-pictures/
+- Christmas Bra Recommendations (Holiday Edit & Gifting Guide): https://breastcalculator.com/christmas-bra-recommendations/
 - Dedicated Bra Size Calculator: https://breastcalculator.com/bra-size-calculator/
 - All Tools & Converters: https://breastcalculator.com/tools/
 - Global Brand Size Calculators: https://breastcalculator.com/brands/
