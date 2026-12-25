@@ -18,7 +18,7 @@ const calculatorSharePages = new Set([
     'breast-ptosis-calculator','east-west-splayed-breast-calculator','bra-fit-checker','bra-comparison',
     'sister-size-calculator','bra-size-converter'].map(slug => '/tools/'+slug+'/')
 ]);
-const ADSENSE_ENABLED = process.env.ENABLE_ADSENSE === 'true';
+const ADSENSE_ENABLED = process.env.ENABLE_ADSENSE !== 'false';
 // New shopping comparisons do not inherit review credits from the size guides.
 const newComparisons = new Set(['32dd-vs-34d','32dd-vs-32ddd','32dd-vs-34dd','30ddd-vs-32dd']
   .map(slug => '/bra-size-guide/compare/' + slug + '/'));
@@ -92,14 +92,18 @@ for (const [,url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
     }
   } else if (/^\/(?:article|wellness|specials|bra-size-guide)\/.+\/$/.test(route) && !['/specials/why-d-cup-support/','/bra-size-guide/compare/','/article/sister-size-band-shift-wire-width/'].includes(route)) assert(credited,route);
   if (credited) {
-    assert(html.includes('class="bc-review"') && (html.includes('href="/about/dr-liushan-tao/"') || html.includes('href="/about/#dr-cryptomeria"')),route);
+    assert(html.includes('class="bc-review"') && html.includes('href="/about/liushan-tao/"'), route);
     assert(!/not been medically reviewed/i.test(html),route);
     const schema = JSON.parse(html.match(/<script[^>]*id="editorial-review"[^>]*>(.*?)<\/script>/s)[1]);
-    assert(['Liushan Tao', 'Dr. Liushan Tao (Cryptomeria), PhD', 'Dr Cryptomeria'].includes(schema.reviewedBy.name), route);
+    assert.equal(schema.reviewedBy.name, 'Liushan Tao', route);
+    assert.equal(schema.reviewedBy['@id'], 'https://breastcalculator.com/about/liushan-tao/#person', route);
     assert.equal(schema.url,url,route);
     credits++;
   }
   assert(!/TODO_FILL_REAL_URL/i.test(html), route + ' leaked TODO_FILL_REAL_URL into production HTML');
+  assert(!/dr-liushan-tao/i.test(html), route + ' leaked old dr-liushan-tao slug');
+  assert(!/\bDr\.?\s+(?:Liushan|Cryptomeria)\b/i.test(html), route + ' leaked Dr. title');
+  assert(!/honorificPrefix|honorificSuffix/.test(html), route + ' leaked honorific JSON-LD fields');
   for (const regex of patterns) assert(!regex.test(html),route+' contains '+html.match(regex)?.[0]);
   let faqPages = 0;
   for (const [,json] of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
@@ -130,7 +134,7 @@ assert(!/POPULATION_COEFF|factor of 0\.92/.test(weight));
 assert.match(weight, /0\.94 g\/cc/);
 const grams = 2 * Math.PI * 7 ** 2 * 5 / 3 * 0.94;
 assert(weight.includes(Math.round(grams)+' g'), 'weight calculator missing worked 482 g example');
-assert(read('sitemap.xml').includes('<loc>https://breastcalculator.com/about/dr-liushan-tao/</loc>'), 'missing author page in sitemap');
+assert(read('sitemap.xml').includes('<loc>https://breastcalculator.com/about/liushan-tao/</loc>'), 'missing author page in sitemap');
 for (const [band,eu] of [[32,70],[34,75],[36,80]]) {
   const size = api.calculateBraSize(band,band+5);
   for (const result of [size, api.getSisterSizeConversion(band,'DD'),api.applyBrandAdjustment(size,'standard')]) {

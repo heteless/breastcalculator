@@ -2064,7 +2064,7 @@ button:disabled, .calc-cta:disabled, .btn-primary:disabled, .btn-secondary:disab
 
 
 
-/* ─── global-layout.css (73688 B) ─── */
+/* ─── global-layout.css (74179 B) ─── */
 /* Global layout, typography, buttons, and calculator form foundation (English only) */
 
 html, body {
@@ -4430,6 +4430,15 @@ article.article p {
 /* A byline that closes a centred hero must not snap flush left under it. */
 .hero .byline {
   justify-content: center;
+}
+
+/* phase-2.5-mobile-fold */
+@media (max-width: 530px) {
+  .tool-hero { padding: 18px 0 14px !important; }
+  .tool-hero h1 { font-size: clamp(1.38rem, 6.2vw, 1.85rem) !important; margin-bottom: 6px !important; }
+  .tool-hero .subtitle { font-size: 0.86rem !important; line-height: 1.45 !important; margin-bottom: 4px !important; }
+  main.tool-calculator-shell { padding-top: 0.85rem !important; }
+  .tool-calculator-shell { padding-top: 14px !important; padding-bottom: 14px !important; }
 }
 
 

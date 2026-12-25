@@ -35,7 +35,7 @@ const SHARE_SNIPPET = (() => {
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H4v9h16v-9h-2"/></svg>' +
       '<span>Share</span></button>' +
       '</div>' +
-      '<span class="site-heart-note">Site-wide hearts &middot; starts at 1,998</span>' +
+      '<span class="site-heart-note">Was this helpful?</span>' +
       '<span class="site-heart-status" role="status" data-heart-status></span>' +
       '</div>';
     return {

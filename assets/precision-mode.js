@@ -2,7 +2,7 @@
  * Uses three underbust readings (loose, snug, tight) and three bust readings
  * (standing, leaning, lying) to estimate a starting band and cup size, then
  * renders the full step-by-step arithmetic so every rounding decision is visible.
- * Note: This is an educational starting estimate, independent of Dr. Liushan Tao (Cryptomeria), PhD's
+ * Note: This is an educational starting estimate, independent of Liushan Tao (Cryptomeria), MA · PhD Candidate's
  * review of the original editorial guides. No measurements leave the browser.
  */
 (function (api) {

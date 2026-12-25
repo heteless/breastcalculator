@@ -1,14 +1,8 @@
 /* Centralized Dual-Entity E-E-A-T Configuration for Breast Calculator
  *
- * AUTHOR_MODE:
- *   "A" = Named Founder & Technical Reviewer (Dr. Liushan Tao (Cryptomeria), PhD)
- *         paired with Organization entity (Cryptomeria Apparel Ergonomics Lab).
- *   "B" = Institutional entity only (Cryptomeria Apparel Ergonomics Lab).
- *
- * IMPORTANT:
- *   Replace TODO_FILL_REAL_URL values with verified live profile URLs only.
- *   getValidSameAs() strictly strips empty values and any TODO placeholder so
- *   unverified strings are NEVER emitted into production HTML or JSON-LD.
+ * Strictly aligned with verified public ORCID & ResearchGate records:
+ *   - Organization (#organization): Cryptomeria Apparel Ergonomics Lab (alternateName: Breast Calculator)
+ *   - Person (#person): Liushan Tao (Cryptomeria), MA · PhD Candidate
  */
 'use strict';
 
@@ -26,36 +20,38 @@ const ORGANIZATION = {
     'Independent apparel ergonomics and lingerie structural engineering research lab publishing privacy-first bra fitting calculators, measurement geometry references, and garment construction guides.',
   contactUrl: `${ORIGIN}/about/`,
   externalProfiles: {
-    // Replace with verified organization links when available; TODO values are never emitted.
     website: `${ORIGIN}/`,
   },
 };
 
 const PERSON = {
-  id: `${ORIGIN}/about/dr-liushan-tao/#person`,
+  id: `${ORIGIN}/about/liushan-tao/#person`,
   name: 'Liushan Tao',
-  displayName: 'Dr. Liushan Tao (Cryptomeria), PhD',
-  alternateName: 'Dr. Cryptomeria',
-  honorificPrefix: 'Dr.',
-  honorificSuffix: 'PhD',
-  jobTitle: 'Founder & PhD in Apparel Ergonomics and Lingerie Structural Engineering',
-  credentialName: 'PhD in Apparel Design (Apparel Ergonomics & Lingerie Structural Engineering)',
-  url: `${ORIGIN}/about/dr-liushan-tao/`,
+  displayName: 'Liushan Tao (Cryptomeria), MA · PhD Candidate',
+  alternateName: 'Cryptomeria',
+  jobTitle: 'Founder & PhD Candidate, School of Fashion (Wuhan Textile University)',
+  url: `${ORIGIN}/about/liushan-tao/`,
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Wuhan Textile University',
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'London College of Fashion, University of the Arts London',
+  },
   description:
-    'Founder and technical reviewer at Cryptomeria Apparel Ergonomics Lab. PhD researcher specializing in breast biomechanics, garment pressure distribution, bra band/cup structural geometry, and sizing system engineering.',
+    'Founder and technical reviewer at Cryptomeria Apparel Ergonomics Lab. MA graduate of London College of Fashion (University of the Arts London) and PhD Candidate at the School of Fashion, Wuhan Textile University, researching sports bra virtual simulation, apparel ergonomics, and personalized breast geometry modeling.',
   knowsAbout: [
     'Apparel Ergonomics',
     'Lingerie Structural Engineering',
-    'Breast Biomechanics',
+    'Sports Bra Virtual Simulation',
     'Garment Pressure Distribution',
     'Geometric Cup-Volume Modeling',
     'International Bra Sizing Systems',
   ],
   externalProfiles: {
-    orcid: 'TODO_FILL_REAL_URL',
-    googleScholar: 'TODO_FILL_REAL_URL',
-    researchGate: 'TODO_FILL_REAL_URL',
-    linkedin: 'TODO_FILL_REAL_URL',
+    orcid: 'https://orcid.org/0009-0008-5554-4087',
+    researchGate: 'https://www.researchgate.net/scientific-contributions/Liushan-Tao-2347558991',
   },
 };
 
@@ -97,16 +93,11 @@ function buildPersonSchema() {
     '@id': PERSON.id,
     name: PERSON.name,
     alternateName: PERSON.alternateName,
-    honorificPrefix: PERSON.honorificPrefix,
-    honorificSuffix: PERSON.honorificSuffix,
     jobTitle: PERSON.jobTitle,
     description: PERSON.description,
     url: PERSON.url,
-    hasCredential: {
-      '@type': 'EducationalOccupationalCredential',
-      credentialCategory: 'degree',
-      name: PERSON.credentialName,
-    },
+    affiliation: PERSON.affiliation,
+    alumniOf: PERSON.alumniOf,
     knowsAbout: PERSON.knowsAbout,
     worksFor: { '@id': ORGANIZATION.id },
   };
@@ -117,19 +108,24 @@ function buildPersonSchema() {
 
 function buildReviewedByRef() {
   if (AUTHOR_MODE === 'A') {
-    return {
+    const ref = {
       '@type': 'Person',
       '@id': PERSON.id,
       name: PERSON.name,
       alternateName: PERSON.alternateName,
       jobTitle: PERSON.jobTitle,
       url: PERSON.url,
+      affiliation: PERSON.affiliation,
+      alumniOf: PERSON.alumniOf,
       worksFor: {
         '@type': 'Organization',
         '@id': ORGANIZATION.id,
         name: ORGANIZATION.name,
       },
     };
+    const sameAs = getValidSameAs(PERSON.externalProfiles);
+    if (sameAs.length) ref.sameAs = sameAs;
+    return ref;
   }
   return {
     '@type': 'Organization',
@@ -157,7 +153,7 @@ function buildPublisherRef() {
 
 function getReviewBylineHtml(prefix = 'Reviewed by') {
   if (AUTHOR_MODE === 'A') {
-    return `${prefix} <a href="/about/dr-liushan-tao/">${PERSON.displayName}</a> <span>${ORGANIZATION.name}</span>`;
+    return `${prefix} <a href="/about/liushan-tao/">${PERSON.displayName}</a> <span>${ORGANIZATION.name}</span>`;
   }
   return `${prefix} <a href="/about/">${ORGANIZATION.name}</a>`;
 }

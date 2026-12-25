@@ -4,9 +4,8 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-// Reversible AdSense master switch (defaults OFF to protect mobile CrUX & eliminate ad-induced CLS).
-// Re-enable cleanly anytime via ENABLE_ADSENSE=true.
-const ENABLE_ADSENSE = process.env.ENABLE_ADSENSE === 'true';
+// Reversible AdSense master switch (defaults ON per site owner; set ENABLE_ADSENSE=false to pause).
+const ENABLE_ADSENSE = process.env.ENABLE_ADSENSE !== 'false';
 const adMode = ENABLE_ADSENSE ? (process.env.AD_MODE || 'production') : 'off';
 if (!['production','preview','off'].includes(adMode)) throw Error('Invalid AD_MODE');
 const PERMANENT_AD_FREE = new Set([
@@ -115,6 +114,10 @@ function prepareHtml(html, rel) {
     if (!rel.startsWith('embed/') && rel !== 'bra-size-card/index.html' && !html.includes('/assets/atelier-controls.js')) {
       html = html.replace('</head>', '<script src="/assets/atelier-controls.js" defer></script></head>');
     }
+  }
+  // Cross-tool in-browser localStorage parameter handoff on the 6 core calculator pages.
+  if (['index.html','tools/breast-weight-calculator/index.html','tools/breast-volume-calculator/index.html','tools/breast-shape-calculator/index.html','tools/bra-size-visualizer/index.html','tools/east-west-splayed-breast-calculator/index.html'].includes(rel) && !html.includes('/assets/tool-sync.js')) {
+    html = html.replace('</head>', '<script src="/assets/tool-sync.js" defer></script></head>');
   }
   // Auto-add inputmode="decimal" to numeric inputs missing it so mobile shows the decimal keypad.
   html = html.replace(/<input\b([^>]*\btype=["']number["'][^>]*)>/gi, (tag, attrs) => {
@@ -291,7 +294,7 @@ function prepareHtml(html, rel) {
     // Defer interactive & enhancement JS bundles on homepage until first interaction or 4.5s idle
     // (placements.js & site-engagement.js stay as lightweight defer tags and self-defer to idle/interaction).
     const deferredScripts = [];
-    const deferRe = /<script\s+src="((?:\/common\.js|\/assets\/(?:bra-calculator|bra-calculator-main|bra-calculator-actions|bra-calculator-tip|precision-mode|fit-shapes|size-card|atelier-controls|consent-banner|classic-ui)\.js)(?:\?[^"]*)?)"\s+defer><\/script>\s*/gi;
+    const deferRe = /<script\s+src="((?:\/common\.js|\/assets\/(?:bra-calculator|bra-calculator-main|bra-calculator-actions|bra-calculator-tip|precision-mode|fit-shapes|size-card|atelier-controls|tool-sync|consent-banner|classic-ui)\.js)(?:\?[^"]*)?)"\s+defer><\/script>\s*/gi;
     html = html.replace(deferRe, (_, src) => {
       deferredScripts.push(src);
       return '';
