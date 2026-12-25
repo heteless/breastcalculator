@@ -1573,18 +1573,21 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/de/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/home.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/es/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/home.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/fr/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/home.jpg</image:loc></image:image>
@@ -1651,6 +1654,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/ja/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/home.jpg</image:loc></image:image>
@@ -1664,6 +1668,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/pt/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/home.jpg</image:loc></image:image>
@@ -1757,6 +1762,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/tools/bra-size-visualizer/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/bra-size-guide-compare.jpg</image:loc></image:image>
