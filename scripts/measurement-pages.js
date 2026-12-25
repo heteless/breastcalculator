@@ -60,11 +60,23 @@ module.exports = function measurementPages({pages, prefix, navbar, footer, origi
     const illustration = origin + body.match(/<img src="([^"]+)"/)[1];
     const ogSlug = path.replace(/^\/+|\/+$/g, '').replace(/\//g, '-');
     const ogImg = `${origin}/images/og/${ogSlug}.jpg`;
+    const breadcrumb = {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
+        { '@type': 'ListItem', position: 2, name: label, item: origin + parent },
+        { '@type': 'ListItem', position: 3, name: title, item: url }
+      ]
+    };
     const schema = isArticle
-      ? {'@context':'https://schema.org', '@type':'BlogPosting', headline:title, description, url, author, image:illustration, mainEntityOfPage:url, inLanguage:'en-US'}
+      ? {'@context':'https://schema.org', '@graph':[
+          {'@type':'BlogPosting', headline:title, description, url, author, image:illustration, mainEntityOfPage:url, inLanguage:'en-US'},
+          breadcrumb
+        ]}
       : {'@context':'https://schema.org', '@graph':[
           {'@type':'WebPage', headline:title, description, url, author, image:illustration, mainEntityOfPage:url, inLanguage:'en-US'},
-          {'@type':'WebApplication', name:title, url, description, applicationCategory:'HealthApplication', operatingSystem:'All', browserRequirements:'Requires JavaScript', inLanguage:'en-US', offers:{'@type':'Offer', price:'0', priceCurrency:'USD'}}
+          {'@type':'WebApplication', name:title, url, description, applicationCategory:'HealthApplication', operatingSystem:'All', browserRequirements:'Requires JavaScript', inLanguage:'en-US', offers:{'@type':'Offer', price:'0', priceCurrency:'USD'}},
+          breadcrumb
         ]};
     const byline = isArticle ? '<p class="journal-credit">By <a href="/about/">Breast Calculator</a> · Editorial review pending</p>' : '';
     pages.set(path, `${prefix}<title>${title}</title>

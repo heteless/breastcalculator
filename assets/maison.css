@@ -2549,3 +2549,6 @@ figure.atelier-plate {
   overflow: hidden;
   position: relative;
 }
+picture {
+  display: contents;
+}

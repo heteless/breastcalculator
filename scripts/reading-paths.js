@@ -49,7 +49,7 @@ const SHARE_SNIPPET = (() => {
   }
 })();
 
-// 同一问题的解释页和操作页相互连接，不为同义词另建页面。
+// Link explanation guides and interactive tools for the same topic without duplicating pages.
 const actions = [
   [/^article\/us-vs-uk/, 'Shopping across countries?', 'tools/bra-size-converter', 'Convert your tag to US, UK and EU sizes'],
   [/^tools\/bra-size-converter/, 'Not sure which letter comes after DD?', 'article/us-vs-uk-bra-sizes', 'Compare US and UK cup sequences'],
@@ -311,14 +311,22 @@ function getClusterJourney(slug) {
     };
   }
   if (/^wellness\//.test(slug)) {
+    const cards = [];
+    if (slug !== 'wellness/post-surgery-bra-mistakes') {
+      cards.push(['Avoid Mistakes', '/wellness/post-surgery-bra-mistakes/', 'Post-Surgery Bra Mistakes', 'Common compression, seam & closure pitfalls to avoid']);
+    } else {
+      cards.push(['Soft Picks', '/best-comfort-bras/', 'Best Comfort Bras Guide', 'Breathable, gentle silhouettes that minimize pressure points']);
+    }
+    if (slug !== 'wellness/breast-self-exam') {
+      cards.push(['Self-Awareness', '/wellness/breast-self-exam/', 'Breast Self-Awareness Guide', 'Calm educational overview of normal tissue awareness']);
+    } else {
+      cards.push(['Wireless', '/best-wireless-bras/', 'Best Wireless Silhouettes', 'Flexible everyday support without rigid underwires']);
+    }
+    cards.push(['Measure Calmly', '/tools/bralette-wireless-size-calculator/', 'Wireless & Bralette Calculator', 'Find an easy XS–3XL starting fit with soft tension']);
     return {
       kicker: 'Gentle Fit & Comfort Resources',
       sub: 'Thoughtful guidance reviewed for everyday comfort and garment support.',
-      cards: [
-        ['Soft Picks', '/best-comfort-bras/', 'Best Comfort Bras Guide', 'Breathable, gentle silhouettes that minimize pressure points'],
-        ['Wireless', '/best-wireless-bras/', 'Best Wireless Silhouettes', 'Flexible everyday support without rigid underwires'],
-        ['Measure Calmly', '/tools/bralette-wireless-size-calculator/', 'Wireless & Bralette Calculator', 'Find an easy XS–3XL starting fit with soft tension']
-      ],
+      cards,
       shareLine: 'Share this gentle guide with someone looking for softer comfort.'
     };
   }

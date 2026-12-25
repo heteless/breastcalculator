@@ -172,15 +172,20 @@ function prepareHtml(html, rel) {
   if (process.env.CF_PAGES === '1' && html.includes('data-site-engagement')) {
     html = html.replace(/<html\b/i, '<html data-static-site');
   }
+  // Defer post-click calculator result/compass CSS on / and /bra-size-calculator/ only (saves ~125 KB raw CSS on all 246 pages' critical path).
+  if ((rel === 'index.html' || rel === 'bra-size-calculator/index.html') && !html.includes('/assets/calculator-results.css')) {
+    html = html.replace('</head>', '<link rel="preload" href="/assets/calculator-results.css?v=1" as="style" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="/assets/calculator-results.css?v=1"></noscript></head>');
+  }
   html = html.replace('<a href="/about/">About</a>',
     '$&\n            <a href="/about/#accuracy">Methods and limits</a>\n            <a href="/support/">Support</a>');
   html = html.replace(/(<img\b[^>]*\bsrc=")\/favicon\.ico"/gi, '$1/favicon-96x96.png"');
-  // Upgrade editorial JPG images to <picture> with WebP <source> automatically when a sibling .webp exists.
-  html = html.replace(/<img\b([^>]*\bsrc="\/assets\/images\/([a-z0-9-]+)\.jpg"[^>]*)>/gi, (full, attrs, stem, offset, str) => {
+  // Upgrade editorial raster images and navbar favicon-96x96.png to <picture> with WebP <source> automatically when a sibling .webp exists.
+  html = html.replace(/<img\b([^>]*\bsrc="(\/assets\/images\/[a-zA-Z0-9_-]+\.(?:jpe?g|png)|\/favicon-96x96\.png)"[^>]*)>/gi, (full, attrs, imgUrl, offset, str) => {
     const before = str.slice(Math.max(0, offset - 500), offset);
     if (/<picture\b[^>]*>(?:(?!(?:<\/picture>)).)*$/i.test(before)) return full;
-    if (!fs.existsSync(path.join(ROOT, 'assets', 'images', stem + '.webp'))) return full;
-    return `<picture><source srcset="/assets/images/${stem}.webp" type="image/webp">${full}</picture>`;
+    const webpUrl = imgUrl.replace(/\.(?:jpe?g|png)$/i, '.webp');
+    if (!fs.existsSync(path.join(ROOT, webpUrl.slice(1)))) return full;
+    return `<picture><source srcset="${webpUrl}" type="image/webp">${full}</picture>`;
   });
   if (rel === 'index.html' || !html.includes('/common.js') || html.includes('class="back-bar"')) return html;
   const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
