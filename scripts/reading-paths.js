@@ -250,6 +250,30 @@ function getClusterJourney(slug) {
       shareLine: 'Love visual sizing charts? Send this gallery to a friend.'
     };
   }
+  if (slug === 'christmas-bra-recommendations') {
+    return {
+      kicker: 'Confirm Your Exact Holiday Fit Before Ordering',
+      sub: 'Everything calculates privately on your device — zero accounts or stored measurements.',
+      cards: [
+        ['2- or 6-Step', '/bra-size-calculator/', 'Bra Size Calculator', 'Confirm band & cup in inches or centimeters across US, UK, EU, FR & AU'],
+        ['12 Brands', '/brands/#cross-brand-finder', 'Cross-Brand Size Finder', 'Translate a favorite drawer tag into Panache, Chantelle, Wacoal or SKIMS'],
+        ['Party Necklines', '/tools/strapless-bra-size-calculator/', 'Strapless Size Calculator', 'Lock in snug stay-up band fit for off-shoulder holiday gowns']
+      ],
+      shareLine: 'Shopping for holiday outfits or gifts with a friend? Pass along this winter edit.'
+    };
+  }
+  if (/^(best-comfort-bras|best-wireless-bras|bra-buying-guide|tools\/strapless-bra-size-calculator|tools\/bralette-wireless-size-calculator)$/.test(slug)) {
+    return {
+      kicker: 'Seasonal & Everyday Shopping Next Steps',
+      sub: 'Match garment architecture to your exact ribcage and neckline before checking out.',
+      cards: [
+        ['Holiday Edit', '/christmas-bra-recommendations/', 'Christmas Bra Recommendations', 'Party velvet dresses, strapless gowns, festive lace & gifting playbook'],
+        ['Cross-Brand', '/brands/#cross-brand-finder', '12-Brand Size Translator', 'Compare band tension across VS, Wacoal, Panache, Chantelle & SKIMS'],
+        ['Verify Tape', '/bra-size-calculator/', 'Bra Size Calculator', 'Check your updated starting band and cup in 30 seconds']
+      ],
+      shareLine: 'Found this buying guide helpful? Share it with a friend.'
+    };
+  }
   if (slug === 'tools/bra-size-visualizer') {
     return {
       kicker: 'Turn Visual Comparisons Into Your Exact Fit',

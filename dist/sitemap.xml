@@ -257,7 +257,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-buying-guide/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/bra-buying-guide.jpg</image:loc></image:image>
@@ -1563,6 +1563,14 @@
     <image:image><image:loc>https://breastcalculator.com/images/og/breast-volume.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-volume-explainer.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/400-cc-volume-cube.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/christmas-bra-recommendations/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/christmas-bra-recommendations.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/christmas-holiday-bra-edit.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/christmas-lingerie-gifting.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/contact/</loc>

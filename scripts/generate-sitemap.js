@@ -80,6 +80,7 @@ const RULES = [
   { test: /\/specials\/.+\/?$/, priority: '0.7', changefreq: 'monthly' },
   { test: /\/wellness\/?$/, priority: '0.6', changefreq: 'monthly' },
   { test: /\/wellness\/.+\/?$/, priority: '0.6', changefreq: 'monthly' },
+  { test: /\/christmas-bra-recommendations\/?$/, priority: '0.8', changefreq: 'monthly' },
   { test: /\/best-comfort-bras\/?$|\/best-wireless-bras\/?$|\/sports-bra-guide\/?$|\/bra-buying-guide\/?$|\/how-to-measure-bra-size\/?$/, priority: '0.7', changefreq: 'monthly' },
   { test: /\/guide\/.+\/?$/, priority: '0.6', changefreq: 'monthly' },
   { test: /\/about\/?$/, priority: '0.5', changefreq: 'yearly' },
