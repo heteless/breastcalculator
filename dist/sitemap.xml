@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://breastcalculator.com/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/home.jpg</image:loc></image:image>
@@ -18,6 +18,12 @@
     <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-shape-cover.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/measure-bra-at-home.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/measure-bust-at-home.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/a-bra-that-fits-calculator/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/home.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/about/</loc>
@@ -260,11 +266,89 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-calculator/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/bra-size-calculator.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/how-to-measure-two-loops.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/bra-size-chart-with-pictures/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/bra-size-guide-compare.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/28aa-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/28a-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/28b-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/28c-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/28d-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/28dd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/28ddd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/28g-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30aa-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30a-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30b-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30c-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30d-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30dd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30ddd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/30g-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32aa-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32a-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32b-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32c-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32d-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32dd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32ddd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/32g-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34aa-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34a-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34b-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34c-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34d-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34dd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34ddd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/34g-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36aa-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36a-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36b-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36c-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36d-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36dd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36ddd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/36g-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/38aa-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/38a-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/38b-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/38c-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/38d-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/38dd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/38ddd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/38g-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/40aa-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/40a-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/40b-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/40c-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/40d-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/40dd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/40ddd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/40g-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/42aa-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/42a-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/42b-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/42c-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/42d-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/42dd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/42ddd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/42g-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/44aa-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/44a-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/44b-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/44c-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/44d-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/44dd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/44ddd-bra-size-chart.svg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/44g-bra-size-chart.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/</loc>
@@ -927,7 +1011,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/bra-size-guide/compare/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/bra-size-guide-compare.jpg</image:loc></image:image>

@@ -131,10 +131,14 @@ const sisterText = res.sisters.length ? res.sisters.map(s => s.label).join(' · 
 const compareNote = res.sameAsBase
 ? `Matches your 2-measurement baseline (<strong>${res.base2.us}</strong>).`
 : `Your 2-measurement baseline gives <strong>${res.base2.us}</strong>; the 6-measurement protocol suggests <strong>${res.conv.us}</strong> after accounting for ${res.leanDiff > 2.5 ? 'tissue projection' : 'ribcage compressibility and leaning volume'}.`;
+const JP_CUPS = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P'];
+const jpBand = Number(res.conv.eu.replace(/\D+/g, '')) || Math.round(bNum * 2.54 / 5) * 5;
+const jpCup = JP_CUPS[Math.min(JP_CUPS.length - 1, Math.max(0, api.CUP_SIZES.indexOf(cUp)))] || cUp;
+const jpLabel = jpBand + jpCup;
 outBox.innerHTML =
 `<div class="bc-pm-result-head">` +
 `<div><span class="bc-pm-eyebrow">Precision 6-Step Starting Size</span><div class="bc-pm-size">US ${res.conv.us}</div></div>` +
-`<div class="bc-pm-intl"><span>UK <strong>${res.conv.uk}</strong></span><span>EU <strong>${res.conv.eu}</strong></span><span>FR <strong>${res.conv.fr}</strong></span><span>AU <strong>${res.conv.au}</strong></span></div>` +
+`<div class="bc-pm-intl"><span>UK <strong>${res.conv.uk}</strong></span><span>EU <strong>${res.conv.eu}</strong></span><span>FR <strong>${res.conv.fr}</strong></span><span>AU <strong>${res.conv.au}</strong></span><span>JP <strong>${jpLabel}</strong></span></div>` +
 `</div>` +
 `<p class="bc-pm-compare">${compareNote}</p>` +
 `<div class="bc-pm-formula">` +

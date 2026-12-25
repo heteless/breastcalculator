@@ -226,6 +226,30 @@ function getClusterJourney(slug) {
       shareLine: 'Know someone shopping for this fit? Share this privacy-first tool.'
     };
   }
+  if (slug === 'a-bra-that-fits-calculator') {
+    return {
+      kicker: 'Refine Your 6-Measurement Result',
+      sub: 'Pair your starting label with cup geometry, brand quirks & visual charts.',
+      cards: [
+        ['Quick Baseline', '/', 'Main Bra Size Calculator', 'Compare your 6-step estimate with the 2-measurement baseline'],
+        ['Cup Geometry', '/tools/cup-depth-ratio-calculator/', 'Cup Depth Ratio Tool', 'Measure shallow vs. deep wire geometry on a bra you own'],
+        ['Visual Chart', '/bra-size-chart-with-pictures/', 'Bra Size Chart With Pictures', 'Browse all 72 illustrated US band-and-cup reference SVGs']
+      ],
+      shareLine: 'Found the 6-measurement breakdown clear? Share this tool with a friend.'
+    };
+  }
+  if (slug === 'bra-size-chart-with-pictures') {
+    return {
+      kicker: 'From Visual Reference to Exact Fit',
+      sub: 'Verify your measurements, compare two labels side by side, or check 12 brands.',
+      cards: [
+        ['6-Step Tool', '/a-bra-that-fits-calculator/', 'A Bra That Fits Calculator', 'Enter 3 underbust + 3 bust readings for US/UK/EU/FR/AU/JP'],
+        ['Side-by-Side', '/bra-size-guide/compare/', 'Breast Size Comparison Visualizer', 'Compare band depth, projection & cc volume at the same scale'],
+        ['12 Brands', '/brands/', 'Verified Brand Sizing Matrix', 'See which brands run snug, true, or roomy in the band']
+      ],
+      shareLine: 'Love visual sizing charts? Send this gallery to a friend.'
+    };
+  }
   if (slug === 'tools') {
     return {
       kicker: 'Start With Our Most Popular Checks',
@@ -428,7 +452,7 @@ function injectGeneralClusterJourney(html, slug) {
       html = html.replace('</main>', strip + '</main>');
     }
   }
-  if (SHARE_SNIPPET && /^(tools|specials|wellness|brands|articles|bra-size-guide|bra-size-guide\/compare|bra-size-pairs|bra-size-guide\/h-cup)$/.test(slug) && !html.includes('data-site-engagement')) {
+  if (SHARE_SNIPPET && /^(tools|specials|wellness|brands|articles|bra-size-guide|bra-size-guide\/compare|bra-size-pairs|bra-size-guide\/h-cup|a-bra-that-fits-calculator|bra-size-chart-with-pictures)$/.test(slug) && !html.includes('data-site-engagement')) {
     if (!html.includes('site-engagement.css')) {
       html = html.replace('</head>', '<link rel="stylesheet" href="/assets/site-engagement.css"><script src="/assets/site-engagement.js?v=3" defer></script></head>');
     }
