@@ -52,7 +52,7 @@ function comparisonFigure(key, hub) {
       ${options}${input('left',a,left)}${input('right',b,right)}<button type="reset">Reset</button>
       <output aria-live="polite"></output>
     </form>
-    <p class="fit-note">Differences are right minus left. Weight assumes 0.94 g/cc. <a href="/articles/32d-vs-34c-sister-sizes/">How sister sizes compare</a> · <a href="/article/breast-volume-guide/">Why cup letters can’t predict cc</a></p>
+    <p class="fit-note">Differences are right minus left. Weight assumes 0.94 g/cc. <a href="/bra-size-guide/compare/32d-vs-34c/">How sister sizes compare</a> · <a href="/article/breast-volume-guide/">Why cup letters can’t predict cc</a></p>
     ${hub?`<a hidden data-guide href="${guide}${key}/">Read the selected comparison</a>`:`<a href="${guide}">Compare other sizes</a>`}
   </div>
   <script src="/assets/cup-visualizer.js" defer></script>`;
@@ -67,7 +67,7 @@ function render(kind,slug) {
       const band = parseInt(slug), cup = slug.slice(2).toUpperCase();
       if (cups.indexOf(cup)<0 || cup==='H') throw Error('Unknown size '+slug);
       return figure(slug+'-bra-size-chart',drawings.sizeGuide(band,cup),
-        `US sizing example. Check tape positions with the <a href="/bra-size-calculator/">bra size calculator</a>, <a href="${guide}">compare cup sizes</a>, or <a href="/guide/bra-fit-by-shape/">compare bra features by shape</a>.`,true);
+        `US sizing example. Check tape positions with the <a href="/">bra size calculator</a>, <a href="${guide}">compare cup sizes</a>, or <a href="/guide/bra-fit-by-shape/">compare bra features by shape</a>.`,true);
     }
     case 'measure': return figure('six-bra-measurements',drawings.measuring(),
       `For our two-input calculator, use <strong>2 (snug underbust)</strong> and <strong>4 (standing bust)</strong>. The other four checks are optional. Keep the tape level around your torso without compressing the bust.`);

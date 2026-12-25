@@ -73,10 +73,11 @@ function page(route,title,heading,description,content) {
     <button type="button" data-heart aria-label="Add a site heart" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2 7.6 7.6 7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span data-heart-count>&mdash;</span></button>
     <button type="button" data-share-open aria-haspopup="dialog" aria-controls="site-share-sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H4v9h16v-9h-2"/></svg><span>Share</span></button>
   </div>
-  <span class="site-heart-note">Site-wide hearts &middot; starts at 1,998</span>
+  <span class="site-heart-note">Was this helpful?</span>
   <span class="site-heart-status" role="status" data-heart-status></span>
 </div>`;
   pages.set(route,`${prefix}<title>${title}</title>
+    <meta name="robots" content="noindex, follow">
     <meta name="description" content="${description}"><link rel="canonical" href="${url}">
     <link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
     <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
@@ -153,7 +154,7 @@ for (const {a,b,i,topic,note,route,other} of pairs) {
     <p>Compare the same style, fabric and hook setting. ${link('/article/'+help[0]+'/',help[1])} before changing another variable.</p>
     ${tryOnChecklist}
     ${ad}<h2>What else could work instead of ${a}?</h2><ul class="fit-choices">${related.map(p=>`<li>${choices[p.i]}: ${pairLink(p)}</li>`).join('')}</ul>
-    <p>${link('/bra-size-calculator/','Calculate from your measurements')}, explore ${link('/tools/cup-depth-ratio-calculator/','Cup Depth Ratio')}, or ${link('/tools/bra-comparison/','record a side-by-side try-on')}.</p>`);
+    <p>${link('/','Calculate from your measurements')}, explore ${link('/tools/cup-depth-ratio-calculator/','Cup Depth Ratio')}, or ${link('/tools/bra-comparison/','record a side-by-side try-on')}.</p>`);
 }
 page(directory,'Bra size comparisons by band and cup | Breast Calculator','Compare two bra sizes','Browse US bra size pairs by fit problem. Compare adjacent cups, sister sizes and the same cup letter across bands, with UK and EU labels.',
   `<p>Start with the part that fits. If the band stays level, change the cup. If the cups fit but the band pinches, check a sister size first.</p>
@@ -177,21 +178,22 @@ function sizeChoices(size) {
   for (const [issue,alternative] of options) {
     if (!alternative || +alternative.slice(0,2)<28 || +alternative.slice(0,2)>44) continue;
     const match = existing.get(key(size,alternative));
+    const isIndexedCompare = match && match.route.startsWith('/bra-size-guide/compare/');
     const href = `${guide}${alternative.toLowerCase()}/`;
-    if (!match && !fs.existsSync(path.join(root,href,'index.html'))) {
+    if (!isIndexedCompare && !fs.existsSync(path.join(root,href,'index.html'))) {
       rows.push(`<li>${issue}: ${link('/tools/bra-size-converter/',`Convert US ${alternative} to UK and EU labels`)}</li>`);
       continue;
     }
-    if (match) used.add(match.route);
-    rows.push(`<li>${issue}: ${match ? link(match.route,`Compare ${size} with ${alternative}`) : link(href,`Check the ${alternative} fit guide`)}</li>`);
+    if (isIndexedCompare) used.add(match.route);
+    rows.push(`<li>${issue}: ${isIndexedCompare ? link(match.route,`Compare ${size} with ${alternative}`) : link(href,`Check the ${alternative} fit guide`)}</li>`);
   }
-  const more = pairs.filter(p=>!used.has(p.route) && (p.a===size || p.b===size));
+  const more = pairs.filter(p=>p.route.startsWith('/bra-size-guide/compare/') && !used.has(p.route) && (p.a===size || p.b===size));
   return `<p>Use US labels and compare the same style. If only one edge gaps, ${link('/guide/bra-fit-by-shape/','check the cup shape')} before changing sizes.</p><ul class="fit-choices">${rows.join('')}</ul>${more.length ? `<p>Other comparisons: ${more.map(pairLink).join(', ')}</p>` : ''}`;
 }
 
 function integrate(html,rel) {
   const size = rel.match(/^bra-size-guide\/(\d+[a-z]+)\/index.html$/)?.[1].toUpperCase();
-  const calculator = ['index.html','bra-size-calculator/index.html'].includes(rel);
+  const calculator = rel === 'index.html';
   const browse = ['bra-size-guide/index.html','bra-size-guide/compare/index.html','article/bra-sister-sizes-explained/index.html','tools/sister-size-calculator/index.html'].includes(rel);
   const matrix = rel.startsWith(directory.slice(1));
   if (!size && !calculator && !browse && !matrix) return html;
@@ -199,12 +201,12 @@ function integrate(html,rel) {
     html = html.replace('</head>','<link rel="stylesheet" href="/assets/site-engagement.css"><script defer src="/assets/site-engagement.js?v=3"></script></head>');
   }
   if (matrix) return html;
-  const links = [link(directory,'Browse all size pairs')];
+  const links = [link('/bra-size-guide/compare/','Browse bra size comparisons')];
   const example = calculator ? `<p>Starting from US 34D, change one thing at a time. These examples do not use your measurements.</p>
     <div class="table-wrap"><table><thead><tr><th scope="col">What you notice</th><th scope="col">Try next</th></tr></thead><tbody>
-    <tr><td>Band fits, cups spill</td><td>${link(directory+'34d-vs-34dd/','34DD')}</td></tr>
-    <tr><td>Band tight, cups fit</td><td>${link(directory+'34d-vs-36c/','36C')}</td></tr>
-    <tr><td>Both feel tight</td><td>${link(directory+'34d-vs-36d/','36D')}</td></tr>
+    <tr><td>Band fits, cups spill</td><td>${link('/bra-size-guide/34dd/','34DD')}</td></tr>
+    <tr><td>Band tight, cups fit</td><td>${link('/bra-size-guide/36c/','36C')}</td></tr>
+    <tr><td>Both feel tight</td><td>${link('/bra-size-guide/36d/','36D')}</td></tr>
     </tbody></table></div>` : '';
   const block = `<section class="fit-next"><h2>${size?'Compare '+size+' with nearby sizes':'Which size should you try next?'}</h2>${size ? sizeChoices(size) : example}<p>${links.join(' ')}</p>${size?'<button type="button" data-share-open aria-haspopup="dialog">Share this guide</button>':''}</section>`;
   if (size) return html.replace('</figure>','$&'+block).replace('</main>','$&'+share.replace('Share this comparison','Share this guide'));

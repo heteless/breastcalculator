@@ -20,7 +20,7 @@ const tool = {
       <figcaption>Fixed example for one side at 500 mL. The chart illustrates volume, independent of your inputs.</figcaption>
     </figure>
     <p>We assume 0.94 grams per cubic centimeter on each side. At 500 cc that gives 470 g, about 1.04 lb. Add the unrounded values before rounding the total. Ounces here measure weight. Fluid ounces measure volume.</p>
-    <p>Density varies. This example cannot measure tissue composition or predict implant weight or a surgical outcome. Use it to explore the arithmetic. <a href="/articles/how-much-do-breasts-weigh/">See the worked examples and unit sources</a>.</p>
+    <p>Density varies. This example cannot measure tissue composition or predict implant weight or a surgical outcome. Use it to explore the arithmetic. <a href="/tools/breast-weight-calculator/">See the worked examples and unit sources</a>.</p>
     <h2>Quick reference: cc / mL to approximate weight (per side)</h2>
     <div class="table-wrap"><table><thead><tr><th scope="col">Volume (cc / mL)</th><th scope="col">Grams (g)</th><th scope="col">Kilograms (kg)</th><th scope="col">Pounds (lb)</th><th scope="col">Ounces (oz wt)</th></tr></thead><tbody>
       <tr><th scope="row">250 cc</th><td>235 g</td><td>0.235 kg</td><td>0.52 lb</td><td>8.29 oz</td></tr>
@@ -33,7 +33,7 @@ const tool = {
     <h2>Working with uneven sides or tissue density differences</h2>
     <p>Natural asymmetry is common. Uncheck &ldquo;Same volume on both sides&rdquo; above to enter separate left and right estimates&mdash;the calculator sums exact unrounded gram figures before displaying kilograms, pounds, and ounces so rounding drift stays minimal. Predominantly adipose tissue typically sits near 0.90&ndash;0.95 g/cm&sup3;, whereas denser fibroglandular tissue can approach 1.02&ndash;1.04 g/cm&sup3;; 0.94 g/cc serves only as an educational midpoint.</p>
     <h2>Which measurements do you have?</h2>
-    <p>For bust and underbust, <a href="/tools/breast-volume-calculator/">estimate volume</a> (also includes a matching Direct Geometry R &amp; H tab). With base radius and projection, use the <a href="/tools/breast-weight-calculator/">geometric weight model</a>. Each uses clear assumptions. You can also <a href="/articles/what-does-500-cc-look-like/">picture a half liter</a>.</p>`
+    <p>For bust and underbust, <a href="/tools/breast-volume-calculator/">estimate volume</a> (also includes a matching Direct Geometry R &amp; H tab). With base radius and projection, use the <a href="/tools/breast-weight-calculator/">geometric weight model</a>. Each uses clear assumptions. You can also <a href="/article/breast-volume-guide/">compare cup volumes and weights</a>.</p>`
 };
 
 module.exports = function measurementPages({pages, prefix, navbar, footer, origin}) {

@@ -54,7 +54,7 @@ const actions = [
   [/^article\/us-vs-uk/, 'Shopping across countries?', 'tools/bra-size-converter', 'Convert your tag to US, UK and EU sizes'],
   [/^tools\/bra-size-converter/, 'Not sure which letter comes after DD?', 'article/us-vs-uk-bra-sizes', 'Compare US and UK cup sequences'],
   [/^tools\/bra-fit-checker/, 'The size looks right but the cup still gaps?', 'guide/bra-fit-by-shape', 'Match the fit problem to a cup shape'],
-  [/^tools\/bra-comparison/, 'Deciding between two size labels?', 'bra-size-pairs', 'Compare band length and cup capacity'],
+  [/^tools\/bra-comparison/, 'Deciding between two size labels?', 'bra-size-guide/compare', 'Compare band length and cup capacity'],
   [/^tools\/sister-size-calculator/, 'Want to understand the trade-off?', 'article/bra-sister-sizes-explained', 'See why cup letters change with the band'],
   [/^tools\/breast-volume-calculator/, 'Interpreting a volume estimate?', 'article/breast-volume-guide', 'Read what the estimate can and cannot tell you'],
   [/^tools\/breast-shape-calculator/, 'Choosing a different cut?', 'guide/bra-fit-by-shape', 'Compare shape and wire placement'],
@@ -67,7 +67,7 @@ const actions = [
   [/^article\/(bra-sister|band-bra)|^guide\/half-cup/, 'Cups fit but the band feels wrong?', 'tools/sister-size-calculator', 'Find a nearby band with similar cup room'],
   [/^article\/(cups-bra|bra-cup-gaps|underwire)/, 'Still getting gaps or pinching?', 'guide/bra-fit-by-shape', 'Compare cup depth and wire shapes'],
   [/^article\/(buying-a-bra|sports-bra)|^sports-bra-guide|^best-/, 'Trying two bras in the same size?', 'tools/bra-comparison', 'Record the differences side by side'],
-  [/^article\/measure-heavy|^how-to-measure/, 'Have both measurements?', 'bra-size-calculator', 'Calculate a starting bra size'],
+  [/^article\/measure-heavy|^how-to-measure/, 'Have both measurements?', 'a-bra-that-fits-calculator', 'Calculate a starting bra size with 6-measurement precision'],
   [/^article\/(d-plus|large-bust)|^specials\/why-d-cup/, 'Checking a larger cup label?', 'tools/plus-size-bra-calculator', 'Open the Plus-Size & Full-Bust Bra Calculator'],
   [/^article\/(straps|special-bra|how-to-tell|why-80)|^guide\/(no-underwire|comfortable|bra-fit)|^bra-buying-guide/, 'Something still feels off?', 'tools/bra-fit-checker', 'Check the band, cups and straps separately'],
   [/^bra-size-guide\/compare\/.+\-vs-/, 'Have both bras with you?', 'tools/bra-comparison', 'Compare the fit of the two bras you own']
@@ -97,14 +97,14 @@ const BRAND_GROUPS = {
 const ALL_BRANDS = [...BRAND_GROUPS.us_everyday, ...BRAND_GROUPS.uk_full, ...BRAND_GROUPS.atelier_intl];
 
 const TOOL_CHAINS = {
-  'bra-size-calculator': [
+  '': [
     ['Step 1', '/tools/breast-shape-calculator/', 'Check Breast Shape & Cut', 'Match shallow vs. projected curve to the right cup seam'],
     ['Step 2', '/brands/', 'Check 12 Brand Charts', 'See how VS, Panache, Wacoal & Chantelle translate your size'],
     ['Step 3', '/tools/breast-volume-calculator/', 'Estimate Volume (cc)', 'Visualize cup capacity in cubic centimeters & mL']
   ],
   'tools/breast-weight-calculator': [
     ['Compare', '/tools/breast-volume-calculator/', 'Volume Visualizer (cc & mL)', 'Convert bust & underbust into estimated cup capacity'],
-    ['Size Check', '/bra-size-calculator/', 'Bra Size Calculator', 'Confirm your band & cup with 2-step or 6-step precision'],
+    ['Size Check', '/', 'Bra Size Calculator', 'Confirm your band & cup with 2-step or 6-step precision'],
     ['Comfort', '/article/back-pain-heavy-breasts-solutions/', 'Support & Back Relief Guide', 'Why band tension carries weight better than shoulder straps']
   ],
   'tools/breast-volume-calculator': [
@@ -135,11 +135,11 @@ const TOOL_CHAINS = {
   'tools/bra-fit-checker': [
     ['Shape Cut', '/guide/bra-fit-by-shape/', 'Match Gaps to Cup Shape', 'Why gaping often signals a molded shell, not a wrong letter'],
     ['Depth Ratio', '/tools/cup-depth-ratio-calculator/', 'Cup Depth Ratio Tool', 'Measure why wires slide down or dig into the ribs'],
-    ['Re-Measure', '/bra-size-calculator/', 'Try 6-Measurement Mode', 'Account for soft tissue with leaning & lying bust checks']
+    ['Re-Measure', '/', 'Try 6-Measurement Mode', 'Account for soft tissue with leaning & lying bust checks']
   ],
   'tools/bra-comparison': [
     ['Depth Ratio', '/tools/cup-depth-ratio-calculator/', 'Measure Cup Depth Ratio', 'Quantify shallow vs. deep cuts in one formula'],
-    ['Pairs', '/bra-size-pairs/', '45 Size-Pair Comparisons', 'Browse common side-by-side label shifts'],
+    ['Pairs', '/bra-size-guide/compare/', 'Bra Size Comparisons', 'Browse common side-by-side label shifts'],
     ['Diagnostic', '/guide/diagnostic-bra-reference/', '15 Classic Diagnostic Bras', 'Benchmark a new bra against industry reference fits']
   ]
 };
@@ -189,7 +189,7 @@ function getClusterJourney(slug) {
       kicker: 'Turn Brand Charts Into Your Exact Fit',
       sub: 'Start with a fresh tape check, then confirm cup depth before ordering.',
       cards: [
-        ['Step 1', '/bra-size-calculator/', '2-Step or 6-Step Calculator', 'Find your US, UK, EU & FR starting label in 60 seconds'],
+        ['Step 1', '/', '2-Step or 6-Step Calculator', 'Find your US, UK, EU & FR starting label in 60 seconds'],
         ['Step 2', '/tools/cup-depth-ratio-calculator/', 'Cup Depth Ratio Tool', 'Measure shallow vs. deep construction on a bra you own'],
         ['Step 3', '/guide/diagnostic-bra-reference/', '15 Diagnostic Reference Bras', 'Classic industry styles for narrowing down shape & wire width']
       ],
@@ -215,7 +215,7 @@ function getClusterJourney(slug) {
       kicker: 'Complete Your Fitting Check',
       sub: 'Pair specialty sizing with everyday fit verification and comfort guidance.',
       cards: [
-        ['Everyday Base', '/bra-size-calculator/', 'Main Bra Size Calculator', 'Verify your core band & cup with Precision 6-Step mode'],
+        ['Everyday Base', '/', 'Main Bra Size Calculator', 'Verify your core band & cup with Precision 6-Step mode'],
         isActive
           ? ['Lululemon Fit', '/brands/lululemon-sports-bra-size-calculator/', 'Lululemon Sports Bra Chart', 'Convert numeric 0–20 sizing for medium & high-impact cuts']
           : isLifeStage
@@ -233,7 +233,7 @@ function getClusterJourney(slug) {
       cards: [
         ['Quick Baseline', '/', 'Main Bra Size Calculator', 'Compare your 6-step estimate with the 2-measurement baseline'],
         ['Cup Geometry', '/tools/cup-depth-ratio-calculator/', 'Cup Depth Ratio Tool', 'Measure shallow vs. deep wire geometry on a bra you own'],
-        ['Visual Chart', '/bra-size-chart-with-pictures/', 'Bra Size Chart With Pictures', 'Browse all 72 illustrated US band-and-cup reference SVGs']
+        ['Visual Chart', '/bra-size-guide/compare/breast-size-chart/', 'US Cup Size Chart', 'Browse all 72 illustrated US band-and-cup reference SVGs']
       ],
       shareLine: 'Found the 6-measurement breakdown clear? Share this tool with a friend.'
     };
@@ -255,7 +255,7 @@ function getClusterJourney(slug) {
       kicker: 'Confirm Your Exact Holiday Fit Before Ordering',
       sub: 'Everything calculates privately on your device — zero accounts or stored measurements.',
       cards: [
-        ['2- or 6-Step', '/bra-size-calculator/', 'Bra Size Calculator', 'Confirm band & cup in inches or centimeters across US, UK, EU, FR & AU'],
+        ['2- or 6-Step', '/', 'Bra Size Calculator', 'Confirm band & cup in inches or centimeters across US, UK, EU, FR & AU'],
         ['12 Brands', '/brands/#cross-brand-finder', 'Cross-Brand Size Finder', 'Translate a favorite drawer tag into Panache, Chantelle, Wacoal or SKIMS'],
         ['Party Necklines', '/tools/strapless-bra-size-calculator/', 'Strapless Size Calculator', 'Lock in snug stay-up band fit for off-shoulder holiday gowns']
       ],
@@ -267,9 +267,9 @@ function getClusterJourney(slug) {
       kicker: 'Seasonal & Everyday Shopping Next Steps',
       sub: 'Match garment architecture to your exact ribcage and neckline before checking out.',
       cards: [
-        ['Holiday Edit', '/christmas-bra-recommendations/', 'Christmas Bra Recommendations', 'Party velvet dresses, strapless gowns, festive lace & gifting playbook'],
+        ['Buying Guide', '/bra-buying-guide/', 'Bra Buying Guide', 'Party velvet dresses, strapless gowns, festive lace & gifting playbook'],
         ['Cross-Brand', '/brands/#cross-brand-finder', '12-Brand Size Translator', 'Compare band tension across VS, Wacoal, Panache, Chantelle & SKIMS'],
-        ['Verify Tape', '/bra-size-calculator/', 'Bra Size Calculator', 'Check your updated starting band and cup in 30 seconds']
+        ['Verify Tape', '/', 'Bra Size Calculator', 'Check your updated starting band and cup in 30 seconds']
       ],
       shareLine: 'Found this buying guide helpful? Share it with a friend.'
     };
@@ -281,7 +281,7 @@ function getClusterJourney(slug) {
       cards: [
         ['6-Step Tool', '/a-bra-that-fits-calculator/', '6-Measurement Calculator', 'Enter 3 underbust + 3 bust readings across 6 sizing systems'],
         ['Cross-Brand', '/brands/', 'Cross-Brand Size Finder', 'Translate your best-fitting brand into 11 other houses'],
-        ['All 72 SVGs', '/bra-size-chart-with-pictures/', 'Bra Size Chart With Pictures', 'Browse every illustrated band-and-cup diagram (28AA–44G)']
+        ['All 72 SVGs', '/bra-size-guide/compare/breast-size-chart/', 'US Cup Size Chart', 'Browse every illustrated band-and-cup diagram (28AA–44G)']
       ],
       shareLine: 'Found the interactive sliders helpful? Share this visualizer with a friend.'
     };
@@ -291,7 +291,7 @@ function getClusterJourney(slug) {
       kicker: 'Start With Our Most Popular Checks',
       sub: 'Everything runs privately inside your browser — zero accounts or uploads.',
       cards: [
-        ['Most Popular', '/bra-size-calculator/', 'Bra Size Calculator', '2-Step or 6-Step Precision sizing across US, UK, EU, FR & AU'],
+        ['Most Popular', '/', 'Bra Size Calculator', '2-Step or 6-Step Precision sizing across US, UK, EU, FR & AU'],
         ['Volume & Weight', '/tools/breast-weight-calculator/', 'Breast Weight Calculator', 'Estimate pounds, ounces, grams & kg from simple tape checks'],
         ['Garment Engineering', '/tools/cup-depth-ratio-calculator/', 'Cup Depth Ratio Tool', 'Measure shallow vs. deep construction on your favorite bra']
       ],
@@ -317,7 +317,7 @@ function getClusterJourney(slug) {
       cards: [
         ['Maternity Fit', '/tools/maternity-nursing-bra-calculator/', 'Maternity & Nursing Calculator', 'By-trimester sizing for pregnancy & nursing comfort'],
         ['Avoid Mistakes', '/wellness/post-surgery-bra-mistakes/', 'Post-Surgery Bra Mistakes', 'Common compression, seam & closure pitfalls to avoid'],
-        ['Self-Check', '/wellness/breast-self-exam/', 'Breast Self-Awareness Guide', 'Calm educational overview of normal tissue awareness']
+        ['Comfort Hub', '/wellness/', 'Post-Surgery & Comfort Hub', 'Calm educational overview of normal tissue awareness']
       ],
       shareLine: 'Share this gentle comfort hub with someone who might appreciate it.'
     };
@@ -327,7 +327,7 @@ function getClusterJourney(slug) {
       kicker: 'Explore Connected Fitting Tools',
       sub: 'Translate measurements into confident sizing across brands and shapes.',
       cards: [
-        ['Start Here', '/bra-size-calculator/', 'Bra Size Calculator', 'Calculate band & cup across US, UK, EU, FR & AU'],
+        ['Start Here', '/', 'Bra Size Calculator', 'Calculate band & cup across US, UK, EU, FR & AU'],
         ['Volume', '/tools/breast-volume-calculator/', 'Breast Volume (cc & mL)', 'Visualize cup capacity from bust & underbust'],
         ['Weight', '/tools/breast-weight-calculator/', 'Breast Weight Estimator', 'Estimate weight in pounds, ounces, grams & kg']
       ],
@@ -342,9 +342,9 @@ function getClusterJourney(slug) {
       cards.push(['Soft Picks', '/best-comfort-bras/', 'Best Comfort Bras Guide', 'Breathable, gentle silhouettes that minimize pressure points']);
     }
     if (slug !== 'wellness/breast-self-exam') {
-      cards.push(['Self-Awareness', '/wellness/breast-self-exam/', 'Breast Self-Awareness Guide', 'Calm educational overview of normal tissue awareness']);
+      cards.push(['Self-Awareness', '/wellness/', 'Post-Surgery & Comfort Hub', 'Calm educational overview of normal tissue awareness']);
     } else {
-      cards.push(['Wireless', '/best-wireless-bras/', 'Best Wireless Silhouettes', 'Flexible everyday support without rigid underwires']);
+      cards.push(['Wireless', '/guide/comfortable-wireless-bras/', 'Comfortable Wireless Silhouettes', 'Flexible everyday support without rigid underwires']);
     }
     cards.push(['Measure Calmly', '/tools/bralette-wireless-size-calculator/', 'Wireless & Bralette Calculator', 'Find an easy XS–3XL starting fit with soft tension']);
     return {
@@ -361,7 +361,7 @@ function getClusterJourney(slug) {
       cards: [
         ['Weight Tool', '/tools/breast-weight-calculator/', 'Breast Weight Calculator', 'Estimate pounds, ounces, grams & kg from geometry'],
         ['Volume Tool', '/tools/breast-volume-calculator/', 'Volume Visualizer (cc & mL)', 'Compare cubic centimeters across band and cup steps'],
-        ['Full-Bust Fit', '/bra-size-calculator/', '6-Measurement Bra Calculator', 'Get a band-and-cup starting size tailored for support']
+        ['Full-Bust Fit', '/', '6-Measurement Bra Calculator', 'Get a band-and-cup starting size tailored for support']
       ],
       shareLine: 'Enjoyed this deep dive? Share it with a friend.'
     };
@@ -395,7 +395,7 @@ function getClusterJourney(slug) {
       kicker: 'Go Beyond Label Comparisons',
       sub: 'Measurements tell you the cut to try — labels only give the starting volume.',
       cards: [
-        ['Verify Tape', '/bra-size-calculator/', 'Bra Size Calculator', 'Re-check band & cup in 2-Step or 6-Step mode'],
+        ['Verify Tape', '/', 'Bra Size Calculator', 'Re-check band & cup in 2-Step or 6-Step mode'],
         ['Wire & Depth', '/tools/cup-depth-ratio-calculator/', 'Cup Depth Ratio Tool', 'Quantify why two bras with the same tag fit differently'],
         ['Brand Matrix', '/brands/', 'Verified 12-Brand Sizing Matrix', 'Check how your favorite lingerie houses run in the band']
       ],
@@ -478,7 +478,7 @@ function injectComparisonJourney(html, slug) {
     kicker: 'Explore More Sizing Tools',
     sub: 'Most readers check their own measurements or brand chart next.',
     cards: [
-      ['Start Here', '/bra-size-calculator/', 'Bra Size Calculator', 'Find your starting band & cup in US, UK, EU, FR & AU'],
+      ['Start Here', '/', 'Bra Size Calculator', 'Find your starting band & cup in US, UK, EU, FR & AU'],
       ['Weight Tool', '/tools/breast-weight-calculator/', 'Breast Weight Calculator', 'Estimate weight in pounds, ounces, grams & kg'],
       ['12 Brands', '/brands/', 'Verified Brand Sizing Matrix', 'See how top brands run tight, true, or roomy in the band']
     ],

@@ -91,7 +91,6 @@
 /tools/breast-weight-calculator     /tools/breast-weight-calculator/     301
 /tools/length-converter             /tools/length-converter/             301
 
-/wellness/prosthetic-bras-guide       /wellness/prosthetic-bras-guide/       301
 /wellness/sports-bras-after-surgery   /wellness/sports-bras-after-surgery/   301
 
 # --- Section 3: Legacy .html URLs → canonical directory URLs (301) ---
@@ -111,7 +110,6 @@
 /specials/why-d-cup-support.html         /specials/why-d-cup-support/         301
 
 /wellness/sports-bras-after-surgery.html /wellness/sports-bras-after-surgery/ 301
-/wellness/prosthetic-bras-guide.html     /wellness/prosthetic-bras-guide/     301
 
 /article/bra-sister-sizes-explained.html              /article/bra-sister-sizes-explained/              301
 /article/breast-ptosis-causes-and-solutions.html      /article/breast-ptosis-causes-and-solutions/       301
@@ -138,12 +136,10 @@
 /specials/sports-bra-science.html               /sports-bra-guide/         301
 
 # --- Section 6: New Next.js routes (non-slash → slash) ---
-/bra-size-calculator     /bra-size-calculator/     301
 /bra-size-guide          /bra-size-guide/          301
 /bra-buying-guide        /bra-buying-guide/        301
 /sports-bra-guide        /sports-bra-guide/        301
 /best-comfort-bras       /best-comfort-bras/       301
-/best-wireless-bras      /best-wireless-bras/      301
 /how-to-measure-bra-size /how-to-measure-bra-size/ 301
 
 # /compare → /bra-size-guide/compare/  (handled in Section 0)
@@ -183,3 +179,32 @@
 /article/breast-shape-types/       /article/bra-sister-sizes-explained/ 301
 /article/breast-weight-back-pain/  /article/breast-volume-guide/        301
 /tools/bra-size-calculator-units/  /tools/                              301
+
+# Phase 2 consolidation redirects (zero redirect chains)
+/bra-size-calculator/ / 301
+/bra-size-calculator / 301
+/bra-size-calculator.html / 301
+/breast-volume/ /tools/breast-volume-calculator/ 301
+/breast-volume /tools/breast-volume-calculator/ 301
+/breast-volume.html /tools/breast-volume-calculator/ 301
+/articles/32d-vs-34c-sister-sizes/ /bra-size-guide/compare/32d-vs-34c/ 301
+/articles/32d-vs-34c-sister-sizes /bra-size-guide/compare/32d-vs-34c/ 301
+/articles/32d-vs-34c-sister-sizes.html /bra-size-guide/compare/32d-vs-34c/ 301
+/articles/how-much-do-breasts-weigh/ /tools/breast-weight-calculator/ 301
+/articles/how-much-do-breasts-weigh /tools/breast-weight-calculator/ 301
+/articles/how-much-do-breasts-weigh.html /tools/breast-weight-calculator/ 301
+/articles/what-does-500-cc-look-like/ /tools/breast-volume-calculator/ 301
+/articles/what-does-500-cc-look-like /tools/breast-volume-calculator/ 301
+/articles/what-does-500-cc-look-like.html /tools/breast-volume-calculator/ 301
+/best-wireless-bras/ /guide/comfortable-wireless-bras/ 301
+/best-wireless-bras /guide/comfortable-wireless-bras/ 301
+/best-wireless-bras.html /guide/comfortable-wireless-bras/ 301
+/guide/no-underwire-bras/ /guide/comfortable-wireless-bras/ 301
+/guide/no-underwire-bras /guide/comfortable-wireless-bras/ 301
+/guide/no-underwire-bras.html /guide/comfortable-wireless-bras/ 301
+/wellness/prosthetic-bras-guide/ /article/prosthetic-bras-guide-after-mastectomy/ 301
+/wellness/prosthetic-bras-guide /article/prosthetic-bras-guide-after-mastectomy/ 301
+/wellness/prosthetic-bras-guide.html /article/prosthetic-bras-guide-after-mastectomy/ 301
+/wellness/mastectomy-bra-guide/ /article/prosthetic-bras-guide-after-mastectomy/ 301
+/wellness/mastectomy-bra-guide /article/prosthetic-bras-guide-after-mastectomy/ 301
+/wellness/mastectomy-bra-guide.html /article/prosthetic-bras-guide-after-mastectomy/ 301

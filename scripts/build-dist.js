@@ -21,8 +21,19 @@ const GONE_ROUTES = new Set([
 ]);
 const EXCLUDE_DIRS = new Set([
   'node_modules', '.git', '.github', '.vscode', '.idea', 'dist',
-  'dist-dryrun', 'scripts', 'test', 'tests', '__tests__', '.wrangler',
+  'dist-dryrun', 'scripts', 'config', 'test', 'tests', '__tests__', '.wrangler',
   '.cache', '_dbg', 'reports', 'worker',
+]);
+const REDIRECTED_DIRS = new Set([
+  'bra-size-calculator',
+  'breast-volume',
+  'articles/32d-vs-34c-sister-sizes',
+  'articles/how-much-do-breasts-weigh',
+  'articles/what-does-500-cc-look-like',
+  'best-wireless-bras',
+  'guide/no-underwire-bras',
+  'wellness/prosthetic-bras-guide',
+  'wellness/mastectomy-bra-guide',
 ]);
 const EXCLUDE_FILES = new Set([
   'package.json', 'package-lock.json', 'wrangler.toml', 'wrangler.jsonc',
@@ -61,7 +72,7 @@ function walk(srcDir, relBase = '') {
     // The local-only discovery helpers include DNS exports and deployment scripts.
     if (rel === '.well-known/agent-skills') continue;
     if (entry.isDirectory()) {
-      if (EXCLUDE_DIRS.has(entry.name) || GONE_ROUTES.has(rel)) continue;
+      if (EXCLUDE_DIRS.has(entry.name) || GONE_ROUTES.has(rel) || REDIRECTED_DIRS.has(rel)) continue;
       out.push(...walk(path.join(srcDir, entry.name), rel));
     } else if (entry.isFile() && !shouldSkipFile(entry.name, rel)) {
       out.push({ src: path.join(srcDir, entry.name), rel });
@@ -381,7 +392,11 @@ try {
 fs.mkdirSync(DIST, { recursive: true });
 const {pages, integrate} = require('./comparisons');
 const files = walk(ROOT);
-for (const [route,source] of pages) files.push({rel:route.slice(1)+'index.html',source});
+for (const [route,source] of pages) {
+  const dirKey = route.replace(/^\/|\/$/g, '');
+  if (REDIRECTED_DIRS.has(dirKey)) continue;
+  files.push({rel:route.slice(1)+'index.html',source});
+}
 let totalBytes = 0;
 for (const { src, rel, source: generated } of files) {
   const dest = path.join(DIST, rel);

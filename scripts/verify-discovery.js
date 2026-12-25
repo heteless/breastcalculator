@@ -29,7 +29,13 @@ const pages = new Set();
 for (const file of files) {
   if (!file.endsWith('/index.html')) continue;
   const route = file.slice(0, -'index.html'.length);
-  if (!redirects.has(route) && !/^\/(404|bra-size-card|embed)\//.test(route)) pages.add(route);
+  if (redirects.has(route) || /^\/(404|bra-size-card|embed)\//.test(route)) continue;
+  const headHtml = read(file.slice(1)).split(/<\/head\s*>/i, 1)[0];
+  if (/<meta\b[^>]*name=["']?robots["']?[^>]*content=["'][^"']*\bnoindex\b/i.test(headHtml) ||
+      /<meta\b[^>]*content=["'][^"']*\bnoindex\b[^"']*["'][^>]*name=["']?robots["']?/i.test(headHtml)) {
+    continue;
+  }
+  pages.add(route);
 }
 
 // Only unprefixed loc elements describe pages; image:loc describes assets.
@@ -129,8 +135,8 @@ for (const route of pages) {
   if (headings.length !== 1 || !headings[0][1].replace(/<[^>]*>/g, '').trim()) {
     report('Missing, empty or multiple H1', route);
   }
-  if (route==='/' || route==='/bra-size-calculator/') {
-    if (!html.includes('data-fit-result') || !html.includes('href="/bra-size-pairs/"')) report('Missing calculator recommendations',route);
+  if (route==='/') {
+    if (!html.includes('data-fit-result') || !html.includes('href="/bra-size-guide/compare/"')) report('Missing calculator recommendations',route);
   }
   if (/^\/bra-size-guide\/\d+[a-z]+\/$/.test(route) && (!html.includes('class="fit-next"') || !html.includes('data-share-dialog'))) report('Missing size guide actions',route);
   if (route.startsWith('/bra-size-pairs/')) {

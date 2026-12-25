@@ -56,11 +56,25 @@ const EXCLUDE_DIRS = new Set([
   'bra-size-card',
   'embed',
   'scripts',
+  'config',
   'images',
   '.git',
   '.vscode',
   '404',
-  '_dbg'
+  '_dbg',
+  'de',
+  'es',
+  'fr',
+  'pt',
+  'ja',
+  'christmas-bra-recommendations',
+  'bra-size-chart-with-pictures'
+]);
+const NOINDEX_ROUTES = new Set([
+  '/tools/length-converter/',
+  '/tools/weight-converter/',
+  '/wellness/breast-self-exam/',
+  '/article/post-mastectomy-breast-care/'
 ]);
 
 // 优先级与更新频率规则（按路径前缀匹配）
@@ -113,7 +127,7 @@ function collectPages(dir, relParts = []) {
       const indexFile = path.join(full, 'index.html');
       if (fs.existsSync(indexFile)) {
         const urlPath = '/' + [...relParts, entry.name, ''].join('/');
-        pages.push(urlPath);
+        if (!NOINDEX_ROUTES.has(urlPath)) pages.push(urlPath);
       }
       pages.push(...collectPages(full, [...relParts, entry.name]));
     }
@@ -123,8 +137,11 @@ function collectPages(dir, relParts = []) {
 
 const {pages: comparisons} = require('./comparisons');
 const allPages = collectPages(ROOT);
+// /bra-size-pairs/* (45 pages) are marked noindex, follow and intentionally excluded from sitemap.xml,
+// while other generated measurement pages (e.g. /tools/breast-volume-to-weight-calculator/) stay indexed.
 for (const route of comparisons.keys()) {
-  if (REDIRECT_SOURCES.has(route) || allPages.includes(route)) throw Error('Comparison route conflict: '+route);
+  if (route.startsWith('/bra-size-pairs/') || REDIRECT_SOURCES.has(route)) continue;
+  if (allPages.includes(route)) throw Error('Comparison route conflict: '+route);
   allPages.push(route);
 }
 
