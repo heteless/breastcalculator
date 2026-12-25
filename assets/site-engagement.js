@@ -1,9 +1,13 @@
 /* Site-wide hearts and sharing of a calculator's canonical public link. */
 (() => {
   'use strict';
-  const panels = Array.from(document.querySelectorAll('[data-site-engagement]'));
-  const dialog = document.querySelector('[data-share-dialog]');
-  if (!dialog) return;
+  let booted = false;
+  function boot() {
+    if (booted) return;
+    booted = true;
+    const panels = Array.from(document.querySelectorAll('[data-site-engagement]'));
+    const dialog = document.querySelector('[data-share-dialog]');
+    if (!dialog) return;
   const target = document.querySelector('[data-fit-result]');
   if (target) {
     const label = document.getElementById('size-us');
@@ -280,16 +284,6 @@
     button.addEventListener('click', () => openShare(button));
   });
 
-  const deferIdle = fn => {
-    let ran = false;
-    const go = () => { if (ran) return; ran = true; fn(); };
-    ['pointerdown', 'touchstart', 'keydown', 'scroll', 'mousemove'].forEach(ev => {
-      window.addEventListener(ev, go, { once: true, passive: true });
-    });
-    window.addEventListener('load', () => setTimeout(go, 4500), { once: true });
-  };
-
-  deferIdle(() => {
     // Lazy-load Atelier Fit Passport (PNG + QR + Engineering Summary) on calculator pages only
     if (document.querySelector('[data-brand-calc],[data-depth-ratio-tool],[data-precision-mode],[data-cm-tool],[data-maternity-tool],[data-bralette-tool],[data-region-conv],[data-teen-tool],[data-swim-tool],[data-strapless-tool],[data-specialty-tool],[data-fit-tool],#weightForm,#unitToggle') &&
         !document.querySelector('script[src*="/assets/fit-passport-share.js"]')) {
@@ -349,5 +343,10 @@
       }, { rootMargin: '80px' });
       panels.forEach(panel => observer.observe(panel));
     } else loadCount();
+  }
+
+  ['pointerdown', 'touchstart', 'keydown', 'focusin', 'scroll', 'mousemove'].forEach(ev => {
+    window.addEventListener(ev, boot, { once: true, passive: true });
   });
+  window.addEventListener('load', () => setTimeout(boot, 4500), { once: true });
 })();

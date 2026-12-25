@@ -207,7 +207,7 @@ function prepareHtml(html, rel) {
       '.home-page #main-content .home-lead p{font-size:1.05rem;line-height:1.53;margin:0 0 12px;max-width:34ch;color:var(--home-muted);text-align:left}',
       '.home-page #main-content .home-guide-link{font-weight:650;color:#8f4a53;text-decoration:underline;text-underline-offset:4px;font-size:.94rem}',
       '.home-page img.home-atelier{display:block;width:100%;height:auto;aspect-ratio:16/9;max-width:440px;margin:6px 0 -11px}',
-      '.home-page .home-journeys,.home-page .home-feature,.home-page .home-estimates,.home-page .section,.classic-footer{content-visibility:auto;contain-intrinsic-size:auto 950px}',
+      '.home-page .home-journeys,.home-page .home-feature,.home-page .home-estimates,.home-page .section,.classic-footer{content-visibility:auto;contain-intrinsic-size:auto 1600px}',
       '.home-page #main-content .home-calc{background:#fffdf9;color:var(--home-ink);min-width:0;width:100%;padding:clamp(19px,3vw,32px);border:1px solid var(--home-line);border-radius:15px;box-shadow:0 8px 28px #4b2a1a0d}',
       '.home-page .home-calc-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}',
       '.home-page .home-calc-heading-copy>span{display:block;text-transform:uppercase;font:650 .71rem/1.4 var(--font-sans);letter-spacing:.105em;color:var(--home-muted);margin-bottom:3px}',
@@ -273,12 +273,18 @@ function prepareHtml(html, rel) {
       const loader = `<script>(function(){var d=false,c=${JSON.stringify(deferredCss)},q=${JSON.stringify(deferredScripts)};function l(){if(d)return;d=true;c.forEach(function(u){var k=document.createElement("link");k.rel="stylesheet";k.href=u;document.head.appendChild(k);});q.forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}["pointerdown","focusin","keydown","touchstart","scroll","mousemove"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,4500);},{once:true});})();</script>`;
       html = html.replace('</body>', loader + '\n</body>');
     }
-    // Stream optimization: move JSON-LD blocks (fully supported in <body> by Google) and
+    // Remove unused GTM preconnect on homepage (gtag is interaction/idle deferred)
+    html = html.replace(/<link\s+rel="preconnect"\s+href="https:\/\/www\.googletagmanager\.com"[^>]*>\s*/gi, '');
+    // Stream optimization: minify & move JSON-LD blocks (fully supported in <body> by Google) and
     // position:fixed mobile drawer markup after </main> so <h1 id="home-title"> arrives
     // inside TCP initcwnd (~14 KB) in 1 RTT on Slow 4G.
     const ldBlocks = [];
-    html = html.replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, (m) => {
-      ldBlocks.push(m.trim());
+    html = html.replace(/<script\s+type="application\/ld\+json"([^>]*)>([\s\S]*?)<\/script>\s*/gi, (m, attrs, body) => {
+      try {
+        ldBlocks.push(`<script type="application/ld+json"${attrs}>${JSON.stringify(JSON.parse(body))}</script>`);
+      } catch {
+        ldBlocks.push(m.trim());
+      }
       return '';
     });
     if (ldBlocks.length) {
