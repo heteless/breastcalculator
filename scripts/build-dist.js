@@ -176,17 +176,15 @@ function prepareHtml(html, rel) {
   if (process.env.CF_PAGES === '1' && html.includes('data-site-engagement')) {
     html = html.replace(/<html\b/i, '<html data-static-site');
   }
-  // Homepage critical-path CSS: inline exact above-the-fold navbar + hero + calculator rules
-  // (~3.8 KB raw / ~1.5 KB Brotli) and load main.css + home.css non-blocking so FCP/LCP
-  // paint in 1 RTT with zero CLS and zero render-blocking stylesheet delay on slow 4G.
+  // Homepage ultra-fast critical path: inline navbar + full home.css (~5 KB Brotli)
+  // with metric-matched fallback fonts and defer full main.css (250 KB), webfonts (139 KB),
+  // and interactive JS bundles until first user interaction or idle after load.
   if (rel === 'index.html' && !html.includes('id="bc-critical"')) {
+    const homeCssRaw = fs.readFileSync(path.join(ROOT, 'assets', 'home.css'), 'utf8');
     const criticalCss = [
       '@font-face{font-family:"Cormorant Fallback";src:local("Georgia"),local("Times New Roman");size-adjust:95%;ascent-override:96%;descent-override:24%}',
       '@font-face{font-family:"DM Sans Fallback";src:local("Arial"),local("Helvetica Neue"),local("Segoe UI");size-adjust:100%;ascent-override:94%;descent-override:24%}',
-      '@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500 700;font-display:optional;src:url("/assets/fonts/cormorant-garamond-latin.woff2") format("woff2")}',
-      '@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500 600;font-display:optional;src:url("/assets/fonts/cormorant-garamond-italic-latin.woff2") format("woff2")}',
-      '@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:optional;src:url("/assets/fonts/dm-sans-latin.woff2") format("woff2")}',
-      ':root{--font-serif:"Cormorant Garamond","Cormorant Fallback",Georgia,serif;--font-sans:"DM Sans","DM Sans Fallback",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}',
+      ':root{--font-serif:"Cormorant Garamond","Cormorant Fallback",Georgia,serif;--font-sans:"DM Sans","DM Sans Fallback",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--color-surface:#f9f1e9;--radius:18px;--bg-card:#fffdf9;--border:#e5d5c8;--heading-warm:#32241e}',
       '*,*::before,*::after{box-sizing:border-box}',
       'html,body{margin:0;padding:0;background:#fff9f5;color:#32241e;font-family:var(--font-sans);-webkit-text-size-adjust:100%;overflow-x:clip}',
       '[hidden],.drawer,.drawer-overlay,.dropdown-menu,.skip-to-content{display:none}',
@@ -201,58 +199,45 @@ function prepareHtml(html, rel) {
       '.classic-navbar .nav-toggle{display:none;width:44px;height:44px;border:1px solid #e5d5c8;border-radius:12px;background:#fffdf9;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0;cursor:pointer}',
       '.classic-navbar .nav-toggle span{display:block;width:18px;height:1.5px;background:#32241e;border-radius:2px}',
       '@media(max-width:1023.98px){.classic-navbar .nav-inner{padding:0 14px;gap:8px}.classic-navbar .nav-top{width:100%}.classic-navbar .nav-categories{display:none}.classic-navbar .nav-toggle{display:inline-flex}}',
-      'body.home-page #main-content{--home-paper:#f6ece3;--home-ink:#32241e;--home-muted:#684e41;--home-line:#dbc7b8;--home-green:#8f4a53;max-width:1180px;width:min(100%,1180px);padding-inline:clamp(16px,3.5vw,44px);margin-inline:auto}',
-      '.home-page #main-content .home-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.91fr);align-items:center;gap:16px clamp(24px,5vw,68px);width:100%;margin:16px auto 0;padding:clamp(24px,4vw,48px);background:radial-gradient(ellipse at 15% 90%,#f1e2d4,transparent 64%),var(--home-paper);border:1px solid var(--home-line);border-radius:20px;color:var(--home-ink);text-align:left}',
-      '.home-page .home-hero .home-lead{min-width:0}',
-      '.home-page #main-content .home-kicker{display:inline-flex;gap:.57rem;align-items:center;color:var(--home-muted);letter-spacing:.115em;text-transform:uppercase;font:650 .74rem/1.35 var(--font-sans)}',
-      '.home-page #main-content .home-lead h1{max-width:9.3em;color:var(--home-ink);font:600 clamp(2.55rem,5.5vw,4.35rem)/.99 var(--font-serif);margin:.65rem 0 1rem;letter-spacing:-.045em;text-align:left}',
-      '.home-page .home-lead h1 em{color:var(--home-green);font-weight:500;font-style:italic}',
-      '.home-page #main-content .home-lead p{font-size:1.05rem;line-height:1.53;margin:0 0 12px;max-width:34ch;color:var(--home-muted);text-align:left}',
-      '.home-page #main-content .home-guide-link{font-weight:650;color:#8f4a53;text-decoration:underline;text-underline-offset:4px;font-size:.94rem}',
-      '.home-page img.home-atelier{display:block;width:100%;height:auto;aspect-ratio:16/9;max-width:440px;margin:6px 0 -11px}',
+      '.home-page img.home-atelier{aspect-ratio:16/9}',
       '.home-page .home-journeys,.home-page .home-feature,.home-page .home-estimates,.home-page .section,.classic-footer{content-visibility:auto;contain-intrinsic-size:auto 480px}',
-      '.home-page #main-content .home-calc{background:#fffdf9;color:var(--home-ink);min-width:0;width:100%;padding:clamp(19px,3vw,32px);border:1px solid var(--home-line);border-radius:15px;box-shadow:0 8px 28px #4b2a1a0d}',
-      '.home-page .home-calc-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}',
-      '.home-page .home-calc-heading-copy>span{display:block;text-transform:uppercase;font:650 .71rem/1.4 var(--font-sans);letter-spacing:.105em;color:var(--home-muted);margin-bottom:3px}',
-      '.home-page #main-content .home-calc h2{text-align:left;font:600 clamp(1.46rem,2.65vw,2.16rem)/1.09 var(--font-serif);letter-spacing:-.022em;color:var(--home-ink);margin:0}',
-      '.home-page #main-content .home-calc .calc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}',
-      '.home-page #main-content .home-calc .calc-field>label{display:block;font-weight:650;margin:0 0 3px;text-align:left;font-size:.86rem}',
-      '.home-page .home-calc .home-unit{order:-1;grid-column:1/-1;display:flex;align-items:center;gap:10px}',
-      '.home-page #main-content .home-calc .input-with-tip{display:flex;gap:4px;width:100%}',
-      '.home-page #main-content .home-calc :is(input,select){font-size:16px;min-height:44px;width:100%;padding-inline:8px;margin:0;border:1px solid #c8ad9b;border-radius:7px;background:#fffaf5;color:var(--home-ink)}',
-      '.home-page #main-content .home-calc .measure-tip{flex:none;align-self:center;width:32px;height:36px;border:1px solid #d7c3b2;border-radius:7px;background:#fffaf5;color:#684e41}',
-      '.home-page #main-content .home-calc .field-hint{font-size:.77rem;line-height:1.35;margin:5px 0 0;color:var(--home-muted)}',
-      '.home-page .home-calc .home-brand{grid-column:1/-1;padding:0}',
-      '.home-page .home-calc .home-brand summary{font-size:.9rem;font-weight:650;min-height:42px;color:var(--home-green);cursor:pointer}',
-      '.home-page #main-content .home-calc .calc-actions{margin-top:10px;display:grid;gap:.6rem}',
-      '.home-page #main-content #calc-submit-btn{min-height:46px;width:100%;background:var(--home-green);color:#fff;border:1px solid var(--home-green);border-radius:8px;padding:8px 9px;font-weight:600;font-size:.95rem;cursor:pointer}',
-      '.home-page #main-content .home-privacy{font-size:.77rem;line-height:1.5;text-align:left;margin:12px 0 0;color:var(--home-muted)}',
-      '@media(max-width:760px){.home-page #main-content .home-hero{grid-template-columns:minmax(0,1fr);gap:15px;margin-top:6px;padding:16px;border-radius:14px}.home-page #main-content .home-lead h1{max-width:none;font-size:clamp(2.22rem,9vw,3.65rem);margin:.38rem 0 .55rem}.home-page #main-content .home-lead p{font-size:.96rem;margin-bottom:4px;max-width:45ch}.home-page img.home-atelier{display:none!important}.home-page #main-content .home-calc{padding:15px}}',
-      '@media(max-width:530px){body.home-page #main-content{padding-inline:12px}.home-page #main-content .home-hero{padding:14px;gap:13px}.home-page #main-content .home-calc{padding:13px}.home-page #main-content .home-lead h1{font-size:clamp(2rem,8.75vw,2.85rem)}.home-page .home-calc-heading{margin-bottom:10px}.home-page #main-content .home-calc .calc-fields{gap:8px}}'
-    ].join('');
+      '.bc-unit-switch{display:inline-flex;align-items:center;background:#f3e7de;border:1px solid #dcc7b7;border-radius:999px;padding:3px;gap:2px}',
+      '.bc-unit-switch button{border:0;background:transparent;color:#5a4438;font:600 .8rem/1 var(--font-sans);padding:6px 12px;border-radius:999px;cursor:pointer}',
+      '.bc-unit-switch button[aria-pressed="true"]{background:#8f4a53;color:#fff}',
+      homeCssRaw
+    ].join('\n');
+    const deferredCss = [];
     html = html.replace(
       /<link\s+rel="stylesheet"\s+href="(\/main\.css(?:\?[^"]*)?)"\s*\/?>/i,
-      `<style id="bc-critical">${criticalCss}</style><link rel="stylesheet" href="$1" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="$1"></noscript>`
+      (_, href) => {
+        deferredCss.push(href);
+        return `<style id="bc-critical">${criticalCss}</style><noscript><link rel="stylesheet" href="${href}"></noscript>`;
+      }
     );
+    html = html.replace(/<link\s+rel="stylesheet"\s+href="(\/assets\/home\.css(?:\?[^"]*)?)"\s*\/?>/i, '');
     html = html.replace(
-      /<link\s+rel="stylesheet"\s+href="(\/assets\/home\.css(?:\?[^"]*)?)"\s*\/?>/i,
-      '<link rel="stylesheet" href="$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="$1"></noscript>'
+      /<link\s+rel="stylesheet"\s+href="(\/assets\/(?:fit-shapes|site-engagement|size-card|chart-tools)\.css(?:\?[^"]*)?)"\s*\/?>/gi,
+      (_, href) => {
+        deferredCss.push(href);
+        return `<noscript><link rel="stylesheet" href="${href}"></noscript>`;
+      }
     );
-    // Ensure every below-the-fold image on homepage is lazy-loaded (even if marked loading="eager") so 40-75 KB images never steal 4G bandwidth from hero paint.
+    // Ensure every below-the-fold image on homepage is lazy-loaded with low priority.
     html = html.replace(/<img\b([^>]*)>/gi, (tag, attrs) => {
       if (/nav-logo-img|home-atelier/i.test(attrs)) return tag;
       let next = attrs.replace(/\s*loading=["'][^"']*["']/i, '').replace(/\s*fetchpriority=["'][^"']*["']/i, '');
-      return `<img${next} loading="lazy"${/decoding=/i.test(next) ? '' : ' decoding="async"'}>`;
+      return `<img${next} loading="lazy" fetchpriority="low"${/decoding=/i.test(next) ? '' : ' decoding="async"'}>`;
     });
-    // Defer 8 secondary non-hero scripts on homepage until first interaction or 4s idle so 86 KB of JS doesn't block LCP or spike TBT.
+    // Defer interactive & enhancement JS bundles on homepage until first interaction or 4.5s idle
+    // (placements.js & site-engagement.js stay as lightweight defer tags and self-defer to idle/interaction).
     const deferredScripts = [];
-    const deferRe = /<script\s+src="(\/assets\/(?:bra-calculator-actions|bra-calculator-tip|precision-mode|fit-shapes|size-card|atelier-controls|consent-banner|classic-ui)\.js(?:\?[^"]*)?)"\s+defer><\/script>\s*/gi;
+    const deferRe = /<script\s+src="((?:\/common\.js|\/assets\/(?:bra-calculator|bra-calculator-main|bra-calculator-actions|bra-calculator-tip|precision-mode|fit-shapes|size-card|atelier-controls|consent-banner|classic-ui)\.js)(?:\?[^"]*)?)"\s+defer><\/script>\s*/gi;
     html = html.replace(deferRe, (_, src) => {
       deferredScripts.push(src);
       return '';
     });
-    if (deferredScripts.length) {
-      const loader = `<script>(function(){var d=false,q=${JSON.stringify(deferredScripts)};function l(){if(d)return;d=true;q.forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}["pointerdown","focusin","keydown","touchstart","scroll","mousemove"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,4000);},{once:true});})();</script>`;
+    if (deferredCss.length || deferredScripts.length) {
+      const loader = `<script>(function(){var d=false,c=${JSON.stringify(deferredCss)},q=${JSON.stringify(deferredScripts)};function l(){if(d)return;d=true;c.forEach(function(u){var k=document.createElement("link");k.rel="stylesheet";k.href=u;document.head.appendChild(k);});q.forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}["pointerdown","focusin","keydown","touchstart","scroll","mousemove"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,4500);},{once:true});})();</script>`;
       html = html.replace('</body>', loader + '\n</body>');
     }
   }
