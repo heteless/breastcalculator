@@ -207,7 +207,7 @@ function prepareHtml(html, rel) {
       '.home-page #main-content .home-lead p{font-size:1.05rem;line-height:1.53;margin:0 0 12px;max-width:34ch;color:var(--home-muted);text-align:left}',
       '.home-page #main-content .home-guide-link{font-weight:650;color:#8f4a53;text-decoration:underline;text-underline-offset:4px;font-size:.94rem}',
       '.home-page img.home-atelier{display:block;width:100%;height:auto;aspect-ratio:16/9;max-width:440px;margin:6px 0 -11px}',
-      '.home-page .home-journeys,.home-page .home-feature,.home-page .home-estimates,.home-page .section,.classic-footer{content-visibility:auto;contain-intrinsic-size:auto 480px}',
+      '.home-page .home-journeys,.home-page .home-feature,.home-page .home-estimates,.home-page .section,.classic-footer{content-visibility:auto;contain-intrinsic-size:auto 950px}',
       '.home-page #main-content .home-calc{background:#fffdf9;color:var(--home-ink);min-width:0;width:100%;padding:clamp(19px,3vw,32px);border:1px solid var(--home-line);border-radius:15px;box-shadow:0 8px 28px #4b2a1a0d}',
       '.home-page .home-calc-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}',
       '.home-page .home-calc-heading-copy>span{display:block;text-transform:uppercase;font:650 .71rem/1.4 var(--font-sans);letter-spacing:.105em;color:var(--home-muted);margin-bottom:3px}',
@@ -267,6 +267,9 @@ function prepareHtml(html, rel) {
       return '';
     });
     if (deferredCss.length || deferredScripts.length) {
+      if (!deferredCss.includes('/assets/calculator-results.css?v=1')) {
+        deferredCss.push('/assets/calculator-results.css?v=1');
+      }
       const loader = `<script>(function(){var d=false,c=${JSON.stringify(deferredCss)},q=${JSON.stringify(deferredScripts)};function l(){if(d)return;d=true;c.forEach(function(u){var k=document.createElement("link");k.rel="stylesheet";k.href=u;document.head.appendChild(k);});q.forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s);});}["pointerdown","focusin","keydown","touchstart","scroll","mousemove"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,4500);},{once:true});})();</script>`;
       html = html.replace('</body>', loader + '\n</body>');
     }
@@ -286,6 +289,28 @@ function prepareHtml(html, rel) {
       html = html.replace(drawerM[0], '');
       html = html.replace('</body>', drawerM[0] + '\n</body>');
     }
+    // Move all remaining executable <head> scripts to just before </body> on index.html
+    // (preserving exact order: dataLayer/consent, gtag/ahrefs loaders, googlefc before adsbygoogle,
+    // placements & site-engagement; leaving inert <template id="bc-pvuv"> intact in <head>)
+    // so <head> has zero parser-blocking scripts before <h1 id="home-title"> paints.
+    const headEnd = html.indexOf('</head>');
+    if (headEnd > 0) {
+      let headPart = html.slice(0, headEnd);
+      const bodyPart = html.slice(headEnd);
+      const movedScripts = [];
+      headPart = headPart.replace(/<script\b[^>]*>[\s\S]*?<\/script>\s*/gi, (m) => {
+        if (m.includes('pvuv.ai/f.js')) return m;
+        let s = m.trim();
+        if (/src="\/assets\/(?:placements|site-engagement)\.js/i.test(s) && !/fetchpriority=/i.test(s)) {
+          s = s.replace('<script ', '<script fetchpriority="low" ');
+        }
+        movedScripts.push(s);
+        return '';
+      });
+      if (movedScripts.length) {
+        html = headPart + bodyPart.replace('</body>', movedScripts.join('\n') + '\n</body>');
+      }
+    }
   }
   // Load below-the-fold secondary stylesheets non-blocking so they never delay FCP/LCP on slow 4G.
   html = html.replace(
@@ -293,7 +318,7 @@ function prepareHtml(html, rel) {
     '<link rel="stylesheet" href="$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="$1"></noscript>'
   );
   // Load post-click calculator result/compass CSS on first interaction or idle after load (never competes with FCP/LCP).
-  if ((rel === 'index.html' || rel === 'bra-size-calculator/index.html') && !html.includes('/assets/calculator-results.css')) {
+  if (rel === 'bra-size-calculator/index.html' && !html.includes('/assets/calculator-results.css')) {
     html = html.replace('</head>', '<script>(function(){var d=false;function l(){if(d)return;d=true;var k=document.createElement("link");k.rel="stylesheet";k.href="/assets/calculator-results.css?v=1";document.head.appendChild(k);}["pointerdown","focusin","keydown","touchstart","scroll"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,2500);},{once:true});})();</script></head>');
   }
   html = html.replace('<a href="/about/">About</a>',
