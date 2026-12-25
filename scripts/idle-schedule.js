@@ -85,10 +85,11 @@ function main() {
   const oldBlock = src.slice(startIdx, fullEnd + 2);
 
   // Build the new boot block.
-  // Critical inits run synchronously on DOMContentLoaded.
+  // Critical inits run synchronously on DOMContentLoaded (or immediately if
+  // common.js was loaded dynamically after DOMContentLoaded).
   // Deferred inits run via requestIdleCallback (or setTimeout fallback).
   const newBlock =
-    "document.addEventListener('DOMContentLoaded',function(){" +
+    "(function(){function __bcBoot(){" +
     "var __bcIdleScheduled=true;" +
     // Critical (run immediately)
     "initNavToggle();initDrawer();initBackToTop();initCookieConsent();" +
@@ -109,7 +110,9 @@ function main() {
     "},100);" +
     // Manual ad units have their own consent and viewport checks.
     "scheduleIdle(function(){initBookmarkKit();initBookmarkResultPromo();},250);" +
-    "});";
+    "}" +
+    "if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',__bcBoot,{once:true});}" +
+    "else{__bcBoot();}})();";
 
   const out = src.slice(0, startIdx) + newBlock + src.slice(fullEnd + 2);
   fs.writeFileSync(COMMON, out, 'utf8');
