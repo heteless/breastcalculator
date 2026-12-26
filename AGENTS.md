@@ -7,3 +7,5 @@
 全站手动广告使用 `assets/placements.js` 和 `assets/reading.css`，保持表单、计算结果、图表操作区及导航完整。构建后运行 `npm run verify`。本地交互测试用模拟广告响应，避免对线上广告产生展示或点击。
 
 全站严格禁止低俗或俚语化词汇（如 `boob` / `boobs` / `quad-boob` / `tits` 等），URL、标题、正文及配置中统一使用优雅、专业的服装人体工学英文表达（如 `breast lift tape`、`fashion body tape`、`upper-cup spillage`、`bust`）。
+
+每个新增工具页或指南页必须配备专属的优雅实拍图或服装人体工学专业图解（`<figure class="atelier-plate"><img></figure>`，明确 `width`/`height` 与 `alt`）及专属 `1200×630` `og:image`，严禁无图上线或全站复用同一张默认图。
