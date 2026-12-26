@@ -295,12 +295,12 @@ const BUCKETS = {
       {
         id: 'pump-hands-free-bra',
         cutTag: 'Hands-Free',
-        styleTitle: 'Structured Hands-Free Pumping Bra',
-        ergonomicWhy: 'Reinforced flange slits keep tunnels perpendicular to the breast so shields do not tilt or leak.',
-        lookFor: ['No-dig wide underband', 'Layered overlap flange opening', '4-hook extender included'],
-        ctaLabel: 'Find your nursing band size',
-        guideHref: '/',
-        affiliateUrl: 'TODO_FILL_REAL_URL'
+        styleTitle: 'Kindred Bravely Sublime Hands-Free Pumping & Nursing Bra',
+        ergonomicWhy: 'Dual-layer EasyClip flange slits keep shields perpendicular to the breast so tunnels do not tilt or leak during wireless pumping.',
+        lookFor: ['No-dig wide wireless band', 'Layered overlap flange opening', '4-hook extender included'],
+        ctaLabel: 'View Kindred Bravely on Amazon',
+        guideHref: '/guide/best-silicone-flange-inserts-pumping-bras/',
+        affiliateUrl: 'https://link.amazon/B0b1UzTTe'
       }
     ]
   },
