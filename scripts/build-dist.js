@@ -122,7 +122,7 @@ function prepareHtml(html, rel) {
   // Pain-point ergonomic style & affiliate recommendation cards on high-intent tool, home, brand, and buyer-guide pages.
   const isPainPointTarget =
     rel === 'index.html' ||
-    ['tools/breast-weight-calculator/index.html','tools/breast-shape-calculator/index.html','tools/east-west-splayed-breast-calculator/index.html','tools/sports-bra-impact-calculator/index.html','tools/breast-pump-flange-size-calculator/index.html','tools/asymmetrical-breast-size-calculator/index.html','tools/bra-size-visualizer/index.html'].includes(rel) ||
+    ['tools/breast-weight-calculator/index.html','tools/breast-shape-calculator/index.html','tools/east-west-splayed-breast-calculator/index.html','tools/sports-bra-impact-calculator/index.html','tools/breast-pump-flange-size-calculator/index.html','tools/asymmetrical-breast-size-calculator/index.html','tools/boob-tape-backless-bra-calculator/index.html','tools/weight-loss-bra-size-calculator/index.html','tools/bra-size-visualizer/index.html'].includes(rel) ||
     /^brands\/[^/]+\/index\.html$/.test(rel) ||
     /^guide\/best-/.test(rel);
   if (isPainPointTarget && !html.includes('/assets/pain-point-cards.js')) {

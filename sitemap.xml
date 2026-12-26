@@ -1308,6 +1308,12 @@
     <image:image><image:loc>https://breastcalculator.com/images/og/tools-breast-shape-calculator.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://breastcalculator.com/tools/boob-tape-backless-bra-calculator/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/tools-strapless-bra-size-calculator.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://breastcalculator.com/tools/bra-comparison/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -1514,6 +1520,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/tools-uk-to-us-bra-size-converter.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/tools/weight-loss-bra-size-calculator/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/tools-breast-volume-calculator.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/wellness/</loc>

@@ -375,6 +375,78 @@ const BUCKETS = {
         affiliateUrl: 'TODO_FILL_REAL_URL'
       }
     ]
+  },
+  backless_tape: {
+    heading: 'Sweat-Resistant Boob Tape, Covers & Low-Back Converters',
+    subhead: 'Match cotton-spandex roll width to your cup volume and always pair with non-adhesive silicone covers.',
+    cards: [
+      {
+        id: 'tape-wide-cotton-roll',
+        cutTag: '3"–4" Wide Roll',
+        styleTitle: 'Wide Breathable Cotton-Spandex Boob Tape',
+        ergonomicWhy: 'Wider 7.5–10 cm strips spread shear tension across a larger skin zone so DD–I+ busts lift cleanly without creasing.',
+        lookFor: ['95% cotton / 5% spandex', 'Hypoallergenic acrylic adhesive', '5 m roll (2–5 outfits)'],
+        ctaLabel: 'Compare strapless alternatives',
+        guideHref: '/guide/best-strapless-bras-for-heavy-breasts/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'tape-silicone-covers',
+        cutTag: 'Skin Barrier',
+        styleTitle: 'Tapered-Edge Silicone Nipple Covers',
+        ergonomicWhy: 'Creates a smooth, non-adhesive protective barrier under body tape so removal stays gentle after 8+ hours.',
+        lookFor: ['8–10 cm diameter for DD+', 'Ultra-thin tapered edges', 'Reusable matte finish'],
+        ctaLabel: 'Check strapless sizing',
+        guideHref: '/tools/strapless-bra-size-calculator/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'tape-low-back-converter',
+        cutTag: 'Mid-Back Cut',
+        styleTitle: 'Low-Back Bra Strap Converter',
+        ergonomicWhy: 'Lowers your favorite structured bra band by 2–4 inches around the waist when your gown stops at mid-ribcage.',
+        lookFor: ['3-hook reinforced clip', 'Soft satin-backed elastic', 'Works with your fitted band'],
+        ctaLabel: 'Verify baseline band size',
+        guideHref: '/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
+  },
+  weight_loss_refit: {
+    heading: 'Smart Transitional Bras & Extenders During Weight Loss',
+    subhead: 'Protect your budget while your ribcage shrinks first—prioritize stretch-lace tops, spacer knit, and band extenders.',
+    cards: [
+      {
+        id: 'wl-stretch-lace-balconette',
+        cutTag: 'Adaptive Cup',
+        styleTitle: 'Unlined Stretch-Lace Balconette Bra',
+        ergonomicWhy: 'Multi-directional stretch lace adapts smoothly to softer upper-pole fullness without rigid foam gaping.',
+        lookFor: ['Elasticated stretch-lace upper cup', '3-part seamed lower lift', 'Buy on loosest hook'],
+        ctaLabel: 'Check breast shape fit',
+        guideHref: '/tools/breast-shape-calculator/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'wl-spacer-tshirt-bra',
+        cutTag: 'Smooth Knit',
+        styleTitle: 'Breathable 3D Spacer-Foam T-Shirt Bra',
+        ergonomicWhy: 'Flexible 3D knitted spacer cups conform to changing volume better than stiff molded foam domes.',
+        lookFor: ['Lightweight 3D spacer fabric', 'Flexible side-support sling', 'Smooth invisible neckline'],
+        ctaLabel: 'Compare brand sizing',
+        guideHref: '/brands/wacoal-bra-size-chart/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'wl-wireless-extender-kit',
+        cutTag: 'Interim Budget',
+        styleTitle: 'Adjustable Wireless Bralette + 3-Hook Extender',
+        ergonomicWhy: 'Bridges a 1–2 band transition cleanly while you wait for weight to stabilize for 2–3 months.',
+        lookFor: ['Multi-row hook closure', 'Wide non-rolling ribcage band', 'Soft cotton-lined extenders'],
+        ctaLabel: 'Find your wireless size',
+        guideHref: '/tools/bralette-wireless-size-calculator/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
   }
 };
 

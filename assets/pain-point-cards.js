@@ -263,6 +263,32 @@
       return;
     }
 
+    // 5c. Boob Tape & Backless Dress Calculator
+    if (path.includes('/tools/boob-tape-backless-bra-calculator')) {
+      const resBox = document.getElementById('tapeResult');
+      if (resBox) {
+        const update = () => {
+          renderBucket(resBox, 'backless_tape', 'Backless & Plunge Support');
+        };
+        new MutationObserver(update).observe(resBox, { childList: true, subtree: true });
+        setTimeout(update, 120);
+      }
+      return;
+    }
+
+    // 5d. Weight Loss Bra Size Calculator
+    if (path.includes('/tools/weight-loss-bra-size-calculator')) {
+      const resBox = document.getElementById('wlResult');
+      if (resBox) {
+        const update = () => {
+          renderBucket(resBox, 'weight_loss_refit', 'Transitional Refit Strategy');
+        };
+        new MutationObserver(update).observe(resBox, { childList: true, subtree: true });
+        setTimeout(update, 120);
+      }
+      return;
+    }
+
     // 6. Homepage main Bra Size Calculator (#size-result / #size-us)
     const sizeResult = document.getElementById('size-result');
     const sizeUs = document.getElementById('size-us');
