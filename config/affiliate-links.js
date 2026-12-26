@@ -447,6 +447,78 @@ const BUCKETS = {
         affiliateUrl: 'TODO_FILL_REAL_URL'
       }
     ]
+  },
+  shapewear_bodysuit: {
+    heading: 'Sculpting Shapewear Bodysuits for Fuller Busts & Long Torsos',
+    subhead: 'Pair targeted 360° waist smoothing with open-bust or non-compressive chest panels so shoulders never strain.',
+    cards: [
+      {
+        id: 'body-open-bust-sculpt',
+        cutTag: 'DD–J Friendly',
+        styleTitle: 'Open-Bust (WYOB) Sculpting Bodysuit',
+        ergonomicWhy: 'U-shaped underbust neckline anchors cleanly below your own bra so waist smoothing never flattens cup depth.',
+        lookFor: ['Wear-your-own-bra U-cut', 'Adjustable shoulder straps', 'Cotton-lined hook gusset'],
+        ctaLabel: 'Check strapless bra options',
+        guideHref: '/guide/best-strapless-bras-for-heavy-breasts/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'body-dual-density-seamless',
+        cutTag: 'Everyday Smooth',
+        styleTitle: 'Dual-Density Seamless Sculpting Bodysuit',
+        ergonomicWhy: 'Targeted firm knit at the waist transitions into lighter stretch fabric across the bust for natural lift.',
+        lookFor: ['Non-compressive bust zone', 'Breathable micro-nylon knit', 'Size up for long torsos'],
+        ctaLabel: 'Compare SKIMS fit guide',
+        guideHref: '/brands/skims-bra-size-guide/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'body-boned-midriff',
+        cutTag: 'Zero Roll-Down',
+        styleTitle: 'Flexible-Boned Sculpting Midriff Bodysuit',
+        ergonomicWhy: 'Hidden flexible side boning stops waistband rolling during sitting and bending without pinching ribs.',
+        lookFor: ['Flexible side stays', 'Silicone hem grip', 'Wide comfort shoulder straps'],
+        ctaLabel: 'Verify baseline bra size',
+        guideHref: '/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
+  },
+  minimizer_support: {
+    heading: 'Engineered Minimizer Bras for Tailored Shirts & Blazers',
+    subhead: 'Order your true measured band and cup—wider-base woven cups reduce forward projection cleanly.',
+    cards: [
+      {
+        id: 'min-wacoal-visual-effects',
+        cutTag: 'Up to US I',
+        styleTitle: 'Sheer-Mesh Underwire Minimizer Bra',
+        ergonomicWhy: 'Low-stretch woven mesh redistributes bust volume laterally to trim ~1 inch of forward apex depth.',
+        lookFor: ['Non-stretch woven cup', 'Wide comfort leotard back', 'Flat seam-free outer finish'],
+        ctaLabel: 'Check Wacoal sizing chart',
+        guideHref: '/brands/wacoal-bra-size-chart/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'min-chantelle-c-magnifique',
+        cutTag: 'French Atelier',
+        styleTitle: 'Seamless Molded Minimizer Bra',
+        ergonomicWhy: 'Unlined single-ply stretch-controlled fabric smooths under silk blouses and tailored jackets.',
+        lookFor: ['Unlined molded simplex cup', 'Cushioned center gore', 'Wide-sweep side wire'],
+        ctaLabel: 'Check Chantelle conversion',
+        guideHref: '/brands/chantelle-french-to-us-size/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'min-wireless-sling',
+        cutTag: 'Wire-Free',
+        styleTitle: 'Structured Wireless Minimizer Bra',
+        ergonomicWhy: 'Internal side-support sling softly reduces forward projection with zero wire pressure on sensitive ribs.',
+        lookFor: ['Wide 3–4 hook underband', 'Padded stress-relief straps', 'Breathable interior sling'],
+        ctaLabel: 'Read heavy-bust guide',
+        guideHref: '/guide/best-bras-for-heavy-breasts/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
   }
 };
 

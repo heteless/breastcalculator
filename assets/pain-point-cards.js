@@ -289,6 +289,32 @@
       return;
     }
 
+    // 5e. Shapewear Bodysuit Size Calculator
+    if (path.includes('/tools/shapewear-bodysuit-size-calculator')) {
+      const resBox = document.getElementById('bodysuitResult');
+      if (resBox) {
+        const update = () => {
+          renderBucket(resBox, 'shapewear_bodysuit', 'Torso & Bust Sculpting Match');
+        };
+        new MutationObserver(update).observe(resBox, { childList: true, subtree: true });
+        setTimeout(update, 120);
+      }
+      return;
+    }
+
+    // 5f. Minimizer Bra Size Calculator
+    if (path.includes('/tools/minimizer-bra-size-calculator')) {
+      const resBox = document.getElementById('minimizerResult');
+      if (resBox) {
+        const update = () => {
+          renderBucket(resBox, 'minimizer_support', 'Lateral Projection Trim');
+        };
+        new MutationObserver(update).observe(resBox, { childList: true, subtree: true });
+        setTimeout(update, 120);
+      }
+      return;
+    }
+
     // 6. Homepage main Bra Size Calculator (#size-result / #size-us)
     const sizeResult = document.getElementById('size-result');
     const sizeUs = document.getElementById('size-us');

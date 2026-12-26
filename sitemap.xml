@@ -1463,12 +1463,24 @@
     <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-maternity-calc.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://breastcalculator.com/tools/minimizer-bra-size-calculator/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/tools-cup-depth-ratio-calculator.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://breastcalculator.com/tools/plus-size-bra-calculator/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/tools-plus-size-bra-calculator.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/plus-size-support-atelier.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/tools/shapewear-bodysuit-size-calculator/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/tools-bralette-wireless-size-calculator.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/tools/sister-size-calculator/</loc>
