@@ -247,6 +247,63 @@
         new MutationObserver(update).observe(resBox, { childList: true, subtree: true });
         setTimeout(update, 120);
       }
+      return;
+    }
+
+    // 6. Homepage main Bra Size Calculator (#size-result / #size-us)
+    const sizeResult = document.getElementById('size-result');
+    const sizeUs = document.getElementById('size-us');
+    if (sizeResult && sizeUs) {
+      const updateHome = () => {
+        if (sizeResult.hidden) return;
+        const label = (sizeUs.textContent || '').trim().toUpperCase();
+        if (!/^\d{2}[A-Z]+$/.test(label)) return;
+        const cup = label.replace(/^\d{2}/, '');
+        const heavyCups = ['D', 'DD', 'DDD', 'E', 'F', 'G', 'H', 'I', 'J'];
+        const bucket = heavyCups.includes(cup) ? 'heavy_bust_support' : 'balanced_everyday_support';
+        renderBucket(sizeResult, bucket, `Size ${label}`);
+      };
+      new MutationObserver(updateHome).observe(sizeResult, { attributes: true, childList: true, subtree: true });
+      setTimeout(updateHome, 160);
+      return;
+    }
+
+    // 7. All 12 /brands/* calculators ([data-brand-calc])
+    const brandCalc = document.querySelector('[data-brand-calc]');
+    if (brandCalc) {
+      const brandSlug = (brandCalc.getAttribute('data-brand-calc') || '').toLowerCase();
+      const brandBucketMap = {
+        panache: ['shape_projected_narrow', 'Panache UK Deep-Cup Fit'],
+        freya: ['shape_projected_narrow', 'Freya UK Projected Fit'],
+        elomi: ['heavy_bust_support', 'Elomi Full-Bust Support'],
+        wacoal: ['heavy_bust_support', 'Wacoal Structured Support'],
+        chantelle: ['shape_fuller_below', 'Chantelle French Atelier Fit'],
+        natori: ['shape_shallow_wide', 'Natori Shallow & Wide-Root Fit'],
+        thirdlove: ['balanced_everyday_support', 'ThirdLove Half-Cup & Everyday Fit'],
+        skims: ['balanced_everyday_support', 'Skims Smooth Everyday Fit'],
+        'victorias-secret': ['balanced_everyday_support', "Victoria's Secret Fit Match"],
+        aerie: ['shape_shallow_wide', 'Aerie Wireless & Demi Fit'],
+        'savage-x-fenty': ['balanced_everyday_support', 'Savage X Fenty Fit Match'],
+        lululemon: ['sports_high_impact', 'Lululemon Athletic Support']
+      };
+      const [bucket, label] = brandBucketMap[brandSlug] || ['balanced_everyday_support', 'Brand Fit Match'];
+      renderBucket(brandCalc, bucket, label);
+      return;
+    }
+
+    // 8. Bra Size Comparison Visualizer ([data-bra-visualizer])
+    const viz = document.querySelector('[data-bra-visualizer]');
+    if (viz) {
+      renderBucket(viz, 'heavy_bust_support', 'Cup Depth & Support Comparison');
+      return;
+    }
+
+    // 9. Commercial Ergonomics Buyer Guides ([data-pain-point-bucket])
+    const guideAnchor = document.querySelector('[data-pain-point-bucket]');
+    if (guideAnchor) {
+      const bucket = guideAnchor.getAttribute('data-pain-point-bucket');
+      const label = guideAnchor.getAttribute('data-pain-point-label') || 'Ergonomic Buyer Guide';
+      if (bucket) renderBucket(guideAnchor, bucket, label);
     }
   }
 

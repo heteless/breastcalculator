@@ -119,8 +119,13 @@ function prepareHtml(html, rel) {
   if (['index.html','tools/breast-weight-calculator/index.html','tools/breast-volume-calculator/index.html','tools/breast-shape-calculator/index.html','tools/bra-size-visualizer/index.html','tools/east-west-splayed-breast-calculator/index.html','tools/sports-bra-impact-calculator/index.html'].includes(rel) && !html.includes('/assets/tool-sync.js')) {
     html = html.replace('</head>', '<script src="/assets/tool-sync.js" defer></script></head>');
   }
-  // Pain-point ergonomic style & affiliate recommendation cards on high-intent tool pages.
-  if (['tools/breast-weight-calculator/index.html','tools/breast-shape-calculator/index.html','tools/east-west-splayed-breast-calculator/index.html','tools/sports-bra-impact-calculator/index.html','tools/breast-pump-flange-size-calculator/index.html'].includes(rel) && !html.includes('/assets/pain-point-cards.js')) {
+  // Pain-point ergonomic style & affiliate recommendation cards on high-intent tool, home, brand, and buyer-guide pages.
+  const isPainPointTarget =
+    rel === 'index.html' ||
+    ['tools/breast-weight-calculator/index.html','tools/breast-shape-calculator/index.html','tools/east-west-splayed-breast-calculator/index.html','tools/sports-bra-impact-calculator/index.html','tools/breast-pump-flange-size-calculator/index.html','tools/bra-size-visualizer/index.html'].includes(rel) ||
+    /^brands\/[^/]+\/index\.html$/.test(rel) ||
+    /^guide\/best-/.test(rel);
+  if (isPainPointTarget && !html.includes('/assets/pain-point-cards.js')) {
     html = html.replace('</head>', '<script src="/assets/pain-point-cards.js" defer></script></head>');
   }
   // Auto-add inputmode="decimal" to numeric inputs missing it so mobile shows the decimal keypad.

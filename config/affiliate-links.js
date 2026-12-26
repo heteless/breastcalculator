@@ -27,7 +27,7 @@ const BUCKETS = {
         ergonomicWhy: 'Vertical + diagonal cup seams lift tissue forward without relying on tight shoulder straps.',
         lookFor: ['3-hook or 4-hook firm band', 'Center-pull non-stretch straps', 'Unlined laminated bottom cup'],
         ctaLabel: 'Compare wide-strap balconette fits',
-        guideHref: '/guide/bra-fit-by-shape/',
+        guideHref: '/guide/best-bras-for-heavy-breasts/',
         affiliateUrl: 'TODO_FILL_REAL_URL'
       },
       {
@@ -37,7 +37,7 @@ const BUCKETS = {
         ergonomicWhy: 'Redistributes projection across a slightly wider wire profile to reduce forward torque and button gapping.',
         lookFor: ['Wide U-back wing', 'Smooth breathable simplex fabric', 'Tack-flat center gore'],
         ctaLabel: 'Explore structured minimizer cuts',
-        guideHref: '/brands/',
+        guideHref: '/guide/best-bras-for-heavy-breasts/',
         affiliateUrl: 'TODO_FILL_REAL_URL'
       },
       {
@@ -47,7 +47,7 @@ const BUCKETS = {
         ergonomicWhy: 'Supports each breast independently rather than flattening against the ribcage, cutting vertical bounce.',
         lookFor: ['Padded silicone-encased underwire', 'Convertible J-hook racerback', 'Moisture-wicking spacer mesh'],
         ctaLabel: 'Check encapsulation sports styles',
-        guideHref: '/tools/sports-bra-impact-calculator/',
+        guideHref: '/guide/best-high-impact-sports-bras-d-plus/',
         affiliateUrl: 'TODO_FILL_REAL_URL'
       }
     ]
@@ -207,7 +207,7 @@ const BUCKETS = {
         ergonomicWhy: 'An angled outer panel cradles lateral tissue forward and prevents side-bra spill under the arm.',
         lookFor: ['Dedicated side-support panel', 'Tall smooth side wing', 'Wide enough outer wire'],
         ctaLabel: 'Read side-bulge ergonomics',
-        guideHref: '/specials/accessory-breast-guide/',
+        guideHref: '/guide/best-side-support-bras-underarm-bulge/',
         affiliateUrl: 'TODO_FILL_REAL_URL'
       },
       {
@@ -217,7 +217,7 @@ const BUCKETS = {
         ergonomicWhy: 'Low center bridge avoids pressing into a wider sternum while angled cups draw tissue inward.',
         lookFor: ['Low tacking center gore', 'Slightly angled outer wing', 'Flexible side boning'],
         ctaLabel: 'Explore lateral biomechanics',
-        guideHref: '/research/lateral-breast-displacement-biomechanics/',
+        guideHref: '/guide/best-bras-for-east-west-wide-set-breasts/',
         affiliateUrl: 'TODO_FILL_REAL_URL'
       },
       {
@@ -243,7 +243,7 @@ const BUCKETS = {
         ergonomicWhy: 'Individually frames each breast with low-stretch cradle fabric to limit multi-axis bounce during running.',
         lookFor: ['Padded underwire channel', 'Convertible J-hook back', '3-row cushioned hook-and-eye'],
         ctaLabel: 'Read sports bra engineering guide',
-        guideHref: '/sports-bra-guide/',
+        guideHref: '/guide/best-high-impact-sports-bras-d-plus/',
         affiliateUrl: 'TODO_FILL_REAL_URL'
       },
       {
@@ -279,7 +279,7 @@ const BUCKETS = {
         ergonomicWhy: 'Steps down standard 24 mm or 28 mm shields cleanly to 13–21 mm without buying brand-new shells.',
         lookFor: ['BPA-free soft medical-grade silicone', 'Exact mm diameter markings', 'Compatible with 24 mm tunnel'],
         ctaLabel: 'Check maternity bra sizing',
-        guideHref: '/tools/maternity-nursing-bra-calculator/',
+        guideHref: '/guide/best-silicone-flange-inserts-pumping-bras/',
         affiliateUrl: 'TODO_FILL_REAL_URL'
       },
       {
