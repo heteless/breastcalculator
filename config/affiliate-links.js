@@ -347,12 +347,12 @@ const BUCKETS = {
       {
         id: 'strapless-wacoal-red-carpet',
         cutTag: 'Up to US I',
-        styleTitle: 'Structured Full-Bust Strapless Bra',
-        ergonomicWhy: 'Wide cushioned band with top-and-bottom silicone grip strips anchors smoothly under fitted formalwear.',
+        styleTitle: 'Wacoal Red Carpet Convertible Strapless Bra (854119)',
+        ergonomicWhy: 'Wide cushioned band with top-and-bottom silicone grip strips anchors smoothly under fitted formalwear up to US I cup.',
         lookFor: ['Dual medical-grade silicone strips', '4-hook firm power-mesh band', 'Removable convertible straps'],
-        ctaLabel: 'Check Wacoal sizing chart',
+        ctaLabel: 'View Wacoal Red Carpet on Amazon',
         guideHref: '/brands/wacoal-bra-size-chart/',
-        affiliateUrl: 'TODO_FILL_REAL_URL'
+        affiliateUrl: 'https://link.amazon/B0d0C5t12'
       },
       {
         id: 'strapless-longline-bustier',
