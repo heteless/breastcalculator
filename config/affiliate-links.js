@@ -284,13 +284,13 @@ const BUCKETS = {
       },
       {
         id: 'pump-sized-shields',
-        cutTag: '24–36 mm Fit',
-        styleTitle: 'Soft-Rim Ergonomic Breast Shields',
-        ergonomicWhy: 'Oval 105° angled rim distributes suction pressure evenly across the breast slope instead of pinching.',
-        lookFor: ['105° wide-angle rim', 'Soft flexible silicone edge', 'Exact mm tunnel match'],
-        ctaLabel: 'Explore nursing bra guide',
-        guideHref: '/tools/maternity-nursing-bra-calculator/',
-        affiliateUrl: 'TODO_FILL_REAL_URL'
+        cutTag: 'Adjustable Fit',
+        styleTitle: 'Simple Wishes Hands-Free Adjustable Pumping Bra',
+        ergonomicWhy: '10-inch hook-and-loop back panel adjusts cleanly across postpartum ribcage changes while locking 13–36 mm flanges upright.',
+        lookFor: ['10-inch adjustable back panel', '4-layer secure flange hold', 'Removable straps + zip center'],
+        ctaLabel: 'View Simple Wishes on Amazon',
+        guideHref: '/guide/best-silicone-flange-inserts-pumping-bras/',
+        affiliateUrl: 'https://link.amazon/B0bll0rlV'
       },
       {
         id: 'pump-hands-free-bra',
