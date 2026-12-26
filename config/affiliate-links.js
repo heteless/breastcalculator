@@ -303,6 +303,78 @@ const BUCKETS = {
         affiliateUrl: 'TODO_FILL_REAL_URL'
       }
     ]
+  },
+  asymmetrical_fit: {
+    heading: 'Ergonomic Bras & Silicone Balancers for Uneven Breasts',
+    subhead: 'Always fit the cup to your fuller side, then balance the smaller side cleanly without wire pinching.',
+    cards: [
+      {
+        id: 'asym-concave-silicone',
+        cutTag: '1–2+ Cup Gap',
+        styleTitle: 'Concave Silicone Breast Balancer',
+        ergonomicWhy: 'Medical-grade skin-warming silicone mimics natural drape and anchors under the smaller breast without shifting.',
+        lookFor: ['Concave curved back', 'Matched to your cc delta', 'Washable hypoallergenic silicone'],
+        ctaLabel: 'Compare asymmetry fit strategies',
+        guideHref: '/tools/asymmetrical-breast-size-calculator/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'asym-stretch-lace',
+        cutTag: '0.5–1 Cup Gap',
+        styleTitle: 'Stretch-Lace Balconette or Spacer Bra',
+        ergonomicWhy: 'Multi-directional stretch lace and 3D spacer knit hug both sides smoothly without rigid upper-cup gaping.',
+        lookFor: ['Elasticated stretch-lace top', 'Flexible 3D spacer cup', 'Fully adjustable straps'],
+        ctaLabel: 'Explore stretch-lace cuts',
+        guideHref: '/guide/bra-fit-by-shape/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'asym-removable-cookie',
+        cutTag: 'Built-In Pocket',
+        styleTitle: 'Removable-Pad Plunge or Pocketed Bra',
+        ergonomicWhy: 'Keep the lightweight foam pad inside the smaller cup and remove it from the larger side for instant balance.',
+        lookFor: ['Interior cotton-lined pockets', 'Removable graduated cookie pad', 'Smooth low-profile neckline'],
+        ctaLabel: 'Compare brand sizing charts',
+        guideHref: '/brands/thirdlove-bra-size-chart/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
+  },
+  strapless_heavy: {
+    heading: 'Engineered Strapless Bras for Heavy Busts (DD–J)',
+    subhead: 'With zero shoulder straps, prioritize 4-to-5-hook bands, vertical side boning, and dual silicone grip strips.',
+    cards: [
+      {
+        id: 'strapless-wacoal-red-carpet',
+        cutTag: 'Up to US I',
+        styleTitle: 'Structured Full-Bust Strapless Bra',
+        ergonomicWhy: 'Wide cushioned band with top-and-bottom silicone grip strips anchors smoothly under fitted formalwear.',
+        lookFor: ['Dual medical-grade silicone strips', '4-hook firm power-mesh band', 'Removable convertible straps'],
+        ctaLabel: 'Check Wacoal sizing chart',
+        guideHref: '/brands/wacoal-bra-size-chart/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'strapless-longline-bustier',
+        cutTag: 'Longline',
+        styleTitle: 'Boned Longline Strapless Bustier',
+        ergonomicWhy: 'Extended torso band spreads downward cantilever torque across the ribcage and stops rolling.',
+        lookFor: ['Vertical side & back boning', '3-part seamed cup cradle', '5+ hook torso closure'],
+        ctaLabel: 'Read heavy-bust engineering',
+        guideHref: '/guide/best-bras-for-heavy-breasts/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'strapless-elomi-uk',
+        cutTag: 'UK DD–HH',
+        styleTitle: '3-Part Foam-Lined UK Full-Bust Strapless',
+        ergonomicWhy: 'Deep UK-graded wires and power-net wings deliver clean separation without flattening projected busts.',
+        lookFor: ['Native UK cup grading', 'Tall side-support wing', 'Firm tacking center gore'],
+        ctaLabel: 'Convert UK to US sizes',
+        guideHref: '/brands/elomi-bra-size-calculator/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
   }
 };
 

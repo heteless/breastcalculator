@@ -250,6 +250,19 @@
       return;
     }
 
+    // 5b. Asymmetrical Breast Size Calculator
+    if (path.includes('/tools/asymmetrical-breast-size-calculator')) {
+      const resBox = document.getElementById('asymResult');
+      if (resBox) {
+        const update = () => {
+          renderBucket(resBox, 'asymmetrical_fit', 'Left/Right Volume Balance');
+        };
+        new MutationObserver(update).observe(resBox, { childList: true, subtree: true });
+        setTimeout(update, 120);
+      }
+      return;
+    }
+
     // 6. Homepage main Bra Size Calculator (#size-result / #size-us)
     const sizeResult = document.getElementById('size-result');
     const sizeUs = document.getElementById('size-us');

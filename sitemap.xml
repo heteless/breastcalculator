@@ -1168,6 +1168,12 @@
     <image:image><image:loc>https://breastcalculator.com/images/og/tools-maternity-nursing-bra-calculator.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://breastcalculator.com/guide/best-strapless-bras-for-heavy-breasts/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/guide-bra-fit-by-shape.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://breastcalculator.com/guide/bra-fit-by-shape/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -1292,6 +1298,12 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/tools.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/us-cup-size-chart.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/tools/asymmetrical-breast-size-calculator/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/tools-breast-shape-calculator.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/tools/bra-comparison/</loc>
