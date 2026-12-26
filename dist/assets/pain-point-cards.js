@@ -1,0 +1,219 @@
+window.__BC_PAIN_CARDS_CFG={"enabled":false,"disclosure":"Affiliate Disclosure: As an independent apparel-ergonomics lab, we may earn a small commission if you purchase through partner links below, at no extra cost to you.","buckets":{"heavy_bust_support":{"heading":"Ergonomic Bra Cuts for Heavier Bust Load (> 2.0 lbs / 0.9 kg)","subhead":"Prioritize wide load-bearing bands, multi-part seamed cups, and padded center-pull straps to shift weight off the trapezius.","cards":[{"id":"heavy-wide-strap-balconette","cutTag":"3-Part Seamed","styleTitle":"Wide-Strap Full-Support Balconette","ergonomicWhy":"Vertical + diagonal cup seams lift tissue forward without relying on tight shoulder straps.","lookFor":["3-hook or 4-hook firm band","Center-pull non-stretch straps","Unlined laminated bottom cup"],"ctaLabel":"Compare wide-strap balconette fits","guideHref":"/guide/bra-fit-by-shape/","href":null,"isSponsored":false},{"id":"heavy-unlined-minimizer","cutTag":"Even Distribution","styleTitle":"Structured Unlined Minimizer","ergonomicWhy":"Redistributes projection across a slightly wider wire profile to reduce forward torque and button gapping.","lookFor":["Wide U-back wing","Smooth breathable simplex fabric","Tack-flat center gore"],"ctaLabel":"Explore structured minimizer cuts","guideHref":"/brands/","href":null,"isSponsored":false},{"id":"heavy-encapsulation-sports","cutTag":"High Impact","styleTitle":"Wired Encapsulation Sports Bra","ergonomicWhy":"Supports each breast independently rather than flattening against the ribcage, cutting vertical bounce.","lookFor":["Padded silicone-encased underwire","Convertible J-hook racerback","Moisture-wicking spacer mesh"],"ctaLabel":"Check encapsulation sports styles","guideHref":"/tools/sports-bra-impact-calculator/","href":null,"isSponsored":false}]},"balanced_everyday_support":{"heading":"Ergonomic Everyday Bra Cuts for Balanced Bust Weight","subhead":"Focus on matching wire width to your breast root and keeping the band level across your back.","cards":[{"id":"balanced-spacer-tshirt","cutTag":"Breathable Molded","styleTitle":"Spacer-Foam T-Shirt Bra","ergonomicWhy":"3D spacer knit adapts to minor side-to-side asymmetry without rigid cup gaping.","lookFor":["Flexible spacer cup foam","Low-profile flat seams","Snug band on loosest hook"],"ctaLabel":"Check T-shirt bra fit notes","guideHref":"/brands/","href":null,"isSponsored":false},{"id":"balanced-stretch-lace","cutTag":"Adaptive Top","styleTitle":"Stretch-Lace Demi or Balconette","ergonomicWhy":"Elasticated upper lace accommodates monthly volume shifts without cutting into upper tissue.","lookFor":["Stretch lace upper panel","Firm lower cup sling","True-to-root wire width"],"ctaLabel":"Compare demi vs balconette","guideHref":"/guide/bra-fit-by-shape/","href":null,"isSponsored":false},{"id":"balanced-wireless-contour","cutTag":"Wire-Free","styleTitle":"Molded-Channel Wireless Bralette","ergonomicWhy":"Bonded underband channels deliver light lift without underwire pressure during long desk days.","lookFor":["Wide ribbed or bonded underband","Adjustable band hooks","Defined center separation"],"ctaLabel":"Explore wireless sizing guide","guideHref":"/tools/bralette-wireless-size-calculator/","href":null,"isSponsored":false}]},"shape_shallow_wide":{"heading":"Recommended Cuts for Shallow & Wide-Root Profiles","subhead":"Look for open upper edges and wider underwires so cups never gap at the top or pinch at the sides.","cards":[{"id":"shallow-half-cup","cutTag":"Open Top","styleTitle":"Vertical-Seam Padded Half-Cup","ergonomicWhy":"Open horizontal neckline follows gradual upper slope without leaving hollow space near the strap.","lookFor":["Vertical cup seams only","Wider underwire U-shape","Low-to-medium center gore"],"ctaLabel":"See half-cup geometry guide","guideHref":"/guide/half-cup-bra-sizes/","href":null,"isSponsored":false},{"id":"shallow-contour-plunge","cutTag":"Gentle Slope","styleTitle":"Shallow Contour Plunge","ergonomicWhy":"Graduated cup depth matches wider, shallower tissue distribution smoothly under knits.","lookFor":["Tapered upper cup edge","Wide-set flexible wires","Smooth microfiber finish"],"ctaLabel":"Compare shallow-friendly brands","guideHref":"/brands/","href":null,"isSponsored":false},{"id":"shallow-tapered-demi","cutTag":"Wide Wire","styleTitle":"Wide-Wire Mesh Demi","ergonomicWhy":"Encloses lateral tissue cleanly under the arm so wires never rest on breast tissue.","lookFor":["Tall, smooth side wing","Wide wire cradle","Sheer or flat-seam edge"],"ctaLabel":"Check cup depth ratio","guideHref":"/tools/cup-depth-ratio-calculator/","href":null,"isSponsored":false}]},"shape_projected_narrow":{"heading":"Recommended Cuts for Projected & Narrow-Root Profiles","subhead":"Choose deep apex construction and narrower wires so the underwire stays seated in the inframammary fold.","cards":[{"id":"projected-seamed-balconette","cutTag":"Deep Apex","styleTitle":"3-Part Unlined Seamed Balconette","ergonomicWhy":"Multi-panel seaming creates immediate depth right at the wire, preventing bottom-cup wrinkling.","lookFor":["Immediate projection at wire","Narrower U-shaped wire","Stretch-lace top edge"],"ctaLabel":"Explore projected UK/EU brands","guideHref":"/brands/panache-uk-to-us-size/","href":null,"isSponsored":false},{"id":"projected-stretch-full","cutTag":"Full Support","styleTitle":"Side-Support Stretch-Lace Full Cup","ergonomicWhy":"Combines deep lower cups with lateral sling panels for forward shaping and high stability.","lookFor":["Internal side-support panel","Deep cup depth ratio (> 1.45)","Firm 3-hook band"],"ctaLabel":"Check diagnostic bra table","guideHref":"/guide/diagnostic-bra-reference/","href":null,"isSponsored":false},{"id":"projected-deep-plunge","cutTag":"Low Gore","styleTitle":"Unlined Deep-Cup Plunge","ergonomicWhy":"Gives close-set projected profiles room at the center without gore digging or quad-boob.","lookFor":["Narrow overlapping center gore","Seamed unlined lower cup","No stiff foam walls"],"ctaLabel":"Compare cup depth & width","guideHref":"/tools/bra-comparison/","href":null,"isSponsored":false}]},"shape_fuller_below":{"heading":"Recommended Cuts for Fuller-Below & Relaxed Profiles","subhead":"Prioritize firm lower-cup cradling and gently closed upper edges to eliminate top-cup gaping.","cards":[{"id":"full-below-closed-balconette","cutTag":"Closed Top","styleTitle":"Closed-Top Stretch-Lace Balconette","ergonomicWhy":"Softly angled top lace lies flat against gentler upper slopes while the lower seam lifts from beneath.","lookFor":["Elasticated top trim","Firm non-stretch lower cup","Medium-height center gore"],"ctaLabel":"Read shape-by-cut guide","guideHref":"/guide/bra-fit-by-shape/","href":null,"isSponsored":false},{"id":"full-below-plunge","cutTag":"No Top Gaping","styleTitle":"Lined Lower-Support Plunge","ergonomicWhy":"Lower neckline removes excess upper-cup fabric that typically gaps on bottom-full shapes.","lookFor":["Shorter cup height","Structured lower cradle","Adjustable center-pull straps"],"ctaLabel":"Check sister sizes & depth","guideHref":"/tools/sister-size-calculator/","href":null,"isSponsored":false},{"id":"full-below-spacer","cutTag":"Smooth Lift","styleTitle":"Contour Spacer Full-Coverage","ergonomicWhy":"Molds smoothly over fuller lower tissue while keeping a natural rounded silhouette under tees.","lookFor":["Flexible spacer foam","Wide underband anchor","Tapered upper edge"],"ctaLabel":"Compare brand fit notes","guideHref":"/brands/","href":null,"isSponsored":false}]},"splayed_east_west":{"heading":"Recommended Cuts for East-West & Wide-Set Spacing","subhead":"Use internal side-support panels and lower center gores to guide tissue gently toward the midline without pinching.","cards":[{"id":"splayed-side-support","cutTag":"Side Sling","styleTitle":"4-Part Side-Support Sling Bra","ergonomicWhy":"An angled outer panel cradles lateral tissue forward and prevents side-bra spill under the arm.","lookFor":["Dedicated side-support panel","Tall smooth side wing","Wide enough outer wire"],"ctaLabel":"Read side-bulge ergonomics","guideHref":"/specials/accessory-breast-guide/","href":null,"isSponsored":false},{"id":"splayed-low-gore-plunge","cutTag":"Centering","styleTitle":"Low-Gore Centering Plunge","ergonomicWhy":"Low center bridge avoids pressing into a wider sternum while angled cups draw tissue inward.","lookFor":["Low tacking center gore","Slightly angled outer wing","Flexible side boning"],"ctaLabel":"Explore lateral biomechanics","guideHref":"/research/lateral-breast-displacement-biomechanics/","href":null,"isSponsored":false},{"id":"splayed-tshirt-centering","cutTag":"Smooth Contour","styleTitle":"Side-Smoothing T-Shirt Bra","ergonomicWhy":"Taller wing panels and sculpted outer cup walls create a centered profile under fitted tops.","lookFor":["High smoothing back wing","Center-pull strap placement","Breathable spacer cup"],"ctaLabel":"Compare brand wire widths","guideHref":"/guide/diagnostic-bra-reference/","href":null,"isSponsored":false}]},"sports_high_impact":{"heading":"Ergonomic Sports Bra Architectures for Your Impact Profile","subhead":"Matched to vertical displacement control, knitted fabric tension, and band-anchor stability.","cards":[{"id":"sports-encapsulation-wired","cutTag":"Encapsulation","styleTitle":"Wired Encapsulation High-Impact Bra","ergonomicWhy":"Individually frames each breast with low-stretch cradle fabric to limit multi-axis bounce during running.","lookFor":["Padded underwire channel","Convertible J-hook back","3-row cushioned hook-and-eye"],"ctaLabel":"Read sports bra engineering guide","guideHref":"/sports-bra-guide/","href":null,"isSponsored":false},{"id":"sports-hybrid-comp-encap","cutTag":"Hybrid","styleTitle":"Compression + Encapsulation Hybrid","ergonomicWhy":"Molded interior cups stabilize shape while a firm outer knitted shell dampens high-frequency motion.","lookFor":["Firm low-elongation underband","Wide padded non-slip straps","Breathable mesh back panel"],"ctaLabel":"Compare band & cup sizing","guideHref":"/","href":null,"isSponsored":false},{"id":"sports-zip-front","cutTag":"Easy On/Off","styleTitle":"Front-Zip Adjustable High-Support Bra","ergonomicWhy":"Locking front zipper with interior hook lets you wear a truly snug performance band without struggling overhead.","lookFor":["Auto-lock zipper with fabric guard","Velcro or multi-hook strap adjust","Flatlock chafe-free seams"],"ctaLabel":"Check band fit checklist","guideHref":"/tools/bra-fit-checker/","href":null,"isSponsored":false}]},"pump_flange_fit":{"heading":"Ergonomic Pumping Fit Accessories for Your Flange Size","subhead":"A true 2–4 mm clearance around the nipple base reduces tunnel friction and improves pumping comfort.","cards":[{"id":"pump-silicone-inserts","cutTag":"13–21 mm Fit","styleTitle":"Food-Grade Silicone Flange Insert Set","ergonomicWhy":"Steps down standard 24 mm or 28 mm shields cleanly to 13–21 mm without buying brand-new shells.","lookFor":["BPA-free soft medical-grade silicone","Exact mm diameter markings","Compatible with 24 mm tunnel"],"ctaLabel":"Check maternity bra sizing","guideHref":"/tools/maternity-nursing-bra-calculator/","href":null,"isSponsored":false},{"id":"pump-sized-shields","cutTag":"24–36 mm Fit","styleTitle":"Soft-Rim Ergonomic Breast Shields","ergonomicWhy":"Oval 105° angled rim distributes suction pressure evenly across the breast slope instead of pinching.","lookFor":["105° wide-angle rim","Soft flexible silicone edge","Exact mm tunnel match"],"ctaLabel":"Explore nursing bra guide","guideHref":"/tools/maternity-nursing-bra-calculator/","href":null,"isSponsored":false},{"id":"pump-hands-free-bra","cutTag":"Hands-Free","styleTitle":"Structured Hands-Free Pumping Bra","ergonomicWhy":"Reinforced flange slits keep tunnels perpendicular to the breast so shields do not tilt or leak.","lookFor":["No-dig wide underband","Layered overlap flange opening","4-hook extender included"],"ctaLabel":"Find your nursing band size","guideHref":"/","href":null,"isSponsored":false}]}}};
+(() => {
+'use strict';
+const STYLE_ID = 'bc-pain-point-cards-css';
+const SLOT_ID = 'bc-pain-point-slot';
+function injectStyles() {
+if (document.getElementById(STYLE_ID)) return;
+const style = document.createElement('style');
+style.id = STYLE_ID;
+style.textContent = [
+'.bc-ppc-wrap{margin:20px 0 8px;padding:18px 18px 16px;background:linear-gradient(180deg,#fffaf6 0%,#fff 100%);border:1px solid #eadcd0;border-radius:16px;text-align:left}',
+'.bc-ppc-kicker{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#8f4a53;font-weight:700;margin:0 0 4px}',
+'.bc-ppc-title{font-family:var(--font-serif,Georgia,serif);font-size:1.12rem;color:#32241e;margin:0 0 6px;line-height:1.3}',
+'.bc-ppc-sub{font-size:.86rem;color:#5f4a41;margin:0 0 14px;line-height:1.55}',
+'.bc-ppc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}',
+'@media(max-width:760px){.bc-ppc-grid{grid-template-columns:1fr}}',
+'.bc-ppc-card{background:#fff;border:1px solid #ece0d5;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 10px rgba(82,52,40,.04)}',
+'.bc-ppc-tag{display:inline-block;align-self:flex-start;font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#7a3e47;background:#faeff0;border:1px solid #eed5d8;border-radius:999px;padding:2px 9px}',
+'.bc-ppc-card h4{font-family:var(--font-serif,Georgia,serif);font-size:.98rem;color:#2f201b;margin:0;line-height:1.3}',
+'.bc-ppc-why{font-size:.82rem;color:#56433b;margin:0;line-height:1.5}',
+'.bc-ppc-list{margin:0;padding-left:16px;font-size:.79rem;color:#624e45;line-height:1.5}',
+'.bc-ppc-list li{margin-bottom:2px}',
+'.bc-ppc-cta{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:999px;font-size:.81rem;font-weight:600;text-decoration:none;border:1px solid #8f4a53;color:#8f4a53;background:#fff9f5;transition:background .15s,color .15s}',
+'.bc-ppc-cta:hover{background:#8f4a53;color:#fff}',
+'.bc-ppc-cta.is-sponsored{background:#8f4a53;color:#fff}',
+'.bc-ppc-cta.is-sponsored:hover{background:#753841}',
+'.bc-ppc-ftc{margin:12px 0 0;font-size:.74rem;color:#7a655b;line-height:1.45}'
+].join('');
+document.head.appendChild(style);
+}
+function trackClick(bucketKey, card) {
+try {
+if (typeof window.gtag === 'function') {
+window.gtag('event', card.isSponsored ? 'affiliate_card_click' : 'recommendation_click', {
+event_category: 'pain_point_recommendations',
+event_label: card.id,
+bucket: bucketKey,
+sponsored: card.isSponsored ? 'true' : 'false'
+});
+}
+} catch {}
+}
+function renderBucket(anchorEl, bucketKey, contextLabel) {
+const cfg = window.__BC_PAIN_CARDS_CFG;
+if (!cfg || !cfg.buckets || !cfg.buckets[bucketKey] || !anchorEl) return;
+injectStyles();
+const bucket = cfg.buckets[bucketKey];
+let slot = anchorEl.parentElement && anchorEl.parentElement.querySelector('#' + SLOT_ID);
+if (!slot) {
+slot = document.createElement('section');
+slot.id = SLOT_ID;
+slot.className = 'bc-ppc-wrap';
+slot.setAttribute('aria-label', 'Ergonomic bra cut recommendations');
+anchorEl.insertAdjacentElement('afterend', slot);
+}
+if (slot.dataset.renderedBucket === bucketKey && slot.dataset.contextLabel === (contextLabel || '')) {
+return;
+}
+slot.dataset.renderedBucket = bucketKey;
+slot.dataset.contextLabel = contextLabel || '';
+const hasSponsored = cfg.enabled && bucket.cards.some(c => c.isSponsored && c.href);
+slot.replaceChildren();
+const kicker = document.createElement('p');
+kicker.className = 'bc-ppc-kicker';
+kicker.textContent = contextLabel ? `Matched to your result · ${contextLabel}` : 'Apparel Ergonomics Fit Guidance';
+slot.appendChild(kicker);
+const h3 = document.createElement('h3');
+h3.className = 'bc-ppc-title';
+h3.textContent = bucket.heading;
+slot.appendChild(h3);
+const sub = document.createElement('p');
+sub.className = 'bc-ppc-sub';
+sub.textContent = bucket.subhead;
+slot.appendChild(sub);
+const grid = document.createElement('div');
+grid.className = 'bc-ppc-grid';
+for (const card of bucket.cards) {
+const art = document.createElement('article');
+art.className = 'bc-ppc-card';
+const tag = document.createElement('span');
+tag.className = 'bc-ppc-tag';
+tag.textContent = card.cutTag;
+art.appendChild(tag);
+const h4 = document.createElement('h4');
+h4.textContent = card.styleTitle;
+art.appendChild(h4);
+const why = document.createElement('p');
+why.className = 'bc-ppc-why';
+why.textContent = card.ergonomicWhy;
+art.appendChild(why);
+const ul = document.createElement('ul');
+ul.className = 'bc-ppc-list';
+for (const cue of card.lookFor) {
+const li = document.createElement('li');
+li.textContent = cue;
+ul.appendChild(li);
+}
+art.appendChild(ul);
+const link = document.createElement('a');
+link.className = 'bc-ppc-cta' + (card.isSponsored && card.href ? ' is-sponsored' : '');
+if (card.isSponsored && card.href) {
+link.href = card.href;
+link.target = '_blank';
+link.rel = 'sponsored noopener noreferrer';
+link.textContent = card.ctaLabel + ' ↗';
+} else {
+link.href = card.guideHref || '/guide/bra-fit-by-shape/';
+link.textContent = card.ctaLabel + ' →';
+}
+link.addEventListener('click', () => trackClick(bucketKey, card));
+art.appendChild(link);
+grid.appendChild(art);
+}
+slot.appendChild(grid);
+if (hasSponsored && cfg.disclosure) {
+const ftc = document.createElement('p');
+ftc.className = 'bc-ppc-ftc';
+ftc.textContent = cfg.disclosure;
+slot.appendChild(ftc);
+}
+}
+function detectWeightLbs(text) {
+const pairLbs = text.match(/(?:both|total|pair)[^\d]{0,24}(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)/i);
+if (pairLbs) return parseFloat(pairLbs[1]);
+const pairKg = text.match(/(?:both|total|pair)[^\d]{0,24}(\d+(?:\.\d+)?)\s*kg/i);
+if (pairKg) return parseFloat(pairKg[1]) * 2.20462;
+const singleLbs = text.match(/(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)/i);
+if (singleLbs) return parseFloat(singleLbs[1]) * 2;
+const singleG = text.match(/(\d{3,4}(?:\.\d+)?)\s*g\b/i);
+if (singleG) return (parseFloat(singleG[1]) * 2) / 453.592;
+return null;
+}
+function mapShapeToBucket(text) {
+const t = text.toLowerCase();
+if (/east[- ]?west|side[- ]?set|wide[- ]?set|splay/.test(t)) return ['splayed_east_west', 'East-West / Wide-Set'];
+if (/shallow|athletic|slender|wide root/.test(t)) return ['shape_shallow_wide', 'Shallow / Wide Root'];
+if (/bell|teardrop|relaxed|pendulous|fuller below|bottom/.test(t)) return ['shape_fuller_below', 'Fuller Below'];
+if (/projected|round|narrow|asymmetric|archetype/.test(t)) return ['shape_projected_narrow', 'Projected Profile'];
+return ['balanced_everyday_support', 'Balanced Profile'];
+}
+function boot() {
+const path = location.pathname;
+if (path.includes('/tools/breast-weight-calculator')) {
+const rc = document.getElementById('resultContent');
+const resBox = document.getElementById('result');
+if (rc && resBox) {
+const update = () => {
+const txt = (rc.textContent || '').trim();
+if (!txt) return;
+const totalLbs = detectWeightLbs(txt);
+if (totalLbs !== null && totalLbs >= 2.0) {
+renderBucket(resBox, 'heavy_bust_support', `Est. pair ≈ ${totalLbs.toFixed(1)} lbs`);
+} else if (totalLbs !== null) {
+renderBucket(resBox, 'balanced_everyday_support', `Est. pair ≈ ${totalLbs.toFixed(1)} lbs`);
+}
+};
+new MutationObserver(update).observe(rc, { childList: true, subtree: true, characterData: true });
+setTimeout(update, 140);
+}
+return;
+}
+if (path.includes('/tools/breast-shape-calculator')) {
+const modalContent = document.getElementById('resultModalContent');
+if (modalContent) {
+const update = () => {
+const txt = (modalContent.textContent || '').trim();
+if (txt.length < 20) return;
+const [bucketKey, label] = mapShapeToBucket(txt);
+const anchor = modalContent.lastElementChild;
+if (anchor && anchor.id !== SLOT_ID) {
+renderBucket(anchor, bucketKey, label);
+}
+};
+new MutationObserver(update).observe(modalContent, { childList: true, subtree: true });
+}
+return;
+}
+if (path.includes('/tools/east-west-splayed-breast-calculator')) {
+const resBox = document.getElementById('result');
+if (resBox) {
+const update = () => {
+if (resBox.classList.contains('show') || (resBox.textContent || '').trim().length > 20) {
+renderBucket(resBox, 'splayed_east_west', 'Lateral Spacing Profile');
+}
+};
+new MutationObserver(update).observe(resBox, { attributes: true, childList: true, subtree: true });
+setTimeout(update, 160);
+}
+return;
+}
+if (path.includes('/tools/sports-bra-impact-calculator')) {
+const resBox = document.getElementById('sportsResult');
+if (resBox) {
+const update = () => {
+renderBucket(resBox, 'sports_high_impact', 'Impact Support Architecture');
+};
+new MutationObserver(update).observe(resBox, { childList: true, subtree: true });
+setTimeout(update, 120);
+}
+return;
+}
+if (path.includes('/tools/breast-pump-flange-size-calculator')) {
+const resBox = document.getElementById('flangeResult');
+if (resBox) {
+const update = () => {
+renderBucket(resBox, 'pump_flange_fit', 'Flange Clearance Match');
+};
+new MutationObserver(update).observe(resBox, { childList: true, subtree: true });
+setTimeout(update, 120);
+}
+}
+}
+window.__bcPainPointCards = { renderBucket };
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', boot, { once: true });
+} else {
+boot();
+}
+})();

@@ -1,0 +1,347 @@
+'use strict';
+
+/**
+ * Centralized Pain-Point Recommendation & Affiliate Configuration.
+ *
+ * Flip AFFILIATE_ENABLED to `true` and replace `TODO_FILL_REAL_URL` with real
+ * Amazon Associates / ShareASale / Skimlinks / Impact tracking URLs when ready.
+ *
+ * Build-time guardrail: `scripts/build-dist.js` strips all placeholder URLs and
+ * never emits `TODO_FILL_REAL_URL` into `dist/`. When disabled or unpopulated,
+ * the UI renders pure apparel-ergonomics style guidance cards with zero broken links.
+ */
+const AFFILIATE_ENABLED = false;
+
+const FTC_DISCLOSURE =
+  'Affiliate Disclosure: As an independent apparel-ergonomics lab, we may earn a small commission if you purchase through partner links below, at no extra cost to you.';
+
+const BUCKETS = {
+  heavy_bust_support: {
+    heading: 'Ergonomic Bra Cuts for Heavier Bust Load (> 2.0 lbs / 0.9 kg)',
+    subhead: 'Prioritize wide load-bearing bands, multi-part seamed cups, and padded center-pull straps to shift weight off the trapezius.',
+    cards: [
+      {
+        id: 'heavy-wide-strap-balconette',
+        cutTag: '3-Part Seamed',
+        styleTitle: 'Wide-Strap Full-Support Balconette',
+        ergonomicWhy: 'Vertical + diagonal cup seams lift tissue forward without relying on tight shoulder straps.',
+        lookFor: ['3-hook or 4-hook firm band', 'Center-pull non-stretch straps', 'Unlined laminated bottom cup'],
+        ctaLabel: 'Compare wide-strap balconette fits',
+        guideHref: '/guide/bra-fit-by-shape/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'heavy-unlined-minimizer',
+        cutTag: 'Even Distribution',
+        styleTitle: 'Structured Unlined Minimizer',
+        ergonomicWhy: 'Redistributes projection across a slightly wider wire profile to reduce forward torque and button gapping.',
+        lookFor: ['Wide U-back wing', 'Smooth breathable simplex fabric', 'Tack-flat center gore'],
+        ctaLabel: 'Explore structured minimizer cuts',
+        guideHref: '/brands/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'heavy-encapsulation-sports',
+        cutTag: 'High Impact',
+        styleTitle: 'Wired Encapsulation Sports Bra',
+        ergonomicWhy: 'Supports each breast independently rather than flattening against the ribcage, cutting vertical bounce.',
+        lookFor: ['Padded silicone-encased underwire', 'Convertible J-hook racerback', 'Moisture-wicking spacer mesh'],
+        ctaLabel: 'Check encapsulation sports styles',
+        guideHref: '/tools/sports-bra-impact-calculator/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
+  },
+  balanced_everyday_support: {
+    heading: 'Ergonomic Everyday Bra Cuts for Balanced Bust Weight',
+    subhead: 'Focus on matching wire width to your breast root and keeping the band level across your back.',
+    cards: [
+      {
+        id: 'balanced-spacer-tshirt',
+        cutTag: 'Breathable Molded',
+        styleTitle: 'Spacer-Foam T-Shirt Bra',
+        ergonomicWhy: '3D spacer knit adapts to minor side-to-side asymmetry without rigid cup gaping.',
+        lookFor: ['Flexible spacer cup foam', 'Low-profile flat seams', 'Snug band on loosest hook'],
+        ctaLabel: 'Check T-shirt bra fit notes',
+        guideHref: '/brands/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'balanced-stretch-lace',
+        cutTag: 'Adaptive Top',
+        styleTitle: 'Stretch-Lace Demi or Balconette',
+        ergonomicWhy: 'Elasticated upper lace accommodates monthly volume shifts without cutting into upper tissue.',
+        lookFor: ['Stretch lace upper panel', 'Firm lower cup sling', 'True-to-root wire width'],
+        ctaLabel: 'Compare demi vs balconette',
+        guideHref: '/guide/bra-fit-by-shape/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'balanced-wireless-contour',
+        cutTag: 'Wire-Free',
+        styleTitle: 'Molded-Channel Wireless Bralette',
+        ergonomicWhy: 'Bonded underband channels deliver light lift without underwire pressure during long desk days.',
+        lookFor: ['Wide ribbed or bonded underband', 'Adjustable band hooks', 'Defined center separation'],
+        ctaLabel: 'Explore wireless sizing guide',
+        guideHref: '/tools/bralette-wireless-size-calculator/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
+  },
+  shape_shallow_wide: {
+    heading: 'Recommended Cuts for Shallow & Wide-Root Profiles',
+    subhead: 'Look for open upper edges and wider underwires so cups never gap at the top or pinch at the sides.',
+    cards: [
+      {
+        id: 'shallow-half-cup',
+        cutTag: 'Open Top',
+        styleTitle: 'Vertical-Seam Padded Half-Cup',
+        ergonomicWhy: 'Open horizontal neckline follows gradual upper slope without leaving hollow space near the strap.',
+        lookFor: ['Vertical cup seams only', 'Wider underwire U-shape', 'Low-to-medium center gore'],
+        ctaLabel: 'See half-cup geometry guide',
+        guideHref: '/guide/half-cup-bra-sizes/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'shallow-contour-plunge',
+        cutTag: 'Gentle Slope',
+        styleTitle: 'Shallow Contour Plunge',
+        ergonomicWhy: 'Graduated cup depth matches wider, shallower tissue distribution smoothly under knits.',
+        lookFor: ['Tapered upper cup edge', 'Wide-set flexible wires', 'Smooth microfiber finish'],
+        ctaLabel: 'Compare shallow-friendly brands',
+        guideHref: '/brands/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'shallow-tapered-demi',
+        cutTag: 'Wide Wire',
+        styleTitle: 'Wide-Wire Mesh Demi',
+        ergonomicWhy: 'Encloses lateral tissue cleanly under the arm so wires never rest on breast tissue.',
+        lookFor: ['Tall, smooth side wing', 'Wide wire cradle', 'Sheer or flat-seam edge'],
+        ctaLabel: 'Check cup depth ratio',
+        guideHref: '/tools/cup-depth-ratio-calculator/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
+  },
+  shape_projected_narrow: {
+    heading: 'Recommended Cuts for Projected & Narrow-Root Profiles',
+    subhead: 'Choose deep apex construction and narrower wires so the underwire stays seated in the inframammary fold.',
+    cards: [
+      {
+        id: 'projected-seamed-balconette',
+        cutTag: 'Deep Apex',
+        styleTitle: '3-Part Unlined Seamed Balconette',
+        ergonomicWhy: 'Multi-panel seaming creates immediate depth right at the wire, preventing bottom-cup wrinkling.',
+        lookFor: ['Immediate projection at wire', 'Narrower U-shaped wire', 'Stretch-lace top edge'],
+        ctaLabel: 'Explore projected UK/EU brands',
+        guideHref: '/brands/panache-uk-to-us-size/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'projected-stretch-full',
+        cutTag: 'Full Support',
+        styleTitle: 'Side-Support Stretch-Lace Full Cup',
+        ergonomicWhy: 'Combines deep lower cups with lateral sling panels for forward shaping and high stability.',
+        lookFor: ['Internal side-support panel', 'Deep cup depth ratio (> 1.45)', 'Firm 3-hook band'],
+        ctaLabel: 'Check diagnostic bra table',
+        guideHref: '/guide/diagnostic-bra-reference/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'projected-deep-plunge',
+        cutTag: 'Low Gore',
+        styleTitle: 'Unlined Deep-Cup Plunge',
+        ergonomicWhy: 'Gives close-set projected profiles room at the center without gore digging or quad-boob.',
+        lookFor: ['Narrow overlapping center gore', 'Seamed unlined lower cup', 'No stiff foam walls'],
+        ctaLabel: 'Compare cup depth & width',
+        guideHref: '/tools/bra-comparison/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
+  },
+  shape_fuller_below: {
+    heading: 'Recommended Cuts for Fuller-Below & Relaxed Profiles',
+    subhead: 'Prioritize firm lower-cup cradling and gently closed upper edges to eliminate top-cup gaping.',
+    cards: [
+      {
+        id: 'full-below-closed-balconette',
+        cutTag: 'Closed Top',
+        styleTitle: 'Closed-Top Stretch-Lace Balconette',
+        ergonomicWhy: 'Softly angled top lace lies flat against gentler upper slopes while the lower seam lifts from beneath.',
+        lookFor: ['Elasticated top trim', 'Firm non-stretch lower cup', 'Medium-height center gore'],
+        ctaLabel: 'Read shape-by-cut guide',
+        guideHref: '/guide/bra-fit-by-shape/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'full-below-plunge',
+        cutTag: 'No Top Gaping',
+        styleTitle: 'Lined Lower-Support Plunge',
+        ergonomicWhy: 'Lower neckline removes excess upper-cup fabric that typically gaps on bottom-full shapes.',
+        lookFor: ['Shorter cup height', 'Structured lower cradle', 'Adjustable center-pull straps'],
+        ctaLabel: 'Check sister sizes & depth',
+        guideHref: '/tools/sister-size-calculator/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'full-below-spacer',
+        cutTag: 'Smooth Lift',
+        styleTitle: 'Contour Spacer Full-Coverage',
+        ergonomicWhy: 'Molds smoothly over fuller lower tissue while keeping a natural rounded silhouette under tees.',
+        lookFor: ['Flexible spacer foam', 'Wide underband anchor', 'Tapered upper edge'],
+        ctaLabel: 'Compare brand fit notes',
+        guideHref: '/brands/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
+  },
+  splayed_east_west: {
+    heading: 'Recommended Cuts for East-West & Wide-Set Spacing',
+    subhead: 'Use internal side-support panels and lower center gores to guide tissue gently toward the midline without pinching.',
+    cards: [
+      {
+        id: 'splayed-side-support',
+        cutTag: 'Side Sling',
+        styleTitle: '4-Part Side-Support Sling Bra',
+        ergonomicWhy: 'An angled outer panel cradles lateral tissue forward and prevents side-bra spill under the arm.',
+        lookFor: ['Dedicated side-support panel', 'Tall smooth side wing', 'Wide enough outer wire'],
+        ctaLabel: 'Read side-bulge ergonomics',
+        guideHref: '/specials/accessory-breast-guide/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'splayed-low-gore-plunge',
+        cutTag: 'Centering',
+        styleTitle: 'Low-Gore Centering Plunge',
+        ergonomicWhy: 'Low center bridge avoids pressing into a wider sternum while angled cups draw tissue inward.',
+        lookFor: ['Low tacking center gore', 'Slightly angled outer wing', 'Flexible side boning'],
+        ctaLabel: 'Explore lateral biomechanics',
+        guideHref: '/research/lateral-breast-displacement-biomechanics/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'splayed-tshirt-centering',
+        cutTag: 'Smooth Contour',
+        styleTitle: 'Side-Smoothing T-Shirt Bra',
+        ergonomicWhy: 'Taller wing panels and sculpted outer cup walls create a centered profile under fitted tops.',
+        lookFor: ['High smoothing back wing', 'Center-pull strap placement', 'Breathable spacer cup'],
+        ctaLabel: 'Compare brand wire widths',
+        guideHref: '/guide/diagnostic-bra-reference/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
+  },
+  sports_high_impact: {
+    heading: 'Ergonomic Sports Bra Architectures for Your Impact Profile',
+    subhead: 'Matched to vertical displacement control, knitted fabric tension, and band-anchor stability.',
+    cards: [
+      {
+        id: 'sports-encapsulation-wired',
+        cutTag: 'Encapsulation',
+        styleTitle: 'Wired Encapsulation High-Impact Bra',
+        ergonomicWhy: 'Individually frames each breast with low-stretch cradle fabric to limit multi-axis bounce during running.',
+        lookFor: ['Padded underwire channel', 'Convertible J-hook back', '3-row cushioned hook-and-eye'],
+        ctaLabel: 'Read sports bra engineering guide',
+        guideHref: '/sports-bra-guide/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'sports-hybrid-comp-encap',
+        cutTag: 'Hybrid',
+        styleTitle: 'Compression + Encapsulation Hybrid',
+        ergonomicWhy: 'Molded interior cups stabilize shape while a firm outer knitted shell dampens high-frequency motion.',
+        lookFor: ['Firm low-elongation underband', 'Wide padded non-slip straps', 'Breathable mesh back panel'],
+        ctaLabel: 'Compare band & cup sizing',
+        guideHref: '/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'sports-zip-front',
+        cutTag: 'Easy On/Off',
+        styleTitle: 'Front-Zip Adjustable High-Support Bra',
+        ergonomicWhy: 'Locking front zipper with interior hook lets you wear a truly snug performance band without struggling overhead.',
+        lookFor: ['Auto-lock zipper with fabric guard', 'Velcro or multi-hook strap adjust', 'Flatlock chafe-free seams'],
+        ctaLabel: 'Check band fit checklist',
+        guideHref: '/tools/bra-fit-checker/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
+  },
+  pump_flange_fit: {
+    heading: 'Ergonomic Pumping Fit Accessories for Your Flange Size',
+    subhead: 'A true 2–4 mm clearance around the nipple base reduces tunnel friction and improves pumping comfort.',
+    cards: [
+      {
+        id: 'pump-silicone-inserts',
+        cutTag: '13–21 mm Fit',
+        styleTitle: 'Food-Grade Silicone Flange Insert Set',
+        ergonomicWhy: 'Steps down standard 24 mm or 28 mm shields cleanly to 13–21 mm without buying brand-new shells.',
+        lookFor: ['BPA-free soft medical-grade silicone', 'Exact mm diameter markings', 'Compatible with 24 mm tunnel'],
+        ctaLabel: 'Check maternity bra sizing',
+        guideHref: '/tools/maternity-nursing-bra-calculator/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'pump-sized-shields',
+        cutTag: '24–36 mm Fit',
+        styleTitle: 'Soft-Rim Ergonomic Breast Shields',
+        ergonomicWhy: 'Oval 105° angled rim distributes suction pressure evenly across the breast slope instead of pinching.',
+        lookFor: ['105° wide-angle rim', 'Soft flexible silicone edge', 'Exact mm tunnel match'],
+        ctaLabel: 'Explore nursing bra guide',
+        guideHref: '/tools/maternity-nursing-bra-calculator/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'pump-hands-free-bra',
+        cutTag: 'Hands-Free',
+        styleTitle: 'Structured Hands-Free Pumping Bra',
+        ergonomicWhy: 'Reinforced flange slits keep tunnels perpendicular to the breast so shields do not tilt or leak.',
+        lookFor: ['No-dig wide underband', 'Layered overlap flange opening', '4-hook extender included'],
+        ctaLabel: 'Find your nursing band size',
+        guideHref: '/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
+  }
+};
+
+function sanitizeForBuild() {
+  const safeBuckets = {};
+  for (const [key, bucket] of Object.entries(BUCKETS)) {
+    safeBuckets[key] = {
+      heading: bucket.heading,
+      subhead: bucket.subhead,
+      cards: bucket.cards.map(card => {
+        const rawUrl = typeof card.affiliateUrl === 'string' ? card.affiliateUrl.trim() : '';
+        const isLiveUrl =
+          AFFILIATE_ENABLED === true &&
+          /^https:\/\/[^/\s]+\.[^/\s]+/i.test(rawUrl) &&
+          !/TODO/i.test(rawUrl);
+        return {
+          id: card.id,
+          cutTag: card.cutTag,
+          styleTitle: card.styleTitle,
+          ergonomicWhy: card.ergonomicWhy,
+          lookFor: card.lookFor,
+          ctaLabel: card.ctaLabel,
+          guideHref: card.guideHref,
+          href: isLiveUrl ? rawUrl : null,
+          isSponsored: isLiveUrl
+        };
+      })
+    };
+  }
+  return {
+    enabled: AFFILIATE_ENABLED === true,
+    disclosure: FTC_DISCLOSURE,
+    buckets: safeBuckets
+  };
+}
+
+module.exports = {
+  AFFILIATE_ENABLED,
+  FTC_DISCLOSURE,
+  BUCKETS,
+  sanitizeForBuild
+};

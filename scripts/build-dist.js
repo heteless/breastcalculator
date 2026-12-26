@@ -115,9 +115,13 @@ function prepareHtml(html, rel) {
       html = html.replace('</head>', '<script src="/assets/atelier-controls.js" defer></script></head>');
     }
   }
-  // Cross-tool in-browser localStorage parameter handoff on the 6 core calculator pages.
-  if (['index.html','tools/breast-weight-calculator/index.html','tools/breast-volume-calculator/index.html','tools/breast-shape-calculator/index.html','tools/bra-size-visualizer/index.html','tools/east-west-splayed-breast-calculator/index.html'].includes(rel) && !html.includes('/assets/tool-sync.js')) {
+  // Cross-tool in-browser localStorage parameter handoff on core calculator pages.
+  if (['index.html','tools/breast-weight-calculator/index.html','tools/breast-volume-calculator/index.html','tools/breast-shape-calculator/index.html','tools/bra-size-visualizer/index.html','tools/east-west-splayed-breast-calculator/index.html','tools/sports-bra-impact-calculator/index.html'].includes(rel) && !html.includes('/assets/tool-sync.js')) {
     html = html.replace('</head>', '<script src="/assets/tool-sync.js" defer></script></head>');
+  }
+  // Pain-point ergonomic style & affiliate recommendation cards on high-intent tool pages.
+  if (['tools/breast-weight-calculator/index.html','tools/breast-shape-calculator/index.html','tools/east-west-splayed-breast-calculator/index.html','tools/sports-bra-impact-calculator/index.html','tools/breast-pump-flange-size-calculator/index.html'].includes(rel) && !html.includes('/assets/pain-point-cards.js')) {
+    html = html.replace('</head>', '<script src="/assets/pain-point-cards.js" defer></script></head>');
   }
   // Auto-add inputmode="decimal" to numeric inputs missing it so mobile shows the decimal keypad.
   html = html.replace(/<input\b([^>]*\btype=["']number["'][^>]*)>/gi, (tag, attrs) => {
@@ -412,6 +416,10 @@ for (const { src, rel, source: generated } of files) {
   else if (rel === 'robots.txt') {
     const policy = fs.readFileSync(src,'utf8').replace(/^Sitemap:.*$/gmi,'').trimEnd();
     fs.writeFileSync(dest, policy+'\n\nSitemap: https://breastcalculator.com/sitemap.xml\n');
+  } else if (rel.replaceAll('\\','/') === 'assets/pain-point-cards.js') {
+    const { sanitizeForBuild } = require('../config/affiliate-links');
+    const cfgScript = 'window.__BC_PAIN_CARDS_CFG=' + JSON.stringify(sanitizeForBuild()) + ';\n';
+    fs.writeFileSync(dest, cfgScript + fs.readFileSync(src, 'utf8'));
   } else fs.copyFileSync(src, dest);
   totalBytes += fs.statSync(dest).size;
 }

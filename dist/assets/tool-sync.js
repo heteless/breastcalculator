@@ -105,6 +105,25 @@ aC.value = String(CUPS.indexOf(m[2]));
 aB.dispatchEvent(new Event('input', { bubbles: true }));
 }
 }
+const sbBand = document.getElementById('sbBand');
+const sbCup = document.getElementById('sbCup');
+if (sbBand && sbCup) {
+if (state.size) {
+const m = String(state.size).match(/^(\d{2})([A-Z]+)$/);
+if (m && BANDS.includes(Number(m[1])) && CUPS.includes(m[2])) {
+sbBand.value = m[1];
+sbCup.value = String(CUPS.indexOf(m[2]));
+sbBand.dispatchEvent(new Event('change', { bubbles: true }));
+}
+}
+const saveSb = () => {
+const b = Number(sbBand.value);
+const c = CUPS[Number(sbCup.value)];
+if (b && c) writeState({ size: `${b}${c}` });
+};
+sbBand.addEventListener('change', saveSb);
+sbCup.addEventListener('change', saveSb);
+}
 }
 window.__bcToolSync = { read: readState, write: writeState };
 if (document.readyState === 'loading') {
