@@ -519,6 +519,78 @@ const BUCKETS = {
         affiliateUrl: 'TODO_FILL_REAL_URL'
       }
     ]
+  },
+  flared_ribs_comfort: {
+    heading: 'Zero-Dig Bras & Extenders for Flared Ribs & Wide Ribcages',
+    subhead: 'Eliminate lower-rib pinching with bandless underwires, low plunge gores, and plush-backed wireless cradles.',
+    cards: [
+      {
+        id: 'ribs-wireless-molded',
+        cutTag: 'Zero Wire Dig',
+        styleTitle: 'Plush-Backed Wireless Molded Cradle Bra',
+        ergonomicWhy: 'Soft bonded underband flexes across outward lower-rib curvature without stiff metal tipping into the ribs.',
+        lookFor: ['Bonded seam-free bottom edge', 'Wide 3-hook soft back', 'Breathable spacer or knit cup'],
+        ctaLabel: 'Explore wireless bra guide',
+        guideHref: '/guide/comfortable-wireless-bras/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'ribs-low-gore-plunge',
+        cutTag: 'Low Gore',
+        styleTitle: 'Bandless Low-Gore Plunge Underwire Bra',
+        ergonomicWhy: 'Zero stiff fabric cradle below the wire plus a short center gore relieves sternum and lower-rib pressure.',
+        lookFor: ['Bandless bottom wire channel', 'Center gore under 1.5 inches', 'Flexible wider-sweep wire'],
+        ctaLabel: 'Check sister band sizing',
+        guideHref: '/tools/sister-size-calculator/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'ribs-soft-extender',
+        cutTag: 'Instant Ease',
+        styleTitle: 'Cotton-Backed 1-Inch Band Extender Set',
+        ergonomicWhy: 'Adds 0.5 to 1 inch of breathing ease to your true band without forcing you up two band sizes.',
+        lookFor: ['Brushed cotton interior backing', '2-hook & 3-hook spacing', 'Non-elastic firm anchor'],
+        ctaLabel: 'Verify baseline band size',
+        guideHref: '/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
+  },
+  pilates_yoga_bra: {
+    heading: 'Anti-Roll Pilates & Yoga Studio Sports Bras',
+    subhead: 'Flat spine-friendly backs and breathable rib bands built for Reformer work, mat curls, and inversions.',
+    cards: [
+      {
+        id: 'pilates-flat-band-studio',
+        cutTag: 'Anti-Roll 1.5"',
+        styleTitle: 'Flat-Back Cup-Graded Studio Sports Bra',
+        ergonomicWhy: '1.5-inch flat ribbed band stays anchored during forward mat curls without rolling up into the underbust.',
+        lookFor: ['Zero metal back hooks', 'Cup-graded C/D–DD+ sizing', 'Soft 4-way stretch nylon'],
+        ctaLabel: 'Check Lululemon sizing',
+        guideHref: '/brands/lululemon-sports-bra-size-calculator/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'pilates-high-neck-yoga',
+        cutTag: 'Inversion Safe',
+        styleTitle: 'High-Neck Moisture-Wicking Yoga Bra',
+        ergonomicWhy: 'Higher bonded neckline and wide armholes keep D+ busts secure through downward dog and bridge poses.',
+        lookFor: ['High scoop neckline', 'Sweat-wicking brushed knit', 'Flat-lock chafe-free seams'],
+        ctaLabel: 'Compare high-impact bras',
+        guideHref: '/tools/sports-bra-impact-calculator/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'pilates-front-zip-full',
+        cutTag: 'G–I+ Studio',
+        styleTitle: 'Flat-Back Front-Zip Encapsulated Studio Bra',
+        ergonomicWhy: 'Smooth racerback lies completely flat on Reformer carriages while front zip makes removal effortless.',
+        lookFor: ['Covered interior zip guard', 'Wide cushioned rib band', 'Breathable molded cup sling'],
+        ctaLabel: 'Explore D+ sports bras',
+        guideHref: '/guide/best-high-impact-sports-bras-d-plus/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
   }
 };
 

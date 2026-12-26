@@ -315,6 +315,32 @@
       return;
     }
 
+    // 5g. Flared Ribs & Wide Ribcage Bra Calculator
+    if (path.includes('/tools/flared-ribs-wide-ribcage-bra-calculator')) {
+      const resBox = document.getElementById('flaredResult');
+      if (resBox) {
+        const update = () => {
+          renderBucket(resBox, 'flared_ribs_comfort', 'Ribcage Pressure Relief');
+        };
+        new MutationObserver(update).observe(resBox, { childList: true, subtree: true });
+        setTimeout(update, 120);
+      }
+      return;
+    }
+
+    // 5h. Pilates & Yoga Sports Bra Calculator
+    if (path.includes('/tools/pilates-yoga-sports-bra-calculator')) {
+      const resBox = document.getElementById('pilatesResult');
+      if (resBox) {
+        const update = () => {
+          renderBucket(resBox, 'pilates_yoga_bra', 'Studio Mobility Fit');
+        };
+        new MutationObserver(update).observe(resBox, { childList: true, subtree: true });
+        setTimeout(update, 120);
+      }
+      return;
+    }
+
     // 6. Homepage main Bra Size Calculator (#size-result / #size-us)
     const sizeResult = document.getElementById('size-result');
     const sizeUs = document.getElementById('size-us');
