@@ -491,12 +491,12 @@ const BUCKETS = {
       {
         id: 'min-wacoal-visual-effects',
         cutTag: 'Up to US I',
-        styleTitle: 'Sheer-Mesh Underwire Minimizer Bra',
-        ergonomicWhy: 'Low-stretch woven mesh redistributes bust volume laterally to trim ~1 inch of forward apex depth.',
-        lookFor: ['Non-stretch woven cup', 'Wide comfort leotard back', 'Flat seam-free outer finish'],
-        ctaLabel: 'Check Wacoal sizing chart',
+        styleTitle: 'Wacoal Visual Effects Minimizer Bra (857210)',
+        ergonomicWhy: 'Low-stretch sheer woven mesh redistributes bust volume laterally to trim ~1 inch of forward apex depth under tailored shirts.',
+        lookFor: ['Non-stretch woven sheer cup', 'Wide comfort leotard back', 'Flat seam-free outer finish'],
+        ctaLabel: 'View Wacoal Visual Effects on Amazon',
         guideHref: '/brands/wacoal-bra-size-chart/',
-        affiliateUrl: 'TODO_FILL_REAL_URL'
+        affiliateUrl: 'https://link.amazon/B0ep0sxFK'
       },
       {
         id: 'min-chantelle-c-magnifique',
