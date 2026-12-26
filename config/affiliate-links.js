@@ -10,10 +10,10 @@
  * never emits `TODO_FILL_REAL_URL` into `dist/`. When disabled or unpopulated,
  * the UI renders pure apparel-ergonomics style guidance cards with zero broken links.
  */
-const AFFILIATE_ENABLED = false;
+const AFFILIATE_ENABLED = true;
 
 const FTC_DISCLOSURE =
-  'Affiliate Disclosure: As an independent apparel-ergonomics lab, we may earn a small commission if you purchase through partner links below, at no extra cost to you.';
+  'Affiliate Disclosure: As an Amazon Associate I earn from qualifying purchases. We may earn a small commission through partner links below, at no extra cost to you.';
 
 const BUCKETS = {
   heavy_bust_support: {
@@ -22,23 +22,23 @@ const BUCKETS = {
     cards: [
       {
         id: 'heavy-wide-strap-balconette',
-        cutTag: '3-Part Seamed',
-        styleTitle: 'Wide-Strap Full-Support Balconette',
-        ergonomicWhy: 'Vertical + diagonal cup seams lift tissue forward without relying on tight shoulder straps.',
-        lookFor: ['3-hook or 4-hook firm band', 'Center-pull non-stretch straps', 'Unlined laminated bottom cup'],
-        ctaLabel: 'Compare wide-strap balconette fits',
+        cutTag: 'Full Figure',
+        styleTitle: 'Wacoal Awareness Unlined Full-Figure Underwire Bra (85567)',
+        ergonomicWhy: 'Two-ply seamless stretch cups with hidden interior support slings lift heavier busts forward while cushioned center-pull straps ease trapezius load.',
+        lookFor: ['3-hook or 4-hook firm band', 'Center-pull comfort straps', 'Hidden inner side-support sling'],
+        ctaLabel: 'View Wacoal Awareness on Amazon',
         guideHref: '/guide/best-bras-for-heavy-breasts/',
-        affiliateUrl: 'TODO_FILL_REAL_URL'
+        affiliateUrl: 'https://link.amazon/B07BFYQQw'
       },
       {
         id: 'heavy-unlined-minimizer',
-        cutTag: 'Even Distribution',
-        styleTitle: 'Structured Unlined Minimizer',
-        ergonomicWhy: 'Redistributes projection across a slightly wider wire profile to reduce forward torque and button gapping.',
-        lookFor: ['Wide U-back wing', 'Smooth breathable simplex fabric', 'Tack-flat center gore'],
-        ctaLabel: 'Explore structured minimizer cuts',
+        cutTag: 'Back Smoothing',
+        styleTitle: 'Wacoal Back Appeal Unlined Full-Coverage Underwire Bra (855303)',
+        ergonomicWhy: 'Micro-thin spacer back and tall smoothing side wings anchor firmly around the ribcage while unlined cups deliver clean, rounded support.',
+        lookFor: ['Tall smoothing U-back wing', 'Hidden inner support sling', 'Flat-seam breathable cups'],
+        ctaLabel: 'View Wacoal Back Appeal on Amazon',
         guideHref: '/guide/best-bras-for-heavy-breasts/',
-        affiliateUrl: 'TODO_FILL_REAL_URL'
+        affiliateUrl: 'https://link.amazon/B06NuZXBJ'
       },
       {
         id: 'heavy-encapsulation-sports',
@@ -202,13 +202,13 @@ const BUCKETS = {
     cards: [
       {
         id: 'splayed-side-support',
-        cutTag: 'Side Sling',
-        styleTitle: '4-Part Side-Support Sling Bra',
-        ergonomicWhy: 'An angled outer panel cradles lateral tissue forward and prevents side-bra spill under the arm.',
-        lookFor: ['Dedicated side-support panel', 'Tall smooth side wing', 'Wide enough outer wire'],
-        ctaLabel: 'Read side-bulge ergonomics',
+        cutTag: 'Side & Back Wing',
+        styleTitle: 'Wacoal Back Appeal Full-Coverage Side-Smoothing Bra (855303)',
+        ergonomicWhy: 'Tall micro-thin smoothing side wings and hidden inner support slings guide lateral tissue forward and eliminate side-bra spill under the arm.',
+        lookFor: ['Tall smooth side & back wing', 'Dedicated interior sling', 'Wide comfortable outer wire'],
+        ctaLabel: 'View Wacoal Back Appeal on Amazon',
         guideHref: '/guide/best-side-support-bras-underarm-bulge/',
-        affiliateUrl: 'TODO_FILL_REAL_URL'
+        affiliateUrl: 'https://link.amazon/B06NuZXBJ'
       },
       {
         id: 'splayed-low-gore-plunge',
