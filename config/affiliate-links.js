@@ -43,12 +43,12 @@ const BUCKETS = {
       {
         id: 'heavy-encapsulation-sports',
         cutTag: 'High Impact',
-        styleTitle: 'Wired Encapsulation Sports Bra',
-        ergonomicWhy: 'Supports each breast independently rather than flattening against the ribcage, cutting vertical bounce.',
-        lookFor: ['Padded silicone-encased underwire', 'Convertible J-hook racerback', 'Moisture-wicking spacer mesh'],
-        ctaLabel: 'Check encapsulation sports styles',
+        styleTitle: 'Panache Power 5021 High-Impact Underwire Sports Bra',
+        ergonomicWhy: 'Silicone-encased underwires support each breast independently rather than flattening against the ribcage, cutting vertical bounce up to 83%.',
+        lookFor: ['Silicone-encased cushioned wire', 'Convertible J-hook racerback', 'Breathable molded spacer cups'],
+        ctaLabel: 'View Panache Power 5021 on Amazon',
         guideHref: '/guide/best-high-impact-sports-bras-d-plus/',
-        affiliateUrl: 'TODO_FILL_REAL_URL'
+        affiliateUrl: 'https://link.amazon/B06CnajCJ'
       }
     ]
   },
@@ -239,12 +239,12 @@ const BUCKETS = {
       {
         id: 'sports-encapsulation-wired',
         cutTag: 'Encapsulation',
-        styleTitle: 'Wired Encapsulation High-Impact Bra',
-        ergonomicWhy: 'Individually frames each breast with low-stretch cradle fabric to limit multi-axis bounce during running.',
+        styleTitle: 'Panache Power 5021 High-Impact Underwire Sports Bra',
+        ergonomicWhy: 'Individually frames each breast with silicone-cushioned wires and low-stretch cradle fabric to limit multi-axis bounce during running.',
         lookFor: ['Padded underwire channel', 'Convertible J-hook back', '3-row cushioned hook-and-eye'],
-        ctaLabel: 'Read sports bra engineering guide',
+        ctaLabel: 'View Panache Power 5021 on Amazon',
         guideHref: '/guide/best-high-impact-sports-bras-d-plus/',
-        affiliateUrl: 'TODO_FILL_REAL_URL'
+        affiliateUrl: 'https://link.amazon/B06CnajCJ'
       },
       {
         id: 'sports-hybrid-comp-encap',
