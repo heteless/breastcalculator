@@ -511,12 +511,12 @@ const BUCKETS = {
       {
         id: 'min-wireless-sling',
         cutTag: 'Wire-Free',
-        styleTitle: 'Structured Wireless Minimizer Bra',
-        ergonomicWhy: 'Internal side-support sling softly reduces forward projection with zero wire pressure on sensitive ribs.',
-        lookFor: ['Wide 3–4 hook underband', 'Padded stress-relief straps', 'Breathable interior sling'],
-        ctaLabel: 'Read heavy-bust guide',
+        styleTitle: 'Glamorise Full-Figure Wirefree Minimizer Bra (#1003)',
+        ergonomicWhy: 'Wide cushioned wonder-wire-free band and contoured cups reduce forward projection cleanly with zero underwire pressure on sensitive ribs.',
+        lookFor: ['Wide 3–4 hook cushioned band', 'Padded stress-relief straps', 'Wire-free minimizing cup geometry'],
+        ctaLabel: 'View Glamorise #1003 on Amazon',
         guideHref: '/guide/best-bras-for-heavy-breasts/',
-        affiliateUrl: 'TODO_FILL_REAL_URL'
+        affiliateUrl: 'https://link.amazon/B09zDWPGq'
       }
     ]
   },
@@ -527,12 +527,12 @@ const BUCKETS = {
       {
         id: 'ribs-wireless-molded',
         cutTag: 'Zero Wire Dig',
-        styleTitle: 'Plush-Backed Wireless Molded Cradle Bra',
-        ergonomicWhy: 'Soft bonded underband flexes across outward lower-rib curvature without stiff metal tipping into the ribs.',
-        lookFor: ['Bonded seam-free bottom edge', 'Wide 3-hook soft back', 'Breathable spacer or knit cup'],
-        ctaLabel: 'Explore wireless bra guide',
+        styleTitle: 'Glamorise Wirefree Full-Figure Support Bra (#1003)',
+        ergonomicWhy: 'Cushioned wire-free underband flexes comfortably across outward lower-rib curvature without stiff metal tipping into flared ribs.',
+        lookFor: ['Zero-wire soft lower edge', 'Wide multi-hook stay-flat back', 'Contoured full-figure support'],
+        ctaLabel: 'View Glamorise #1003 on Amazon',
         guideHref: '/guide/comfortable-wireless-bras/',
-        affiliateUrl: 'TODO_FILL_REAL_URL'
+        affiliateUrl: 'https://link.amazon/B09zDWPGq'
       },
       {
         id: 'ribs-low-gore-plunge',
