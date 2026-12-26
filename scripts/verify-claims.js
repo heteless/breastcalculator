@@ -165,4 +165,5 @@ for (const slug of ['sister-size-calculator','bra-size-converter','bra-fit-check
   if (ADSENSE_ENABLED) assert(page.indexOf('data-ad-slot=') > page.indexOf('</fieldset>'));
 }
 assert(!/TODO_FILL_REAL_URL/i.test(read('assets/pain-point-cards.js')), 'pain-point-cards.js leaked TODO_FILL_REAL_URL');
+assert(!/\b(boob|boobs|quad-?boob|tits|titty|jugs|melons|knocker|knockers)\b/i.test(read('assets/pain-point-cards.js')), 'pain-point-cards.js contains prohibited slang');
 console.log(`[claims] ${pages} pages, ${schemas} structured data blocks, and sizing regressions checked.`);

@@ -263,8 +263,8 @@
       return;
     }
 
-    // 5c. Boob Tape & Backless Dress Calculator
-    if (path.includes('/tools/boob-tape-backless-bra-calculator')) {
+    // 5c. Breast Lift Tape & Backless Dress Calculator
+    if (path.includes('/tools/breast-lift-tape-backless-bra-calculator')) {
       const resBox = document.getElementById('tapeResult');
       if (resBox) {
         const update = () => {

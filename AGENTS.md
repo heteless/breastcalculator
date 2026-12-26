@@ -5,3 +5,5 @@
 区分原稿审阅、后续修改和算法实测。新内容及新公式需依据各自的审核与验证记录署名。保留其他贡献者署名。将服装设计博士准确标注为 PhD in Apparel Design，避免扩展为未提供的临床执业资质。
 
 全站手动广告使用 `assets/placements.js` 和 `assets/reading.css`，保持表单、计算结果、图表操作区及导航完整。构建后运行 `npm run verify`。本地交互测试用模拟广告响应，避免对线上广告产生展示或点击。
+
+全站严格禁止低俗或俚语化词汇（如 `boob` / `boobs` / `quad-boob` / `tits` 等），URL、标题、正文及配置中统一使用优雅、专业的服装人体工学英文表达（如 `breast lift tape`、`fashion body tape`、`upper-cup spillage`、`bust`）。

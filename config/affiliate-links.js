@@ -152,7 +152,7 @@ const BUCKETS = {
         id: 'projected-deep-plunge',
         cutTag: 'Low Gore',
         styleTitle: 'Unlined Deep-Cup Plunge',
-        ergonomicWhy: 'Gives close-set projected profiles room at the center without gore digging or quad-boob.',
+        ergonomicWhy: 'Gives close-set projected profiles room at the center without gore digging or upper-cup spillage.',
         lookFor: ['Narrow overlapping center gore', 'Seamed unlined lower cup', 'No stiff foam walls'],
         ctaLabel: 'Compare cup depth & width',
         guideHref: '/tools/bra-comparison/',
@@ -377,13 +377,13 @@ const BUCKETS = {
     ]
   },
   backless_tape: {
-    heading: 'Sweat-Resistant Boob Tape, Covers & Low-Back Converters',
+    heading: 'Sweat-Resistant Breast Lift Tape, Covers & Low-Back Converters',
     subhead: 'Match cotton-spandex roll width to your cup volume and always pair with non-adhesive silicone covers.',
     cards: [
       {
         id: 'tape-wide-cotton-roll',
         cutTag: '3"–4" Wide Roll',
-        styleTitle: 'Wide Breathable Cotton-Spandex Boob Tape',
+        styleTitle: 'Wide Breathable Cotton-Spandex Breast Lift Tape',
         ergonomicWhy: 'Wider 7.5–10 cm strips spread shear tension across a larger skin zone so DD–I+ busts lift cleanly without creasing.',
         lookFor: ['95% cotton / 5% spandex', 'Hypoallergenic acrylic adhesive', '5 m roll (2–5 outfits)'],
         ctaLabel: 'Compare strapless alternatives',
