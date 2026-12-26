@@ -591,6 +591,42 @@ const BUCKETS = {
         affiliateUrl: 'TODO_FILL_REAL_URL'
       }
     ]
+  },
+  luxury_atelier_anchoring: {
+    heading: '3-Tier Price-Anchoring Lingerie Picks (Core → Atelier → Couture)',
+    subhead: 'Combine a proven everyday workhorse with French/Belgian structural engineering and a signature silk couture investment.',
+    cards: [
+      {
+        id: 'lux-tier1-wacoal-core',
+        cutTag: 'Tier 1 · Core ($55–$75)',
+        styleTitle: 'Wacoal Awareness Full-Figure Underwire Bra (85567)',
+        ergonomicWhy: 'High-rotation everyday anchor with hidden interior side-support slings and cushioned center-pull straps for daily wear.',
+        lookFor: ['Proven everyday full-figure lift', 'Wide US 32–46 / C–I range', 'Durable two-ply stretch cup'],
+        ctaLabel: 'View Wacoal Awareness on Amazon',
+        guideHref: '/guide/best-bras-for-heavy-breasts/',
+        affiliateUrl: 'https://link.amazon/B07BFYQQw'
+      },
+      {
+        id: 'lux-tier2-empreinte-primadonna',
+        cutTag: 'Tier 2 · Atelier ($150–$220)',
+        styleTitle: 'Empreinte Melody / PrimaDonna Deauville',
+        ergonomicWhy: 'French & Belgian full-bust architectural engineering using low-elongation embroidery and narrow precision wires for weightless lift.',
+        lookFor: ['Native FR / EU full-bust grading', 'Zero shoulder-strap digging', 'Skimlinks / Journelle / Rigby & Peller'],
+        ctaLabel: 'Check French-to-US sizing',
+        guideHref: '/tools/french-to-us-bra-size-chart/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      },
+      {
+        id: 'lux-tier3-eres-studiopia',
+        cutTag: 'Tier 3 · Couture ($250–$480+)',
+        styleTitle: 'Eres Peau Douce / Studio Pia Peace Silk',
+        ergonomicWhy: 'Featherlight French minimalist drape (Eres) or multi-point adjustable cruelty-free silk strapping (Studio Pia) for couture fit.',
+        lookFor: ['Bespoke silk & Chantilly lace', 'Multi-point adjustable strapping', 'Net-a-Porter / Saks / Skimlinks'],
+        ctaLabel: 'Explore couture fit matrix',
+        guideHref: '/guide/luxury-ergonomic-lingerie-brands/',
+        affiliateUrl: 'TODO_FILL_REAL_URL'
+      }
+    ]
   }
 };
 

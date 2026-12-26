@@ -124,7 +124,7 @@ function prepareHtml(html, rel) {
     rel === 'index.html' ||
     ['tools/breast-weight-calculator/index.html','tools/breast-shape-calculator/index.html','tools/east-west-splayed-breast-calculator/index.html','tools/sports-bra-impact-calculator/index.html','tools/breast-pump-flange-size-calculator/index.html','tools/asymmetrical-breast-size-calculator/index.html','tools/breast-lift-tape-backless-bra-calculator/index.html','tools/weight-loss-bra-size-calculator/index.html','tools/shapewear-bodysuit-size-calculator/index.html','tools/minimizer-bra-size-calculator/index.html','tools/flared-ribs-wide-ribcage-bra-calculator/index.html','tools/pilates-yoga-sports-bra-calculator/index.html','tools/bra-size-visualizer/index.html'].includes(rel) ||
     /^brands\/[^/]+\/index\.html$/.test(rel) ||
-    /^guide\/best-/.test(rel);
+    /^guide\/(?:best-|luxury-)/.test(rel);
   if (isPainPointTarget && !html.includes('/assets/pain-point-cards.js')) {
     html = html.replace('</head>', '<script src="/assets/pain-point-cards.js" defer></script></head>');
   }

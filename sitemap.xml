@@ -1216,6 +1216,13 @@
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/fit-lower-profile.svg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://breastcalculator.com/guide/luxury-ergonomic-lingerie-brands/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/guide-luxury-ergonomic-lingerie-brands.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/plate-luxury-lingerie-guide.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://breastcalculator.com/how-to-measure-bra-size/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
