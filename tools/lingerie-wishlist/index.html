@@ -78,14 +78,14 @@
     .wl-card h2{font-family:var(--font-serif);font-size:1.3rem;color:#32241e;margin:0 0 8px}
     .wl-step-title{font-size:.94rem;font-weight:700;color:#32241e;margin:16px 0 8px}
     .wl-themes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-    .wl-chip{min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid #d9c7b8;background:#fff;color:#4f3a31;font-size:.86rem;font-weight:600;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
-    .wl-chip[aria-pressed="true"]{background:#8f4a53;border-color:#8f4a53;color:#fff}
+    .wl-chip{min-height:42px;padding:8px 16px !important;border-radius:999px !important;border:1px solid #d9c7b8 !important;background:#fff !important;color:#4f3a31 !important;font-size:.86rem !important;font-weight:600 !important;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+    .wl-chip[aria-pressed="true"]{background:#8f4a53 !important;border-color:#8f4a53 !important;color:#fff !important}
     .wl-picks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
     @media(max-width:640px){.wl-picks-grid{grid-template-columns:1fr}}
-    .wl-pick-btn{text-align:left;padding:13px 14px;border-radius:14px;border:1px solid #e2d1c3;background:#fff;cursor:pointer;transition:border-color .16s ease,background-color .16s ease}
-    .wl-pick-btn strong{display:block;font-size:.9rem;color:#32241e;margin-bottom:3px}
-    .wl-pick-btn span{display:block;font-size:.79rem;line-height:1.45;color:#6c554a}
-    .wl-pick-btn[aria-pressed="true"]{background:#faf0f1;border-color:#8f4a53;box-shadow:0 0 0 2px rgba(143,74,83,.14)}
+    .wl-pick-btn{display:block !important;width:100% !important;text-align:left !important;padding:13px 14px !important;border-radius:14px !important;border:1px solid #e2d1c3 !important;background:#fff !important;color:#32241e !important;cursor:pointer;box-sizing:border-box;transition:border-color .16s ease,background-color .16s ease}
+    .wl-pick-btn strong{display:block;font-size:.92rem;line-height:1.35;color:#32241e;margin-bottom:4px}
+    .wl-pick-btn span{display:block;font-size:.8rem;line-height:1.45;color:#6c554a}
+    .wl-pick-btn[aria-pressed="true"]{background:#faf0f1 !important;border:2px solid #8f4a53 !important;box-shadow:0 4px 12px rgba(143,74,83,.12) !important}
     .wl-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
     @media(max-width:640px){.wl-form-grid{grid-template-columns:1fr}}
     .wl-field label{display:block;font-size:.82rem;font-weight:700;color:#4a372f;margin-bottom:5px}
@@ -116,8 +116,8 @@
   </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <nav class="navbar" aria-label="Main navigation">
+  <a class="skip-to-content" href="#main-content">Skip to main content</a>
+  <nav class="navbar classic-navbar" role="navigation" aria-label="Main navigation">
     <div class="nav-inner">
       <div class="nav-top">
         <a href="/" class="nav-logo"><img src="/favicon.ico" alt="" class="nav-logo-img" width="28" height="28"/>BREAST CALCULATOR</a>
