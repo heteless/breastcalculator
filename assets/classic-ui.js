@@ -51,13 +51,13 @@
     if (typeof MutationObserver !== 'undefined') {
       var drawer = document.querySelector('.drawer');
       if (drawer) {
-        new MutationObserver(function () {
-          if (drawer.classList.contains('open') || drawer.classList.contains('is-open')) {
-            document.body.classList.add('drawer-open');
-          } else {
-            document.body.classList.remove('drawer-open');
-          }
-        }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
+        var syncDrawerState = function () {
+          var isOpen = drawer.classList.contains('open') || drawer.classList.contains('is-open');
+          document.body.classList.toggle('drawer-open', isOpen);
+          drawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        };
+        syncDrawerState();
+        new MutationObserver(syncDrawerState).observe(drawer, { attributes: true, attributeFilter: ['class'] });
       }
       var overlay = document.querySelector('.drawer-overlay');
       if (overlay) {

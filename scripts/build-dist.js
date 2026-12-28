@@ -277,7 +277,7 @@ function prepareHtml(html, rel) {
       /<link\s+rel="stylesheet"\s+href="(\/main\.css(?:\?[^"]*)?)"\s*\/?>/i,
       (_, href) => {
         deferredCss.push(href);
-        return `<style id="bc-critical">${criticalCss}</style><noscript><link rel="stylesheet" href="${href}"></noscript>`;
+        return `<style id="bc-critical">img,svg{max-width:100%;height:auto}${criticalCss}</style><noscript><link rel="stylesheet" href="${href}"></noscript>`;
       }
     );
     html = html.replace(

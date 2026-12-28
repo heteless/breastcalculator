@@ -163,8 +163,8 @@ html body .classic-navbar .dropdown-menu a {
   grid-template-columns: repeat(2, 1fr);
   align-items: center;
   flex: 0 0 auto;
-  width: 98px;
-  height: 40px;
+  width: 104px;
+  height: 46px;
   padding: 3px;
   border-radius: 999px;
   background: #f3e7de;
@@ -197,10 +197,10 @@ html body .bc-unit-switch button[type="button"] {
   align-items: center !important;
   justify-content: center !important;
   width: 100% !important;
-  height: 32px !important;
+  height: 40px !important;
   min-width: 0 !important;
-  min-height: 0 !important;
-  max-height: 32px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
   padding: 0 !important;
   margin: 0 !important;
   border: 0 !important;
@@ -233,8 +233,8 @@ html body .home-page .home-calc .home-unit.sr-only {
 }
 @media (max-width: 530px) {
   .bc-unit-switch {
-    width: 96px;
-    height: 40px;
+    width: 102px;
+    height: 46px;
   }
 }
 html body .bc-brand-field summary {
@@ -2594,4 +2594,132 @@ figure.atelier-plate {
 }
 picture {
   display: contents;
+}
+/* Mobile drawer a11y & scroll lock */
+html body.drawer-open {
+  overflow: hidden !important;
+  touch-action: none;
+}
+.drawer:not(.open):not(.is-open) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html body .navbar .nav-logo {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+/* Universal mobile adaptation (360px - 640px phones) */
+@media (max-width: 640px) {
+  body.home-page #main-content {
+    padding-inline: 10px !important;
+  }
+  .home-page #main-content .home-hero {
+    padding: 14px 12px !important;
+    gap: 12px !important;
+  }
+  .home-page #main-content .home-calc {
+    padding: 14px 12px !important;
+  }
+  .home-page .home-calc .measure-tip {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+  .home-page .home-hero > #size-result,
+  .home-page #size-result .result-root,
+  .home-page #size-result .bc-celebrate-card,
+  .home-page #size-result .bc-celebrate-body,
+  .home-page #size-result .bc-celebrate-inner,
+  .home-page #bc-history .bc-compass-instrument {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-inline: 10px !important;
+    margin-inline: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .home-page #size-next-journey,
+  .home-page .bc-next-journey,
+  .home-page .bc-next-journey-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-inline: 0 !important;
+    margin-inline: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .home-page .bc-next-journey-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  .home-page .bc-next-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 13px 14px !important;
+    min-height: 48px !important;
+  }
+  .home-page .bc-compass-sisters {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 8px 0 0 !important;
+  }
+  .home-page .bc-compass-sisters > *:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+  .home-page .bc-compass-card,
+  .home-page .bc-sister-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 12px 10px !important;
+  }
+  .home-page .bc-atelier-trigger,
+  .home-page .bc-fit-select,
+  .home-page #size-result select {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 15px !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    min-height: 46px !important;
+  }
+  .home-page .bc-pain-card a,
+  .home-page [data-pain-point-bucket] a.bc-pp-cta,
+  .home-page [data-pain-point-bucket] .bc-pp-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+    font-size: 0.8rem !important;
+    padding: 10px 12px !important;
+    min-height: 44px !important;
+  }
+  .home-page .home-guide-link,
+  .home-page .home-kicker,
+  .home-page .home-privacy a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  html body #footerBackToTop {
+    right: 10px !important;
+    bottom: 14px !important;
+    width: 38px !important;
+    height: 38px !important;
+    opacity: 0.84;
+  }
+}
+@media (max-width: 380px) {
+  .home-page #main-content .home-calc .calc-fields {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
 }
