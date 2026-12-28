@@ -125,7 +125,7 @@
   }
   const near = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) request(entry.target);
-  }, {rootMargin:'1400px 0px'}) : null;
+  }, {rootMargin:'450px 0px'}) : null;
 
   let engaged = false;
   let pendingEnable = false;
@@ -140,7 +140,7 @@
   ['pointerdown', 'touchstart', 'keydown', 'scroll', 'mousemove'].forEach(ev => {
     window.addEventListener(ev, markEngaged, { once: true, passive: true });
   });
-  window.addEventListener('load', () => { setTimeout(markEngaged, 7500); }, { once: true });
+  window.addEventListener('load', () => { setTimeout(markEngaged, 3500); }, { once: true });
 
   function activateSlots() {
     if (!enabled) return;

@@ -73,6 +73,15 @@ All 6 pins are sized to **1000 × 1500 px (2:3 vertical)** — Pinterest's optim
 
 ---
 
+## Pin 8 — `08-breast-shape-personality-vertical-pin.jpg` (Visual Card Edition)
+- **Destination URL:** `https://breastcalculator.com/guide/breast-shape-personality-bra-style/`
+- **Board:** Everyday Lingerie & Style Hacks
+- **Pin Title:** `Breast Shape & Personality: 7 Fun Archetypes + The Exact Bra Cut for Each`
+- **Pin Description:**
+  > Save this visual 7-shape card guide! Explore the lighthearted pop-culture personality vibes for Round, Teardrop, East-West, Side-Set, Bell, Athletic, and Asymmetric shapes—plus the ergonomics-backed bra silhouette that fits each shape effortlessly. Try our free interactive 7-Shape Explorer at breastcalculator.com! #breastshapepersonality #brafitting #lingeriestyle #breastshape #brafitguide
+
+---
+
 ## Publishing Cadence (Pinterest Algorithm Best Practices)
 - **Do not upload all 6 pins on the same day.** Publish **1–2 pins per day** over 4–6 days so Pinterest distributes each pin cleanly into fresh search/home feeds.
 - **Claim `breastcalculator.com`** in Pinterest Business Settings → Claimed Accounts (HTML tag or DNS TXT record) to unlock Rich Pins and outbound click analytics.
