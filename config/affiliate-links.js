@@ -58,13 +58,13 @@ const BUCKETS = {
     cards: [
       {
         id: 'balanced-spacer-tshirt',
-        cutTag: 'Breathable Molded',
-        styleTitle: 'Spacer-Foam T-Shirt Bra',
-        ergonomicWhy: '3D spacer knit adapts to minor side-to-side asymmetry without rigid cup gaping.',
-        lookFor: ['Flexible spacer cup foam', 'Low-profile flat seams', 'Snug band on loosest hook'],
-        ctaLabel: 'Check T-shirt bra fit notes',
-        guideHref: '/brands/',
-        affiliateUrl: 'TODO_FILL_REAL_URL'
+        cutTag: 'Everyday Plunge',
+        styleTitle: "Natori Women's Feathers Lace Plunge T-Shirt Bra",
+        ergonomicWhy: 'Signature tapered lace overlay and contour plunge cup sit smoothly under T-shirts without upper-edge gaping.',
+        lookFor: ['Tapered stretch-lace upper cup', 'Low-profile plunge neckline', 'Wide-set flexible underwires'],
+        ctaLabel: 'View on Amazon',
+        guideHref: '/brands/natori-bra-size-chart/',
+        affiliateUrl: 'https://link.amazon/B0jfbWczF'
       },
       {
         id: 'balanced-stretch-lace',
@@ -105,12 +105,12 @@ const BUCKETS = {
       {
         id: 'shallow-contour-plunge',
         cutTag: 'Gentle Slope',
-        styleTitle: 'Shallow Contour Plunge',
-        ergonomicWhy: 'Graduated cup depth matches wider, shallower tissue distribution smoothly under knits.',
-        lookFor: ['Tapered upper cup edge', 'Wide-set flexible wires', 'Smooth microfiber finish'],
-        ctaLabel: 'Compare shallow-friendly brands',
-        guideHref: '/brands/',
-        affiliateUrl: 'TODO_FILL_REAL_URL'
+        styleTitle: "Natori Women's Feathers Lace Plunge T-Shirt Bra",
+        ergonomicWhy: 'Graduated shallow cup depth and tapered lace edge match wider, shallower tissue distribution smoothly under knits.',
+        lookFor: ['Tapered upper lace edge', 'Wide-set flexible wires', 'Smooth contour plunge finish'],
+        ctaLabel: 'View on Amazon',
+        guideHref: '/brands/natori-bra-size-chart/',
+        affiliateUrl: 'https://link.amazon/B0jfbWczF'
       },
       {
         id: 'shallow-tapered-demi',
