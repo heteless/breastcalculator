@@ -142,14 +142,15 @@ try {
 window.__tcfapi('addEventListener', 2, function (tcData, ok) {
 if (!ok || !tcData || readExisting()) return;
 if (tcData.gdprApplies === false) {
-applyState({ ads: true, personalized: !hasGpc(), analytics: false });
+applyState({ ads: true, personalized: !hasGpc(), analytics: true });
 return;
 }
 if (tcData.eventStatus === 'tcloaded' || tcData.eventStatus === 'useractioncomplete') {
 var p = (tcData.purpose && tcData.purpose.consents) || {};
 var adsOk = p[1] === true && p[2] === true;
 var personalOk = adsOk && p[3] === true && p[4] === true;
-applyState({ ads: adsOk, personalized: personalOk, analytics: false });
+var analyticsOk = p[1] === true && (p[8] === true || p[7] === true || p[10] === true || adsOk);
+applyState({ ads: adsOk, personalized: personalOk, analytics: analyticsOk });
 }
 });
 return true;
@@ -278,7 +279,7 @@ watchGoogleCmp();
 detectRegion().then(region => {
 if (readExisting() || bindTcfCmp() || document.querySelector('.fc-consent-root')) return;
 if (region && region.eea === false) {
-applyState({ ads: true, personalized: !hasGpc(), analytics: false });
+applyState({ ads: true, personalized: !hasGpc(), analytics: true });
 } else {
 setTimeout(() => {
 if (readExisting() || bindTcfCmp() || document.querySelector('.fc-consent-root')) return;
