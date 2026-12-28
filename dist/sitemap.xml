@@ -1310,7 +1310,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/tools/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/tools.jpg</image:loc></image:image>
@@ -1397,6 +1397,13 @@
     <image:image><image:loc>https://breastcalculator.com/images/og/tools-breast-shape-calculator.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-shape-cover.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/volume-shape.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://breastcalculator.com/tools/breast-shape-personality-quiz/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/tools-breast-shape-personality-quiz.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/plate-shape-personality-quiz.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/tools/breast-volume-calculator/</loc>
