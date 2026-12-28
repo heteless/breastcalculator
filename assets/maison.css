@@ -1942,6 +1942,21 @@ html body.home-page .navbar .nav-logo span {
 }
 
 /* Home helper '?' button & 'Choose a brand' toggle matched to 46px inputs */
+.measure-tip {
+  position: relative;
+}
+.measure-tip::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+@media (max-width: 768px) {
+  main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  main select,
+  main textarea {
+    font-size: 16px;
+  }
+}
 .home-page .home-calc .measure-tip {
   height: 46px !important;
   min-height: 46px !important;

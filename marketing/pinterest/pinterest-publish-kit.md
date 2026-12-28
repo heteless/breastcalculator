@@ -82,6 +82,38 @@ All 6 pins are sized to **1000 × 1500 px (2:3 vertical)** — Pinterest's optim
 
 ---
 
+## Luxury Editorial Series (High-Visual, Minimal-Text Vogue Aesthetic)
+
+### Pin 9 — `09-vogue-find-your-true-fit.jpg`
+- **Destination URL:** `https://breastcalculator.com/`
+- **Board:** Bra Fitting & Sizing Guides
+- **Pin Title:** `Find Your True Fit — Free 2-Minute Parisian Atelier Bra Size Calculator`
+- **Pin Description:**
+  > Ditch outdated sizing charts. Discover your true band, cup, sister sizes, and US/UK/EU/FR conversions in 2 minutes with our free, 100% private Bra Size Calculator at breastcalculator.com. #quietluxury #brasizecalculator #brafitting #parisianstyle #lingerieessentials
+
+### Pin 10 — `10-vogue-shape-and-silhouette.jpg`
+- **Destination URL:** `https://breastcalculator.com/guide/breast-shape-personality-bra-style/`
+- **Board:** Everyday Lingerie & Style Hacks
+- **Pin Title:** `Your Shape, Your Silhouette — 7 Breast Shape Archetypes & Ideal Bra Cuts`
+- **Pin Description:**
+  > Explore the 7 breast shape archetypes—lighthearted pop-culture style lore paired with real apparel-ergonomics bra silhouettes. Save your vertical shape card free at breastcalculator.com. #breastshape #brafitbyshape #quietluxury #lingerieguide #wardrobestyling
+
+### Pin 11 — `11-vogue-effortless-french-fit.jpg`
+- **Destination URL:** `https://breastcalculator.com/guide/luxury-ergonomic-lingerie-brands/`
+- **Board:** Everyday Lingerie & Style Hacks
+- **Pin Title:** `Effortless French Fit — Luxury Lingerie Guide (Empreinte, PrimaDonna & Eres)`
+- **Pin Description:**
+  > Compare French and Belgian luxury lingerie houses—Empreinte, PrimaDonna, Eres, Studio Pia, and Carine Gilson—by real support engineering and French-to-US sizing at breastcalculator.com. #frenchlingerie #luxurylingerie #empreinte #primadonna #quietluxury
+
+### Pin 12 — `12-vogue-backless-elegance.jpg`
+- **Destination URL:** `https://breastcalculator.com/tools/breast-lift-tape-backless-bra-calculator/`
+- **Board:** Everyday Lingerie & Style Hacks
+- **Pin Title:** `Backless, Supported — Exact Breast Lift Tape Blueprint for Silk & Bridal Gowns`
+- **Pin Description:**
+  > Wearing a backless silk slip gown or deep-V bridal dress? Get your exact tape width, strip count, and gentle oil-removal blueprint with our free calculator at breastcalculator.com. #bridalstyle #backlessdress #silkslipdress #breastlifttape #weddingfashion
+
+---
+
 ## Publishing Cadence (Pinterest Algorithm Best Practices)
 - **Do not upload all 6 pins on the same day.** Publish **1–2 pins per day** over 4–6 days so Pinterest distributes each pin cleanly into fresh search/home feeds.
 - **Claim `breastcalculator.com`** in Pinterest Business Settings → Claimed Accounts (HTML tag or DNS TXT record) to unlock Rich Pins and outbound click analytics.

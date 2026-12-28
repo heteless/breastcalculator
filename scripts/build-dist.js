@@ -381,14 +381,37 @@ function prepareHtml(html, rel) {
   html = html.replace('<a href="/about/">About</a>',
     '$&\n            <a href="/about/#accuracy">Methods and limits</a>\n            <a href="/support/">Support</a>');
   html = html.replace(/(<img\b[^>]*\bsrc=")\/favicon\.ico"/gi, '$1/favicon-96x96.png"');
-  // Upgrade editorial raster images and navbar favicon-96x96.png to <picture> with WebP <source> automatically when a sibling .webp exists.
-  html = html.replace(/<img\b([^>]*\bsrc="(\/assets\/images\/[a-zA-Z0-9_-]+\.(?:jpe?g|png)|\/favicon-96x96\.png)"[^>]*)>/gi, (full, attrs, imgUrl, offset, str) => {
+  // Upgrade editorial raster images (including subdirectories like shape-cards/) and navbar favicon-96x96.png to <picture> with WebP <source> automatically when a sibling .webp exists.
+  html = html.replace(/<img\b([^>]*\bsrc="(\/assets\/images\/[a-zA-Z0-9_/-]+\.(?:jpe?g|png)|\/favicon-96x96\.png)"[^>]*)>/gi, (full, attrs, imgUrl, offset, str) => {
     const before = str.slice(Math.max(0, offset - 500), offset);
     if (/<picture\b[^>]*>(?:(?!(?:<\/picture>)).)*$/i.test(before)) return full;
     const webpUrl = imgUrl.replace(/\.(?:jpe?g|png)$/i, '.webp');
     if (!fs.existsSync(path.join(ROOT, webpUrl.slice(1)))) return full;
     return `<picture><source srcset="${webpUrl}" type="image/webp">${full}</picture>`;
   });
+  // Promote the first primary content image inside <main> on inner pages to eager + fetchpriority="high" for faster LCP.
+  if (rel !== 'index.html') {
+    const mainIdx = html.search(/<main\b/i);
+    if (mainIdx !== -1) {
+      let promoted = false;
+      const headAndNav = html.slice(0, mainIdx);
+      const mainAndRest = html.slice(mainIdx).replace(/<img\b([^>]*)>/gi, (full, attrs) => {
+        if (/nav-logo-img|favicon|icon/i.test(attrs)) return full;
+        if (!promoted) {
+          promoted = true;
+          let next = attrs
+            .replace(/\s*\bloading=["'][^"']*["']/gi, '')
+            .replace(/\s*\bfetchpriority=["'][^"']*["']/gi, '');
+          return `<img${next} loading="eager" fetchpriority="high">`;
+        }
+        let next = attrs;
+        if (!/\bloading=/i.test(next)) next += ' loading="lazy"';
+        if (!/\bdecoding=/i.test(next)) next += ' decoding="async"';
+        return `<img${next}>`;
+      });
+      html = headAndNav + mainAndRest;
+    }
+  }
   if (rel === 'index.html' || !html.includes('/common.js') || html.includes('class="back-bar"')) return html;
   const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
   if (!h1) return html;

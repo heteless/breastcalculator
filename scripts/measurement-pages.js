@@ -95,7 +95,7 @@ module.exports = function measurementPages({pages, prefix, navbar, footer, origi
       <main id="main-content" class="fit-reference"><article>
         <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="${parent}">${label}</a></nav>
         <h1>${title}</h1>${byline}${body}<aside class="bc-placement" aria-label="Advertisement" data-ad-slot="4196453734" data-layout="display" data-placement="after-tools" hidden><span aria-hidden="true">Advertisement</span></aside>${engPanel}
-      </article></main>${shareDialog}${footer}`);
+      </article></main>${footer.includes('id="site-share-sheet"') ? '' : shareDialog}${footer}`);
   }
   render(route, tool, false);
   for (const article of articles) render('/articles/'+article.slug+'/', article, true);

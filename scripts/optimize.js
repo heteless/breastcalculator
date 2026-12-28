@@ -41,6 +41,8 @@ const fs = require('fs');
 const path = require('path');
 
 const acorn = require('acorn');
+let esbuild = null;
+try { esbuild = require('esbuild'); } catch { esbuild = null; }
 const ROOT = path.resolve(__dirname, '..');
 // Only minify files in dist/ — source files stay human-readable.
 // optimize.js now runs AFTER build-dist.js in the build pipeline.
@@ -120,6 +122,11 @@ function minifyHTML(html) {
 }
 
 function minifyCSS(css) {
+  if (esbuild) {
+    try {
+      return esbuild.transformSync(css, { loader: 'css', minify: true }).code.trim();
+    } catch { /* fall back to regex minifier below */ }
+  }
   return css
     // Strip /* ... */ comments
     .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -152,6 +159,11 @@ function minifyCSS(css) {
 }
 
 function minifyJS(js) {
+  if (esbuild) {
+    try {
+      return esbuild.transformSync(js, { loader: 'js', minify: true, target: 'es2019' }).code.trim();
+    } catch { /* fall back to whitespace/comment stripper below */ }
+  }
   // Strip /* ... */ comments
   let out = js.replace(/\/\*[\s\S]*?\*\//g, '');
   // Strip // line comments (without breaking string literals)
