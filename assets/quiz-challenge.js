@@ -40,13 +40,14 @@
     };
   }
 
-  function buildShareUrl(code, fallbackToken) {
+  function buildShareUrl(code, fallbackToken, refTag) {
     var origin = (window.location && window.location.origin && window.location.origin.indexOf('http') === 0)
       ? window.location.origin
       : BASE;
     var path = PAGE_PATH;
-    if (code) return origin + path + '?q=' + encodeURIComponent(code);
-    return origin + path + '?c=' + encodeURIComponent(fallbackToken);
+    var suffix = refTag ? '&ref=' + encodeURIComponent(refTag) : '';
+    if (code) return origin + path + '?q=' + encodeURIComponent(code) + suffix;
+    return origin + path + '?c=' + encodeURIComponent(fallbackToken) + suffix;
   }
 
   function encodeFallback(creator, archetype, answers) {
@@ -186,9 +187,24 @@
     var cleanDisplayUrl = shareUrl.replace(/^https?:\/\//, '');
     ctx.fillText(cleanDisplayUrl.length > 52 ? 'breastcalculator.com/tools/breast-shape-personality-quiz/' : cleanDisplayUrl, 540, 1765);
 
-    // Trigger download
+    // Trigger native mobile Web Share API (files) when supported, with desktop PNG download fallback
+    var filename = creatorName.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-style-challenge-story.png';
+    var storyBtn = el('qcStoryCardBtn');
+    var defaultLabel = storyBtn ? storyBtn.textContent : 'Share / Save 9:16 Story Card';
+    if (window.BCAtelierReceipt && typeof window.BCAtelierReceipt.shareOrDownloadCanvas === 'function') {
+      window.BCAtelierReceipt.shareOrDownloadCanvas(
+        canvas,
+        filename,
+        'How Well Do You Know ' + creatorName + '?',
+        'Guess ' + creatorName + '\'s 5 everyday style & comfort picks to join the leaderboard:',
+        shareUrl,
+        storyBtn,
+        defaultLabel
+      );
+      return;
+    }
     var a = document.createElement('a');
-    a.download = creatorName.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-style-challenge-story.png';
+    a.download = filename;
     a.href = canvas.toDataURL('image/png');
     document.body.appendChild(a);
     a.click();
@@ -206,7 +222,8 @@
     box.hidden = false;
     urlInput.value = shareUrl;
     if (waBtn) {
-      var waText = 'How well do you know my everyday style? Take my 30-second Parisian Archetype Challenge & see where you rank on my leaderboard: ' + shareUrl;
+      var waUrl = shareUrl.indexOf('?') >= 0 ? shareUrl + '&ref=wa' : shareUrl + '?ref=wa';
+      var waText = 'How well do you know my everyday style? Take my 30-second Parisian Archetype Challenge & see where you rank on my leaderboard: ' + waUrl;
       waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(waText);
     }
     if (lbTitle) {

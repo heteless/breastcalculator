@@ -48,6 +48,20 @@ const ALLOWED_FIT_VOTES = new Set(['tight', 'true', 'loose']);
 const QUIZ_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const QUIZ_CODE_RE = /^[A-Z2-9]{6}$/;
 const QUIZ_ARCHETYPES = new Set(['round', 'teardrop', 'east-west', 'side-set', 'bell', 'athletic', 'asymmetric']);
+const WISHLIST_THEMES = new Set(['champagne', 'bordeaux', 'midnight']);
+const WISHLIST_CHARMS = new Set(['bow', 'champagne', 'rose', 'star', 'lace']);
+const WISHLIST_PICKS = new Set([
+  'natori-feathers', 'wacoal-awareness', 'wacoal-back-appeal', 'wacoal-minimizer',
+  'panache-sport', 'wacoal-strapless', 'glamorise-wirefree', 'kindred-nursing'
+]);
+
+function cleanShortText(raw, maxLen) {
+  return String(raw || '')
+    .replace(/[<>&"'`\r\n\t]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
 const QUIZ_ALLOWED_ANSWERS = [
   new Set(['round', 'teardrop', 'bell', 'athletic', 'asymmetric']),
   new Set(['center', 'eastwest', 'sideset', 'even']),
@@ -101,6 +115,9 @@ export class SiteHearts extends DurableObject {
       this.db.exec('CREATE TABLE IF NOT EXISTS quiz_challenges (code TEXT PRIMARY KEY, creator TEXT NOT NULL, archetype TEXT NOT NULL, answers TEXT NOT NULL, created_at INTEGER NOT NULL)');
       this.db.exec('CREATE TABLE IF NOT EXISTS quiz_scores (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, player TEXT NOT NULL, score INTEGER NOT NULL, total INTEGER NOT NULL, created_at INTEGER NOT NULL)');
       this.db.exec('CREATE INDEX IF NOT EXISTS idx_quiz_scores_code ON quiz_scores(code, score DESC, created_at ASC)');
+      this.db.exec('CREATE TABLE IF NOT EXISTS wishlists (code TEXT PRIMARY KEY, owner TEXT NOT NULL, theme TEXT NOT NULL, size_hint TEXT NOT NULL, picks TEXT NOT NULL, created_at INTEGER NOT NULL)');
+      this.db.exec('CREATE TABLE IF NOT EXISTS wishlist_notes (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, author TEXT NOT NULL, charm TEXT NOT NULL, note TEXT NOT NULL, created_at INTEGER NOT NULL)');
+      this.db.exec('CREATE INDEX IF NOT EXISTS idx_wishlist_notes_code ON wishlist_notes(code, created_at DESC)');
       this.db.exec('INSERT OR IGNORE INTO counter (id, votes, secret) VALUES (1, 0, ?)', hex(crypto.getRandomValues(new Uint8Array(32))));
     });
     this.signingKey = crypto.subtle.importKey(
@@ -136,6 +153,74 @@ export class SiteHearts extends DurableObject {
       'SELECT player, score, total, created_at FROM quiz_scores WHERE code = ? ORDER BY score DESC, created_at ASC LIMIT 50',
       code
     ).toArray();
+  }
+
+  readWishlistNotes(code) {
+    return this.db.exec(
+      'SELECT author, charm, note, created_at FROM wishlist_notes WHERE code = ? ORDER BY created_at DESC LIMIT 50',
+      code
+    ).toArray();
+  }
+
+  handleWishlist(request, reqUrl) {
+    if (request.method === 'GET') {
+      const code = String(reqUrl.searchParams.get('code') || '').toUpperCase().trim();
+      if (!QUIZ_CODE_RE.test(code)) return json({ error: 'Invalid wishlist code' }, 400);
+      const rows = this.db.exec('SELECT code, owner, theme, size_hint, picks, created_at FROM wishlists WHERE code = ?', code).toArray();
+      if (!rows.length) return json({ error: 'Wishlist not found' }, 404);
+      const row = rows[0];
+      return json({
+        code: row.code,
+        owner: row.owner,
+        theme: row.theme,
+        sizeHint: row.size_hint,
+        picks: JSON.parse(row.picks),
+        notes: this.readWishlistNotes(code)
+      });
+    }
+    return request.json().catch(() => null).then((body) => {
+      if (!body || typeof body !== 'object') return json({ error: 'Invalid JSON' }, 400);
+      if (body.action === 'create') {
+        const owner = cleanDisplayName(body.owner);
+        const theme = WISHLIST_THEMES.has(String(body.theme || '')) ? String(body.theme) : 'champagne';
+        const sizeHint = cleanShortText(body.sizeHint, 12).replace(/[^a-zA-Z0-9 /+-]/g, '');
+        const rawPicks = Array.isArray(body.picks) ? body.picks : [];
+        const picks = [...new Set(rawPicks.map(String).filter(p => WISHLIST_PICKS.has(p)))].slice(0, 6);
+        if (!owner || !picks.length) return json({ error: 'Invalid wishlist payload' }, 400);
+        let code = '';
+        for (let i = 0; i < 6; i++) {
+          const cand = makeQuizCode();
+          if (!this.db.exec('SELECT 1 FROM wishlists WHERE code = ?', cand).toArray().length) {
+            code = cand;
+            break;
+          }
+        }
+        if (!code) return json({ error: 'Could not allocate code' }, 503);
+        this.db.exec(
+          'INSERT INTO wishlists (code, owner, theme, size_hint, picks, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+          code, owner, theme, sizeHint, JSON.stringify(picks), Date.now()
+        );
+        return json({ code, owner, theme, sizeHint, picks, notes: [] }, 201);
+      }
+      if (body.action === 'note') {
+        const code = String(body.code || '').toUpperCase().trim();
+        const author = cleanDisplayName(body.author);
+        const charm = WISHLIST_CHARMS.has(String(body.charm || '')) ? String(body.charm) : 'bow';
+        const note = cleanShortText(body.note, 160);
+        if (!QUIZ_CODE_RE.test(code) || !author || !note) return json({ error: 'Invalid note payload' }, 400);
+        const rows = this.db.exec('SELECT code FROM wishlists WHERE code = ?', code).toArray();
+        if (!rows.length) return json({ error: 'Wishlist not found' }, 404);
+        const countRow = this.db.exec('SELECT COUNT(*) AS n FROM wishlist_notes WHERE code = ?', code).one();
+        if (countRow.n < 100) {
+          this.db.exec(
+            'INSERT INTO wishlist_notes (code, author, charm, note, created_at) VALUES (?, ?, ?, ?, ?)',
+            code, author, charm, note, Date.now()
+          );
+        }
+        return json({ code, notes: this.readWishlistNotes(code) }, 201);
+      }
+      return json({ error: 'Unknown action' }, 400);
+    });
   }
 
   handleQuiz(request, reqUrl) {
@@ -218,6 +303,9 @@ export class SiteHearts extends DurableObject {
     if (reqUrl.pathname === '/api/quiz') {
       return this.handleQuiz(request, reqUrl);
     }
+    if (reqUrl.pathname === '/api/wishlist') {
+      return this.handleWishlist(request, reqUrl);
+    }
     if (reqUrl.pathname === '/api/fit-feedback') {
       if (request.method === 'GET') return json(this.readFitFeedback());
       let body;
@@ -295,7 +383,7 @@ export default {
         request.cf?.isEUCountry === '1' || EEA_COUNTRIES.has(country);
       return json({ eea, country: country || 'XX' }, 200, { Vary: 'CF-IPCountry' });
     }
-    if (url.pathname === '/api/fit-feedback' || url.pathname === '/api/quiz') {
+    if (url.pathname === '/api/fit-feedback' || url.pathname === '/api/quiz' || url.pathname === '/api/wishlist') {
       if (request.method !== 'GET' && request.method !== 'POST') {
         return json({ error: 'Method not allowed' }, 405, { Allow: 'GET, POST' });
       }

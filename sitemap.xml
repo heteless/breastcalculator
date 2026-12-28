@@ -1488,6 +1488,13 @@
     <image:image><image:loc>https://breastcalculator.com/images/og/tools-french-to-us-bra-size-chart.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://breastcalculator.com/tools/lingerie-wishlist/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/tools-lingerie-wishlist.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/plate-lingerie-wishlist.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://breastcalculator.com/tools/maternity-nursing-bra-calculator/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>

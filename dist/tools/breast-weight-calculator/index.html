@@ -272,6 +272,32 @@
     (function(){if(window.location.search){var cleanUrl=window.location.pathname;window.history.replaceState({},document.title,cleanUrl)}})();
   </script> <script>
     (function(){ var dd=document.getElementById('drawer'),dov=document.getElementById('drawerOverlay'),mt=document.getElementById('menuToggle'),dc=document.getElementById('drawerClose'); function openDrawer(){if(dd){dd.classList.add('open')}if(dov){dov.classList.add('open')}if(mt){mt.setAttribute('aria-expanded','true')}} function closeDrawer(){if(dd){dd.classList.remove('open')}if(dov){dov.classList.remove('open')}if(mt){mt.setAttribute('aria-expanded','false')}} if(mt){mt.addEventListener('click',openDrawer)} if(dc){dc.addEventListener('click',closeDrawer)} if(dov){dov.addEventListener('click',closeDrawer)} document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dd&&dd.classList.contains('open'))closeDrawer()}); })(); function toggleFooterCol(btn){ var col=btn.nextElementSibling; if(!col) return; var list=col.tagName==='UL'?col:col.querySelector('ul[data-footer-col]'); if(!list) return; var open=btn.getAttribute('aria-expanded')==='true'; btn.setAttribute('aria-expanded',open?'false':'true'); list.classList.toggle('hidden'); var svg=btn.querySelector('svg'); if(svg) svg.style.transform=open?'':'rotate(180deg)'; } /* Privacy + Share + Bookmark (shared on all /tools/* pages) */ (function(){ var publicLink = new URL('https://breastcalculator.com'); publicLink.pathname = window.location.pathname; var pageUrl = publicLink.href; var pageTitle = (typeof document !== 'undefined' && document.title) ? document.title : 'Breast Calculator'; function getResultText(){ try{ var big=document.getElementById('resultValue')||document.getElementById('conversionResult'); if(big && big.textContent && big.textContent.trim() && big.textContent.trim() !== '\u2014'){ return big.textContent.trim(); } }catch(e){} return ''; } function toast(btn,msg){ var old=btn.innerHTML; btn.innerHTML='<span style="font-size:0.78rem">\u2713 '+msg+'</span>'; setTimeout(function(){btn.innerHTML=old;},1800); } function fallbackCopy(text,btn){ var ta=document.createElement('textarea'); ta.value=text;ta.style.position='fixed';ta.style.opacity='0'; document.body.appendChild(ta);ta.select(); try{document.execCommand('copy');btn.classList.add('copied');toast(btn,'Link copied!');}catch(e){toast(btn,'Press Ctrl+C');} document.body.removeChild(ta); setTimeout(function(){btn.classList.remove('copied');},1800); } window.psbCopyLink=function(btn){ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(pageUrl).then(function(){ btn.classList.add('copied'); toast(btn,'Link copied!'); setTimeout(function(){btn.classList.remove('copied');},1800); }).catch(function(){fallbackCopy(pageUrl,btn);}); }else{fallbackCopy(pageUrl,btn);} return false; }; window.psbBookmark=function(btn){ var tip=document.getElementById('psbBookmarkTip'); if(tip){ if(tip.hasAttribute('hidden')){ tip.removeAttribute('hidden'); tip.scrollIntoView({behavior:'smooth',block:'center'}); }else{ tip.setAttribute('hidden',''); } } return false; }; })();
+  </script> <script src="/assets/atelier-receipt.js?v=314689ea" defer></script> <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.BCAtelierReceipt) {
+      window.BCAtelierReceipt.mountMobileThumbBar({
+        shareLabel: 'Share 9:16 Receipt',
+        nextHref: '/tools/bra-size-visualizer/',
+        nextLabel: '1:1 Visualizer →',
+        onShare: function (btn) {
+          window.BCAtelierReceipt.shareReceipt({
+            heading: 'ATELIER WEIGHT & FIT CARD',
+            badgeLabel: 'APPAREL ERGONOMICS SUMMARY',
+            headline: 'Support & Strap-Load Check',
+            items: [
+              { label: 'Band Support Target', value: '80% – 85% Load' },
+              { label: 'Shoulder Strap Load', value: '15% – 20% Max' },
+              { label: 'Privacy Guarantee', value: 'Zero Personal Numbers' }
+            ],
+            note: 'When a bra band fits snugly and level, it lifts 80%+ of bust weight off your shoulders and eases upper-back tension.',
+            filename: 'atelier-weight-fit-receipt.png',
+            shareTitle: 'Breast Weight & Bra Support Calculator',
+            shareText: 'Estimate cup weight in lbs/kg and check ergonomic band support free:'
+          }, btn);
+        }
+      });
+    }
+  });
   </script> <script src="/assets/consent-banner.js?v=geo1" defer></script><script src="/assets/classic-ui.js?v=4b062058" defer></script><dialog class="site-share-sheet" id="site-share-sheet" data-share-dialog aria-labelledby="site-share-title"> <div class="site-share-inner"><header class="site-share-heading"> <h2 id="site-share-title">Share this calculator</h2><form method="dialog"><button type="submit" aria-label="Close sharing" autofocus>×</button></form></header> <p>Only the page link is shared. Your measurements and results stay private.</p><div class="site-share-options"> <button type="button" data-share-native hidden>Share on device</button> <button type="button" data-share-copy>Copy link</button> <a data-share-platform="facebook" target="_blank" rel="noopener noreferrer">Facebook</a> <a data-share-platform="x" target="_blank" rel="noopener noreferrer">X</a> <a data-share-platform="reddit" target="_blank" rel="noopener noreferrer">Reddit</a> <a data-share-platform="pinterest" target="_blank" rel="noopener noreferrer">Pinterest</a> <a data-share-platform="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a> <a data-share-platform="email" target="_blank" rel="noopener noreferrer">Email</a></div> <label class="site-share-field">Page link<input type="url" readonly data-share-link spellcheck="false" aria-label="Shareable page link"></label><p data-share-status role="status"></p></div> </dialog> <script>
   (function(){
     var ANCHORS = [[0,70],[1,100],[2,140],[3,185],[4,240],[5,310],[6,390],[7,480],[8,590],[9,710],[10,850],[11,1000],[12,1170],[13,1360],[14,1560]];
