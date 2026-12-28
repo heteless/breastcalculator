@@ -59,6 +59,39 @@
     .qz-bar-fill{height:100%;background:linear-gradient(90deg,#b87d63,#8f4a53);border-radius:999px;transition:width .35s ease}
     .qz-ergo{background:#fff;border:1px solid #e8dacd;border-radius:12px;padding:12px 14px;font-size:.87rem;line-height:1.6;color:#4f3c35;margin-bottom:14px}
     .qz-ergo strong{display:block;font-size:.73rem;text-transform:uppercase;letter-spacing:.08em;color:#8f4a53;margin-bottom:4px}
+    .qc-banner{background:linear-gradient(135deg,#8f4a53 0%,#6f323b 100%);color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:16px;box-shadow:0 10px 26px rgba(143,74,83,.18)}
+    .qc-banner h2{font-family:var(--font-serif);font-size:1.35rem;margin:0 0 6px;color:#fff}
+    .qc-banner p{margin:0;font-size:.9rem;line-height:1.55;color:#fdeee9}
+    .qc-player-row{background:#fbf4ee;border:1px solid #e6d6c8;border-radius:12px;padding:12px 14px;margin-bottom:16px}
+    .qc-player-row label{display:block;font-size:.86rem;font-weight:700;color:#32241e;margin-bottom:6px}
+    .qc-input{width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid #cbb6a6;border-radius:10px;background:#fff;color:#32241e;font-size:16px}
+    .qc-card{background:linear-gradient(180deg,#fffaf5 0%,#fcf3eb 100%);border:1px solid #e2cfc1;border-radius:18px;padding:22px;margin-bottom:18px}
+    .qc-card h2{font-family:var(--font-serif);font-size:1.28rem;color:#32241e;margin:0 0 6px}
+    .qc-sub{font-size:.9rem;line-height:1.6;color:#5a463d;margin:0 0 14px}
+    .qc-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .qc-form .qc-input{flex:1 1 220px}
+    .qc-form .qz-submit{width:auto;flex:1 1 240px;padding:12px 18px}
+    .qc-status{font-size:.84rem;color:#743942;font-weight:600;margin:10px 0 0;min-height:1.2em}
+    .qc-share-box{margin-top:16px;padding-top:16px;border-top:1px solid #e6d6c8}
+    .qc-url-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .qc-url-row .qc-input{flex:1 1 260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;background:#fff}
+    .qc-lb-box{margin-top:14px;background:#fff;border:1px solid #eaded3;border-radius:14px;padding:14px 16px}
+    .qc-lb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .qc-lb-box h3{font-family:var(--font-serif);font-size:1.05rem;color:#32241e;margin:0}
+    .qc-lb-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+    .qc-lb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:#faf5f0;font-size:.88rem;color:#32241e}
+    .qc-lb-row.is-me{background:#f7e8ea;border:1px solid #d9aeb5;font-weight:700}
+    .qc-lb-rank{font-weight:700;color:#8f4a53;min-width:34px}
+    .qc-lb-name{flex:1}
+    .qc-lb-score{font-weight:700;color:#4f382f}
+    .qc-empty{font-size:.86rem;color:#6f584d;margin:0;line-height:1.55}
+    .qc-big-score{font-family:var(--font-serif);font-size:1.55rem;color:#8f4a53;margin:0 0 10px}
+    .qc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+    .qc-chip{font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px}
+    .qc-chip.ok{background:#e9f4ec;color:#245a36;border:1px solid #b9dfc4}
+    .qc-chip.no{background:#fbecee;color:#8f313e;border:1px solid #e7bcc2}
+    .qc-viral-cta{margin-top:16px;padding:16px;background:#faf2ec;border:1px solid #e4cfc0;border-radius:14px;text-align:center}
+    .qc-viral-cta p{margin:0 0 12px;font-size:.92rem;color:#32241e}
     .qz-actions{display:flex;flex-wrap:wrap;gap:9px}
     .qz-act{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border-radius:999px;font-size:.84rem;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent}
     .qz-act-save{background:#2b231e;color:#fff !important}
@@ -109,7 +142,16 @@
       <div class="qz-note"><strong>Just for Fun &amp; Self-Reflection:</strong> The personality archetype is lighthearted entertainment—breast shape does not scientifically predict personality. The bra-cut recommendations below are grounded in real apparel ergonomics.</div>
     </header>
 
+    <section class="qc-banner" id="qcFriendBanner" hidden aria-live="polite">
+      <h2 id="qcFriendTitle">Your Friend Challenged You!</h2>
+      <p id="qcFriendSub">Guess their 5 everyday style &amp; comfort picks below to see your Bestie Match score.</p>
+    </section>
+
     <section class="qz-card" aria-label="5-question breast shape and personality calculator">
+      <div class="qc-player-row" id="qcPlayerRow" hidden>
+        <label for="qcPlayerName">Your name (for the leaderboard):</label>
+        <input type="text" id="qcPlayerName" class="qc-input" maxlength="24" autocomplete="given-name" placeholder="e.g. Maya"/>
+      </div>
       <div class="qz-q" data-q="q1">
         <p class="qz-q-title">1. Looking at your natural silhouette (without a bra), where does most fullness sit?</p>
         <div class="qz-opts" role="group" aria-label="Question 1 fullness balance">
@@ -191,6 +233,37 @@
             <button type="button" id="qzCopyBtn" class="qz-act qz-act-copy">Copy Quiz Result</button>
           </div>
           <p style="font-size:.83rem;margin:12px 0 0"><a id="qzNextTool" href="/tools/breast-shape-calculator/" style="color:#8f4a53;font-weight:600">Measure your exact shape in the Scientific Breast Shape Calculator &rarr;</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="qz-res" id="qcFriendResult" hidden aria-live="polite"></section>
+
+    <section class="qc-card" id="qcCreateCard" aria-label="Challenge your bestie or partner">
+      <p class="qz-kicker" style="margin-bottom:6px">KNOW-ME STYLE CHALLENGE · ZERO LOGIN</p>
+      <h2>How Well Do Your Besties or Partner Know Your Style?</h2>
+      <p class="qc-sub">Turn your 5 answers above into a <strong>personal challenge link + 9:16 Instagram Story card</strong>. Friends guess your picks in 30 seconds and compete on your live leaderboard. <em>Privacy first: zero measurements are ever shared.</em></p>
+      <form class="qc-form" id="qcCreateForm">
+        <input type="text" id="qcCreatorName" class="qc-input" maxlength="24" autocomplete="given-name" aria-label="Your first name or nickname" placeholder="Enter your first name (e.g. Chloe)"/>
+        <button type="submit" id="qcCreateBtn" class="qz-submit">Create My Challenge Link &amp; Story Card &rarr;</button>
+      </form>
+      <p class="qc-status" id="qcCreateStatus" role="status" aria-live="polite"></p>
+
+      <div class="qc-share-box" id="qcShareBox" hidden>
+        <div class="qc-url-row">
+          <input type="text" id="qcShareUrl" class="qc-input" readonly aria-label="Your personal challenge link"/>
+          <button type="button" id="qcCopyLinkBtn" class="qz-act qz-act-save">Copy Challenge Link</button>
+        </div>
+        <div class="qz-actions">
+          <button type="button" id="qcStoryCardBtn" class="qz-act qz-act-pin">Download 9:16 Instagram Story Card</button>
+          <a id="qcWaBtn" class="qz-act qz-act-copy" target="_blank" rel="noopener noreferrer" href="https://wa.me/">Share on WhatsApp</a>
+        </div>
+        <div class="qc-lb-box">
+          <div class="qc-lb-head">
+            <h3 id="qcOwnerLbTitle">Your Live Bestie Leaderboard</h3>
+            <button type="button" id="qcRefreshLbBtn" class="qz-act qz-act-copy" style="min-height:34px;padding:6px 12px;font-size:.8rem">Refresh Scores</button>
+          </div>
+          <div id="qcOwnerLb"></div>
         </div>
       </div>
     </section>
@@ -354,9 +427,19 @@
       }
     });
 
+    window.__bcQuiz = {
+      getSnapshot: function () {
+        return {
+          archetype: pickArchetype(),
+          answers: [state.q1, state.q2, state.q3, state.q4, state.q5]
+        };
+      }
+    };
+
     render(false);
   })();
   </script>
+  <script src="/assets/quiz-challenge.js" defer></script>
   <script src="/assets/consent-banner.js?v=pvuv1" defer></script>
   <script src="/assets/classic-ui.js?v=1214" defer></script>
 </body>

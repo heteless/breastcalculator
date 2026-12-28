@@ -45,6 +45,42 @@ function makeCookie(token, request) {
 }
 
 const ALLOWED_FIT_VOTES = new Set(['tight', 'true', 'loose']);
+const QUIZ_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const QUIZ_CODE_RE = /^[A-Z2-9]{6}$/;
+const QUIZ_ARCHETYPES = new Set(['round', 'teardrop', 'east-west', 'side-set', 'bell', 'athletic', 'asymmetric']);
+const QUIZ_ALLOWED_ANSWERS = [
+  new Set(['round', 'teardrop', 'bell', 'athletic', 'asymmetric']),
+  new Set(['center', 'eastwest', 'sideset', 'even']),
+  new Set(['minimal', 'classic', 'free', 'active', 'creative']),
+  new Set(['poised', 'warm', 'calm', 'intuitive']),
+  new Set(['smooth', 'center', 'lift', 'flex'])
+];
+
+function cleanDisplayName(raw) {
+  return String(raw || '')
+    .replace(/[<>&"'`\r\n\t]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 24);
+}
+
+function makeQuizCode() {
+  const bytes = crypto.getRandomValues(new Uint8Array(6));
+  let out = '';
+  for (let i = 0; i < 6; i++) out += QUIZ_ALPHABET[bytes[i] % QUIZ_ALPHABET.length];
+  return out;
+}
+
+function validateQuizAnswers(arr) {
+  if (!Array.isArray(arr) || arr.length !== 5) return null;
+  const out = [];
+  for (let i = 0; i < 5; i++) {
+    const v = String(arr[i] || '');
+    if (!QUIZ_ALLOWED_ANSWERS[i].has(v)) return null;
+    out.push(v);
+  }
+  return out;
+}
 const ALLOWED_STYLE_SLUGS = new Set([
   'natori-feathers', 'wacoal-lacie', 'chantelle-norah', 'freya-fancies', 'panache-envy',
   'panache-jasmine', 'elomi-matilda', 'elomi-morgan', 'curvy-kate-victory', 'fantasie-illusion',
@@ -62,6 +98,9 @@ export class SiteHearts extends DurableObject {
       this.db.exec('CREATE TABLE IF NOT EXISTS voters (id TEXT PRIMARY KEY)');
       this.db.exec('CREATE TABLE IF NOT EXISTS counter (id INTEGER PRIMARY KEY CHECK(id = 1), votes INTEGER NOT NULL, secret TEXT NOT NULL)');
       this.db.exec('CREATE TABLE IF NOT EXISTS fit_votes (style TEXT PRIMARY KEY, tight INTEGER NOT NULL DEFAULT 0, true_fit INTEGER NOT NULL DEFAULT 0, loose INTEGER NOT NULL DEFAULT 0)');
+      this.db.exec('CREATE TABLE IF NOT EXISTS quiz_challenges (code TEXT PRIMARY KEY, creator TEXT NOT NULL, archetype TEXT NOT NULL, answers TEXT NOT NULL, created_at INTEGER NOT NULL)');
+      this.db.exec('CREATE TABLE IF NOT EXISTS quiz_scores (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, player TEXT NOT NULL, score INTEGER NOT NULL, total INTEGER NOT NULL, created_at INTEGER NOT NULL)');
+      this.db.exec('CREATE INDEX IF NOT EXISTS idx_quiz_scores_code ON quiz_scores(code, score DESC, created_at ASC)');
       this.db.exec('INSERT OR IGNORE INTO counter (id, votes, secret) VALUES (1, 0, ?)', hex(crypto.getRandomValues(new Uint8Array(32))));
     });
     this.signingKey = crypto.subtle.importKey(
@@ -92,8 +131,93 @@ export class SiteHearts extends DurableObject {
     return out;
   }
 
+  readQuizScores(code) {
+    return this.db.exec(
+      'SELECT player, score, total, created_at FROM quiz_scores WHERE code = ? ORDER BY score DESC, created_at ASC LIMIT 50',
+      code
+    ).toArray();
+  }
+
+  handleQuiz(request, reqUrl) {
+    if (request.method === 'GET') {
+      const code = String(reqUrl.searchParams.get('code') || '').toUpperCase().trim();
+      if (!QUIZ_CODE_RE.test(code)) return json({ error: 'Invalid challenge code' }, 400);
+      const rows = this.db.exec('SELECT code, creator, archetype, created_at FROM quiz_challenges WHERE code = ?', code).toArray();
+      if (!rows.length) return json({ error: 'Challenge not found' }, 404);
+      const row = rows[0];
+      return json({
+        code: row.code,
+        creator: row.creator,
+        archetype: row.archetype,
+        scores: this.readQuizScores(code)
+      });
+    }
+    return request.json().catch(() => null).then((body) => {
+      if (!body || typeof body !== 'object') return json({ error: 'Invalid JSON' }, 400);
+      if (body.action === 'create') {
+        const creator = cleanDisplayName(body.creator);
+        const archetype = String(body.archetype || '');
+        const answers = validateQuizAnswers(body.answers);
+        if (!creator || !QUIZ_ARCHETYPES.has(archetype) || !answers) {
+          return json({ error: 'Invalid challenge payload' }, 400);
+        }
+        let code = '';
+        for (let i = 0; i < 6; i++) {
+          const cand = makeQuizCode();
+          if (!this.db.exec('SELECT 1 FROM quiz_challenges WHERE code = ?', cand).toArray().length) {
+            code = cand;
+            break;
+          }
+        }
+        if (!code) return json({ error: 'Could not allocate code' }, 503);
+        const now = Date.now();
+        this.db.exec(
+          'INSERT INTO quiz_challenges (code, creator, archetype, answers, created_at) VALUES (?, ?, ?, ?, ?)',
+          code, creator, archetype, JSON.stringify(answers), now
+        );
+        return json({ code, creator, archetype, scores: [] }, 201);
+      }
+      if (body.action === 'submit') {
+        const code = String(body.code || '').toUpperCase().trim();
+        const player = cleanDisplayName(body.player);
+        const guesses = validateQuizAnswers(body.guesses);
+        if (!QUIZ_CODE_RE.test(code) || !player || !guesses) {
+          return json({ error: 'Invalid submission payload' }, 400);
+        }
+        const rows = this.db.exec('SELECT creator, archetype, answers FROM quiz_challenges WHERE code = ?', code).toArray();
+        if (!rows.length) return json({ error: 'Challenge not found' }, 404);
+        const row = rows[0];
+        const answers = JSON.parse(row.answers);
+        const breakdown = answers.map((ans, idx) => ans === guesses[idx]);
+        const score = breakdown.filter(Boolean).length;
+        const total = answers.length;
+        const countRow = this.db.exec('SELECT COUNT(*) AS n FROM quiz_scores WHERE code = ?', code).one();
+        if (countRow.n < 500) {
+          this.db.exec(
+            'INSERT INTO quiz_scores (code, player, score, total, created_at) VALUES (?, ?, ?, ?, ?)',
+            code, player, score, total, Date.now()
+          );
+        }
+        return json({
+          code,
+          creator: row.creator,
+          archetype: row.archetype,
+          player,
+          score,
+          total,
+          breakdown,
+          scores: this.readQuizScores(code)
+        });
+      }
+      return json({ error: 'Unknown action' }, 400);
+    });
+  }
+
   async fetch(request) {
     const reqUrl = new URL(request.url);
+    if (reqUrl.pathname === '/api/quiz') {
+      return this.handleQuiz(request, reqUrl);
+    }
     if (reqUrl.pathname === '/api/fit-feedback') {
       if (request.method === 'GET') return json(this.readFitFeedback());
       let body;
@@ -171,7 +295,7 @@ export default {
         request.cf?.isEUCountry === '1' || EEA_COUNTRIES.has(country);
       return json({ eea, country: country || 'XX' }, 200, { Vary: 'CF-IPCountry' });
     }
-    if (url.pathname === '/api/fit-feedback') {
+    if (url.pathname === '/api/fit-feedback' || url.pathname === '/api/quiz') {
       if (request.method !== 'GET' && request.method !== 'POST') {
         return json({ error: 'Method not allowed' }, 405, { Allow: 'GET, POST' });
       }
