@@ -133,6 +133,11 @@ function prepareHtml(html, rel) {
     if (/\binputmode=/i.test(attrs)) return tag;
     return `<input${attrs} inputmode="decimal">`;
   });
+  // Ensure read-only share/card URL inputs have an accessible label for Lighthouse a11y & screen readers.
+  html = html.replace(/<input\b([^>]*\bdata-(?:share|card)-link\b[^>]*)>/gi, (tag, attrs) => {
+    if (/\baria-label=/i.test(attrs)) return tag;
+    return `<input${attrs} aria-label="Shareable page link">`;
+  });
   // Deduplicate repeated hreflang="en" alternate tags in <head>.
   const seenHreflang = new Set();
   html = html.replace(/<link\b[^>]*\bhreflang=["']([^"']+)["'][^>]*>\s*/gi, (m, code) => {

@@ -582,6 +582,20 @@ html body .home-tools .hero-cta-group .btn-secondary:hover {
 }
 
 /* ── Footer links baseline alignment (align Cookie settings with <a>) ───── */
+html body .classic-footer {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+}
+html body .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+html body :is(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid #8f4a53;
+  outline-offset: 2px;
+}
 html body .classic-footer .cf-links {
   align-items: center !important;
 }

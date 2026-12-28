@@ -429,6 +429,9 @@ a.btn-tool:hover {
 
 /* ── 古典 Footer (粘性 + 简化) ─────────────────────────────────────── */
 .classic-footer {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
   background: #f5efe9;
   border-top: 1px solid var(--border);
   padding: 2.5rem 1.25rem 1.5rem;
