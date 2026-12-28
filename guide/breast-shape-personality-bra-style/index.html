@@ -48,14 +48,15 @@
     .bg-cta{display:inline-flex;align-items:center;min-height:42px;padding:9px 18px;border-radius:999px;background:#8f4a53;color:#fff;text-decoration:none;font-weight:600;font-size:.87rem;box-shadow:0 3px 10px rgba(143,74,83,.18)}
     .bg-cta.alt{background:#fff;color:#5a3832;border:1px solid #dcc7b8;box-shadow:none}
     .arch-pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
-    .arch-btn{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid #d9c5b4;background:#fbf7f2;color:#3d2a26;font-size:.87rem;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .12s}
-    .arch-btn:hover{border-color:#8f4a53;background:#f7ece4}
-    .arch-btn[aria-pressed="true"]{background:#8f4a53;color:#fff;border-color:#8f4a53;box-shadow:0 3px 10px rgba(143,74,83,.2)}
+    .bg-sec .arch-btn{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid #d9c5b4;background:#fbf7f2;color:#3d2a26;font-size:.87rem;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .12s}
+    .bg-sec .arch-btn:hover{border-color:#8f4a53;background:#f7ece4}
+    .bg-sec .arch-btn[aria-pressed="true"]{background:#8f4a53 !important;color:#fff !important;border-color:#8f4a53 !important;box-shadow:0 4px 12px rgba(143,74,83,.25)}
     .arch-card{background:linear-gradient(180deg,#fdf9f5 0%,#faf2ea 100%);border:1px solid #e4d4c6;border-radius:16px;padding:18px 20px}
     .arch-card h3{font-family:var(--font-serif);font-size:1.18rem;color:#32241e;margin:0 0 10px}
-    .arch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+    .arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
     .arch-box{background:#fff;border:1px solid #ece0d5;border-radius:12px;padding:13px 15px;font-size:.88rem;line-height:1.6;color:#4f3c35}
     .arch-box strong{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:#8f4a53;margin-bottom:5px}
+    @media (max-width:720px){.arch-grid{grid-template-columns:1fr}}
     @media (max-width:640px){.bg-hero,.bg-sec{padding:18px 16px}.arch-card{padding:15px 14px}}
   </style>
 </head>
