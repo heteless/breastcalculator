@@ -21,7 +21,7 @@ const GONE_ROUTES = new Set([
 const EXCLUDE_DIRS = new Set([
   'node_modules', '.git', '.github', '.vscode', '.idea', 'dist',
   'dist-dryrun', 'scripts', 'config', 'test', 'tests', '__tests__', '.wrangler',
-  '.cache', '_dbg', 'reports', 'worker',
+  '.cache', '_dbg', 'reports', 'worker', 'marketing',
 ]);
 const REDIRECTED_DIRS = new Set([
   'bra-size-calculator',
@@ -132,11 +132,6 @@ function prepareHtml(html, rel) {
   html = html.replace(/<input\b([^>]*\btype=["']number["'][^>]*)>/gi, (tag, attrs) => {
     if (/\binputmode=/i.test(attrs)) return tag;
     return `<input${attrs} inputmode="decimal">`;
-  });
-  // Ensure read-only share/card URL inputs have an accessible label for Lighthouse a11y & screen readers.
-  html = html.replace(/<input\b([^>]*\bdata-(?:share|card)-link\b[^>]*)>/gi, (tag, attrs) => {
-    if (/\baria-label=/i.test(attrs)) return tag;
-    return `<input${attrs} aria-label="Shareable page link">`;
   });
   // Deduplicate repeated hreflang="en" alternate tags in <head>.
   const seenHreflang = new Set();
@@ -370,6 +365,15 @@ function prepareHtml(html, rel) {
     /<link\s+rel="stylesheet"\s+href="(\/assets\/(?:fit-shapes|site-engagement|size-card|chart-tools)\.css(?:\?[^"]*)?)"\s*\/?>/gi,
     '<link rel="stylesheet" href="$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="$1"></noscript>'
   );
+  // Ensure all share/card/comparison inputs have explicit aria-label (runs after readingPaths & dynamic templates).
+  html = html.replace(/<input\b([^>]*\bdata-(?:share|card)-link\b[^>]*)>/gi, (tag, attrs) => {
+    if (/\baria-label=/i.test(attrs)) return tag;
+    return `<input${attrs} aria-label="Shareable page link">`;
+  });
+  html = html.replace(/<input\b([^>]*\bname=["']?(left|right)["']?[^>]*)>/gi, (tag, attrs, side) => {
+    if (/\baria-label=/i.test(attrs)) return tag;
+    return `<input${attrs} aria-label="${side === 'left' ? 'Left' : 'Right'} volume in cc">`;
+  });
   // Load post-click calculator result/compass CSS on first interaction or idle after load (never competes with FCP/LCP).
   if (rel === 'bra-size-calculator/index.html' && !html.includes('/assets/calculator-results.css')) {
     html = html.replace('</head>', '<script>(function(){var d=false;function l(){if(d)return;d=true;var k=document.createElement("link");k.rel="stylesheet";k.href="/assets/calculator-results.css?v=1";document.head.appendChild(k);}["pointerdown","focusin","keydown","touchstart","scroll"].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(l,2500);},{once:true});})();</script></head>');
