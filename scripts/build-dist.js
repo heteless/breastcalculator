@@ -381,6 +381,11 @@ function prepareHtml(html, rel) {
   html = html.replace('<a href="/about/">About</a>',
     '$&\n            <a href="/about/#accuracy">Methods and limits</a>\n            <a href="/support/">Support</a>');
   html = html.replace(/(<img\b[^>]*\bsrc=")\/favicon\.ico"/gi, '$1/favicon-96x96.png"');
+  // Unlock large visual SERP thumbnails & Google Discover eligibility on all indexable pages.
+  html = html.replace(
+    /<meta\s+name=["']robots["']\s+content=["']index,\s*follow["']\s*\/?>/gi,
+    '<meta name="robots" content="index, follow, max-image-preview:large"/>'
+  );
   // Upgrade editorial raster images (including subdirectories like shape-cards/) and navbar favicon-96x96.png to <picture> with WebP <source> automatically when a sibling .webp exists.
   html = html.replace(/<img\b([^>]*\bsrc="(\/assets\/images\/[a-zA-Z0-9_/-]+\.(?:jpe?g|png)|\/favicon-96x96\.png)"[^>]*)>/gi, (full, attrs, imgUrl, offset, str) => {
     const before = str.slice(Math.max(0, offset - 500), offset);
