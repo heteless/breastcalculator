@@ -2,6 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { CUP_SIZES, getSisterSizeConversion, getSisterSizes } = require('../assets/bra-calculator');
+const { comparison: renderCupComparison, cups: vizCups } = require('../assets/cup-visualizer');
 const scenarios = require('./comparison-data');
 const {image, metadata} = require('./build-illustrations');
 const root = path.resolve(__dirname, '..');
@@ -77,7 +78,7 @@ function page(route,title,heading,description,content) {
   <span class="site-heart-status" role="status" data-heart-status></span>
 </div>`;
   pages.set(route,`${prefix}<title>${title}</title>
-    <meta name="robots" content="noindex, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="description" content="${description}"><link rel="canonical" href="${url}">
     <link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
     <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
@@ -86,7 +87,8 @@ function page(route,title,heading,description,content) {
     <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogImg}">
     <link rel="stylesheet" href="/assets/site-engagement.css">
     <script type="application/ld+json">${JSON.stringify(schema)}</script>
-    <script src="/common.js" defer></script><script src="/assets/site-engagement.js?v=3" defer></script>${placements}</head>${navbar}
+    <script src="/common.js" defer></script><script src="/assets/site-engagement.js?v=3" defer></script>${placements}
+    <template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template></head>${navbar}
     <main id="main-content" class="fit-reference"><article>
     <nav aria-label="Breadcrumb">${crumbs.slice(0,-1).map(([href,name])=>link(href,name)).join(' / ')}</nav>
     <h1>${heading}</h1>${content}
@@ -120,6 +122,43 @@ function bandDrawing(a, b) {
     ${image(slug,svg,true)}<figcaption>Top bar for each size shows the band label. Lower bar shows the chart bust in inches. Both start at zero.</figcaption>
   </figure>`;
 }
+function estimateCc(size) {
+  const band = Number(size.slice(0,2));
+  const cup = size.slice(2);
+  const idx = Math.max(0, CUP_SIZES.indexOf(cup));
+  const step = idx + (band - 32) / 2;
+  const table = [130, 180, 240, 310, 390, 480, 590, 710, 850, 1000, 1180, 1380, 1600, 1850, 2100];
+  const clamped = Math.max(0, Math.min(table.length - 1, Math.round(step)));
+  return table[clamped];
+}
+
+function interactiveSliderBlock(a, b) {
+  const bA = Number(a.slice(0,2)), cA = a.slice(2);
+  const bB = Number(b.slice(0,2)), cB = b.slice(2);
+  if (!vizCups.includes(cA) || !vizCups.includes(cB) || bA < 28 || bA > 44 || bB < 28 || bB > 44) return '';
+  const ccA = estimateCc(a), ccB = estimateCc(b);
+  const cfg = { cupLeft: cA, cupRight: cB, bandSize: bA, bandRight: bB, volumeCcLeft: ccA, volumeCcRight: ccB };
+  const svg = renderCupComparison(cfg);
+  const slug = (a + '-vs-' + b + '-visual-scale').toLowerCase();
+  const attr = JSON.stringify(cfg).replace(/"/g, '&quot;');
+  return `<section aria-label="Interactive 1:1 Cup Silhouette Slider" style="margin:1.25rem 0 1.5rem">
+    <h2 style="margin-top:0">Interactive 1:1 Visual Scale: ${a} vs ${b}</h2>
+    <div class="fit-compare" data-cup-chart="${attr}">
+      <figure class="fit-plate">
+        <div data-drawing>${image(slug, svg, true)}</div>
+        <figcaption>Illustrative 1:1 side &amp; top silhouette comparison (${a} ~${ccA} cc vs ${b} ~${ccB} cc at 0.94 g/cc). Drag the Projection or Band slider below to test shallow vs. projected shapes live.</figcaption>
+      </figure>
+      <form hidden class="fit-controls" aria-label="Adjust example volumes and projection">
+        <label><span data-left>${a}</span> (cc)<input name="left" type="number" inputmode="numeric" required min="50" max="3000" step="1" value="${ccA}"></label>
+        <label><span data-right>${b}</span> (cc)<input name="right" type="number" inputmode="numeric" required min="50" max="3000" step="1" value="${ccB}"></label>
+        <button type="reset">Reset</button>
+        <output aria-live="polite"></output>
+      </form>
+    </div>
+    <script src="/assets/cup-visualizer.js" defer></script>
+  </section>`;
+}
+
 function chart(a,b,other) {
   const sizes = [a,b,other].map(labels);
   return `<div class="table-wrap"><table><caption>Label equivalents by sizing system</caption><thead><tr><th scope="col">System</th><th scope="col">First</th><th scope="col">Second</th><th scope="col">Also try</th></tr></thead><tbody>${['us','uk','eu'].map(k=>`<tr><th scope="row">${k.toUpperCase()}</th>${sizes.map(s=>`<td>${k==='us'?guideLink(s.us):s[k]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -148,13 +187,13 @@ for (const {a,b,i,topic,note,route,other} of pairs) {
     `Because US cup letters scale with band circumference rather than a fixed volume, ${b} carries both a longer ${bBand}-inch ribcage span and noticeably deeper cup capacity than ${a}. Notice whether your current ${a} shows band tension across the back hooks, top-edge spilling, or floating at the sternum before deciding whether to change one variable or both.`
   ][i];
   const tryOnChecklist = `<h2>Quick fitting-room checklist: ${a} vs ${b}</h2><ul><li><strong>Band level test:</strong> Fasten on the loosest hook, lift your arms, and confirm the back wing stays parallel rather than riding up.</li><li><strong>Cup perimeter check:</strong> Scoop tissue forward from under the arms and verify there is neither upper-edge spillover nor hollow air pockets along the seam.</li><li><strong>Shape vs. volume:</strong> If one cup cuts in at the top while the next size gaps, try a different cup cut (such as a seamed balconette or stretch-lace top) in your closer measurement band.</li></ul>`;
-  page(route,`${title} bra size: ${['Which cup is bigger?','Are they sister sizes?','Does the cup change?'][i]}`,`${title} bra size`,`${answer.split('. ')[0]}. Compare UK and EU labels and see when to try ${other}.`,
-    `<p>${answer}</p>${bandDrawing(a,b)}${chart(a,b,other)}<p>These are chart matches, not garment measurements. Check the brand’s ${link('/article/us-vs-uk-bra-sizes/','cup sequence')} before ordering.</p>
+  page(route,`${title} Bra Size: ${['Which Cup Is Bigger? (1:1 Visual)','Sister Sizes Explained (1:1 Visual)','Band & Cup Difference (1:1 Visual)'][i]}`,`${title} Bra Size Comparison`,`${answer.split('. ')[0]} Compare ${a} vs ${b} with an interactive 1:1 silhouette slider, US/UK/EU equivalents, and see when to try ${other}.`,
+    `<p>${answer}</p>${interactiveSliderBlock(a,b)}${bandDrawing(a,b)}${chart(a,b,other)}<p>These are chart matches, not garment measurements. Review our ${link('/about/#accuracy','sizing methodology &amp; limits')} or check the brand&rsquo;s ${link('/article/us-vs-uk-bra-sizes/','cup sequence')} before ordering.</p>
     <h2>${topic}</h2><p>${note}</p><p>${engineeringNote}</p><h2>When to try ${other}</h2><p>${alternative}</p>
     <p>Compare the same style, fabric and hook setting. ${link('/article/'+help[0]+'/',help[1])} before changing another variable.</p>
     ${tryOnChecklist}
     ${ad}<h2>What else could work instead of ${a}?</h2><ul class="fit-choices">${related.map(p=>`<li>${choices[p.i]}: ${pairLink(p)}</li>`).join('')}</ul>
-    <p>${link('/','Calculate from your measurements')}, explore ${link('/tools/cup-depth-ratio-calculator/','Cup Depth Ratio')}, or ${link('/tools/bra-comparison/','record a side-by-side try-on')}.</p>`);
+    <p>${link('/','Calculate from your measurements')}, try our ${link('/a-bra-that-fits-calculator/','6-Measurement Bra Calculator')}, browse the ${link('/bra-size-chart-with-pictures/','Bra Size Chart With Pictures (28AA–44G)')}, or open ${link(`/tools/bra-size-visualizer/#a=${a}&b=${b}`,`1:1 ${a} vs ${b} Visualizer`)}.</p>`);
 }
 page(directory,'Bra size comparisons by band and cup | Breast Calculator','Compare two bra sizes','Browse US bra size pairs by fit problem. Compare adjacent cups, sister sizes and the same cup letter across bands, with UK and EU labels.',
   `<p>Start with the part that fits. If the band stays level, change the cup. If the cups fit but the band pinches, check a sister size first.</p>
@@ -178,7 +217,7 @@ function sizeChoices(size) {
   for (const [issue,alternative] of options) {
     if (!alternative || +alternative.slice(0,2)<28 || +alternative.slice(0,2)>44) continue;
     const match = existing.get(key(size,alternative));
-    const isIndexedCompare = match && match.route.startsWith('/bra-size-guide/compare/');
+    const isIndexedCompare = Boolean(match && (match.route.startsWith('/bra-size-guide/compare/') || match.route.startsWith(directory)));
     const href = `${guide}${alternative.toLowerCase()}/`;
     if (!isIndexedCompare && !fs.existsSync(path.join(root,href,'index.html'))) {
       rows.push(`<li>${issue}: ${link('/tools/bra-size-converter/',`Convert US ${alternative} to UK and EU labels`)}</li>`);
@@ -187,7 +226,7 @@ function sizeChoices(size) {
     if (isIndexedCompare) used.add(match.route);
     rows.push(`<li>${issue}: ${isIndexedCompare ? link(match.route,`Compare ${size} with ${alternative}`) : link(href,`Check the ${alternative} fit guide`)}</li>`);
   }
-  const more = pairs.filter(p=>p.route.startsWith('/bra-size-guide/compare/') && !used.has(p.route) && (p.a===size || p.b===size));
+  const more = pairs.filter(p=>(p.route.startsWith('/bra-size-guide/compare/') || p.route.startsWith(directory)) && !used.has(p.route) && (p.a===size || p.b===size));
   return `<p>Use US labels and compare the same style. If only one edge gaps, ${link('/guide/bra-fit-by-shape/','check the cup shape')} before changing sizes.</p><ul class="fit-choices">${rows.join('')}</ul>${more.length ? `<p>Other comparisons: ${more.map(pairLink).join(', ')}</p>` : ''}`;
 }
 
@@ -201,7 +240,9 @@ function integrate(html,rel) {
     html = html.replace('</head>','<link rel="stylesheet" href="/assets/site-engagement.css"><script defer src="/assets/site-engagement.js?v=3"></script></head>');
   }
   if (matrix) return html;
-  const links = [link('/bra-size-guide/compare/','Browse bra size comparisons')];
+  const links = rel === 'bra-size-guide/compare/index.html'
+    ? [link('/bra-size-pairs/','Browse All 60+ Interactive Size-Pair Comparisons'), link('/bra-size-chart-with-pictures/','Bra Size Chart With Pictures (72 Visual Cards)')]
+    : [link('/bra-size-guide/compare/','Browse bra size comparisons')];
   const example = calculator ? `<p>Starting from US 34D, change one thing at a time. These examples do not use your measurements.</p>
     <div class="table-wrap"><table><thead><tr><th scope="col">What you notice</th><th scope="col">Try next</th></tr></thead><tbody>
     <tr><td>Band fits, cups spill</td><td>${link('/bra-size-guide/34dd/','34DD')}</td></tr>

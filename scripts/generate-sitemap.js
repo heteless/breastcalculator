@@ -67,8 +67,7 @@ const EXCLUDE_DIRS = new Set([
   'fr',
   'pt',
   'ja',
-  'christmas-bra-recommendations',
-  'bra-size-chart-with-pictures'
+  'christmas-bra-recommendations'
 ]);
 const NOINDEX_ROUTES = new Set([
   '/tools/length-converter/',
@@ -85,6 +84,11 @@ const RULES = [
   { test: /\/bra-size-guide\/\d+[a-z]+\/?$/, priority: '0.7', changefreq: 'monthly' },
   { test: /\/bra-size-guide\/compare\/?$/, priority: '0.9', changefreq: 'monthly' },
   { test: /\/bra-size-guide\/compare\/.+\/?$/, priority: '0.7', changefreq: 'monthly' },
+  { test: /\/bra-size-pairs\/?$/, priority: '0.8', changefreq: 'monthly' },
+  { test: /\/bra-size-pairs\/.+\/?$/, priority: '0.7', changefreq: 'monthly' },
+  { test: /\/bra-size-chart-with-pictures\/?$/, priority: '0.8', changefreq: 'monthly' },
+  { test: /\/country\/?$/, priority: '0.8', changefreq: 'monthly' },
+  { test: /\/country\/.+\/?$/, priority: '0.8', changefreq: 'monthly' },
   { test: /\/breast-volume\/?$/, priority: '1.0', changefreq: 'monthly' },
   { test: /\/tools\/?$/, priority: '0.8', changefreq: 'monthly' },
   { test: /\/tools\/.+\/?$/, priority: '0.9', changefreq: 'monthly' },
@@ -137,10 +141,9 @@ function collectPages(dir, relParts = []) {
 
 const {pages: comparisons} = require('./comparisons');
 const allPages = collectPages(ROOT);
-// /bra-size-pairs/* (45 pages) are marked noindex, follow and intentionally excluded from sitemap.xml,
-// while other generated measurement pages (e.g. /tools/breast-volume-to-weight-calculator/) stay indexed.
+// Include all generated comparison pairs (/bra-size-pairs/*) and measurement pages in sitemap.xml.
 for (const route of comparisons.keys()) {
-  if (route.startsWith('/bra-size-pairs/') || REDIRECT_SOURCES.has(route)) continue;
+  if (REDIRECT_SOURCES.has(route)) continue;
   if (allPages.includes(route)) throw Error('Comparison route conflict: '+route);
   allPages.push(route);
 }

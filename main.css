@@ -8,7 +8,7 @@
  * <link> pattern.
  */
 
-/* ─── tailwind-built.css (10638 B) ─── */
+/* ─── tailwind-built.css (10673 B) ─── */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -187,6 +187,10 @@
 
 .grid {
   display: grid
+}
+
+.contents {
+  display: contents
 }
 
 .hidden {
