@@ -88,6 +88,7 @@
     <p style="text-align:center;max-width:650px;margin:0 auto 1.35rem;color:#5a453b;line-height:1.65">
       Drag the sliders below to compare <strong>any two bra sizes</strong> at the exact same scale. Adjust <em>Projection</em> to see how shallow vs. projected shapes alter side-profile depth at identical cup volume.
     </p>
+    <div id="fit-poll-host"></div>
 
     <section data-bra-visualizer style="padding:1.15rem 1.15rem;border-radius:16px;background:#fffdf9;border:1px solid #e6d6c8;box-shadow:0 10px 30px rgba(75,42,26,0.06)">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:0.85rem">
@@ -160,6 +161,7 @@
 
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.7rem;margin-top:0.85rem">
         <button type="button" data-viz-copy style="min-height:40px;padding:0.45rem 1rem;border-radius:999px;border:1px solid #8f4a53;background:#8f4a53;color:#fff;font-weight:600;font-size:0.86rem;cursor:pointer">Copy Comparison Link</button>
+        <button type="button" id="vizPollOpenBtn" style="min-height:40px;padding:0.45rem 1rem;border-radius:999px;border:1px solid #8f4a53;background:#fffaf5;color:#8f4a53;font-weight:700;font-size:0.86rem;cursor:pointer">Ask Friends (Fit Check Poll)</button>
         <button type="button" id="vizReceiptBtn" style="min-height:40px;padding:0.45rem 1rem;border-radius:999px;border:1px solid #cbb6a6;background:#fff;color:#32241e;font-weight:600;font-size:0.86rem;cursor:pointer">Share 9:16 Atelier Card</button>
         <a href="/tools/breast-weight-calculator/" style="font-size:0.86rem;font-weight:600;color:#8f4a53;text-decoration:underline">Check Weight in lbs &amp; kg &rarr;</a>
         <span data-viz-copy-msg role="status" style="font-size:0.84rem;color:#743942"></span>
@@ -204,6 +206,7 @@
   </main>
   <script src="/assets/bra-calculator.js" defer></script>
   <script src="/assets/bra-visualizer.js" defer></script>
+  <script src="/assets/fit-poll.js" defer></script>
   <script src="/assets/atelier-receipt.js" defer></script>
   <script>
   document.addEventListener('DOMContentLoaded', function () {

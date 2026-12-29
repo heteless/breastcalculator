@@ -13,6 +13,7 @@ run_worker_first = [
   "/api/quiz",
   "/api/wishlist",
   "/api/iq",
+  "/api/poll",
   "/bra-size-card",
   "/bra-size-card/",
   "/embed/bra-size-widget",

@@ -121,6 +121,7 @@ export class SiteHearts extends DurableObject {
       this.db.exec('CREATE TABLE IF NOT EXISTS iq_rooms (code TEXT PRIMARY KEY, creator TEXT NOT NULL, created_at INTEGER NOT NULL)');
       this.db.exec('CREATE TABLE IF NOT EXISTS iq_scores (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, player TEXT NOT NULL, score INTEGER NOT NULL, total INTEGER NOT NULL, created_at INTEGER NOT NULL)');
       this.db.exec('CREATE INDEX IF NOT EXISTS idx_iq_scores_code ON iq_scores(code, score DESC, created_at ASC)');
+      this.db.exec('CREATE TABLE IF NOT EXISTS fit_polls (code TEXT PRIMARY KEY, size_a TEXT NOT NULL, size_b TEXT NOT NULL, shape TEXT NOT NULL, note TEXT NOT NULL, votes_a INTEGER NOT NULL DEFAULT 0, votes_b INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL)');
       this.db.exec('INSERT OR IGNORE INTO counter (id, votes, secret) VALUES (1, 0, ?)', hex(crypto.getRandomValues(new Uint8Array(32))));
     });
     this.signingKey = crypto.subtle.importKey(
@@ -349,8 +350,57 @@ export class SiteHearts extends DurableObject {
     });
   }
 
+  handlePoll(request, reqUrl) {
+    const SIZE_RE = /^(2[6-9]|3[0-9]|4[0-9]|5[0-4])(AA|A|B|C|D|DD|DDD|E|F|FF|G|GG|H|HH|I|J|K)$/i;
+    if (request.method === 'GET') {
+      const code = String(reqUrl.searchParams.get('code') || '').toUpperCase().trim();
+      if (!QUIZ_CODE_RE.test(code)) return json({ error: 'Invalid poll code' }, 400);
+      const rows = this.db.exec('SELECT code, size_a, size_b, shape, note, votes_a, votes_b, created_at FROM fit_polls WHERE code = ?', code).toArray();
+      if (!rows.length) return json({ error: 'Poll not found' }, 404);
+      const r = rows[0];
+      return json({ code: r.code, sizeA: r.size_a, sizeB: r.size_b, shape: r.shape, note: r.note, votesA: r.votes_a, votesB: r.votes_b });
+    }
+    return request.json().catch(() => null).then((body) => {
+      if (!body || typeof body !== 'object') return json({ error: 'Invalid JSON' }, 400);
+      if (body.action === 'create') {
+        const sizeA = String(body.sizeA || '').toUpperCase().replace(/\s+/g, '');
+        const sizeB = String(body.sizeB || '').toUpperCase().replace(/\s+/g, '');
+        if (!SIZE_RE.test(sizeA) || !SIZE_RE.test(sizeB) || sizeA === sizeB) {
+          return json({ error: 'Two distinct valid bra sizes required' }, 400);
+        }
+        const shape = cleanShortText(body.shape, 32) || 'Balanced';
+        const note = cleanShortText(body.note, 140);
+        let code = '';
+        for (let i = 0; i < 6; i++) {
+          const cand = makeQuizCode();
+          if (!this.db.exec('SELECT 1 FROM fit_polls WHERE code = ?', cand).toArray().length) { code = cand; break; }
+        }
+        if (!code) return json({ error: 'Could not allocate poll code' }, 503);
+        this.db.exec('INSERT INTO fit_polls (code, size_a, size_b, shape, note, votes_a, votes_b, created_at) VALUES (?, ?, ?, ?, ?, 0, 0, ?)', code, sizeA, sizeB, shape, note, Date.now());
+        return json({ code, sizeA, sizeB, shape, note, votesA: 0, votesB: 0 }, 201);
+      }
+      if (body.action === 'vote') {
+        const code = String(body.code || '').toUpperCase().trim();
+        const choice = String(body.choice || '').toLowerCase();
+        if (!QUIZ_CODE_RE.test(code) || (choice !== 'a' && choice !== 'b')) return json({ error: 'Invalid vote payload' }, 400);
+        const rows = this.db.exec('SELECT code, size_a, size_b, shape, note, votes_a, votes_b FROM fit_polls WHERE code = ?', code).toArray();
+        if (!rows.length) return json({ error: 'Poll not found' }, 404);
+        const col = choice === 'a' ? 'votes_a' : 'votes_b';
+        if ((rows[0].votes_a + rows[0].votes_b) < 50000) {
+          this.db.exec(`UPDATE fit_polls SET ${col} = ${col} + 1 WHERE code = ?`, code);
+        }
+        const updated = this.db.exec('SELECT code, size_a, size_b, shape, note, votes_a, votes_b FROM fit_polls WHERE code = ?', code).one();
+        return json({ code: updated.code, sizeA: updated.size_a, sizeB: updated.size_b, shape: updated.shape, note: updated.note, votesA: updated.votes_a, votesB: updated.votes_b });
+      }
+      return json({ error: 'Unknown action' }, 400);
+    });
+  }
+
   async fetch(request) {
     const reqUrl = new URL(request.url);
+    if (reqUrl.pathname === '/api/poll') {
+      return this.handlePoll(request, reqUrl);
+    }
     if (reqUrl.pathname === '/api/iq') {
       return this.handleIq(request, reqUrl);
     }
@@ -437,7 +487,7 @@ export default {
         request.cf?.isEUCountry === '1' || EEA_COUNTRIES.has(country);
       return json({ eea, country: country || 'XX' }, 200, { Vary: 'CF-IPCountry' });
     }
-    if (url.pathname === '/api/fit-feedback' || url.pathname === '/api/quiz' || url.pathname === '/api/wishlist' || url.pathname === '/api/iq') {
+    if (url.pathname === '/api/fit-feedback' || url.pathname === '/api/quiz' || url.pathname === '/api/wishlist' || url.pathname === '/api/iq' || url.pathname === '/api/poll') {
       if (request.method !== 'GET' && request.method !== 'POST') {
         return json({ error: 'Method not allowed' }, 405, { Allow: 'GET, POST' });
       }

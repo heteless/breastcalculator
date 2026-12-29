@@ -1043,6 +1043,10 @@ function renderSisterSummary(sisters, currentBand, currentCup){
   var last = sisters[sisters.length - 1];
   var showReset = (_userOriginalSize && (_userOriginalSize.band !== currentBand || _userOriginalSize.cup !== currentCup));
   var sizeHref = '/bra-size-guide/' + currentBand + String(currentCup).toLowerCase() + '/';
+  var altSister = sisters.find(function(s){ return s.band !== currentBand || s.cup !== currentCup; });
+  var curCode = currentBand + String(currentCup);
+  var altCode = altSister ? (altSister.band + String(altSister.cup)) : curCode;
+  var pollHref = '/tools/bra-size-visualizer/?create_poll=1&a=' + encodeURIComponent(curCode) + '&b=' + encodeURIComponent(altCode) + '#a=' + encodeURIComponent(curCode) + '&b=' + encodeURIComponent(altCode);
   var summaryHtml =
     '<div class="bc-compass-summary-equal">' +
       '<span class="bc-compass-summary-equal-label">Similar cup capacity</span>' +
@@ -1059,12 +1063,16 @@ function renderSisterSummary(sisters, currentBand, currentCup){
         '</button>'
       : '<div class="bc-compass-summary-tip">Tap any sister size to explore it as the center.</div>'
     ) +
-    /* Task 6: 行动召唤 — 移除 Save my size 按钮, 只保留 Find your fit, 居中显示 */
-    '<div class="bc-compass-actions bc-compass-actions-single">' +
-      '<a class="bc-compass-action bc-compass-action-primary" id="bc-compass-action-find" href="' + sizeHref + '" data-size="' + currentBand + currentCup + '">' +
+    '<div class="bc-compass-actions" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem">' +
+      '<a class="bc-compass-action bc-compass-action-primary" id="bc-compass-action-find" href="' + sizeHref + '" data-size="' + curCode + '">' +
         '<span>Find your fit</span>' +
         '<span class="bc-compass-action-arrow" aria-hidden="true">→</span>' +
       '</a>' +
+      (altCode !== curCode
+        ? '<a class="bc-compass-action" href="' + pollHref + '" style="border:1px solid #8f4a53;background:#fffaf5;color:#8f4a53">' +
+            '<span>Ask Friends: ' + curCode + ' vs ' + altCode + ' Poll</span>' +
+          '</a>'
+        : '') +
     '</div>';
   summaryEl.innerHTML = summaryHtml;
   var backBtn = document.getElementById('bc-compass-back');
