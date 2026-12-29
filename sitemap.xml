@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://breastcalculator.com/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/home.jpg</image:loc></image:image>
@@ -18,6 +18,7 @@
     <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-shape-cover.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/measure-bra-at-home.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/measure-bust-at-home.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/playbook-cover-preview.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/a-bra-that-fits-calculator/</loc>
@@ -1243,6 +1244,16 @@
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/sister-sizes.svg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://breastcalculator.com/playbook/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/playbook.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/playbook-cover-preview.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/playbook-matrix-preview.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/playbook-shape-preview.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/playbook-mobile-preview.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://breastcalculator.com/privacy/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
@@ -1314,6 +1325,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/tools.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/playbook-cover-preview.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/playbook-shape-preview.jpg</image:loc></image:image>
     <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/us-cup-size-chart.svg</image:loc></image:image>
   </url>
   <url>
