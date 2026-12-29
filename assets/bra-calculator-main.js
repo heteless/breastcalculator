@@ -1507,15 +1507,73 @@ function runCalculation(form){
           var guideLabel = slug72 ? ('Explore ' + result.us + ' Fit Guide') : (cUp === 'H' ? 'Explore H Cup Fit Guide' : 'Browse All 72 Size Guides');
           var hashOk = bNum >= 28 && bNum <= 44 && bNum % 2 === 0 && ['AA','A','B','C','D','DD','DDD','G','H','I','J','K','L'].indexOf(cUp) !== -1;
           var sizeHash = hashOk ? ('#' + bNum + cUp) : '';
+          var cupSeqSS = ['AA','A','B','C','D','DD','DDD','G','H','I','J','K','L'];
+          var calcCupIdx = cupSeqSS.indexOf(cUp);
+          var usualOpts = ['32A','32B','32C','32D','34A','34B','34C','34D','34DD','36A','36B','36C','36D','36DD','38B','38C','38D','38DD','40C','40D','40DD','42D'];
+          var optHtml = usualOpts.map(function (sz) { return '<option value="' + sz + '"' + (sz === '34B' ? ' selected' : '') + '>' + sz + '</option>'; }).join('');
           nextJourney.innerHTML =
             '<div class="bc-next-journey-head">Continue with your ' + result.us + ' result</div>' +
             '<div class="bc-next-journey-grid">' +
               '<a class="bc-next-card" href="' + guideHref + '"><strong>' + guideLabel + ' &rarr;</strong><span>Measurements, UK/EU labels &amp; best cuts</span></a>' +
-              '<a class="bc-next-card" href="/tools/sister-size-calculator/' + sizeHash + '"><strong>' + result.us + ' Sister Sizes &rarr;</strong><span>Compare snugger &amp; looser bands</span></a>' +
-              '<a class="bc-next-card" href="/tools/breast-volume-calculator/"><strong>Volume (cc) &amp; Weight &rarr;</strong><span>Visualize cc/mL &amp; estimate lbs/g</span></a>' +
-              '<a class="bc-next-card" href="/tools/bra-fit-checker/' + sizeHash + '"><strong>Fine-Tune Fit Issues &rarr;</strong><span>Fix gaping, spillage or a rising band</span></a>' +
+              '<a class="bc-next-card" href="/tools/bra-size-visualizer/' + (hashOk ? ('#a=' + bNum + cUp) : '') + '"><strong>1:1 Visual Size Comparator &rarr;</strong><span>See ' + result.us + ' silhouette &amp; cc volume side-by-side</span></a>' +
+              '<a class="bc-next-card" href="/tools/breast-weight-calculator/"><strong>Breast Weight &amp; Equivalents &rarr;</strong><span>Estimate lbs/kg &amp; everyday carry meme card</span></a>' +
+              '<a class="bc-next-card" href="/tools/bra-size-iq-challenge/"><strong>6-Question Bra Size IQ Quiz &rarr;</strong><span>Challenge your partner or besties (zero privacy shared)</span></a>' +
+            '</div>' +
+            '<div class="bc-sticker-shock" style="margin-top:14px;padding:14px 16px;border:1px solid #e6d6c8;border-radius:14px;background:#fffaf5">' +
+              '<p style="margin:0 0 6px;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8f4a53">100% ANONYMOUS STICKER SHOCK CARD · ZERO SIZES SHOWN</p>' +
+              '<p style="margin:0 0 10px;font-size:.86rem;line-height:1.5;color:#4f3c35">Surprised by your result? Compare against what you usually wear to generate a private 9:16 Story card—<strong>neither bra size is ever printed on the card.</strong></p>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">' +
+                '<label for="bcUsualSize" style="font-size:.82rem;font-weight:700;color:#32241e">Usual tag:</label>' +
+                '<select id="bcUsualSize" aria-label="Bra size you usually wear" style="min-height:42px;padding:6px 10px;border:1px solid #cbb6a6;border-radius:10px;background:#fff;color:#32241e;font-size:16px">' + optHtml + '</select>' +
+                '<button type="button" id="bcStickerShockBtn" style="min-height:42px;padding:8px 16px;border-radius:999px;border:none;background:#8f4a53;color:#fff;font-size:.84rem;font-weight:700;cursor:pointer">Share Anonymous 9:16 Card</button>' +
+              '</div>' +
             '</div>';
           nextJourney.hidden = false;
+          var ssBtn = nextJourney.querySelector('#bcStickerShockBtn');
+          var ssSel = nextJourney.querySelector('#bcUsualSize');
+          if (ssBtn && ssSel) {
+            ssBtn.addEventListener('click', function () {
+              var mU = String(ssSel.value || '34B').match(/^(\d{2})([A-Z]+)$/);
+              var uBand = mU ? Number(mU[1]) : 34;
+              var uCupIdx = mU ? cupSeqSS.indexOf(mU[2]) : 2;
+              var bandSteps = Math.round((bNum - uBand) / 2);
+              var cupDiff = (calcCupIdx >= 0 && uCupIdx >= 0) ? (calcCupIdx - uCupIdx) : 0;
+              var absBand = Math.abs(bandSteps);
+              var absCup = Math.abs(cupDiff);
+              var headline = 'My True Fit Check Is In!';
+              if (absCup >= 2 && bandSteps < 0) headline = 'Down ' + absBand + ' Band, Up ' + absCup + ' Cup Steps!';
+              else if (absCup >= 2) headline = 'Off By ' + absCup + ' Cup Steps My Whole Life!';
+              else if (absBand >= 1 || absCup >= 1) headline = 'Closer Than I Thought — ' + (absCup ? absCup + ' Cup Shift!' : absBand + ' Band Shift!');
+              else headline = 'Verified: Already Wearing My Exact Fit!';
+              var bandDesc = bandSteps === 0 ? 'Same Band Size' : (bandSteps < 0 ? ('Down ' + absBand + ' Band Size' + (absBand > 1 ? 's' : '')) : ('Up ' + absBand + ' Band Size' + (absBand > 1 ? 's' : '')));
+              var cupDesc = cupDiff === 0 ? 'Same Cup Letter' : (cupDiff > 0 ? ('Up ' + absCup + ' Cup Step' + (absCup > 1 ? 's' : '')) : ('Down ' + absCup + ' Cup Step' + (absCup > 1 ? 's' : '')));
+              function fireCard() {
+                if (!window.BCAtelierReceipt) return;
+                window.BCAtelierReceipt.shareReceipt({
+                  heading: 'STICKER SHOCK CARD',
+                  badgeLabel: 'ANONYMOUS BRA FIT REVEAL',
+                  headline: headline,
+                  items: [
+                    { label: 'Band Adjustment', value: bandDesc },
+                    { label: 'Cup Progression', value: cupDesc },
+                    { label: 'Actual Sizes Shown', value: 'Hidden (100% Private)' },
+                    { label: 'Global Fact', value: '80% Wear the Wrong Size' }
+                  ],
+                  note: 'Real bra sizing starts with snug ribcage support—not guesswork. Search "Bra Size Calculator" on breastcalculator.com to check yours!',
+                  filename: 'anonymous-sticker-shock-9x16.png',
+                  shareTitle: headline + ' — Breast Calculator',
+                  shareText: headline + ' (Zero sizes shown!) Check if you have been wearing the wrong bra size too:'
+                }, ssBtn);
+              }
+              if (window.BCAtelierReceipt) { fireCard(); }
+              else {
+                var sc = document.createElement('script');
+                sc.src = '/assets/atelier-receipt.js';
+                sc.onload = fireCard;
+                document.body.appendChild(sc);
+              }
+            });
+          }
         }
         if (sConf) fireConfetti(sConf);
       }

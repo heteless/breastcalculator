@@ -118,6 +118,9 @@ export class SiteHearts extends DurableObject {
       this.db.exec('CREATE TABLE IF NOT EXISTS wishlists (code TEXT PRIMARY KEY, owner TEXT NOT NULL, theme TEXT NOT NULL, size_hint TEXT NOT NULL, picks TEXT NOT NULL, created_at INTEGER NOT NULL)');
       this.db.exec('CREATE TABLE IF NOT EXISTS wishlist_notes (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, author TEXT NOT NULL, charm TEXT NOT NULL, note TEXT NOT NULL, created_at INTEGER NOT NULL)');
       this.db.exec('CREATE INDEX IF NOT EXISTS idx_wishlist_notes_code ON wishlist_notes(code, created_at DESC)');
+      this.db.exec('CREATE TABLE IF NOT EXISTS iq_rooms (code TEXT PRIMARY KEY, creator TEXT NOT NULL, created_at INTEGER NOT NULL)');
+      this.db.exec('CREATE TABLE IF NOT EXISTS iq_scores (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, player TEXT NOT NULL, score INTEGER NOT NULL, total INTEGER NOT NULL, created_at INTEGER NOT NULL)');
+      this.db.exec('CREATE INDEX IF NOT EXISTS idx_iq_scores_code ON iq_scores(code, score DESC, created_at ASC)');
       this.db.exec('INSERT OR IGNORE INTO counter (id, votes, secret) VALUES (1, 0, ?)', hex(crypto.getRandomValues(new Uint8Array(32))));
     });
     this.signingKey = crypto.subtle.importKey(
@@ -298,8 +301,59 @@ export class SiteHearts extends DurableObject {
     });
   }
 
+  readIqScores(code) {
+    return this.db.exec(
+      'SELECT player, score, total, created_at FROM iq_scores WHERE code = ? ORDER BY score DESC, created_at ASC LIMIT 50',
+      code
+    ).toArray();
+  }
+
+  handleIq(request, reqUrl) {
+    if (request.method === 'GET') {
+      const code = String(reqUrl.searchParams.get('code') || '').toUpperCase().trim();
+      if (!QUIZ_CODE_RE.test(code)) return json({ error: 'Invalid room code' }, 400);
+      const rows = this.db.exec('SELECT code, creator, created_at FROM iq_rooms WHERE code = ?', code).toArray();
+      if (!rows.length) return json({ error: 'Challenge room not found' }, 404);
+      return json({ code: rows[0].code, creator: rows[0].creator, scores: this.readIqScores(code) });
+    }
+    return request.json().catch(() => null).then((body) => {
+      if (!body || typeof body !== 'object') return json({ error: 'Invalid JSON' }, 400);
+      const scoreNum = Math.max(0, Math.min(6, Math.round(Number(body.score) || 0)));
+      if (body.action === 'create') {
+        const creator = cleanDisplayName(body.creator);
+        if (!creator) return json({ error: 'Name required' }, 400);
+        let code = '';
+        for (let i = 0; i < 6; i++) {
+          const cand = makeQuizCode();
+          if (!this.db.exec('SELECT 1 FROM iq_rooms WHERE code = ?', cand).toArray().length) { code = cand; break; }
+        }
+        if (!code) return json({ error: 'Could not allocate code' }, 503);
+        const now = Date.now();
+        this.db.exec('INSERT INTO iq_rooms (code, creator, created_at) VALUES (?, ?, ?)', code, creator, now);
+        this.db.exec('INSERT INTO iq_scores (code, player, score, total, created_at) VALUES (?, ?, ?, 6, ?)', code, creator, scoreNum, now);
+        return json({ code, creator, scores: this.readIqScores(code) }, 201);
+      }
+      if (body.action === 'submit') {
+        const code = String(body.code || '').toUpperCase().trim();
+        const player = cleanDisplayName(body.player);
+        if (!QUIZ_CODE_RE.test(code) || !player) return json({ error: 'Invalid payload' }, 400);
+        const rows = this.db.exec('SELECT creator FROM iq_rooms WHERE code = ?', code).toArray();
+        if (!rows.length) return json({ error: 'Challenge room not found' }, 404);
+        const countRow = this.db.exec('SELECT COUNT(*) AS n FROM iq_scores WHERE code = ?', code).one();
+        if (countRow.n < 500) {
+          this.db.exec('INSERT INTO iq_scores (code, player, score, total, created_at) VALUES (?, ?, ?, 6, ?)', code, player, scoreNum, Date.now());
+        }
+        return json({ code, creator: rows[0].creator, scores: this.readIqScores(code) }, 201);
+      }
+      return json({ error: 'Unknown action' }, 400);
+    });
+  }
+
   async fetch(request) {
     const reqUrl = new URL(request.url);
+    if (reqUrl.pathname === '/api/iq') {
+      return this.handleIq(request, reqUrl);
+    }
     if (reqUrl.pathname === '/api/quiz') {
       return this.handleQuiz(request, reqUrl);
     }
@@ -383,7 +437,7 @@ export default {
         request.cf?.isEUCountry === '1' || EEA_COUNTRIES.has(country);
       return json({ eea, country: country || 'XX' }, 200, { Vary: 'CF-IPCountry' });
     }
-    if (url.pathname === '/api/fit-feedback' || url.pathname === '/api/quiz' || url.pathname === '/api/wishlist') {
+    if (url.pathname === '/api/fit-feedback' || url.pathname === '/api/quiz' || url.pathname === '/api/wishlist' || url.pathname === '/api/iq') {
       if (request.method !== 'GET' && request.method !== 'POST') {
         return json({ error: 'Method not allowed' }, 405, { Allow: 'GET, POST' });
       }

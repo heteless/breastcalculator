@@ -281,6 +281,7 @@
         nextHref: '/tools/bra-size-visualizer/',
         nextLabel: '1:1 Visualizer →',
         onShare: function (btn) {
+          if (window.__bcShareWeightMeme) { window.__bcShareWeightMeme(btn); return; }
           window.BCAtelierReceipt.shareReceipt({
             heading: 'ATELIER WEIGHT & FIT CARD',
             badgeLabel: 'APPAREL ERGONOMICS SUMMARY',
@@ -389,10 +390,35 @@
         return { label: '1 L glass carafe (~2.2 lb)', svg: '<path d="M25 12h14l2 12 4 24a5 5 0 0 1-5 6H24a5 5 0 0 1-5-6l4-24 2-12Z" fill="#f4e6dd" stroke="#8f4a53" stroke-width="2"/><line x1="22" y1="34" x2="42" y2="34" stroke="#c5949a" stroke-width="1.6"/>' };
       }
 
+      window.__bcLastWeight = { oneG: 470, pairG: 940, pairLb: '2.07', sizeTag: '34D', compare: '2 standard 500 mL water bottles' };
+      window.__bcShareWeightMeme = function (btn) {
+        var d = window.__bcLastWeight || { oneG: 470, pairG: 940, pairLb: '2.07', sizeTag: '', compare: '2 standard 500 mL water bottles' };
+        var hrsYear = 16 * 365;
+        if (window.BCAtelierReceipt) {
+          window.BCAtelierReceipt.shareReceipt({
+            heading: 'WEIGHT REALITY CARD',
+            badgeLabel: 'EVERYDAY CARRY EQUIVALENT',
+            headline: d.compare,
+            items: [
+              { label: 'Combined Daily Carry', value: d.pairLb + ' lb (' + d.pairG.toLocaleString('en-US') + ' g)' },
+              { label: 'Hours Carried / Year', value: hrsYear.toLocaleString('en-US') + ' hrs (~16h/day)' },
+              { label: 'Band Support Target', value: '80% – 85% Off Shoulders' },
+              { label: 'Privacy Mode', value: 'Zero Personal Sizes Shown' }
+            ],
+            note: 'Every day adds up — a snug, level bra band lifts 80%+ of this load off your shoulders. Search "Breast Weight" on breastcalculator.com!',
+            filename: 'breast-weight-reality-meme-9x16.png',
+            shareTitle: 'My Everyday Breast Weight Equivalent Card',
+            shareText: 'My everyday carry equals ' + d.compare + '! See what yours equals on Breast Calculator:'
+          }, btn);
+        }
+      };
+
       window.__bcRenderWeightVisual = function (oneG, pairG, sizeTag) {
         var single = pickEverydayIcon(oneG);
         var pair = pickEverydayIcon(pairG);
         var pct = Math.min(100, Math.max(12, Math.round((pairG / 2600) * 100)));
+        var compTxt = everydayCompare(pairG);
+        window.__bcLastWeight = { oneG: oneG, pairG: pairG, pairLb: (pairG / 453.592).toFixed(2), sizeTag: sizeTag || '', compare: compTxt };
         var vizLink = sizeTag ? ('/tools/bra-size-visualizer/#a=' + encodeURIComponent(sizeTag)) : '/tools/bra-size-visualizer/';
         var vizLabel = sizeTag ? ('See ' + sizeTag + ' in 1:1 Visual Size Comparator &rarr;') : 'Compare Cup Sizes Side-by-Side (1:1 Visualizer) &rarr;';
         return '<div class="bc-weight-visual" style="margin:14px 0;padding:14px;border:1px solid #e6d6c8;border-radius:14px;background:#fffaf5">' +
@@ -404,14 +430,17 @@
             '</div>' +
             '<div style="display:flex;align-items:center;gap:10px;padding:10px;background:#fff;border:1px solid #eadcd1;border-radius:11px">' +
               '<svg width="48" height="48" viewBox="0 0 64 64" role="img" aria-label="Combined pair everyday equivalent" style="flex:0 0 48px">' + pair.svg + '</svg>' +
-              '<div style="min-width:0"><strong style="display:block;font-size:.82rem;color:#32241e">Combined (~' + pairG.toLocaleString('en-US') + ' g)</strong><span style="font-size:.78rem;color:#685046;line-height:1.35;display:block">&asymp; ' + everydayCompare(pairG) + '</span></div>' +
+              '<div style="min-width:0"><strong style="display:block;font-size:.82rem;color:#32241e">Combined (~' + pairG.toLocaleString('en-US') + ' g)</strong><span style="font-size:.78rem;color:#685046;line-height:1.35;display:block">&asymp; ' + compTxt + '</span></div>' +
             '</div>' +
           '</div>' +
           '<div style="margin-top:10px">' +
             '<div style="display:flex;justify-content:space-between;font-size:.72rem;color:#745c51;margin-bottom:4px"><span>Lighter (AA–B)</span><span>Relative Bust Load Scale</span><span>Full Bust (G–H+)</span></div>' +
             '<div style="height:7px;background:#ece1d7;border-radius:999px;overflow:hidden"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#b87d63,#8f4a53);border-radius:999px"></div></div>' +
           '</div>' +
-          '<p style="margin:10px 0 0;text-align:center;font-size:.84rem"><a href="' + vizLink + '" style="color:#8f4a53;font-weight:700;text-decoration:underline">' + vizLabel + '</a></p>' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;align-items:center">' +
+            '<button type="button" onclick="window.__bcShareWeightMeme(this)" style="min-height:40px;padding:8px 16px;border-radius:999px;border:none;background:#8f4a53;color:#fff;font-size:.82rem;font-weight:700;cursor:pointer">Share 9:16 Reality Meme Card</button>' +
+            '<a href="' + vizLink + '" style="color:#8f4a53;font-weight:700;font-size:.84rem;text-decoration:underline">' + vizLabel + '</a>' +
+          '</div>' +
         '</div>';
       };
 
