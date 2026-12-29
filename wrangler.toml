@@ -18,10 +18,8 @@ run_worker_first = [
   "/embed/bra-size-widget",
   "/embed/bra-size-widget/",
   "/tools/breast-expansion-calculator",
-  "/tools/breast-expansion-calculator/",
   "/tools/breast-expansion-calculator/*",
   "/specials/expansion-evidence",
-  "/specials/expansion-evidence/",
   "/specials/expansion-evidence/*",
   "/specials/expansion-evidence.html"
 ]
