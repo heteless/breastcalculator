@@ -1048,6 +1048,7 @@
       }
       html += '</tbody></table></div><div class="result-stats" hidden></div>';
       html += `<p class="bc-calc-formula-line" style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:0.8rem;background:#fbf4ef;border:1px solid #eadad1;border-radius:10px;padding:10px 12px;margin:12px 0;color:#4a342c;text-align:center">V = (2/3) &times; &pi; &times; ${rCm.toFixed(1)}&sup2; &times; ${hCm.toFixed(1)} = <strong>${volume.toFixed(1)} mL</strong> &nbsp;&middot;&nbsp; W = ${volume.toFixed(1)} &times; ${density} g/cc = <strong>${Math.round(weightG)} g</strong></p>`;
+      html += (window.__bcRenderWeightVisual ? window.__bcRenderWeightVisual(Math.round(weightG), Math.round(weightG * 2), '') : '');
       html += `<p>Combined assumes two equal sides. Each side is modeled as ${Math.round(volume)} mL at ${density} g/cc. If the sides differ, calculate each separately and add the two single estimates.</p>`;
       html += '<div class="pain-point-card bg-pink-50/60 backdrop-blur-sm border border-pink-100 shadow-md rounded-xl p-5 mt-5" role="region" aria-label="Fit advice">';
       html += '<span class="inline-block bg-orange-100/80 text-orange-700 text-xs font-semibold px-2.5 py-1 rounded-full mb-3">\u{1f4a1} Fit advice</span>';
@@ -1218,11 +1219,45 @@
       var ukLbl = band + UK_CUPS[cupIdx];
       var euLbl = (60 + ((band - 28) / 2) * 5) + EU_CUPS[cupIdx];
 
+      function pickEverydayIcon(g) {
+        if (g < 220) return { label: '1 medium orange / lemon', svg: '<circle cx="32" cy="34" r="17" fill="#f7e3d4" stroke="#8f4a53" stroke-width="2"/><path d="M32 17c2-5 7-7 11-5-2 4-6 6-11 5Z" fill="#a86d74"/>' };
+        if (g < 380) return { label: '1 large grapefruit', svg: '<circle cx="32" cy="34" r="20" fill="#f5dcd6" stroke="#8f4a53" stroke-width="2"/><circle cx="32" cy="34" r="13" fill="none" stroke="#c89298" stroke-width="1.5" stroke-dasharray="3 3"/>' };
+        if (g < 620) return { label: '1 standard 500 mL water bottle', svg: '<rect x="23" y="16" width="18" height="36" rx="5" fill="#f4e8df" stroke="#8f4a53" stroke-width="2"/><rect x="27" y="10" width="10" height="6" rx="2" fill="#8f4a53"/><line x1="23" y1="30" x2="41" y2="30" stroke="#c5949a" stroke-width="1.6"/>' };
+        if (g < 950) return { label: '1 small cantaloupe / 750 mL carafe', svg: '<ellipse cx="32" cy="35" rx="21" ry="18" fill="#f5e3d6" stroke="#8f4a53" stroke-width="2"/><path d="M32 17c-6 6-6 30 0 36M32 17c6 6 6 30 0 36" fill="none" stroke="#c5949a" stroke-width="1.5"/>' };
+        return { label: '1 L glass carafe (~2.2 lb)', svg: '<path d="M25 12h14l2 12 4 24a5 5 0 0 1-5 6H24a5 5 0 0 1-5-6l4-24 2-12Z" fill="#f4e6dd" stroke="#8f4a53" stroke-width="2"/><line x1="22" y1="34" x2="42" y2="34" stroke="#c5949a" stroke-width="1.6"/>' };
+      }
+
+      window.__bcRenderWeightVisual = function (oneG, pairG, sizeTag) {
+        var single = pickEverydayIcon(oneG);
+        var pair = pickEverydayIcon(pairG);
+        var pct = Math.min(100, Math.max(12, Math.round((pairG / 2600) * 100)));
+        var vizLink = sizeTag ? ('/tools/bra-size-visualizer/#a=' + encodeURIComponent(sizeTag)) : '/tools/bra-size-visualizer/';
+        var vizLabel = sizeTag ? ('See ' + sizeTag + ' in 1:1 Visual Size Comparator &rarr;') : 'Compare Cup Sizes Side-by-Side (1:1 Visualizer) &rarr;';
+        return '<div class="bc-weight-visual" style="margin:14px 0;padding:14px;border:1px solid #e6d6c8;border-radius:14px;background:#fffaf5">' +
+          '<p style="margin:0 0 10px;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8f4a53;text-align:center">Visual Everyday Weight Equivalents</p>' +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">' +
+            '<div style="display:flex;align-items:center;gap:10px;padding:10px;background:#fff;border:1px solid #eadcd1;border-radius:11px">' +
+              '<svg width="48" height="48" viewBox="0 0 64 64" role="img" aria-label="Single side everyday equivalent" style="flex:0 0 48px">' + single.svg + '</svg>' +
+              '<div style="min-width:0"><strong style="display:block;font-size:.82rem;color:#32241e">Per Side (~' + oneG + ' g)</strong><span style="font-size:.78rem;color:#685046;line-height:1.35;display:block">&asymp; ' + single.label + '</span></div>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:10px;padding:10px;background:#fff;border:1px solid #eadcd1;border-radius:11px">' +
+              '<svg width="48" height="48" viewBox="0 0 64 64" role="img" aria-label="Combined pair everyday equivalent" style="flex:0 0 48px">' + pair.svg + '</svg>' +
+              '<div style="min-width:0"><strong style="display:block;font-size:.82rem;color:#32241e">Combined (~' + pairG.toLocaleString('en-US') + ' g)</strong><span style="font-size:.78rem;color:#685046;line-height:1.35;display:block">&asymp; ' + everydayCompare(pairG) + '</span></div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="margin-top:10px">' +
+            '<div style="display:flex;justify-content:space-between;font-size:.72rem;color:#745c51;margin-bottom:4px"><span>Lighter (AA–B)</span><span>Relative Bust Load Scale</span><span>Full Bust (G–H+)</span></div>' +
+            '<div style="height:7px;background:#ece1d7;border-radius:999px;overflow:hidden"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#b87d63,#8f4a53);border-radius:999px"></div></div>' +
+          '</div>' +
+          '<p style="margin:10px 0 0;text-align:center;font-size:.84rem"><a href="' + vizLink + '" style="color:#8f4a53;font-weight:700;text-decoration:underline">' + vizLabel + '</a></p>' +
+        '</div>';
+      };
+
       resultContent.innerHTML =
         '<h3 class="text-center font-serif mb-3.5 mt-0" style="font-family:var(--font-serif)">Estimated Weight for US ' + usLbl + ' (UK ' + ukLbl + ' &middot; EU ' + euLbl + ')</h3>' +
         '<div class="big-val" id="resultValue">' + pairLb + ' lb total (' + pairG.toLocaleString('en-US') + ' g / ' + pairKg + ' kg)</div>' +
         '<div class="sub-val">Per breast: ' + oneLb + ' lb (' + oneG + ' g &middot; ' + oneOz + ' oz) &middot; Pair: ' + pairOz + ' oz</div>' +
-        '<p style="text-align:center;font-size:0.9rem;color:#5a453b;margin:10px 0 6px">Everyday reference: <strong>' + everydayCompare(pairG) + '</strong> (based on ~' + cc + ' cc/side &times; 0.94 g/cc).</p>' +
+        window.__bcRenderWeightVisual(oneG, pairG, usLbl) +
         '<p class="reading-path" style="text-align:center">For dimensional modeling from base radius &amp; projection, switch to <strong>Precise Measurement Mode</strong> above.</p>';
       resultDiv.classList.add('show');
       if (resultActions) resultActions.style.display = 'flex';

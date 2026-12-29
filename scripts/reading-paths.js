@@ -436,19 +436,34 @@ function injectSizeGuideEnhancements(html, slug) {
     );
   }
 
+  // Above-the-fold Interactive Tool Funnel on all 72 static size guides -> pumps visual & weight traffic into our top 4 tools.
+  if (!html.includes('bc-size-tool-funnel')) {
+    const mSz = sizeLabel.match(/^(\d{2})([A-Z]+)$/);
+    let sisterToken = '34C';
+    if (mSz) {
+      const bVal = Number(mSz[1]);
+      const cupSeq = ['AA', 'A', 'B', 'C', 'D', 'DD', 'DDD', 'G'];
+      const cIdx = cupSeq.indexOf(mSz[2]);
+      if (cIdx > 0 && bVal <= 42) sisterToken = String(bVal + 2) + cupSeq[cIdx - 1];
+      else if (cIdx >= 0 && cIdx < cupSeq.length - 1 && bVal >= 30) sisterToken = String(bVal - 2) + cupSeq[cIdx + 1];
+    }
+    const funnelBar =
+      '<div class="bc-size-tool-funnel" role="region" aria-label="Interactive size comparison and weight tools" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px;padding:12px 14px;border:1px solid #e6d6c8;border-radius:14px;background:#fffaf5;align-items:center">' +
+        `<a href="/tools/bra-size-visualizer/#a=${sizeLabel}&b=${sisterToken}" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 15px;border-radius:999px;background:#8f4a53;color:#fff;font-size:.84rem;font-weight:700;text-decoration:none">Compare ${sizeLabel} vs ${sisterToken} in 1:1 Visualizer &rarr;</a>` +
+        `<a href="/tools/breast-weight-calculator/" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #d4bfb0;color:#32241e;font-size:.84rem;font-weight:600;text-decoration:none">Estimate ${sizeLabel} Weight (lbs &amp; kg) &rarr;</a>` +
+        '<a href="/" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #e3d3c6;color:#685046;font-size:.84rem;font-weight:600;text-decoration:none">Verify Your Size &rarr;</a>' +
+      '</div>';
+    html = html.replace(/(<\/h1>)/i, '$1' + funnelBar);
+  }
+
   if (!html.includes('bc-journey-strip')) {
-    // Link directly to a high-value existing comparison page when one involves this size
-    const directCmp = [...COMPARE_SLUGS].find(c => c.startsWith(slugLower + '-vs-') || c.endsWith('-vs-' + slugLower));
-    const firstCard = directCmp
-      ? ['Compare Pair', `/bra-size-guide/compare/${directCmp}/`, directCmp.toUpperCase().replace('-VS-', ' vs '), 'Side-by-side chart dimensions, band fit & UK/EU tags']
-      : ['Brand Fit', '/brands/', `How 12 Brands Fit ${sizeLabel}`, 'Check VS, Panache, Wacoal & Chantelle sizing notes'];
     const strip = renderJourneyStrip({
-      kicker: `Continue Your ${sizeLabel} Fit Check`,
-      sub: `Save time before ordering a ${sizeLabel} online — verify cut, volume & sister labels.`,
+      kicker: `Interactive ${sizeLabel} Visual & Ergonomics Tools`,
+      sub: `See ${sizeLabel} side-by-side at 1:1 scale, estimate cup weight in lbs/kg, or check your exact measurements.`,
       cards: [
-        firstCard,
-        ['Volume & Weight', '/tools/breast-volume-calculator/', 'Volume & Weight Tools', 'Visualize cubic centimeters (cc) & estimate weight in lbs/g'],
-        ['Diagnose Fit', `/tools/bra-fit-checker/#${sizeLabel}`, `Fix ${sizeLabel} Fit Issues`, 'Solve band ride-up, gaping cups, or upper-cup bulge']
+        ['1:1 Visualizer', `/tools/bra-size-visualizer/#a=${sizeLabel}`, `Compare ${sizeLabel} Visually`, 'Interactive side-by-side cup silhouette, cc volume & projection slider'],
+        ['Weight Tool', '/tools/breast-weight-calculator/', `Estimate ${sizeLabel} Weight`, 'Instant lbs, oz, g & kg calculation with everyday visual equivalents'],
+        ['Volume Tool', '/tools/breast-volume-calculator/', 'Breast Volume Calculator', 'Convert band & bust measurements into cc and mL volume']
       ],
       shareLine: `Shopping for ${sizeLabel} with a friend? Share this chart link.`
     });
