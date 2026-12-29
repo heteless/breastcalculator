@@ -204,3 +204,7 @@ _dbg/
 .screenshots/
 diagram-demo.svg
 debug-cloudflare-deploy-failed.md
+
+
+# Paid digital product deliverables (uploaded directly to Creem.io, never published to git/dist)
+marketing/creem-product/
