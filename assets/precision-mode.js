@@ -132,7 +132,7 @@
       update();
     }
 
-    function update() {
+    function update(fromUser) {
       const u = unitSel.value;
       const res = computePrecision({
         looseIn: toIn(fields.loose.value, u),
@@ -184,12 +184,20 @@
           `<a href="/tools/cup-depth-ratio-calculator/">Check Cup Depth Ratio &rarr;</a>` +
           `<a href="/tools/bra-fit-checker/#${res.conv.us}">Diagnose fit issues &rarr;</a>` +
         `</div>`;
+
+      if (fromUser) {
+        try {
+          window.dispatchEvent(new CustomEvent('bc:size-calculated', {
+            detail: { us: res.conv.us, uk: res.conv.uk, eu: res.conv.eu, band: res.band, cup: res.cupLetter, source: 'precision-6pt' }
+          }));
+        } catch (e) {}
+      }
     }
 
-    unitSel.addEventListener('change', convertUnit);
-    torsoSel.addEventListener('change', update);
-    Object.values(fields).forEach(el => el.addEventListener('input', update));
-    update();
+    unitSel.addEventListener('change', () => { convertUnit(); update(true); });
+    torsoSel.addEventListener('change', () => update(true));
+    Object.values(fields).forEach(el => el.addEventListener('input', () => update(true)));
+    update(false);
   }
 
   document.querySelectorAll('[data-precision-mode]').forEach(wire);

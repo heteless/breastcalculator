@@ -649,7 +649,7 @@
 
       if (isInteraction) {
         markDone('bra-matcher');
-        renderInlineNextStrip(nextWrap, 'bra-matcher', 'Got your bra cuts — Explore these interactive tools next');
+        if (nextWrap) { nextWrap.hidden = true; nextWrap.innerHTML = ''; }
       }
     }
 

@@ -691,8 +691,6 @@ function buildSisterCardHtml(ss, i, total, userOriginal, withSpin){
     var offset = Math.abs(ss.band - userOriginal.band) / 2;
     var adjLabel = (offset === 1) ? 'size' : 'sizes';
     comfort = '<span class="bc-compass-sister-comfort" title="' + offset + ' ' + adjLabel + ' from your band ' + userOriginal.band + '">±' + offset + ' ' + adjLabel + '</span>';
-  } else if (isUserOriginal && !ss.primary){
-    comfort = '<span class="bc-compass-sister-comfort">your size</span>';
   }
 
   /* ─── 对比 + 图标 (仅非 primary 卡) ─── */
@@ -1043,8 +1041,12 @@ function renderSisterSummary(sisters, currentBand, currentCup){
   var last = sisters[sisters.length - 1];
   var showReset = (_userOriginalSize && (_userOriginalSize.band !== currentBand || _userOriginalSize.cup !== currentCup));
   var sizeHref = '/bra-size-guide/' + currentBand + String(currentCup).toLowerCase() + '/';
-  var altSister = sisters.find(function(s){ return s.band !== currentBand || s.cup !== currentCup; });
   var curCode = currentBand + String(currentCup);
+  var pickedCompare = Array.isArray(_compareSelection)
+    ? _compareSelection.find(function(s){ return s && (s.band + String(s.cup)) !== curCode; })
+    : null;
+  var adjacentSister = sisters.find(function(s){ return Math.abs(s.band - currentBand) === 2; });
+  var altSister = pickedCompare || adjacentSister || sisters.find(function(s){ return s.band !== currentBand || s.cup !== currentCup; });
   var altCode = altSister ? (altSister.band + String(altSister.cup)) : curCode;
   var pollHref = '/tools/bra-size-visualizer/?create_poll=1&a=' + encodeURIComponent(curCode) + '&b=' + encodeURIComponent(altCode) + '#a=' + encodeURIComponent(curCode) + '&b=' + encodeURIComponent(altCode);
   var summaryHtml =

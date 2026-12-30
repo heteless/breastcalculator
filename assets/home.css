@@ -13,7 +13,7 @@ body.home-page #main-content {
 .home-page #main-content .home-hero {
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,.91fr);
-  align-items:center;
+  align-items:start;
   gap:16px clamp(24px,5vw,68px);
   box-sizing:border-box;
   width:100%;
@@ -303,4 +303,53 @@ body.home-page #main-content {
   .home-page .home-est-body {padding:16px 17px 18px}
   .home-page .home-feature-copy {grid-row:1}
   .home-page .home-journeys,.home-page .home-feature,.home-page .home-estimates {margin:32px 0}
+}
+/* Final cascade polish: crisp sister cards, single-line Amazon CTA, Back-to-Top clearance & 44px mobile targets */
+html body .bc-compass-sister-extended,
+html body .bc-compass-sister-sister {
+  opacity: 1 !important;
+}
+html body .bc-compass-sister-extended .bc-compass-sister-size,
+html body .bc-compass-sister-extended .bc-compass-sister-role,
+html body .bc-compass-sister-extended .bc-compass-sister-band,
+html body .bc-compass-sister-extended .bc-compass-sister-comfort,
+html body .bc-compass-sister-extended .bc-compass-sister-region,
+html body .bc-compass-sister-sister .bc-compass-sister-role {
+  opacity: 1 !important;
+  color: #4a372e !important;
+}
+html body .bc-ppc-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)) !important;
+  gap: 14px !important;
+}
+html body .bc-ppc-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  width: auto !important;
+  min-width: max-content !important;
+  padding: 10px 18px !important;
+  line-height: 1.2 !important;
+}
+html body.bc-cb-shown #footerBackToTop {
+  bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 10000 !important;
+}
+@media (max-width: 760px) {
+  html body.home-page .bc-unit-switch button,
+  html body.home-page .bc-celebrate-action,
+  html body.home-page [data-size-card-open],
+  html body.home-page .ha-btn-accent,
+  html body.home-page .ha-btn-outline,
+  html body.home-page .ha-pill,
+  html body.home-page .ha-tier-btn,
+  html body.home-page #haProjSlider {
+    min-height: 44px !important;
+    height: auto !important;
+  }
+  html body.home-page .bc-unit-switch {
+    min-height: 44px !important;
+  }
 }

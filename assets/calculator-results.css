@@ -1659,7 +1659,7 @@ form.calc-form + .bc-debug[hidden],
 .bc-compass-sister-you .bc-compass-sister-role::after { width: 22px !important; opacity: 0.7 !important; background: linear-gradient(90deg, transparent 0%, #b87a5a 50%, transparent 100%) !important; }
 .bc-compass-sister-sister .bc-compass-sister-role { color: #c89890 !important; }
 .bc-compass-sister-you .bc-compass-sister-role { color: #b87a5a !important; font-weight: 800 !important; }
-.bc-compass-sister-extended .bc-compass-sister-role { color: #c8b8a8 !important; }
+.bc-compass-sister-extended .bc-compass-sister-role { color: #7c6558 !important; }
 .bc-compass-sister-clickable {
   cursor: pointer !important;
   border-radius: 12px !important;
@@ -1911,7 +1911,7 @@ form.calc-form + .bc-debug[hidden],
   transform: none !important;
   letter-spacing: -0.04em !important;
 }
-.bc-compass-sister-extended .bc-compass-sister-size { color: #a89588 !important; opacity: 0.65 !important; }
+.bc-compass-sister-extended .bc-compass-sister-size { color: #5a463b !important; opacity: 0.92 !important; }
 .bc-compass-sister-you .bc-compass-sister-size-cup {
   color: #8b4a3a !important;
 }
@@ -1962,7 +1962,7 @@ form.calc-form + .bc-debug[hidden],
   text-transform: uppercase !important;
   opacity: 1 !important;
 }
-.bc-compass-sister-extended .bc-compass-sister-band { opacity: 0.7 !important; }
+.bc-compass-sister-extended .bc-compass-sister-band { opacity: 0.88 !important; }
 
 .bc-compass-sister-you.bc-compass-sister-you {
   position: relative !important;

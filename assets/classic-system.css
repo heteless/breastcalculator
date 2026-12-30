@@ -1153,7 +1153,8 @@ button:disabled, .calc-cta:disabled, .btn-primary:disabled, .btn-secondary:disab
   margin-left: 2px;
 }
 .classic-navbar .nav-category:hover .nav-label .arrow,
-.classic-navbar .nav-category:focus-within .nav-label .arrow { transform: rotate(180deg); }
+.classic-navbar .nav-category:focus-within .nav-label .arrow,
+.classic-navbar .nav-category.is-open .nav-label .arrow { transform: rotate(180deg); }
 .classic-navbar .dropdown-menu {
   position: absolute;
   top: 100%;
@@ -1184,6 +1185,7 @@ button:disabled, .calc-cta:disabled, .btn-primary:disabled, .btn-secondary:disab
 .classic-navbar .nav-category:hover > .dropdown-menu,
 .classic-navbar .nav-category:focus-within > .dropdown-menu,
 .classic-navbar .nav-category.is-open > .dropdown-menu {
+  display: block;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;

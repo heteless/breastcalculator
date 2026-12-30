@@ -26,7 +26,7 @@ const BUCKETS = {
         styleTitle: 'Wacoal Awareness Unlined Full-Figure Underwire Bra (85567)',
         ergonomicWhy: 'Two-ply seamless stretch cups with hidden interior support slings lift heavier busts forward while cushioned center-pull straps ease trapezius load.',
         lookFor: ['3-hook or 4-hook firm band', 'Center-pull comfort straps', 'Hidden inner side-support sling'],
-        ctaLabel: 'View Wacoal Awareness on Amazon',
+        ctaLabel: 'View on Amazon',
         guideHref: '/guide/best-bras-for-heavy-breasts/',
         affiliateUrl: 'https://link.amazon/B07BFYQQw'
       },
@@ -36,7 +36,7 @@ const BUCKETS = {
         styleTitle: 'Wacoal Back Appeal Unlined Full-Coverage Underwire Bra (855303)',
         ergonomicWhy: 'Micro-thin spacer back and tall smoothing side wings anchor firmly around the ribcage while unlined cups deliver clean, rounded support.',
         lookFor: ['Tall smoothing U-back wing', 'Hidden inner support sling', 'Flat-seam breathable cups'],
-        ctaLabel: 'View Wacoal Back Appeal on Amazon',
+        ctaLabel: 'View on Amazon',
         guideHref: '/guide/best-bras-for-heavy-breasts/',
         affiliateUrl: 'https://link.amazon/B06NuZXBJ'
       },
@@ -46,7 +46,7 @@ const BUCKETS = {
         styleTitle: 'Panache Power 5021 High-Impact Underwire Sports Bra',
         ergonomicWhy: 'Silicone-encased underwires support each breast independently rather than flattening against the ribcage, cutting vertical bounce up to 83%.',
         lookFor: ['Silicone-encased cushioned wire', 'Convertible J-hook racerback', 'Breathable molded spacer cups'],
-        ctaLabel: 'View Panache Power 5021 on Amazon',
+        ctaLabel: 'View on Amazon',
         guideHref: '/guide/best-high-impact-sports-bras-d-plus/',
         affiliateUrl: 'https://link.amazon/B06CnajCJ'
       }
@@ -206,7 +206,7 @@ const BUCKETS = {
         styleTitle: 'Wacoal Back Appeal Full-Coverage Side-Smoothing Bra (855303)',
         ergonomicWhy: 'Tall micro-thin smoothing side wings and hidden inner support slings guide lateral tissue forward and eliminate side-bra spill under the arm.',
         lookFor: ['Tall smooth side & back wing', 'Dedicated interior sling', 'Wide comfortable outer wire'],
-        ctaLabel: 'View Wacoal Back Appeal on Amazon',
+        ctaLabel: 'View on Amazon',
         guideHref: '/guide/best-side-support-bras-underarm-bulge/',
         affiliateUrl: 'https://link.amazon/B06NuZXBJ'
       },
@@ -242,7 +242,7 @@ const BUCKETS = {
         styleTitle: 'Panache Power 5021 High-Impact Underwire Sports Bra',
         ergonomicWhy: 'Individually frames each breast with silicone-cushioned wires and low-stretch cradle fabric to limit multi-axis bounce during running.',
         lookFor: ['Padded underwire channel', 'Convertible J-hook back', '3-row cushioned hook-and-eye'],
-        ctaLabel: 'View Panache Power 5021 on Amazon',
+        ctaLabel: 'View on Amazon',
         guideHref: '/guide/best-high-impact-sports-bras-d-plus/',
         affiliateUrl: 'https://link.amazon/B06CnajCJ'
       },
@@ -602,7 +602,7 @@ const BUCKETS = {
         styleTitle: 'Wacoal Awareness Full-Figure Underwire Bra (85567)',
         ergonomicWhy: 'High-rotation everyday anchor with hidden interior side-support slings and cushioned center-pull straps for daily wear.',
         lookFor: ['Proven everyday full-figure lift', 'Wide US 32–46 / C–I range', 'Durable two-ply stretch cup'],
-        ctaLabel: 'View Wacoal Awareness on Amazon',
+        ctaLabel: 'View on Amazon',
         guideHref: '/guide/best-bras-for-heavy-breasts/',
         affiliateUrl: 'https://link.amazon/B07BFYQQw'
       },

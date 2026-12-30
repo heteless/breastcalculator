@@ -2005,6 +2005,46 @@ html body #footerBackToTop.opacity-0 {
   opacity: 0 !important;
   pointer-events: none !important;
 }
+/* Lift Back-to-Top above cookie banner when banner is shown so clicks are never occluded */
+html body.bc-cb-shown #footerBackToTop {
+  bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 10000 !important;
+}
+/* Keep desktop navbar & dropdowns unclipped */
+.classic-navbar,
+.classic-navbar .nav-inner,
+.classic-navbar .nav-categories,
+.classic-navbar .nav-category {
+  overflow: visible !important;
+}
+/* Prevent Amazon affiliate pill buttons from squishing into multi-line ovals */
+.bc-pain-cta,
+.ha-bra-btn-primary {
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+}
+/* Mobile 44px touch-target guarantee across homepage controls and footer */
+@media (max-width: 760px) {
+  .home-page .bc-unit-switch button,
+  .home-page .bc-celebrate-action,
+  .home-page [data-size-card-open],
+  .home-page .ha-btn-accent,
+  .home-page .ha-btn-outline,
+  .home-page .ha-pill,
+  .home-page .ha-tier-btn,
+  .home-page #haProjSlider {
+    min-height: 44px !important;
+  }
+  html body .classic-footer a,
+  html body .classic-footer button {
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+}
 @media (max-width: 760px) {
   html body footer,
   html body .site-footer {
@@ -3790,4 +3830,8 @@ body.home-page .card-grid .card.card-cta p {
 }
 body.home-page .card-grid .card.card-cta p {
   opacity: 0.86;
+}
+html body.bc-cb-shown #footerBackToTop {
+  bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 10000 !important;
 }

@@ -239,13 +239,19 @@ function resetForm(){
   var form = document.getElementById('size-form');
   if (ub) ub.value = '';
   if (b) b.value = '';
-  /* 隐藏结果 */
+  /* 彻底隐藏结果区及相关延伸模块（覆盖 inline display:block） */
   var sr = document.getElementById('size-result');
-  if (sr) sr.hidden = true;
+  if (sr){sr.hidden = true;sr.style.display = 'none';}
   var celebrate = document.querySelector('.bc-celebrate');
   if (celebrate){celebrate.hidden = true;celebrate.classList.remove('bc-celebrate-show');}
   var confettiHost = document.querySelector('.bc-celebrate .bc-celebrate-confetti');
   if (confettiHost) confettiHost.innerHTML = '';
+  var nextSteps = document.getElementById('size-next-steps');
+  if (nextSteps){nextSteps.hidden = true;nextSteps.style.display = 'none';}
+  var livePreview = document.getElementById('bc-live-preview');
+  if (livePreview){livePreview.hidden = true;}
+  var painRecs = document.querySelectorAll('.bc-pain-rec, #bc-pain-rec, [data-pain-rec]');
+  for (var p = 0; p < painRecs.length; p++){painRecs[p].hidden = true;painRecs[p].style.display = 'none';}
   if (form) form.scrollIntoView({behavior:'smooth', block:'start'});
   if (window.showToast) window.showToast('Form cleared.', 'success');
 }
