@@ -462,3 +462,233 @@ html body.bc-cb-shown #footerBackToTop {
     transform: none !important;
   }
 }
+/* ── Fit Passport: Local Persistent Save & Portable Fit Code ── */
+.home-page .bc-pp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 13px;
+  margin: 0 0 14px;
+  background: #faf3ec;
+  border: 1px solid #e1cfc0;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  color: #3a2922;
+}
+.home-page .bc-pp-bar-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.home-page .bc-pp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #2f6f55;
+  flex-shrink: 0;
+}
+.home-page .bc-pp-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.home-page .bc-pp-mini-btn {
+  appearance: none;
+  background: #fffdf9;
+  border: 1px solid #d7c3b4;
+  border-radius: 999px;
+  padding: 6px 12px;
+  min-height: 34px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4a352c;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.home-page .bc-pp-mini-btn.is-accent {
+  background: #8f4a53;
+  border-color: #8f4a53;
+  color: #fffdf9;
+}
+.home-page .bc-pp-mini-btn.is-accent:hover {
+  background: #743942;
+  border-color: #743942;
+}
+.home-page .bc-pp-load-link {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  margin-left: auto;
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: #8f4a53;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.home-page .bc-pp-import {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+  background: #faf5ef;
+  border: 1px solid #e1cfc0;
+  border-radius: 12px;
+}
+.home-page .bc-pp-import input {
+  flex: 1 1 200px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid #d6c2b2;
+  border-radius: 8px;
+  background: #fffdf9;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 0.84rem;
+  color: #2b1d19;
+}
+.home-page .bc-pp-err {
+  flex: 1 0 100%;
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: #a6343e;
+}
+.home-page .bc-pp-card {
+  margin: 16px 0 12px;
+  padding: 16px 18px;
+  background: linear-gradient(180deg, #fffdf9 0%, #faf3ec 100%);
+  border: 1px solid #dfd0c2;
+  border-radius: 14px;
+  text-align: left;
+}
+.home-page .bc-pp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+.home-page .bc-pp-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #8f4a53;
+  margin-bottom: 4px;
+}
+.home-page .bc-pp-code {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #2b1d19;
+  background: #fffdf9;
+  border: 1px dashed #c8a894;
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+.home-page .bc-pp-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #2f6f55;
+  background: #eef6f1;
+  border: 1px solid #cde2d6;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.home-page .bc-pp-desc {
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #5e4b43;
+}
+.home-page .bc-pp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.home-page .bc-pp-btn {
+  appearance: none;
+  background: #fffdf9;
+  border: 1px solid #d5c1b2;
+  border-radius: 999px;
+  padding: 9px 15px;
+  min-height: 40px;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: #3a2922;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.home-page .bc-pp-btn:hover {
+  border-color: #8f4a53;
+  color: #8f4a53;
+}
+.home-page .bc-pp-btn.is-primary {
+  background: #8f4a53;
+  border-color: #8f4a53;
+  color: #fffdf9;
+}
+.home-page .bc-pp-btn.is-primary:hover {
+  background: #743942;
+  border-color: #743942;
+  color: #fffdf9;
+}
+.home-page .bc-pp-history {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eadfd4;
+}
+.home-page .bc-pp-hist-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #6b564c;
+  margin-bottom: 6px;
+}
+.home-page .bc-pp-hist-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.home-page .bc-pp-hist-chip {
+  appearance: none;
+  background: #fffdf9;
+  border: 1px solid #dfd0c2;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #4a352c;
+  cursor: pointer;
+}
+.home-page .bc-pp-hist-chip:hover {
+  border-color: #8f4a53;
+  color: #8f4a53;
+}
+@media (max-width: 760px) {
+  html body.home-page .bc-quick-try-btn,
+  html body.home-page .bc-pp-btn,
+  html body.home-page .bc-pp-mini-btn,
+  html body.home-page .bc-pp-load-link,
+  html body.home-page .bc-pp-hist-chip {
+    min-height: 46px !important;
+    box-sizing: border-box !important;
+  }
+  .home-page .bc-pp-actions {
+    flex-direction: column;
+  }
+  .home-page .bc-pp-btn {
+    width: 100%;
+  }
+}
