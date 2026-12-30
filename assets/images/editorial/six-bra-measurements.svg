@@ -1,77 +1,79 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="682" viewBox="0 0 720 682" role="img" aria-labelledby="title desc">
   <title id="title">How to measure bra size in six steps</title><desc id="desc">Measure below the bust with loose, snug and tight tape tension. Measure the fullest bust while standing, leaning forward and lying on your back.</desc>
-  <rect width="100%" height="100%" fill="#fdfcf9"/>
-  <g font-family="Arial,sans-serif" fill="none" stroke="#292824" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
-    <text x="360" y="42" text-anchor="middle" font-size="30" font-weight="700" stroke="none" fill="#302f2b">Underbust · Same place, different tension</text>
-    <g transform="translate(120 68)">
-    <path d="M-21 0H21L23 17Q29 23 69 34C76 76 61 100 54 139Q45 169 61 207Q0 217 -61 207Q-45 169 -54 139C-61 100 -76 76 -69 34Q-29 23 -23 17Z" fill="#eeefeb"/>
-    <path d="M-21 0Q0 7 21 0 M-23 17Q0 32 23 17 M-69 34Q-42 59 -67 88 M69 34Q42 59 67 88" fill="#d9d9d4"/>
-    <path d="M-42 27C-27 74 -38 153 -37 210M42 27C27 74 38 153 37 210M-51 163Q0 170 51 163" stroke-width="1.6" stroke="#8c8980"/>
-    <path d="M0 26V212" stroke-dasharray="5 6" stroke-width="1.4"/>
+  <defs>
+    <linearGradient id="at-parch" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffdf9"/><stop offset="100%" stop-color="#f3e6da"/></linearGradient>
+    <linearGradient id="at-silk" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#efe3d7"/><stop offset="50%" stop-color="#faf4ee"/><stop offset="100%" stop-color="#e8d8c9"/></linearGradient>
+    <linearGradient id="at-cup" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7ece2"/><stop offset="100%" stop-color="#e4d0bf"/></linearGradient>
+    <linearGradient id="at-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b89375"/><stop offset="50%" stop-color="#ddc0a5"/><stop offset="100%" stop-color="#a88162"/></linearGradient>
+    <pattern id="at-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0L0 0 0 24" fill="none" stroke="#e4d4c6" stroke-width="0.55" opacity="0.45"/></pattern>
+  </defs>
+  <rect width="720" height="682" rx="16" fill="url(#at-parch)"/>
+  <rect x="10" y="10" width="700" height="662" rx="12" fill="url(#at-grid)" opacity="0.5"/>
+  <rect x="10" y="10" width="700" height="662" rx="12" fill="none" stroke="#e1cfc0" stroke-width="1"/>
+  <text x="360" y="33" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="700" letter-spacing="2.4" fill="#8f4a53">ATELIER SIX-POINT PROTOCOL · UNDERBUST TENSION &amp; BUST POSTURE</text>
+  <text x="360" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#2b1d19">Part I · Underbust (Same Level Line, Three Tensions)</text>
 
-    <g transform="translate(-72 130)" aria-label="Underbust">
-    <rect width="144" height="16" y="-8" rx="3" fill="#fff"/>
-    <path d="M6 -8v10M12 -8v5M18 -8v5M24 -8v5M30 -8v10M36 -8v5M42 -8v5M48 -8v5M54 -8v10M60 -8v5M66 -8v5M72 -8v5M78 -8v10M84 -8v5M90 -8v5M96 -8v5M102 -8v10M108 -8v5M114 -8v5M120 -8v5M126 -8v10M132 -8v5M138 -8v5" stroke-width="1.4"/>
-    <rect x="80.64000000000001" y="-9" width="15" height="18" rx="2" fill="#d2d3ce"/>
-  </g>
-  </g><g transform="translate(360 68)">
-    <path d="M-21 0H21L23 17Q29 23 69 34C76 76 61 100 54 139Q45 169 61 207Q0 217 -61 207Q-45 169 -54 139C-61 100 -76 76 -69 34Q-29 23 -23 17Z" fill="#eeefeb"/>
-    <path d="M-21 0Q0 7 21 0 M-23 17Q0 32 23 17 M-69 34Q-42 59 -67 88 M69 34Q42 59 67 88" fill="#d9d9d4"/>
-    <path d="M-42 27C-27 74 -38 153 -37 210M42 27C27 74 38 153 37 210M-51 163Q0 170 51 163" stroke-width="1.6" stroke="#8c8980"/>
-    <path d="M0 26V212" stroke-dasharray="5 6" stroke-width="1.4"/>
+    <g transform="translate(130 178)">
+      <path d="M-20 -72H20C29 -58 52 -50 60 -34C64 -16 62 8 52 28C46 44 50 62 56 78H-56C-50 62 -46 44 -52 28C-62 8 -64 -16 -60 -34C-52 -50 -29 -58 -20 -72Z" fill="url(#at-silk)" stroke="#bfa694" stroke-width="1.3"/>
+      <line x1="0" y1="-72" x2="0" y2="78" stroke="#d4c0b0" stroke-width="0.9" stroke-dasharray="3 3"/>
+      <path d="M-62 30C-62 42 62 42 62 30" fill="none" stroke="url(#at-gold)" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M-32 37v4M-16 39v4M0 40v4M16 39v4M32 37v4" stroke="#fffdf9" stroke-width="1"/>
 
-    <g transform="translate(-63 130)" aria-label="Underbust">
-    <rect width="126" height="16" y="-8" rx="3" fill="#fff"/>
-    <path d="M6 -8v10M12 -8v5M18 -8v5M24 -8v5M30 -8v10M36 -8v5M42 -8v5M48 -8v5M54 -8v10M60 -8v5M66 -8v5M72 -8v5M78 -8v10M84 -8v5M90 -8v5M96 -8v5M102 -8v10M108 -8v5M114 -8v5M120 -8v5" stroke-width="1.4"/>
-    <rect x="70.56" y="-9" width="15" height="18" rx="2" fill="#d2d3ce"/>
-  </g>
-  </g><g transform="translate(600 68)">
-    <path d="M-21 0H21L23 17Q29 23 69 34C76 76 61 100 54 139Q45 169 61 207Q0 217 -61 207Q-45 169 -54 139C-61 100 -76 76 -69 34Q-29 23 -23 17Z" fill="#eeefeb"/>
-    <path d="M-21 0Q0 7 21 0 M-23 17Q0 32 23 17 M-69 34Q-42 59 -67 88 M69 34Q42 59 67 88" fill="#d9d9d4"/>
-    <path d="M-42 27C-27 74 -38 153 -37 210M42 27C27 74 38 153 37 210M-51 163Q0 170 51 163" stroke-width="1.6" stroke="#8c8980"/>
-    <path d="M0 26V212" stroke-dasharray="5 6" stroke-width="1.4"/>
+      <text x="0" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#2b1d19">1 · Loose</text>
+      <text x="0" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#6b564c">Tape rests lightly on skin</text>
+    </g>
 
-    <g transform="translate(-59 130)" aria-label="Underbust">
-    <rect width="118" height="16" y="-8" rx="3" fill="#fff"/>
-    <path d="M6 -8v10M12 -8v5M18 -8v5M24 -8v5M30 -8v10M36 -8v5M42 -8v5M48 -8v5M54 -8v10M60 -8v5M66 -8v5M72 -8v5M78 -8v10M84 -8v5M90 -8v5M96 -8v5M102 -8v10M108 -8v5M114 -8v5" stroke-width="1.4"/>
-    <rect x="66.08000000000001" y="-9" width="15" height="18" rx="2" fill="#d2d3ce"/>
-  </g>
-  </g>
-    <path d="M24 198h12m168 0h12 M266 198h18m152 0h18 M505 198h26m138 0h26 M525 192l6 6-6 6M675 192l-6 6 6 6"/>
-    <text x="120" y="319" text-anchor="middle" font-size="29" stroke="none" fill="#302f2b">1  Loose</text><text x="360" y="319" text-anchor="middle" font-size="29" font-weight="700" stroke="none" fill="#302f2b">2  Snug</text><text x="600" y="319" text-anchor="middle" font-size="29" stroke="none" fill="#302f2b">3  Tight</text>
-    <path d="M24 346H696" stroke="#c9c9c1"/>
-    <text x="360" y="392" text-anchor="middle" font-size="30" font-weight="700" stroke="none" fill="#302f2b">Bust · Tape at the fullest point</text>
-    <g transform="translate(120 410) scale(.92)">
-    <path d="M-19 0H16L18 19 Q32 26 33 51 Q62 102 37 114 C29 130 28 173 46 203 L-44 203 C-31 179 -37 147 -39 119 Q-47 44 -31 30 L-19 20Z" fill="#eeefeb"/>
-    <ellipse cy="56" cx="-6" rx="22" ry="30" fill="#dbdcd7"/>
-    <path d="M-19 0Q1 6 16 0 M-18 20Q2 32 18 19 M-6 87Q-19 143 -9 203" stroke="#706d65" stroke-width="1.7" stroke-dasharray="4 5"/>
-    <g transform="translate(-45 91)" aria-label="Tape around the fullest bust">
-    <rect width="99" height="16" y="-8" rx="3" fill="#fff"/>
-    <path d="M6 -8v10M12 -8v5M18 -8v5M24 -8v5M30 -8v10M36 -8v5M42 -8v5M48 -8v5M54 -8v10M60 -8v5M66 -8v5M72 -8v5M78 -8v10M84 -8v5M90 -8v5M96 -8v5" stroke-width="1.4"/>
-    <rect x="55.440000000000005" y="-9" width="15" height="18" rx="2" fill="#d2d3ce"/>
-  </g>
-  </g>
-    <g transform="translate(462 481) rotate(90)">
-    <path d="M-19 0H16L18 19 Q32 26 33 51 Q81 102 37 114 C29 130 28 173 46 203 L-44 203 C-31 179 -37 147 -39 119 Q-47 44 -31 30 L-19 20Z" fill="#eeefeb"/>
-    <ellipse cy="56" cx="-6" rx="22" ry="30" fill="#dbdcd7"/>
-    <path d="M-19 0Q1 6 16 0 M-18 20Q2 32 18 19 M-6 87Q-19 143 -9 203" stroke="#706d65" stroke-width="1.7" stroke-dasharray="4 5"/>
-    <g transform="translate(-45 91)" aria-label="Tape around the fullest bust">
-    <rect width="106" height="16" y="-8" rx="3" fill="#fff"/>
-    <path d="M6 -8v10M12 -8v5M18 -8v5M24 -8v5M30 -8v10M36 -8v5M42 -8v5M48 -8v5M54 -8v10M60 -8v5M66 -8v5M72 -8v5M78 -8v10M84 -8v5M90 -8v5M96 -8v5M102 -8v10" stroke-width="1.4"/>
-    <rect x="59.36000000000001" y="-9" width="15" height="18" rx="2" fill="#d2d3ce"/>
-  </g>
-  </g>
-    <path d="M259 437V586M305 513V586" stroke-width="2"/>
-    <g transform="translate(495 546) rotate(-90)">
-    <path d="M-19 0H16L18 19 Q32 26 33 51 Q62 102 37 114 C29 130 28 173 46 203 L-44 203 C-31 179 -37 147 -39 119 Q-47 44 -31 30 L-19 20Z" fill="#eeefeb"/>
-    <ellipse cy="56" cx="-6" rx="22" ry="30" fill="#dbdcd7"/>
-    <path d="M-19 0Q1 6 16 0 M-18 20Q2 32 18 19 M-6 87Q-19 143 -9 203" stroke="#706d65" stroke-width="1.7" stroke-dasharray="4 5"/>
-    <g transform="translate(-45 91)" aria-label="Tape around the fullest bust">
-    <rect width="99" height="16" y="-8" rx="3" fill="#fff"/>
-    <path d="M6 -8v10M12 -8v5M18 -8v5M24 -8v5M30 -8v10M36 -8v5M42 -8v5M48 -8v5M54 -8v10M60 -8v5M66 -8v5M72 -8v5M78 -8v10M84 -8v5M90 -8v5M96 -8v5" stroke-width="1.4"/>
-    <rect x="55.440000000000005" y="-9" width="15" height="18" rx="2" fill="#d2d3ce"/>
-  </g>
-  </g>
-    <path d="M490 592H703M490 600H703"/>
-    <text x="120" y="655" text-anchor="middle" font-size="29" font-weight="700" stroke="none" fill="#302f2b">4  Standing</text><text x="360" y="655" text-anchor="middle" font-size="29" stroke="none" fill="#302f2b">5  Leaning</text><text x="600" y="655" text-anchor="middle" font-size="29" stroke="none" fill="#302f2b">6  Lying</text>
-  </g></svg>
+    <g transform="translate(360 178)">
+      <path d="M-20 -72H20C29 -58 52 -50 60 -34C64 -16 62 8 52 28C46 44 50 62 56 78H-56C-50 62 -46 44 -52 28C-62 8 -64 -16 -60 -34C-52 -50 -29 -58 -20 -72Z" fill="url(#at-silk)" stroke="#bfa694" stroke-width="1.3"/>
+      <line x1="0" y1="-72" x2="0" y2="78" stroke="#d4c0b0" stroke-width="0.9" stroke-dasharray="3 3"/>
+      <path d="M-54 30C-54 42 54 42 54 30" fill="none" stroke="#8f4a53" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-32 37v4M-16 39v4M0 40v4M16 39v4M32 37v4" stroke="#fffdf9" stroke-width="1"/>
+
+      <rect x="-52" y="92" width="104" height="24" rx="12" fill="#8f4a53"/><text x="0" y="108" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#fffdf9">2 · Snug (Core)</text>
+      <text x="0" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#6b564c">Comfortably firm band feel</text>
+    </g>
+
+    <g transform="translate(590 178)">
+      <path d="M-20 -72H20C29 -58 52 -50 60 -34C64 -16 62 8 52 28C46 44 50 62 56 78H-56C-50 62 -46 44 -52 28C-62 8 -64 -16 -60 -34C-52 -50 -29 -58 -20 -72Z" fill="url(#at-silk)" stroke="#bfa694" stroke-width="1.3"/>
+      <line x1="0" y1="-72" x2="0" y2="78" stroke="#d4c0b0" stroke-width="0.9" stroke-dasharray="3 3"/>
+      <path d="M-49 30C-49 42 49 42 49 30" fill="none" stroke="url(#at-gold)" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M-32 37v4M-16 39v4M0 40v4M16 39v4M32 37v4" stroke="#fffdf9" stroke-width="1"/>
+      <path d="M-76 30h14m-5 -4l5 4-5 4M76 30h-14m5 -4l-5 4 5 4" fill="none" stroke="#8f4a53" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="0" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#2b1d19">3 · Tight</text>
+      <text x="0" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#6b564c">Full exhale · as tight as possible</text>
+    </g>
+    <line x1="36" y1="336" x2="684" y2="336" stroke="#decbbe" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="360" y="374" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#2b1d19">Part II · Full Bust (Three Gravity Postures)</text>
+
+    <g transform="translate(130 486)">
+      <path d="M-24 -64H6C14 -42 36 -28 42 -2C44 18 26 30 20 42C18 56 24 68 28 78H-30C-32 48 -36 16 -30 -20C-28 -40 -26 -52 -24 -64Z" fill="url(#at-silk)" stroke="#bfa694" stroke-width="1.3"/>
+      <line x1="-42" y1="-2" x2="52" y2="-2" stroke="#8f4a53" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M-24 -2v4M-6 -2v4M12 -2v4M30 -2v4" stroke="#fffdf9" stroke-width="1"/>
+    </g>
+    <g transform="translate(130 616)">
+      <rect x="-60" y="-14" width="120" height="24" rx="12" fill="#8f4a53"/><text x="0" y="2" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#fffdf9">4 · Standing (Core)</text>
+      <text x="0" y="22" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#6b564c">Relaxed · level across apex</text>
+    </g>
+
+    <g transform="translate(362 496) rotate(90)">
+      <path d="M-24 -64H6C14 -42 36 -28 54 -2C56 18 26 30 20 42C18 56 24 68 28 78H-30C-32 48 -36 16 -30 -20C-28 -40 -26 -52 -24 -64Z" fill="url(#at-silk)" stroke="#bfa694" stroke-width="1.3"/>
+      <line x1="-42" y1="-2" x2="64" y2="-2" stroke="#8f4a53" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M-24 -2v4M-6 -2v4M12 -2v4M30 -2v4" stroke="#fffdf9" stroke-width="1"/>
+    </g>
+    <g transform="translate(360 616)">
+      <text x="0" y="2" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#2b1d19">5 · Leaning 90°</text>
+      <text x="0" y="22" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#6b564c">Captures projected fullness</text>
+    </g>
+    <line x1="286" y1="536" x2="434" y2="536" stroke="#decbbe" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+    <g transform="translate(592 508) rotate(-90)">
+      <path d="M-24 -64H6C14 -42 36 -28 36 -2C38 18 26 30 20 42C18 56 24 68 28 78H-30C-32 48 -36 16 -30 -20C-28 -40 -26 -52 -24 -64Z" fill="url(#at-silk)" stroke="#bfa694" stroke-width="1.3"/>
+      <line x1="-42" y1="-2" x2="46" y2="-2" stroke="#8f4a53" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M-24 -2v4M-6 -2v4M12 -2v4M30 -2v4" stroke="#fffdf9" stroke-width="1"/>
+    </g>
+    <g transform="translate(590 616)">
+      <text x="0" y="2" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#2b1d19">6 · Lying Flat</text>
+      <text x="0" y="22" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#6b564c">Averages softer tissue spread</text>
+    </g>
+    <line x1="516" y1="548" x2="668" y2="548" stroke="#bfa694" stroke-width="2" stroke-linecap="round"/>
+</svg>
