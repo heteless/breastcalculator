@@ -84,6 +84,7 @@ function walk(srcDir, relBase = '') {
 const pvuv = '<template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template>';
 function addAnalytics(html) {
   if (!html.includes('id="bc-pvuv"')) html = html.replace(/<\/head>/i, pvuv+'\n</head>');
+  html = html.replace(/(<a\b[^>]*class="cf-email"[^>]*href="mailto:)contact@breastcalculator\.com(">)contact@breastcalculator\.com(<\/a>)/gi, '$1support@breastcalculator.com$2support@breastcalculator.com$3');
   return html.replace(/\/assets\/consent-banner\.js(?:\?v=[\w-]+)?"/g, '/assets/consent-banner.js?v=geo1"');
 }
 
