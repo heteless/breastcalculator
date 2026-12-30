@@ -82,8 +82,10 @@ function walk(srcDir, relBase = '') {
 
 // Keep the provider snippet inert until the visitor enables analytics.
 const pvuv = '<template id="bc-pvuv"><script defer src="https://www.pvuv.ai/f.js" data-site="YajZWyJj" data-api="https://in.pvuv.ai"></script></template>';
+const growScript = '<script data-grow-initializer="">!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","U2l0ZTo1MTM2NWZiNC1kYTYxLTRjMjMtYWFhMy01NjY0ZDc5Y2Q5ZWM=");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();</script>';
 function addAnalytics(html) {
   if (!html.includes('id="bc-pvuv"')) html = html.replace(/<\/head>/i, pvuv+'\n</head>');
+  if (!html.includes('data-grow-initializer')) html = html.replace(/<\/head>/i, growScript+'\n</head>');
   html = html.replace(/(<a\b[^>]*class="cf-email"[^>]*href="mailto:)contact@breastcalculator\.com(">)contact@breastcalculator\.com(<\/a>)/gi, '$1support@breastcalculator.com$2support@breastcalculator.com$3');
   return html.replace(/\/assets\/consent-banner\.js(?:\?v=[\w-]+)?"/g, '/assets/consent-banner.js?v=geo1"');
 }
@@ -348,7 +350,7 @@ function prepareHtml(html, rel) {
       const bodyPart = html.slice(headEnd);
       const movedScripts = [];
       headPart = headPart.replace(/<script\b[^>]*>[\s\S]*?<\/script>\s*/gi, (m) => {
-        if (m.includes('pvuv.ai/f.js')) return m;
+        if (m.includes('pvuv.ai/f.js') || m.includes('data-grow-initializer')) return m;
         let s = m.trim();
         if (/src="\/assets\/(?:placements|site-engagement)\.js/i.test(s) && !/fetchpriority=/i.test(s)) {
           s = s.replace('<script ', '<script fetchpriority="low" ');
