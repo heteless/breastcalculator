@@ -8,7 +8,7 @@
  * <link> pattern.
  */
 
-/* ─── tailwind-built.css (10673 B) ─── */
+/* ─── tailwind-built.css (10699 B) ─── */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -231,6 +231,10 @@
 
 .max-w-xl {
   max-width: 36rem
+}
+
+.grow {
+  flex-grow: 1
 }
 
 .border-collapse {

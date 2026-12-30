@@ -60,7 +60,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/article/bra-cup-gaps-when-sitting/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/article-bra-cup-gaps-when-sitting.jpg</image:loc></image:image>
@@ -96,7 +96,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/article/buying-a-bra-online-between-sizes/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/article-buying-a-bra-online-between-sizes.jpg</image:loc></image:image>
@@ -182,7 +182,7 @@
   </url>
   <url>
     <loc>https://breastcalculator.com/article/straps-bra-fit-problems/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/article-straps-bra-fit-problems.jpg</image:loc></image:image>
@@ -1897,13 +1897,15 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/specials.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-bra-calc.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/specials/accessory-breast-guide/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/specials-accessory-breast-guide.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-shape-cover.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/specials/ptosis-prevention-evidence/</loc>
@@ -1911,6 +1913,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/specials-ptosis-prevention-evidence.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-volume-explainer.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/specials/why-d-cup-support/</loc>
@@ -2246,6 +2249,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/wellness.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-comfort-wellness.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/wellness/bra-care-after-surgery/</loc>
@@ -2253,6 +2257,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/wellness-bra-care-after-surgery.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-comfort-wellness.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/wellness/bra-discomfort-after-surgery/</loc>
@@ -2260,20 +2265,23 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/wellness-bra-discomfort-after-surgery.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-comfort-wellness.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/wellness/bra-tightness-after-surgery/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/wellness-bra-tightness-after-surgery.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-comfort-wellness.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/wellness/compression-vs-support-bras/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/wellness-compression-vs-support-bras.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-maternity-calc.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/wellness/front-vs-back-closure-bras/</loc>
@@ -2297,6 +2305,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/wellness-post-surgery-bra-mistakes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-comfort-wellness.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/wellness/post-surgery-bra-recovery-timeline/</loc>
@@ -2304,6 +2313,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/wellness-post-surgery-bra-recovery-timeline.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-comfort-wellness.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/wellness/sensitive-skin-bra-materials/</loc>
@@ -2311,6 +2321,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/wellness-sensitive-skin-bra-materials.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-comfort-wellness.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/wellness/sleeping-after-breast-surgery/</loc>
@@ -2318,19 +2329,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/wellness-sleeping-after-breast-surgery.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-comfort-wellness.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/wellness/sports-bras-after-surgery/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/wellness-sports-bras-after-surgery.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-sports-calc.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://breastcalculator.com/wellness/swelling-after-surgery-bras/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://breastcalculator.com/images/og/wellness-swelling-after-surgery-bras.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/atelier-maternity-calc.webp</image:loc></image:image>
   </url>
 </urlset>
