@@ -218,6 +218,7 @@
   <script src="/assets/site-engagement.js?v=2" defer></script>
   <link rel="stylesheet" href="/assets/size-card.css?v=qr3">
   <script src="/assets/size-card.js?v=qr3" defer></script>
+  <script src="/assets/home-atelier.js?v=20261230" defer></script>
 </head>
   <body class="home-page">
 <a class="skip-to-content" href="#main-content">Skip to main content</a>
@@ -818,23 +819,241 @@
           <p class="bc-next-steps-eyebrow">Want to go deeper?</p>
           <h3 class="bc-next-steps-title">Related tools based on your result</h3>
           <div class="bc-next-steps-grid">
+            <a href="#home-shape-quiz" class="bc-next-step-card">
+              <span class="bc-next-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3Z"/></svg></span>
+              <span class="bc-next-step-label">Shape &amp; Personality Quiz</span>
+              <span class="bc-next-step-desc">30-second visual silhouette test &amp; saveable card</span>
+            </a>
+            <a href="#home-bra-matcher" class="bc-next-step-card">
+              <span class="bc-next-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c1.5-4.5 4.2-6 6-6 1.5 0 2.5 1.4 3 3 .5-1.6 1.5-3 3-3 1.8 0 4.5 1.5 6 6v3H3v-3Z"/></svg></span>
+              <span class="bc-next-step-label">Matched Bra Cuts</span>
+              <span class="bc-next-step-desc">Everyday, fuller-bust &amp; couture architectures</span>
+            </a>
             <a href="/tools/breast-volume-calculator/" class="bc-next-step-card">
-              <span class="bc-next-step-icon" aria-hidden="true">📐</span>
-              <span class="bc-next-step-label">Breast Volume</span>
-              <span class="bc-next-step-desc">Estimate volume in cc / mL with a geometric model</span>
-            </a>
-            <a href="/tools/breast-ptosis-calculator/" class="bc-next-step-card">
-              <span class="bc-next-step-icon" aria-hidden="true">📊</span>
-              <span class="bc-next-step-label">Fold Position</span>
-              <span class="bc-next-step-desc">Compare nipple height with the breast fold</span>
-            </a>
-            <a href="/how-to-measure-bra-size/" class="bc-next-step-card">
-              <span class="bc-next-step-icon" aria-hidden="true">📏</span>
-              <span class="bc-next-step-label">Measurement Guide</span>
-              <span class="bc-next-step-desc">Printable checklist for accurate home measurements</span>
+              <span class="bc-next-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+              <span class="bc-next-step-label">Breast Volume &amp; Weight</span>
+              <span class="bc-next-step-desc">Estimate cc, mL &amp; everyday carry equivalents</span>
             </a>
           </div>
+          <div id="haCalcNextStrip" class="ha-inline-next" hidden></div>
         </div>
+      </section>
+
+      <!-- Atelier Interactive Quick-Jump Ribbon (Mobile Scroll-Snap) -->
+      <nav class="ha-studio-ribbon" id="home-studio-nav" aria-label="Interactive homepage studio">
+        <a class="ha-ribbon-pill is-primary" href="#home-calculator">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h4M7 17h4M15 13h2v4h-2z"/></svg>
+          <span>Bra Size Calc</span>
+        </a>
+        <a class="ha-ribbon-pill" href="#home-shape-quiz">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3Z"/></svg>
+          <span>Shape &amp; Personality Quiz</span>
+        </a>
+        <a class="ha-ribbon-pill" href="#home-bra-matcher">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14c1.5-4.5 4.2-6 6-6 1.5 0 2.5 1.4 3 3 .5-1.6 1.5-3 3-3 1.8 0 4.5 1.5 6 6v3H3v-3Z"/></svg>
+          <span>Smart Bra Matcher</span>
+        </a>
+        <a class="ha-ribbon-pill" href="#home-visual-lab">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>
+          <span>1:1 Visual Studio</span>
+        </a>
+        <a class="ha-ribbon-pill" href="#home-test-chain">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+          <span>More Tests</span>
+        </a>
+      </nav>
+
+      <!-- Atelier Interactive #1: Embedded Breast Shape & Personality Quiz -->
+      <section class="ha-section ha-quiz-section" id="home-shape-quiz" aria-labelledby="haShapeQuizTitle">
+        <div class="ha-section-head">
+          <div>
+            <p class="home-kicker">Interactive Atelier Quiz · 30 Seconds</p>
+            <h2 id="haShapeQuizTitle">Breast Shape &amp; Personality Archetype Test</h2>
+            <p class="ha-section-lead">Answer three quick visual prompts right here to reveal your silhouette archetype, saveable mobile card, and ideal bra neckline cut.</p>
+          </div>
+          <a class="home-browse-link" href="/tools/breast-shape-personality-quiz/">Full 5-question quiz &amp; friend leaderboard <span aria-hidden="true">&nearr;</span></a>
+        </div>
+
+        <div class="ha-quiz-layout">
+          <div class="ha-quiz-panel">
+            <div class="ha-quiz-progress">
+              <span id="haQuizStepLabel">Step 1 of 3</span>
+              <span class="ha-quiz-privacy">100% browser-only · No login</span>
+            </div>
+            <div class="ha-quiz-bar" aria-hidden="true"><span id="haQuizFill" style="width:33%"></span></div>
+
+            <div class="ha-q-step is-active" data-qkey="shape">
+              <h3 class="ha-q-title">1. Which natural silhouette looks closest to yours?</h3>
+              <div class="ha-opt-grid" role="group" aria-label="Natural breast silhouette">
+                <button type="button" class="ha-opt" data-val="round" aria-pressed="false"><strong>Round</strong><span>Even upper &amp; lower fullness</span></button>
+                <button type="button" class="ha-opt" data-val="teardrop" aria-pressed="true"><strong>Teardrop</strong><span>Gentle upper slope, fuller base</span></button>
+                <button type="button" class="ha-opt" data-val="east-west" aria-pressed="false"><strong>East-West</strong><span>Points gently outward</span></button>
+                <button type="button" class="ha-opt" data-val="side-set" aria-pressed="false"><strong>Side-Set</strong><span>Wider center space</span></button>
+                <button type="button" class="ha-opt" data-val="bell" aria-pressed="false"><strong>Bell</strong><span>Slender top, fuller volume below</span></button>
+                <button type="button" class="ha-opt" data-val="athletic" aria-pressed="false"><strong>Athletic</strong><span>Wider root, shallower depth</span></button>
+                <button type="button" class="ha-opt" data-val="asymmetric" aria-pressed="false"><strong>Asymmetric</strong><span>One side naturally fuller</span></button>
+              </div>
+            </div>
+
+            <div class="ha-q-step" data-qkey="vibe">
+              <h3 class="ha-q-title">2. Which wardrobe energy feels most like you?</h3>
+              <div class="ha-opt-grid ha-opt-grid-2" role="group" aria-label="Wardrobe energy">
+                <button type="button" class="ha-opt" data-val="minimal" aria-pressed="true"><strong>Quiet Minimalist</strong><span>Clean silk, crisp tailoring, zero clutter</span></button>
+                <button type="button" class="ha-opt" data-val="romantic" aria-pressed="false"><strong>Tactile Romantic</strong><span>Soft lace, draped knits, warm texture</span></button>
+                <button type="button" class="ha-opt" data-val="free" aria-pressed="false"><strong>Free-Spirited Ease</strong><span>Natural movement over stiff structure</span></button>
+                <button type="button" class="ha-opt" data-val="architectural" aria-pressed="false"><strong>Sharp Architectural</strong><span>Structured blazers &amp; sculpted lines</span></button>
+              </div>
+            </div>
+
+            <div class="ha-q-step" data-qkey="wish">
+              <h3 class="ha-q-title">3. What is your #1 priority in an everyday bra?</h3>
+              <div class="ha-opt-grid ha-opt-grid-2" role="group" aria-label="Everyday bra priority">
+                <button type="button" class="ha-opt" data-val="smooth" aria-pressed="true"><strong>Zero-Gap Smoothness</strong><span>Flush cups under T-shirts &amp; knits</span></button>
+                <button type="button" class="ha-opt" data-val="lift" aria-pressed="false"><strong>Sculptural Lift</strong><span>Band-first weight relief off shoulders</span></button>
+                <button type="button" class="ha-opt" data-val="center" aria-pressed="false"><strong>Gentle Centering</strong><span>Side-support wings that sweep forward</span></button>
+                <button type="button" class="ha-opt" data-val="soft" aria-pressed="false"><strong>Weightless Freedom</strong><span>Soft wire-free or flexible stretch lace</span></button>
+              </div>
+            </div>
+
+            <div class="ha-quiz-footer">
+              <button type="button" class="ha-btn-subtle" id="haQuizPrev" hidden>&larr; Back</button>
+              <button type="button" class="ha-btn-accent" id="haQuizReveal" hidden>Reveal My Archetype &amp; Bra Cut &rarr;</button>
+            </div>
+          </div>
+
+          <aside class="ha-quiz-result" id="haQuizResult" aria-live="polite">
+            <div class="ha-res-media">
+              <img id="haResCardImg" src="/assets/images/shape-cards/teardrop-shape-archetype-card.jpg" width="1000" height="1500" alt="The Sunlit Classic (Teardrop Silhouette) editorial mobile card" loading="lazy" decoding="async">
+            </div>
+            <div class="ha-res-body">
+              <span class="ha-res-kicker" id="haResKicker">Live Archetype Preview</span>
+              <h3 class="ha-res-title" id="haResTitle">The Sunlit Classic</h3>
+              <p class="ha-res-shape" id="haResShape">Teardrop Silhouette</p>
+              <p class="ha-res-vibe" id="haResVibe">Warm, grounded taste equally at home in crisp tailored shirts and fine French lace.</p>
+
+              <div class="ha-meters" aria-label="Style harmony profile">
+                <div class="ha-meter"><div><span>Silhouette Ease</span><strong id="haVal1">91%</strong></div><span class="ha-meter-track"><span id="haBar1" style="width:91%"></span></span></div>
+                <div class="ha-meter"><div><span>Support Harmony</span><strong id="haVal2">93%</strong></div><span class="ha-meter-track"><span id="haBar2" style="width:93%"></span></span></div>
+                <div class="ha-meter"><div><span>Movement Flow</span><strong id="haVal3">85%</strong></div><span class="ha-meter-track"><span id="haBar3" style="width:85%"></span></span></div>
+              </div>
+
+              <div class="ha-cut-box">
+                <span class="ha-cut-label">Recommended Bra Architecture</span>
+                <strong id="haResCutTitle">Contour Plunge &amp; Classic T-Shirt Bra</strong>
+                <p id="haResCutDesc">Smooth contour plunges, sweetheart demis, and unlined stretch-lace cups sit flush along the upper slope without gaping.</p>
+              </div>
+
+              <div class="ha-res-actions">
+                <button type="button" class="ha-btn-accent" id="haResMatchBra" data-target-need="everyday">See Matched Bras Below &darr;</button>
+                <a class="ha-btn-outline" id="haResSaveCard" href="/assets/images/shape-cards/teardrop-shape-archetype-card.jpg" download="teardrop-atelier-archetype-card.jpg">Save Vertical Card</a>
+              </div>
+              <p class="ha-res-disclaimer">Playful style-archetype entertainment paired with real garment-ergonomics fit cuts.</p>
+            </div>
+          </aside>
+        </div>
+
+        <div id="haQuizNextWrap" class="ha-inline-next" hidden></div>
+      </section>
+
+      <!-- Atelier Interactive #2: Smart Bra Architecture & Curated Fit Matcher -->
+      <section class="ha-section ha-bra-section" id="home-bra-matcher" aria-labelledby="haBraMatcherTitle">
+        <div class="ha-section-head">
+          <div>
+            <p class="home-kicker">Curated Fit Engineering · Price-Anchored Edit</p>
+            <h2 id="haBraMatcherTitle">Smart Bra Matcher — Styles Engineered for Your Fit</h2>
+            <p class="ha-section-lead">Filter by silhouette need and investment tier. Syncs automatically when you calculate your bra size or complete the shape quiz above.</p>
+          </div>
+          <a class="home-browse-link" href="/guide/luxury-ergonomic-lingerie-brands/">Full couture &amp; engineering guide <span aria-hidden="true">&nearr;</span></a>
+        </div>
+
+        <p id="haBraContext" class="ha-bra-context" hidden></p>
+
+        <div class="ha-filter-strip" role="group" aria-label="Filter bras by fit need">
+          <button type="button" class="ha-pill" data-bra-need="everyday" aria-pressed="true">Everyday Smooth</button>
+          <button type="button" class="ha-pill" data-bra-need="fuller" aria-pressed="false">Fuller Bust (D+)</button>
+          <button type="button" class="ha-pill" data-bra-need="shallow" aria-pressed="false">Shallow &amp; Petite</button>
+          <button type="button" class="ha-pill" data-bra-need="wireless" aria-pressed="false">Wire-Free Comfort</button>
+          <button type="button" class="ha-pill" data-bra-need="strapless" aria-pressed="false">Strapless &amp; Bridal</button>
+          <button type="button" class="ha-pill" data-bra-need="sport" aria-pressed="false">High-Impact Sport</button>
+          <button type="button" class="ha-pill" data-bra-need="minimizer" aria-pressed="false">Minimizer &amp; Shirts</button>
+          <button type="button" class="ha-pill" data-bra-need="maternity" aria-pressed="false">Nursing &amp; Pumping</button>
+        </div>
+
+        <div class="ha-tier-strip" role="group" aria-label="Filter bras by investment tier">
+          <span class="ha-tier-label">Tier:</span>
+          <button type="button" class="ha-tier-btn" data-bra-tier="all" aria-pressed="true">All Curated</button>
+          <button type="button" class="ha-tier-btn" data-bra-tier="everyday" aria-pressed="false">Everyday ($45–$85)</button>
+          <button type="button" class="ha-tier-btn" data-bra-tier="engineering" aria-pressed="false">Couture Support ($150–$220)</button>
+          <button type="button" class="ha-tier-btn" data-bra-tier="luxury" aria-pressed="false">Atelier Investment ($250+)</button>
+        </div>
+
+        <div id="haBraGrid" class="ha-bra-grid" aria-live="polite"></div>
+
+        <p class="ha-aff-note">Editorial independence: Amazon links carry affiliate attribution at zero extra cost to you. Fit notes are grounded in wire width, band tension, and cup geometry.</p>
+        <div id="haBraNextWrap" class="ha-inline-next" hidden></div>
+      </section>
+
+      <!-- Atelier Interactive #3: 1:1 Visual Cup Projection & Weight Studio -->
+      <section class="ha-section ha-vl-section" id="home-visual-lab" aria-labelledby="haVlTitle">
+        <div class="ha-section-head">
+          <div>
+            <p class="home-kicker">Interactive Geometry · Shared 1:1 Scale</p>
+            <h2 id="haVlTitle">1:1 Cup Projection &amp; Everyday Weight Studio</h2>
+            <p class="ha-section-lead">See why sister sizes like 34C and 36B hold identical volume yet project differently—drag the depth slider to preview shallow vs. projected profiles.</p>
+          </div>
+          <a class="home-browse-link" href="/tools/bra-size-visualizer/">Open full 3D comparator &amp; anonymous poll <span aria-hidden="true">&nearr;</span></a>
+        </div>
+
+        <div class="ha-vl-card">
+          <div class="ha-vl-controls">
+            <div class="ha-vl-pairs" role="group" aria-label="Preset bra size comparisons">
+              <button type="button" class="ha-pill" data-vl-pair="34C-36B" aria-pressed="true">34C vs 36B</button>
+              <button type="button" class="ha-pill" data-vl-pair="32DD-34D" aria-pressed="false">32DD vs 34D</button>
+              <button type="button" class="ha-pill" data-vl-pair="34D-34DD" aria-pressed="false">34D vs 34DD</button>
+              <button type="button" class="ha-pill" data-vl-pair="36C-36D" aria-pressed="false">36C vs 36D</button>
+            </div>
+            <div class="ha-vl-slider-box">
+              <div class="ha-vl-slider-head">
+                <label for="haProjSlider">Projection Depth</label>
+                <span id="haProjLabel">Balanced · Moderate Depth</span>
+              </div>
+              <input id="haProjSlider" type="range" min="0.32" max="0.70" step="0.02" value="0.50">
+              <div class="ha-vl-slider-ends" aria-hidden="true"><span>Shallow / Wide Root</span><span>Projected / Deep Cup</span></div>
+            </div>
+          </div>
+
+          <div class="ha-vl-stage">
+            <div id="haVlSvg" class="ha-vl-svg"></div>
+            <div class="ha-vl-readout">
+              <div class="ha-vl-stats">
+                <div class="ha-vl-stat" id="haVlStatA"></div>
+                <div class="ha-vl-stat" id="haVlStatB"></div>
+              </div>
+              <p class="ha-vl-note" id="haVlNote"></p>
+              <p class="ha-vl-equiv" id="haVlEquiv"></p>
+              <div class="ha-vl-links">
+                <a class="ha-btn-accent" href="/tools/bra-size-visualizer/">Compare Any Two Sizes &rarr;</a>
+                <a class="ha-btn-outline" href="/tools/breast-weight-calculator/">Weight &amp; Meme Card</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="haVlNextWrap" class="ha-inline-next" hidden></div>
+      </section>
+
+      <!-- Atelier Continuous Discovery Deck: Automatically Reorders Unexplored Tests -->
+      <section class="ha-section ha-chain-section" id="home-test-chain" aria-labelledby="haChainTitle">
+        <div class="ha-section-head">
+          <div>
+            <p class="home-kicker">Keep Exploring · Personalized Queue</p>
+            <h2 id="haChainTitle">Your Atelier Testing Journey</h2>
+            <p class="ha-section-lead" id="haChainProgress">Start anywhere — each test unlocks tailored next recommendations</p>
+          </div>
+          <a class="home-browse-link" href="/tools/bra-size-iq-challenge/">Play 6-Question Bra IQ Quiz <span aria-hidden="true">&nearr;</span></a>
+        </div>
+        <div class="ha-chain-progress-bar" aria-hidden="true"><span id="haChainFill" style="width:16%"></span></div>
+        <div id="haMasterChainGrid" class="ha-chain-grid"></div>
       </section>
       <section class="home-journeys" aria-labelledby="home-journeys-title">
         <div class="home-journeys-head">
@@ -1335,7 +1554,7 @@
               Wireless vs Wired Bra
             </h3>
             <p>
-              Compare volume, appearance, and the best bra styles for each.
+              Compare underwire lift, gore tack, and wire-free comfort across cup sizes.
             </p>
           </a>
         </div>
@@ -1438,20 +1657,20 @@
                 Science-backed sports bra selection based on your activity level and breast size.
               </p>
             </a>
-            <a class="card" href="/guide/comfortable-wireless-bras/">
+            <a class="card" href="/guide/best-bras-for-heavy-breasts/">
               <h3>
-                No-Underwire Bras
+                Best Bras for Heavy Breasts
               </h3>
               <p>
-                Wire-free comfort that actually supports — complete guide, top brands, and fit tips.
+                Band-first engineering and wide cushioned cradles that relieve shoulder tension on D+ frames.
               </p>
             </a>
-            <a class="card" href="/guide/comfortable-wireless-bras/">
+            <a class="card" href="/guide/luxury-ergonomic-lingerie-brands/">
               <h3>
-                Comfortable Wireless Bras
+                Luxury Ergonomic Lingerie
               </h3>
               <p>
-                Editor-picked wireless bras for everyday wear across all cup sizes.
+                French and Belgian couture constructions from Empreinte, PrimaDonna, Eres, and Studio Pia.
               </p>
             </a>
           </div>
@@ -1567,11 +1786,16 @@
             </a>
           </div>
         </section>
-        <nav aria-label="Languages and interactive tools" style="max-width:780px;margin:1.5rem auto 0.5rem;padding:0.9rem 1rem;border-top:1px solid #eadcd0;text-align:center;font-size:0.84rem;color:#6b564c;display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem 0.9rem">
-          <span>Languages:</span>
-          <span aria-hidden="true">·</span>
-          <a href="/tools/bra-size-visualizer/">Slider Visualizer</a>
+        <nav aria-label="Interactive atelier quick links" class="ha-footer-strip">
+          <a href="/tools/bra-size-visualizer/">1:1 Slider Visualizer</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="/tools/breast-shape-personality-quiz/">Shape &amp; Personality Quiz</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="/tools/bra-size-iq-challenge/">Bra Size IQ Challenge</a>
+          <span aria-hidden="true">&middot;</span>
           <a href="/brands/#cross-brand-finder">Cross-Brand Finder</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="/country/">Country Calculators</a>
         </nav>
       </main>
       <footer class="classic-footer">

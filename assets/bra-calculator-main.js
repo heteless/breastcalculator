@@ -422,18 +422,18 @@ function fireConfetti(host){
 
 /* Insignts data (minimal subset needed) */
 var SIZE_INSIGHTS = {
-  'AA':{icon:'🌸',mood:'Delicate & graceful',styles:['Bralettes','Wireless triangle cups','Lightly-lined t-shirt bras','Plunge styles for V-necks']},
-  'A': {icon:'🌷',mood:'Effortless & feminine',styles:['Push-up plunge','Demi-cup','Lace-trim bralettes','Front-close styles']},
-  'B': {icon:'🌹',mood:'Naturally classic',styles:['Balconette','T-shirt bra','Strapless','Lace demi']},
-  'C': {icon:'✨',mood:'Confident & iconic',styles:['Full-coverage T-shirt','Demi','Plunge','Push-up','Strapless']},
-  'D': {icon:'💎',mood:'Bold & sculptural',styles:['Full-coverage','Side-support','Lace balconette','Strapless with grip']},
-  'DD':{icon:'💫',mood:'Sculptural & statement',styles:['Side-support','Full-coverage lace','Wide-strap T-shirt','Minimizer under T-shirts']},
-  'DDD':{icon:'👑',mood:'Powerful & celebrated',styles:['4-hook band','Wide cushioned straps','Side-support','Forward-seam full cup']},
-  'G': {icon:'🌟',mood:'Powerful & celebrated',styles:['Full-cup bra','Wide band with 4+ hooks','Side-support','Sports bra with encapsulation']},
-  'H': {icon:'👑',mood:'Red-carpet worthy',styles:['Full-cup (no padding)','Wide side panels','Cushioned straps','Longline for support']},
-  'I': {icon:'💎',mood:'Unicorn-tier',styles:['Specialty full-cup','Custom longline','Wide-strapped sports','Front-close for ease']},
-  'J': {icon:'👑',mood:'Regal',styles:['Bespoke or custom','Full-cup lace','Longline','Sports encapsulation']},
-  'K': {icon:'✨',mood:'Strong & celebrated',styles:['Custom only','Full-cup','Reinforced strap','Bespoke longline']}
+  'AA':{icon:'✦',mood:'Delicate & graceful',styles:['Bralettes','Wireless triangle cups','Lightly-lined t-shirt bras','Plunge styles for V-necks']},
+  'A': {icon:'✦',mood:'Effortless & feminine',styles:['Push-up plunge','Demi-cup','Lace-trim bralettes','Front-close styles']},
+  'B': {icon:'✦',mood:'Naturally classic',styles:['Balconette','T-shirt bra','Strapless','Lace demi']},
+  'C': {icon:'✦',mood:'Confident & iconic',styles:['Full-coverage T-shirt','Demi','Plunge','Push-up','Strapless']},
+  'D': {icon:'✦',mood:'Bold & sculptural',styles:['Full-coverage','Side-support','Lace balconette','Strapless with grip']},
+  'DD':{icon:'✦',mood:'Sculptural & statement',styles:['Side-support','Full-coverage lace','Wide-strap T-shirt','Minimizer under T-shirts']},
+  'DDD':{icon:'✦',mood:'Powerful & celebrated',styles:['4-hook band','Wide cushioned straps','Side-support','Forward-seam full cup']},
+  'G': {icon:'✦',mood:'Powerful & celebrated',styles:['Full-cup bra','Wide band with 4+ hooks','Side-support','Sports bra with encapsulation']},
+  'H': {icon:'✦',mood:'Red-carpet worthy',styles:['Full-cup (no padding)','Wide side panels','Cushioned straps','Longline for support']},
+  'I': {icon:'✦',mood:'Rare & sculpted',styles:['Specialty full-cup','Custom longline','Wide-strapped sports','Front-close for ease']},
+  'J': {icon:'✦',mood:'Regal',styles:['Bespoke or custom','Full-cup lace','Longline','Sports encapsulation']},
+  'K': {icon:'✦',mood:'Strong & celebrated',styles:['Custom only','Full-cup','Reinforced strap','Bespoke longline']}
 };
 function buildCelebrationMessage(us){
   return {
@@ -1522,10 +1522,12 @@ function runCalculation(form){
           nextJourney.innerHTML =
             '<div class="bc-next-journey-head">Continue with your ' + result.us + ' result</div>' +
             '<div class="bc-next-journey-grid">' +
-              '<a class="bc-next-card" href="' + guideHref + '"><strong>' + guideLabel + ' &rarr;</strong><span>Measurements, UK/EU labels &amp; best cuts</span></a>' +
-              '<a class="bc-next-card" href="/tools/bra-size-visualizer/' + (hashOk ? ('#a=' + bNum + cUp) : '') + '"><strong>1:1 Visual Size Comparator &rarr;</strong><span>See ' + result.us + ' silhouette &amp; cc volume side-by-side</span></a>' +
-              '<a class="bc-next-card" href="/tools/breast-weight-calculator/"><strong>Breast Weight &amp; Equivalents &rarr;</strong><span>Estimate lbs/kg &amp; everyday carry meme card</span></a>' +
-              '<a class="bc-next-card" href="/tools/bra-size-iq-challenge/"><strong>6-Question Bra Size IQ Quiz &rarr;</strong><span>Challenge your partner or besties (zero privacy shared)</span></a>' +
+              '<a class="bc-next-card" href="#home-shape-quiz"><strong>30-Sec Shape &amp; Personality Quiz&nbsp;&rarr;</strong><span>Unlock your archetype card &amp; ideal neckline cut</span></a>' +
+              '<a class="bc-next-card" href="#home-bra-matcher"><strong>Matched Bras for ' + result.us + '&nbsp;&rarr;</strong><span>Curated everyday, fuller-bust &amp; couture cuts</span></a>' +
+              '<a class="bc-next-card" href="' + guideHref + '"><strong>' + guideLabel + '&nbsp;&rarr;</strong><span>Measurements, UK/EU labels &amp; best cuts</span></a>' +
+              '<a class="bc-next-card" href="/tools/bra-size-visualizer/' + (hashOk ? ('#a=' + bNum + cUp) : '') + '"><strong>1:1 Visual Size Comparator&nbsp;&rarr;</strong><span>See ' + result.us + ' silhouette &amp; cc volume side-by-side</span></a>' +
+              '<a class="bc-next-card" href="/tools/breast-weight-calculator/"><strong>Breast Weight &amp; Equivalents&nbsp;&rarr;</strong><span>Estimate lbs/kg &amp; everyday carry meme card</span></a>' +
+              '<a class="bc-next-card" href="/tools/bra-size-iq-challenge/"><strong>6-Question Bra Size IQ Quiz&nbsp;&rarr;</strong><span>Challenge your partner or besties (zero privacy shared)</span></a>' +
             '</div>' +
             '<div class="bc-sticker-shock" style="margin-top:14px;padding:14px 16px;border:1px solid #e6d6c8;border-radius:14px;background:#fffaf5">' +
               '<p style="margin:0 0 6px;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8f4a53">100% ANONYMOUS STICKER SHOCK CARD · ZERO SIZES SHOWN</p>' +
@@ -1608,6 +1610,9 @@ function runCalculation(form){
       if (window.showToast) window.showToast('Calculation complete!', 'success');
       /* 暴露给其他脚本 */
       form.__lastResult = result;
+      try {
+        document.dispatchEvent(new CustomEvent('bc:size-calculated', { detail: result }));
+      } catch (e) {}
     } catch (err) {
       console.error('[bc-main] calculation error:', err);
       if (window.showToast) window.showToast('Calculation failed: ' + err.message, 'error');
