@@ -5226,7 +5226,7 @@ html[data-static-site] .site-engagement-row {grid-template-columns:1fr;}
 }
 
 
-/* ─── maison.css (95679 B) ─── */
+/* ─── maison.css (97583 B) ─── */
 /* ==========================================================================
    maison.css — Warm Parisian Atelier refinements & engineering fixes
    Preserves the site's original warm cream / linen / rose-taupe / champagne
@@ -8955,5 +8955,69 @@ html body.home-page .ha-tier-btn[aria-pressed="true"] {
     transition: none !important;
     transform: none !important;
   }
+}
+
+/* Unified Parisian Atelier refinement for lower-homepage method table & directory cards */
+body.home-page .bc-method-table-wrap {
+  background: #fffdf9;
+  border: 1px solid #e4d4c6;
+  border-radius: 16px;
+  overflow-x: auto;
+  box-shadow: 0 12px 30px rgba(43, 29, 25, 0.045);
+}
+body.home-page .bc-method-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent;
+}
+body.home-page .bc-method-table thead th {
+  background: #f6ede4;
+  color: #2b1d19;
+  font-family: var(--font-sans, "DM Sans", sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e4d4c6;
+}
+body.home-page .bc-method-table tbody th,
+body.home-page .bc-method-table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #efe4da;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #3f2f28;
+}
+body.home-page .bc-method-table tbody tr:last-child th,
+body.home-page .bc-method-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+body.home-page .bc-method-table tbody tr:nth-child(even) {
+  background: #fcf8f3;
+}
+body.home-page .card-grid .card {
+  background: #fffdf9;
+  border: 1px solid #e6d8cc;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(43, 29, 25, 0.03);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+body.home-page .card-grid .card:hover {
+  transform: translateY(-2px);
+  border-color: #c9969c;
+  box-shadow: 0 12px 26px rgba(143, 74, 83, 0.09);
+}
+body.home-page .card-grid .card.card-cta {
+  background: linear-gradient(135deg, #2b1d19 0%, #4b2b2b 100%);
+  border-color: #2b1d19;
+  color: #fffdf9;
+}
+body.home-page .card-grid .card.card-cta h3,
+body.home-page .card-grid .card.card-cta p {
+  color: #fffdf9 !important;
+}
+body.home-page .card-grid .card.card-cta p {
+  opacity: 0.86;
 }
 
