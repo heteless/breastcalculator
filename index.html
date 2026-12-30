@@ -598,7 +598,7 @@
                 </select>
                 <p class="field-hint" id="brand-hint">Brand adjustments are estimates. Check the brand’s size chart.</p>
               </details>
-              <div class="calc-field home-unit sr-only" aria-hidden="true">
+              <div class="calc-field home-unit sr-only" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">
                 <label for="unit">
                   Unit
                 </label>
@@ -611,6 +611,12 @@
                   </option>
                 </select>
               </div>
+            </div>
+            <div class="bc-quick-try" role="group" aria-label="Quick example measurements">
+              <span class="bc-quick-try-label">Try an example:</span>
+              <button type="button" class="bc-quick-try-btn" data-quick-ub="32" data-quick-b="37">32&Prime; / 37&Prime;</button>
+              <button type="button" class="bc-quick-try-btn" data-quick-ub="34" data-quick-b="38">34&Prime; / 38&Prime;</button>
+              <button type="button" class="bc-quick-try-btn" data-quick-ub="36" data-quick-b="42">36&Prime; / 42&Prime;</button>
             </div>
             <div class="calc-actions">
               <button type="submit" class="btn-primary" id="calc-submit-btn">

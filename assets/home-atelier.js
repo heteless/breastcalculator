@@ -773,7 +773,7 @@
         if (!touched) {
           touched = true;
           markDone('visual-lab');
-          renderInlineNextStrip(nextWrap, 'visual-lab', 'Visualized your proportions — Keep exploring');
+          if (nextWrap) { nextWrap.hidden = true; nextWrap.innerHTML = ''; }
         }
       });
     });
@@ -785,7 +785,7 @@
         if (!touched) {
           touched = true;
           markDone('visual-lab');
-          renderInlineNextStrip(nextWrap, 'visual-lab', 'Visualized your proportions — Keep exploring');
+          if (nextWrap) { nextWrap.hidden = true; nextWrap.innerHTML = ''; }
         }
       });
     }
@@ -811,11 +811,92 @@
 
     var calcNext = document.getElementById('haCalcNextStrip');
     if (calcNext) {
-      renderInlineNextStrip(calcNext, 'size-calc', 'Next steps tailored to your ' + detail.us + ' result');
+      calcNext.hidden = true;
+      calcNext.innerHTML = '';
     }
   });
 
+  /* ── 1-Click Quick-Try Example Measurements (adapts to in/cm) ─────────── */
+  function initQuickTry() {
+    var btns = document.querySelectorAll('[data-quick-ub][data-quick-b]');
+    if (!btns.length) return;
+    function syncLabels() {
+      var unitEl = document.getElementById('unit');
+      var isCm = unitEl && (unitEl.value === 'cm' || unitEl.value === 'centimeters');
+      btns.forEach(function (btn) {
+        var ubIn = parseFloat(btn.getAttribute('data-quick-ub'));
+        var bIn = parseFloat(btn.getAttribute('data-quick-b'));
+        btn.textContent = isCm
+          ? Math.round(ubIn * 2.54) + ' / ' + Math.round(bIn * 2.54) + ' cm'
+          : ubIn + '\u2033 / ' + bIn + '\u2033';
+      });
+    }
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var ubEl = document.getElementById('underbust');
+        var bEl = document.getElementById('bust');
+        var unitEl = document.getElementById('unit');
+        var form = document.getElementById('size-form');
+        var isCm = unitEl && (unitEl.value === 'cm' || unitEl.value === 'centimeters');
+        var ubIn = parseFloat(btn.getAttribute('data-quick-ub'));
+        var bIn = parseFloat(btn.getAttribute('data-quick-b'));
+        if (ubEl) {
+          ubEl.value = isCm ? String((ubIn * 2.54).toFixed(1)) : String(ubIn);
+          ubEl.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (bEl) {
+          bEl.value = isCm ? String((bIn * 2.54).toFixed(1)) : String(bIn);
+          bEl.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (window.__bcMain && typeof window.__bcMain.runCalculation === 'function' && form) {
+          window.__bcMain.runCalculation(form);
+        } else {
+          var submitBtn = document.getElementById('calc-submit-btn');
+          if (submitBtn) submitBtn.click();
+        }
+      });
+    });
+    document.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('[data-unit-value]')) {
+        setTimeout(syncLabels, 30);
+      }
+    });
+    syncLabels();
+  }
+
+  /* ── Flagship Scroll-Spy for Sticky Studio Ribbon (#home-studio-nav) ──── */
+  function initStudioScrollSpy() {
+    var nav = document.getElementById('home-studio-nav');
+    if (!nav || typeof IntersectionObserver === 'undefined') return;
+    var pills = Array.prototype.slice.call(nav.querySelectorAll('a.ha-ribbon-pill[href^="#"]'));
+    var targets = pills.map(function (a) {
+      return { link: a, el: document.querySelector(a.getAttribute('href')) };
+    }).filter(function (t) { return !!t.el; });
+    if (!targets.length) return;
+
+    function setActive(activeLink) {
+      pills.forEach(function (a) {
+        var on = a === activeLink;
+        a.classList.toggle('is-primary', on);
+        if (on) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+
+    var obs = new IntersectionObserver(function (entries) {
+      var visible = entries.filter(function (e) { return e.isIntersecting; });
+      if (!visible.length) return;
+      visible.sort(function (a, b) { return Math.abs(a.boundingClientRect.top - 120) - Math.abs(b.boundingClientRect.top - 120); });
+      var hit = targets.find(function (t) { return t.el === visible[0].target; });
+      if (hit) setActive(hit.link);
+    }, { rootMargin: '-18% 0px -62% 0px', threshold: 0.05 });
+
+    targets.forEach(function (t) { obs.observe(t.el); });
+  }
+
   function boot() {
+    initQuickTry();
+    initStudioScrollSpy();
     initShapeQuiz();
     initBraMatcher();
     initVisualLab();

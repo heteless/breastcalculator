@@ -187,8 +187,8 @@
 
       if (fromUser) {
         try {
-          window.dispatchEvent(new CustomEvent('bc:size-calculated', {
-            detail: { us: res.conv.us, uk: res.conv.uk, eu: res.conv.eu, band: res.band, cup: res.cupLetter, source: 'precision-6pt' }
+          document.dispatchEvent(new CustomEvent('bc:size-calculated', {
+            detail: { us: res.conv.us, uk: res.conv.uk, eu: res.conv.eu, band: res.band, cup: res.cupLetter, cupLetter: res.cupLetter, source: 'precision-6pt' }
           }));
         } catch (e) {}
       }
