@@ -243,13 +243,32 @@ function integrate(html,rel) {
   const links = rel === 'bra-size-guide/compare/index.html'
     ? [link('/bra-size-pairs/','Browse All 60+ Interactive Size-Pair Comparisons'), link('/bra-size-chart-with-pictures/','Bra Size Chart With Pictures (72 Visual Cards)')]
     : [link('/bra-size-guide/compare/','Browse bra size comparisons')];
-  const example = calculator ? `<p>Starting from US 34D, change one thing at a time. These examples do not use your measurements.</p>
-    <div class="table-wrap"><table><thead><tr><th scope="col">What you notice</th><th scope="col">Try next</th></tr></thead><tbody>
-    <tr><td>Band fits, cups spill</td><td>${link('/bra-size-guide/34dd/','34DD')}</td></tr>
-    <tr><td>Band tight, cups fit</td><td>${link('/bra-size-guide/36c/','36C')}</td></tr>
-    <tr><td>Both feel tight</td><td>${link('/bra-size-guide/36d/','36D')}</td></tr>
-    </tbody></table></div>` : '';
-  const block = `<section class="fit-next"><h2>${size?'Compare '+size+' with nearby sizes':'Which size should you try next?'}</h2>${size ? sizeChoices(size) : example}<p>${links.join(' ')}</p>${size?'<button type="button" data-share-open aria-haspopup="dialog">Share this guide</button>':''}</section>`;
+  const example = calculator ? `<p class="fit-next-kicker">Atelier Try-On Matrix &middot; Reference Example</p>
+    <h2>Which size should you try next?</h2>
+    <p class="fit-next-lead">Starting from a reference <strong>US 34D</strong>, adjust one fit variable at a time so you can feel exactly what changed.</p>
+    <div class="fit-next-cards">
+      <a class="fit-next-card" href="/bra-size-guide/34dd/">
+        <span class="fit-next-symptom">Band stays level &middot; cups spill</span>
+        <strong class="fit-next-size">34DD</strong>
+        <span class="fit-next-why">Keep the 34&Prime; anchor &middot; add +1 cup depth</span>
+        <span class="fit-next-go">See 34DD guide &rarr;</span>
+      </a>
+      <a class="fit-next-card" href="/bra-size-guide/36c/">
+        <span class="fit-next-symptom">Band feels tight &middot; cups fit</span>
+        <strong class="fit-next-size">36C</strong>
+        <span class="fit-next-why">Sister size &middot; +2&Prime; band, similar cup vol</span>
+        <span class="fit-next-go">See 36C guide &rarr;</span>
+      </a>
+      <a class="fit-next-card" href="/bra-size-guide/36d/">
+        <span class="fit-next-symptom">Both band &amp; cups feel snug</span>
+        <strong class="fit-next-size">36D</strong>
+        <span class="fit-next-why">Step up +2&Prime; band &amp; +1 cup volume</span>
+        <span class="fit-next-go">See 36D guide &rarr;</span>
+      </a>
+    </div>` : '';
+  const block = calculator
+    ? `<section class="fit-next fit-next--home">${example}<div class="fit-next-foot">${links.map(l => l.replace('<a ', '<a class="fit-next-pill" ')).join(' ')}</div></section>`
+    : `<section class="fit-next"><p class="fit-next-kicker">Atelier Try-On Matrix</p><h2>${size?'Compare '+size+' with nearby sizes':'Which size should you try next?'}</h2>${size ? sizeChoices(size) : ''}<div class="fit-next-foot">${links.map(l => l.replace('<a ', '<a class="fit-next-pill" ')).join(' ')}</div>${size?'<button type="button" data-share-open aria-haspopup="dialog">Share this guide</button>':''}</section>`;
   if (size) return html.replace('</figure>','$&'+block).replace('</main>','$&'+share.replace('Share this comparison','Share this guide'));
   if (calculator) return html.replace('<div class="site-size-card-action">','<div class="fit-result" data-fit-result></div>$&')
     .replace('/assets/site-engagement.js?v=2','/assets/site-engagement.js?v=3').replace('<span>Share</span>','<span>Share tool</span>')
