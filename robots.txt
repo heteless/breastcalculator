@@ -1,42 +1,63 @@
-# AI model-training crawlers disallowed; live AI search & citation bots allowed
+# AI model-training & AI retrieval crawlers disallowed (focusing on core search engines)
 User-agent: GPTBot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: ChatGPT-User
 Disallow: /
 
 User-agent: ClaudeBot
 Disallow: /
 
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Perplexity-User
+Disallow: /
+
 User-agent: meta-externalagent
 Disallow: /
 
-# Live AI Search & Citation Retrieval Bots (explicitly allowed)
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
+User-agent: Google-Extended
+Disallow: /
 
 User-agent: Applebot-Extended
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
+Disallow: /
 
 User-agent: Amazonbot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+# Explicitly allow core search engines & AdSense crawlers
+User-agent: Googlebot
 Allow: /
 
-# Search engines & standard crawlers
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# Standard crawlers
 User-agent: *
 Allow: /
 Disallow: /404.html
