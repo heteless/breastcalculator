@@ -1885,6 +1885,13 @@
     <image:image><image:loc>https://breastcalculator.com/images/og/privacy.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://breastcalculator.com/research/bra-size-ergonomics-statistics/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://breastcalculator.com/images/og/research-bra-size-ergonomics-statistics.jpg</image:loc></image:image>
+    <image:image><image:loc>https://breastcalculator.com/assets/images/editorial/bra-ergonomics-statistics-plate.svg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://breastcalculator.com/research/lateral-breast-displacement-biomechanics/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
