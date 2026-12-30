@@ -73,7 +73,17 @@ const NOINDEX_ROUTES = new Set([
   '/tools/length-converter/',
   '/tools/weight-converter/',
   '/wellness/breast-self-exam/',
-  '/article/post-mastectomy-breast-care/'
+  '/article/post-mastectomy-breast-care/',
+  // Content Pruning Batch 1 (2026-12-30): 0 clicks in 56d GSC & low/no impressions
+  // (Kept 28c, 30c, 30d, 32d, 38a indexed because they anchor /bra-size-pairs/* links)
+  '/bra-size-guide/28a/',
+  '/bra-size-guide/38aa/',
+  '/bra-size-guide/40ddd/',
+  '/bra-size-guide/44aa/',
+  '/bra-size-guide/28ddd/',
+  '/bra-size-guide/34g/',
+  '/bra-size-guide/40a/',
+  '/bra-size-guide/42ddd/'
 ]);
 
 // 优先级与更新频率规则（按路径前缀匹配）
