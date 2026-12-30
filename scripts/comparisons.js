@@ -78,7 +78,7 @@ function page(route,title,heading,description,content) {
   <span class="site-heart-status" role="status" data-heart-status></span>
 </div>`;
   pages.set(route,`${prefix}<title>${title}</title>
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="noindex, follow">
     <meta name="description" content="${description}"><link rel="canonical" href="${url}">
     <link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
     <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">

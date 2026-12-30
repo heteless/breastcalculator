@@ -151,9 +151,10 @@ function collectPages(dir, relParts = []) {
 
 const {pages: comparisons} = require('./comparisons');
 const allPages = collectPages(ROOT);
-// Include all generated comparison pairs (/bra-size-pairs/*) and measurement pages in sitemap.xml.
+// Include generated measurement pages in sitemap.xml; exclude bulk /bra-size-pairs/* (noindex, follow) to protect crawl budget.
 for (const route of comparisons.keys()) {
   if (REDIRECT_SOURCES.has(route)) continue;
+  if (route.startsWith('/bra-size-pairs/')) continue;
   if (allPages.includes(route)) throw Error('Comparison route conflict: '+route);
   allPages.push(route);
 }
