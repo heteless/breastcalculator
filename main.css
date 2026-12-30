@@ -5168,7 +5168,7 @@ html[data-static-site] .site-engagement-row {grid-template-columns:1fr;}
 }
 
 
-/* ─── maison.css (95538 B) ─── */
+/* ─── maison.css (95679 B) ─── */
 /* ==========================================================================
    maison.css — Warm Parisian Atelier refinements & engineering fixes
    Preserves the site's original warm cream / linen / rose-taupe / champagne
@@ -7851,10 +7851,14 @@ html body .navbar .nav-logo {
   }
   .home-page .bc-atelier-trigger,
   .home-page .bc-fit-select,
-  .home-page #size-result select {
+  .home-page #size-result select,
+  .home-page .bc-brand-field select,
+  .home-page .bc-precision select,
+  .home-page .bc-precision input,
+  .home-page #size-form input {
     width: 100% !important;
     max-width: 100% !important;
-    font-size: 15px !important;
+    font-size: 16px !important;
     white-space: normal !important;
     text-overflow: clip !important;
     min-height: 46px !important;
