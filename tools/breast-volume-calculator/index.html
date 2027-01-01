@@ -602,6 +602,12 @@
                   </div>
                 </div>
               </div>
+              <div class="bc-tool-quick-try" role="group" aria-label="Quick example measurements" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0 14px">
+                <span style="font-size:.8rem;font-weight:600;color:#6b564c">Try an example:</span>
+                <button type="button" class="bc-tq-btn" data-vol-ub="81" data-vol-b="94" style="appearance:none;background:#faf3ec;border:1px solid #dfd0c2;border-radius:999px;padding:6px 12px;min-height:36px;font-size:.8rem;font-weight:600;color:#4a352c;cursor:pointer">32DD (81 / 94 cm)</button>
+                <button type="button" class="bc-tq-btn" data-vol-ub="86" data-vol-b="97" style="appearance:none;background:#faf3ec;border:1px solid #dfd0c2;border-radius:999px;padding:6px 12px;min-height:36px;font-size:.8rem;font-weight:600;color:#4a352c;cursor:pointer">34D (86 / 97 cm)</button>
+                <button type="button" class="bc-tq-btn" data-vol-ub="91" data-vol-b="107" style="appearance:none;background:#faf3ec;border:1px solid #dfd0c2;border-radius:999px;padding:6px 12px;min-height:36px;font-size:.8rem;font-weight:600;color:#4a352c;cursor:pointer">36DDD (91 / 107 cm)</button>
+              </div>
               <button type="submit" class="calc-cta">
                 Calculate Volume →
               </button>
@@ -615,7 +621,7 @@
         <div id="result" class="result-card-v2" aria-live="polite">
           <div id="resultContent" class="illustrated-result"></div>
           
-<section class="bc-cluster-links" aria-label="Related fit guides and tools" style="max-width:860px;margin:1.25rem auto;padding:14px 18px;background:#fbf7f2;border:1px solid #e7d9cc;border-radius:12px;font-size:.88rem;line-height:1.65;color:#5a443b"><strong style="color:#32241e">Continue exploring:</strong> <a href="/tools/breast-pump-flange-size-calculator/">Breast Pump Flange Size Calculator</a>.</section>
+<section class="bc-cluster-links" aria-label="Related fit guides and tools" style="max-width:860px;margin:1.25rem auto;padding:16px 18px;background:#fbf7f2;border:1px solid #e7d9cc;border-radius:14px;font-size:.88rem;line-height:1.65;color:#5a443b"><strong style="display:block;margin-bottom:8px;color:#32241e">Continue your fit check (free tools):</strong><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px"><a href="/tools/breast-weight-calculator/" style="display:block;padding:10px 12px;background:#fffdf9;border:1px solid #e3d4c6;border-radius:10px;text-decoration:none;color:#32241e;font-weight:600">Breast Weight Calculator &rarr;<span style="display:block;font-size:.76rem;font-weight:400;color:#6b564c">Convert cc to lb, kg &amp; carry load</span></a><a href="/tools/bra-size-visualizer/" style="display:block;padding:10px 12px;background:#fffdf9;border:1px solid #e3d4c6;border-radius:10px;text-decoration:none;color:#32241e;font-weight:600">1:1 Cup Size Visualizer &rarr;<span style="display:block;font-size:.76rem;font-weight:400;color:#6b564c">Compare two cup volumes side-by-side</span></a><a href="/" style="display:block;padding:10px 12px;background:#fffdf9;border:1px solid #e3d4c6;border-radius:10px;text-decoration:none;color:#32241e;font-weight:600">Bra Size &amp; Fit Passport &rarr;<span style="display:block;font-size:.76rem;font-weight:400;color:#6b564c">Save your size code locally</span></a></div><p style="margin:8px 0 0;font-size:.82rem;color:#6b564c">Also useful: <a href="/tools/breast-pump-flange-size-calculator/">Breast Pump Flange Size Calculator</a> &middot; <a href="/article/breast-volume-guide/">Breast Volume by Cup Size Chart</a>.</p></section>
 <div class="site-engagement" data-site-engagement>
   <div class="site-engagement-row">
     <button type="button" data-heart aria-label="Add a site heart" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2 7.6 7.6 7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span data-heart-count>—</span></button>
@@ -1031,6 +1037,38 @@
 
   <script src="/assets/consent-banner.js?v=pvuv1" defer></script>
   <script src="/assets/classic-ui.js?v=1214" defer></script>
+<script>
+(function(){
+  var btns = document.querySelectorAll('[data-vol-ub][data-vol-b]');
+  if (!btns.length) return;
+  var unitSel = document.getElementById('unitToggle');
+  function syncVolLabels(){
+    var isIn = unitSel && unitSel.value === 'inches';
+    btns.forEach(function(b){
+      var ubCm = parseFloat(b.getAttribute('data-vol-ub'));
+      var bCm = parseFloat(b.getAttribute('data-vol-b'));
+      var tag = b.textContent.split('(')[0].trim();
+      b.textContent = isIn
+        ? tag + ' (' + (ubCm/2.54).toFixed(0) + '″ / ' + (bCm/2.54).toFixed(0) + '″)'
+        : tag + ' (' + ubCm + ' / ' + bCm + ' cm)';
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      if (typeof setVolMode === 'function') setVolMode('circ');
+      var isIn = unitSel && unitSel.value === 'inches';
+      var ubCm = parseFloat(b.getAttribute('data-vol-ub'));
+      var bCm = parseFloat(b.getAttribute('data-vol-b'));
+      var ubEl = document.getElementById('underbust');
+      var bEl = document.getElementById('bust');
+      if (ubEl) ubEl.value = isIn ? (ubCm/2.54).toFixed(1) : String(ubCm);
+      if (bEl) bEl.value = isIn ? (bCm/2.54).toFixed(1) : String(bCm);
+      if (typeof calcVolume === 'function') calcVolume();
+    });
+  });
+  if (unitSel) unitSel.addEventListener('change', syncVolLabels);
+})();
+</script>
 
   <dialog class="site-share-sheet" id="site-share-sheet" data-share-dialog aria-labelledby="site-share-title">
   <div class="site-share-inner">

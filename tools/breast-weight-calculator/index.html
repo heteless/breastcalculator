@@ -584,6 +584,13 @@
                   <select id="quickCup"><option value="0">AA</option><option value="1">A</option><option value="2">B</option><option value="3">C</option><option value="4" selected>D</option><option value="5">DD</option><option value="6">DDD</option><option value="7">G</option><option value="8">H</option><option value="9">I</option><option value="10">J</option></select>
                 </div>
               </div>
+              <div class="bc-tool-quick-try" role="group" aria-label="Popular quick bra sizes" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px">
+                <span style="font-size:.8rem;font-weight:600;color:#6b564c">Popular sizes:</span>
+                <button type="button" class="bc-wq-btn" data-wq-band="32" data-wq-cup="5" style="appearance:none;background:#faf3ec;border:1px solid #dfd0c2;border-radius:999px;padding:6px 12px;min-height:36px;font-size:.8rem;font-weight:600;color:#4a352c;cursor:pointer">32DD</button>
+                <button type="button" class="bc-wq-btn" data-wq-band="34" data-wq-cup="4" style="appearance:none;background:#faf3ec;border:1px solid #dfd0c2;border-radius:999px;padding:6px 12px;min-height:36px;font-size:.8rem;font-weight:600;color:#4a352c;cursor:pointer">34D</button>
+                <button type="button" class="bc-wq-btn" data-wq-band="36" data-wq-cup="6" style="appearance:none;background:#faf3ec;border:1px solid #dfd0c2;border-radius:999px;padding:6px 12px;min-height:36px;font-size:.8rem;font-weight:600;color:#4a352c;cursor:pointer">36DDD</button>
+                <button type="button" class="bc-wq-btn" data-wq-band="38" data-wq-cup="7" style="appearance:none;background:#faf3ec;border:1px solid #dfd0c2;border-radius:999px;padding:6px 12px;min-height:36px;font-size:.8rem;font-weight:600;color:#4a352c;cursor:pointer">38G</button>
+              </div>
               <button type="button" class="btn-calc" id="btnQuickWeight" style="width:100%">Estimate Weight by Bra Size</button>
             </div>
             <form id="weightForm" role="tabpanel" aria-labelledby="tabPreciseGeom" hidden>
@@ -635,7 +642,7 @@
           <div id="result" class="result-card-v2" aria-live="polite">
             <div id="resultContent" class="illustrated-result"></div>
           
-<section class="bc-cluster-links" aria-label="Related fit guides and tools" style="max-width:860px;margin:1.25rem auto;padding:14px 18px;background:#fbf7f2;border:1px solid #e7d9cc;border-radius:12px;font-size:.88rem;line-height:1.65;color:#5a443b"><strong style="color:#32241e">Continue exploring:</strong> <a href="/tools/breast-shape-personality-quiz/">Breast Shape & Personality Quiz</a> · <a href="/guide/luxury-ergonomic-lingerie-brands/">Luxury Full-Bust Lingerie Guide</a>.</section>
+<section class="bc-cluster-links" aria-label="Related fit guides and tools" style="max-width:860px;margin:1.25rem auto;padding:16px 18px;background:#fbf7f2;border:1px solid #e7d9cc;border-radius:14px;font-size:.88rem;line-height:1.65;color:#5a443b"><strong style="display:block;margin-bottom:8px;color:#32241e">Continue your fit check (free tools):</strong><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px"><a href="/tools/breast-volume-calculator/" style="display:block;padding:10px 12px;background:#fffdf9;border:1px solid #e3d4c6;border-radius:10px;text-decoration:none;color:#32241e;font-weight:600">Breast Volume Calculator &rarr;<span style="display:block;font-size:.76rem;font-weight:400;color:#6b564c">Estimate exact cc / mL &amp; 3D cube</span></a><a href="/tools/bra-size-visualizer/" style="display:block;padding:10px 12px;background:#fffdf9;border:1px solid #e3d4c6;border-radius:10px;text-decoration:none;color:#32241e;font-weight:600">1:1 Cup Size Visualizer &rarr;<span style="display:block;font-size:.76rem;font-weight:400;color:#6b564c">Compare sister sizes &amp; projection</span></a><a href="/" style="display:block;padding:10px 12px;background:#fffdf9;border:1px solid #e3d4c6;border-radius:10px;text-decoration:none;color:#32241e;font-weight:600">Bra Size &amp; Fit Passport &rarr;<span style="display:block;font-size:.76rem;font-weight:400;color:#6b564c">Save your size code on this device</span></a></div><p style="margin:8px 0 0;font-size:.82rem;color:#6b564c">Also explore: <a href="/tools/breast-shape-personality-quiz/">Breast Shape &amp; Personality Quiz</a> &middot; <a href="/guide/luxury-ergonomic-lingerie-brands/">Luxury Full-Bust Lingerie Guide</a>.</p></section>
 <div class="site-engagement" data-site-engagement>
   <div class="site-engagement-row">
     <button type="button" data-heart aria-label="Add a site heart" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2 7.6 7.6 7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span data-heart-count>—</span></button>
@@ -1115,6 +1122,22 @@
   </script>
   <script src="/assets/consent-banner.js?v=pvuv1" defer></script>
   <script src="/assets/classic-ui.js?v=1214" defer></script>
+<script>
+(function(){
+  document.querySelectorAll('[data-wq-band][data-wq-cup]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var sys = document.getElementById('quickSystem');
+      var band = document.getElementById('quickBand');
+      var cup = document.getElementById('quickCup');
+      var go = document.getElementById('btnQuickWeight');
+      if (sys) sys.value = 'us';
+      if (band) band.value = btn.getAttribute('data-wq-band');
+      if (cup) cup.value = btn.getAttribute('data-wq-cup');
+      if (go) go.click();
+    });
+  });
+})();
+</script>
 
   <dialog class="site-share-sheet" id="site-share-sheet" data-share-dialog aria-labelledby="site-share-title">
   <div class="site-share-inner">
